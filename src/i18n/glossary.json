@@ -1,0 +1,295 @@
+{
+  "$comment": "各語系的固定譯法與禁語（多語版型規格 A.8、I.3）。terms：同一個概念在各語系固定用這個說法，審稿人照這張表；forbidden：出現就讓 check.mjs 擋下。scope 是 title（只查 meta.title）或 all（每個字串）；locales 是 '*' 或語系代碼陣列；reason 寫為什麼不能用。zh-tw 一律台灣用語，zh-cn 一律大陸用語，兩邊的對照在 terms 的 zh-tw 與 zh-cn。",
+  "terms": {
+    "zh-tw": {
+      "grapheme": "字數（含空白）",
+      "nonSpace": "字數（不含空白）",
+      "byte": "位元組數",
+      "fullWidth": "全形",
+      "halfWidth": "半形",
+      "blog": "部落格",
+      "browser": "瀏覽器",
+      "upload": "上傳",
+      "latinWords": "英文單字數"
+    },
+    "zh-cn": {
+      "grapheme": "字数（含空格）",
+      "nonSpace": "字数（不含空格）",
+      "byte": "字节数",
+      "fullWidth": "全角",
+      "halfWidth": "半角",
+      "blog": "博客",
+      "browser": "浏览器",
+      "upload": "上传",
+      "latinWords": "英文单词数"
+    },
+    "ja": {
+      "grapheme": "文字数（スペース込み）",
+      "nonSpace": "文字数（スペースなし）",
+      "byte": "バイト数",
+      "genkou": "原稿用紙",
+      "fullWidth": "全角",
+      "halfWidth": "半角",
+      "traditionalChinese": "繁体字中国語"
+    },
+    "ko": {
+      "grapheme": "글자 수(공백 포함)",
+      "nonSpace": "글자 수(공백 제외)",
+      "byte": "바이트 수",
+      "spaceWords": "단어 수(띄어쓰기 기준)",
+      "fullWidth": "전각",
+      "halfWidth": "반각",
+      "traditionalChinese": "번체 중국어"
+    },
+    "en": {
+      "grapheme": "Characters",
+      "nonSpace": "Characters (no spaces)",
+      "byte": "Bytes",
+      "toolName": "Word Counter"
+    },
+    "de": {
+      "grapheme": "Zeichen",
+      "nonSpace": "Zeichen ohne Leerzeichen",
+      "byte": "Bytes",
+      "addressForm": "du"
+    },
+    "es": {
+      "grapheme": "Caracteres",
+      "nonSpace": "Caracteres sin espacios",
+      "byte": "Bytes",
+      "addressForm": "tú"
+    }
+  },
+  "forbidden": [
+    {
+      "text": "AI",
+      "scope": "title",
+      "locales": "*",
+      "reason": "title 不寫 AI，這支工具也沒有用 AI"
+    },
+    {
+      "text": "無版權",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "不做版權相關的保證"
+    },
+    {
+      "text": "无版权",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "不做版權相關的保證"
+    },
+    {
+      "text": "視頻",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是影片"
+    },
+    {
+      "text": "軟件",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是軟體"
+    },
+    {
+      "text": "默認",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是預設"
+    },
+    {
+      "text": "屏幕",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是螢幕"
+    },
+    {
+      "text": "字節",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是位元組"
+    },
+    {
+      "text": "全角",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是全形"
+    },
+    {
+      "text": "半角",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是半形"
+    },
+    {
+      "text": "博客",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是部落格"
+    },
+    {
+      "text": "菜單",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是選單"
+    },
+    {
+      "text": "鼠標",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是滑鼠"
+    },
+    {
+      "text": "網絡",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是網路"
+    },
+    {
+      "text": "文檔",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是文件"
+    },
+    {
+      "text": "質量",
+      "scope": "all",
+      "locales": [
+        "zh-tw"
+      ],
+      "reason": "台灣用語是品質"
+    },
+    {
+      "text": "位元组",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是字节"
+    },
+    {
+      "text": "全形",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是全角"
+    },
+    {
+      "text": "半形",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是半角"
+    },
+    {
+      "text": "部落格",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是博客"
+    },
+    {
+      "text": "软体",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是软件"
+    },
+    {
+      "text": "网路",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是网络"
+    },
+    {
+      "text": "预设",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是默认"
+    },
+    {
+      "text": "滑鼠",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是鼠标"
+    },
+    {
+      "text": "萤幕",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是屏幕"
+    },
+    {
+      "text": "登入",
+      "scope": "all",
+      "locales": [
+        "zh-cn"
+      ],
+      "reason": "大陆用语是登录"
+    },
+    {
+      "text": "Sie ",
+      "scope": "all",
+      "locales": [
+        "de"
+      ],
+      "reason": "德文一律用 du（外殼字串同一個語氣）"
+    },
+    {
+      "text": "꼬마 유령",
+      "scope": "all",
+      "locales": [
+        "ko"
+      ],
+      "reason": "站名規則：那部電影與卡通的韓文片名用這個詞，作者又叫 Casper，等於拼出片名；寫「작은 유령」或「유령」"
+    },
+    {
+      "text": "꼬마유령",
+      "scope": "all",
+      "locales": [
+        "ko"
+      ],
+      "reason": "站名規則：同上，不空格的寫法"
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": "2026-12-03",
+    "review": {
+      "name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ae4baaabb384",
+        "c": "a2b887161bda"
+      },
+      "summary": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ebb3bf97c23d",
+        "c": "a2831c504b16"
+      },
+      "backHome": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a17bed88688a",
+        "c": "fed728cc8f05"
+      },
+      "needsJs": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5585a5539050",
+        "c": "9073de0bae30"
+      },
+      "modes.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2e7515a20b03",
+        "c": "a02e98afb3f1"
+      },
+      "modes.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ff8acc9323d1",
+        "c": "71a8e7722fa5"
+      },
+      "modes.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "34177176b8a5",
+        "c": "908ea041dc01"
+      },
+      "modes.teams": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "50f5182826c7",
+        "c": "71729a41eaac"
+      },
+      "modes.seats": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "38eaced80765",
+        "c": "81105119fd44"
+      },
+      "common.copy": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "76404a7e7909",
+        "c": "b75c7a816882"
+      },
+      "common.copied": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "16abe50c7237",
+        "c": "07e04484867c"
+      },
+      "common.copyFailed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2de288a5b443",
+        "c": "7acbdb3aac27"
+      },
+      "common.csv": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "31c91dec3940",
+        "c": "9b6b8cc6ba15"
+      },
+      "common.print": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1e729ba04950",
+        "c": "2a7fc6d9b75c"
+      },
+      "common.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2742e987fbbf",
+        "c": "d4f5193f22d5"
+      },
+      "file.choose": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "425954eafa01",
+        "c": "89a42f3e7b1b"
+      },
+      "file.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "990e404de62e",
+        "c": "d7755564d470"
+      },
+      "file.private": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "68d260378b53",
+        "c": "ed6b8ba94a97"
+      },
+      "file.errors.excel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "94393323d3ed",
+        "c": "dc25d8430598"
+      },
+      "file.errors.type": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "68476035e914",
+        "c": "b8734ab6d789"
+      },
+      "file.errors.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4063e7bea2b3",
+        "c": "db81f695780b"
+      },
+      "file.errors.tooBig": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "80f8a81f720e",
+        "c": "555ebea7bc66"
+      },
+      "storage.blocked": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ca64cad9bb90",
+        "c": "86db7fc26cac"
+      },
+      "saves.open": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7a6ed8808560",
+        "c": "95c39ed46b3e"
+      },
+      "saves.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7a6ed8808560",
+        "c": "ea565348db8f"
+      },
+      "saves.close": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "689e2ed29cd7",
+        "c": "d7cf5045c01b"
+      },
+      "saves.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8785d2d7e932",
+        "c": "93387e80de7a"
+      },
+      "saves.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d360f75d42fe",
+        "c": "0d4b200a05c4"
+      },
+      "saves.full": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "578b47b2785e",
+        "c": "3b417f0a740b"
+      },
+      "saves.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3d6b73bf3378",
+        "c": "2faded736a53"
+      },
+      "saves.load": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "05fc3402f111",
+        "c": "9669ec837b03"
+      },
+      "saves.rename": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "73358ddd2c0f",
+        "c": "d6952b4e54d2"
+      },
+      "saves.remove": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0a6fe6b8fd4c",
+        "c": "b26de372b4b0"
+      },
+      "saves.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "81704560759a",
+        "c": "16552c2580bb"
+      },
+      "saves.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4fa6cdbf1307",
+        "c": "c0774c185060"
+      },
+      "saves.loadAsk": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9e4305163361",
+        "c": "22f79c50f6d9"
+      },
+      "saves.removeAsk": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3ba3e3f8c096",
+        "c": "a8d892f4bcef"
+      },
+      "saves.saved": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "631250a7d481",
+        "c": "fd89cce9575f"
+      },
+      "saves.loaded": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "29125c55c7c8",
+        "c": "4885c7c0fdaf"
+      },
+      "saves.renamed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0171be75a516",
+        "c": "bafb70f2430c"
+      },
+      "saves.removed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "16e0ee495dc5",
+        "c": "8bb5cbcd0076"
+      },
+      "saves.failed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8b416d41889a",
+        "c": "c97a46366463"
+      },
+      "saves.invalid": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a79fe1ea65b0",
+        "c": "2deb0318f9be"
+      },
+      "saves.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "59c9b8d9f5ac",
+        "c": "d1a394d018bc"
+      },
+      "saves.clearTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0a8ab42e0e80",
+        "c": "9a632f456d83"
+      },
+      "saves.clearText": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "43785a08ff42",
+        "c": "ba5998b71a01"
+      },
+      "saves.clearConfirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bf4fe3c6119d",
+        "c": "d1a394d018bc"
+      },
+      "saves.cleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "64196630b814",
+        "c": "c95a721158be"
+      },
+      "cards.home": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "19854db46f31",
+        "c": "0a8ca841853c"
+      },
+      "cards.teams": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dceb63e8ec3b",
+        "c": "d92073d48c18"
+      },
+      "cards.seats": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1d366c418b4c",
+        "c": "0c176ac606cf"
+      },
+      "sample.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b8d2a030e426",
+        "c": "744d85eb6f16"
+      },
+      "sample.student": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b8d2a030e426",
+        "c": "a5c56c72a6d5"
+      },
+      "sample.group": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6cc193e8c517",
+        "c": "368f3c3e7462"
+      }
+    },
+    "rebases": [],
+    "factualKeys": []
+  },
+  "name": "Random Draw",
+  "summary": "Draw names or numbers, make groups, and assign class seats.",
+  "backHome": "Back to Random Draw",
+  "needsJs": "Turn on JavaScript in your browser to use Random Draw.",
+  "modes": {
+    "label": "Random Draw modes",
+    "list": "Name Draw",
+    "numbers": "Number Draw",
+    "teams": "Random Groups",
+    "seats": "Seating Chart"
+  },
+  "common": {
+    "copy": "Copy text",
+    "copied": "Copied",
+    "copyFailed": "Couldn’t copy text",
+    "csv": "Export CSV",
+    "print": "Print",
+    "more": "More in Random Draw"
+  },
+  "file": {
+    "choose": "Import file",
+    "hint": "Or drop a CSV, TSV, or TXT file here",
+    "private": "Your list stays on this device and is never uploaded.",
+    "errors": {
+      "excel": "Spreadsheet files (Excel, Numbers, and ODS) can’t be imported directly. Save as CSV first, or copy and paste the cells here.",
+      "type": "This file type isn’t supported. Choose a CSV, TSV, or TXT file.",
+      "empty": "This file has no names to import. Choose another file.",
+      "tooBig": "This file is over the 5 MB limit. Choose a smaller file."
+    }
+  },
+  "storage": {
+    "blocked": "Browser storage isn’t available. Your progress won’t be saved when you close this page."
+  },
+  "saves": {
+    "open": "Save copy",
+    "title": "Saved copies",
+    "close": "Close",
+    "name": "Copy name",
+    "add": "Save new copy",
+    "full": "You can keep up to {n} saved copies. Delete one to save another.",
+    "count": {
+      "$plural": {
+        "one": "{n} saved copy",
+        "other": "{n} saved copies"
+      }
+    },
+    "load": "Load",
+    "rename": "Rename",
+    "remove": "Delete",
+    "done": "Done",
+    "cancel": "Cancel",
+    "loadAsk": "Load “{name}”? This will replace what’s on this page.",
+    "removeAsk": "Delete “{name}”?",
+    "saved": "Saved “{name}”",
+    "loaded": "Loaded “{name}”",
+    "renamed": "Copy renamed",
+    "removed": "Deleted “{name}”",
+    "failed": "Couldn’t save your copy. Browser storage may be full. Delete a few saved copies and try again.",
+    "invalid": "This saved copy can’t be loaded. Delete it from the list.",
+    "clear": "Clear progress",
+    "clearTitle": "Clear progress?",
+    "clearText": "This clears the progress auto-saved on this device and resets the page. Your saved copies won’t be deleted.",
+    "clearConfirm": "Clear progress",
+    "cleared": "Progress cleared"
+  },
+  "cards": {
+    "home": "Draw winners from a name list or number range with prizes.",
+    "teams": "Split a class list into random groups with optional rules.",
+    "seats": "Arrange a class into rows, pin seats, shuffle, and print."
+  },
+  "sample": {
+    "person": "User {x}",
+    "student": "Student {x}",
+    "group": "Department {n}"
+  }
+}

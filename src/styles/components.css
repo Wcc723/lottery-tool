@@ -1,0 +1,103 @@
+/* v4 的元件與頁面版型（cs.components）。按鈕、卡片照 docs/design/2026-11-02-v4-bootstrap-ghost/common.mjs，
+   長字的處理照多語版型規格 H.4：按鈕不設固定寬度、不截字，德文的長複合字靠 hyphens:auto，overflow-wrap 兜底。 */
+@layer cs.components {
+  /* 版面容器：寬度一律 100% 加 max-width，不讓內容撐開 */
+  .cs-wrap {
+    inline-size: 100%; max-inline-size: calc(var(--cs-size-container) + 2 * var(--cs-size-gutter));
+    margin-inline: auto; padding-inline: var(--cs-size-gutter);
+  }
+  .cs-main { flex: 1 0 auto; padding-block: 24px 0; }
+
+  /* 跳到主要內容：平常藏在畫面外，Tab 到才出現 */
+  .cs-skip {
+    position: absolute; inset-inline-start: 16px; inset-block-start: -100px; z-index: 100;
+    padding: 10px 16px; border-radius: var(--cs-radius-input); background: var(--cs-text); color: var(--cs-bg);
+    font-weight: 700; text-decoration: none;
+  }
+  .cs-skip:focus { inset-block-start: 12px; color: var(--cs-bg); }
+
+  /* 3D 按鈕：預設藍色，換色用 --face、--edge、--on、--hover */
+  .b3d {
+    --face: var(--cs-blue-btn-face); --edge: var(--cs-blue-btn-edge); --on: var(--cs-blue-btn-text); --hover: var(--cs-blue-btn-hover);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; position: relative;
+    padding-inline: 24px; border: none; border-radius: var(--cs-radius-button);
+    background: var(--face); color: var(--on); box-shadow: 0 var(--cs-shadow-depth) 0 var(--edge);
+    font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .02em; text-align: center; text-decoration: none;
+    cursor: pointer; transition: transform .08s, box-shadow .08s, background .12s;
+  }
+  .b3d:hover { background: var(--hover); color: var(--on); }
+  .b3d:active { transform: translateY(var(--cs-shadow-depth)); box-shadow: 0 0 0 var(--edge); }
+  .b3d-lite {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding-inline: 20px; border: var(--cs-size-border) solid var(--cs-line-2); border-radius: var(--cs-radius-button);
+    background: var(--cs-bg); color: var(--cs-link); box-shadow: var(--cs-shadow-button-lite);
+    font: inherit; font-size: 15px; font-weight: 700; text-align: center; text-decoration: none;
+    cursor: pointer; transition: transform .08s, box-shadow .08s, background .12s;
+  }
+  .b3d-lite:hover { background: var(--cs-soft); color: var(--cs-link); }
+  .b3d-lite:active { transform: translateY(var(--cs-shadow-depth)); box-shadow: 0 0 0 var(--cs-line-2); }
+  /* H.4：v4 原本是 nowrap，多語版改成可以換行 */
+  .b3d, .b3d-lite {
+    white-space: normal; text-wrap: balance; min-height: var(--cs-size-button); height: auto;
+    padding-block: 8px; overflow-wrap: anywhere;
+  }
+
+  /* 3D 卡片 */
+  .c3d {
+    display: flex; flex-direction: column; background: var(--cs-bg);
+    border: var(--cs-size-border) solid var(--cs-line); border-radius: var(--cs-radius-card); box-shadow: var(--cs-shadow-card);
+    color: var(--cs-text);
+  }
+
+  /* H.4：卡格與長字 */
+  .cs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 16px; }
+  .cs-cards > * { min-width: 0; }
+  .cs-card__title { overflow-wrap: anywhere; }
+  .cs-nowrap-row { display: flex; min-width: 0; }
+  .cs-nowrap-row > .cs-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 麵包屑：分隔符用 CSS 畫（audit J11 比對 <li> 的文字），替代文字設成空字串，螢幕閱讀器不念 */
+  .cs-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--cs-mute); }
+  .cs-crumbs li { display: inline-flex; align-items: center; min-width: 0; }
+  .cs-crumbs li + li::before { content: '/'; content: '/' / ''; margin-inline: 8px; color: var(--cs-line-2); }
+  .cs-crumbs a { display: inline-flex; align-items: center; min-block-size: var(--cs-size-tap); color: var(--cs-text-2); text-decoration: none; }
+  .cs-crumbs a:hover { color: var(--cs-link); text-decoration: underline; }
+  .cs-crumbs [aria-current] { color: var(--cs-text); font-weight: 700; overflow-wrap: anywhere; }
+
+  /* 頁首區：H1、引言、署名列，右邊放小幽靈 */
+  .cs-hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 40px;
+    padding-block: 16px 32px;
+  }
+  .cs-hero__text { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .cs-hero__img { inline-size: 168px; block-size: auto; }
+  .cs-hero--page .cs-hero__img { inline-size: 200px; }
+  .cs-lead { max-inline-size: 40em; color: var(--cs-text-2); font-size: 18px; }
+
+  /* 署名列：每一段自成一塊，分隔符用 CSS 畫在前一段的尾巴：換行時點留在上一行行尾，第二行不會從孤立的點開始 */
+  .cs-byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; color: var(--cs-mute); font-size: 14px; }
+  .cs-byline__part { display: inline-block; }
+  .cs-byline__part:not(:last-child)::after { content: '·'; content: '·' / ''; margin-inline: 8px; }
+  .cs-byline a { color: var(--cs-text-2); }
+
+  /* 說明段落：文章寬度 */
+  .cs-prose { display: flex; flex-direction: column; gap: 40px; max-inline-size: var(--cs-size-article); padding-block: 48px 0; }
+  .cs-section { display: flex; flex-direction: column; gap: 12px; }
+  .cs-section p { font-size: 17px; line-height: var(--cs-lang-lh-prose); }
+  .cs-more { display: inline-flex; align-items: center; min-block-size: var(--cs-size-tap); font-weight: 700; }
+
+  /* 404 */
+  .cs-404 { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-block: 24px 16px; text-align: center; }
+  .cs-404__img { inline-size: 200px; block-size: auto; }
+  .cs-404__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; padding-block: 8px var(--cs-shadow-depth); }
+  .cs-404__zh { color: var(--cs-text-2); font-size: 15px; }
+
+  @media (max-width: 639px) {
+    .cs-wrap { padding-inline: 16px; }
+    .cs-hero { grid-template-columns: minmax(0, 1fr); padding-block: 8px 24px; }
+    .cs-hero__img { display: none; }
+    .cs-lead { font-size: 17px; }
+    .cs-prose { padding-block-start: 40px; }
+    .cs-404__img { inline-size: 160px; }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // 複製成工具 repo 根目錄的 wrangler.jsonc，把 <name> 換成 Worker 名、所有 <slug> 換成這支工具的 slug。
+  // name 是 Worker 名，等於 repo 名、projects/ 資料夾名、workspace projects.json 的 name：2026-11-11 起新工具是 casper-<slug>（0015），之前的工具等於 slug。
+  // 不要手動 wrangler deploy：push main 由 Cloudflare Workers Builds 部署（連線由站長在後台建立）。
+  "name": "<name>",
+  // init 填 UTC 的當天與 package-lock.json 鎖定的 workerd 支援日期較早的那個：比 workerd 新的日期，wrangler dev 起不來
+  "compatibility_date": "<建立專案當天，YYYY-MM-DD>",
+
+  // 純靜態資產（vite-ssg 預先渲染）：不寫 main，請求不叫用 Worker 程式。
+  "assets": {
+    "directory": "./dist",
+    // 頁面在 dist/<slug>/；/<slug> 會 307 到 /<slug>/，canonical 和站內連結一律寫帶尾斜線的網址
+    "html_handling": "auto-trailing-slash",
+    // 找不到的路徑回最近一層的 404.html：/<slug>/abc 用 dist/<slug>/404.html，
+    // 第一條 route 結尾 * 接到的 /<slug>x 用資產根目錄的 dist/404.html（build 收尾時寫出，缺了會回空白 body）
+    "not_found_handling": "404-page"
+  },
+
+  // 只有這兩條，正本只在這裡；scripts/bootstrap.mjs check 會驗證。
+  // 第一條結尾一定要是 *：pattern 不能帶查詢字串，寫成精確路徑的話 /<slug>?x=1 會掉回 GitHub Pages。
+  // 永遠不寫 www.casper.tw/*、/tools*、/tool*，也不加 custom_domain：www 的 Custom Domain 會接走整個主機名，部落格和 Pages 專案站都會失效。
+  "routes": [
+    { "pattern": "www.casper.tw/<slug>*", "zone_name": "casper.tw" },
+    { "pattern": "www.casper.tw/<slug>/*", "zone_name": "casper.tw" }
+  ],
+
+  // 比照口袋工具 workspace：關掉 *.workers.dev，同一份內容不出現在第二個主機名
+  "workers_dev": false
+}

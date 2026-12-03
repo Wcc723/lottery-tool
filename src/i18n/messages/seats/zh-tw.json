@@ -1,0 +1,1118 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": "2026-12-03",
+    "review": {
+      "meta.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ba15fe74dd10"
+      },
+      "meta.description": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9ab0f065e374"
+      },
+      "meta.ogImageAlt": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0798c47695c4"
+      },
+      "nav": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0f020dae035e"
+      },
+      "h1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0f020dae035e"
+      },
+      "lead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0bf47478b9c6"
+      },
+      "toolbar.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4b11c665a5a3"
+      },
+      "toolbar.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d4053a48cc0f"
+      },
+      "toolbar.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "33d0fa39c355"
+      },
+      "toolbar.edit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "73c07eb01511"
+      },
+      "toolbar.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8a232be6a9fa"
+      },
+      "toolbar.rows": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "69836beb75ae"
+      },
+      "toolbar.cols": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4ff3e863e61a"
+      },
+      "toolbar.rowsLess": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0dd96b331611"
+      },
+      "toolbar.rowsMore": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d8e87b815dab"
+      },
+      "toolbar.colsLess": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "81263aba90fa"
+      },
+      "toolbar.colsMore": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cba5a02b839a"
+      },
+      "toolbar.front": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a9a9764db38d"
+      },
+      "toolbar.frontTop": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "35a9eb497072"
+      },
+      "toolbar.frontBottom": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "29d7acd50966"
+      },
+      "toolbar.shuffle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0862b440f7a4"
+      },
+      "layout.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ec6a4d281815"
+      },
+      "layout.gridTop": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0bc87ec406e2"
+      },
+      "layout.gridBottom": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6b6618c0814c"
+      },
+      "layout.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "11df044cc1e7"
+      },
+      "layout.front": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a9a9764db38d"
+      },
+      "layout.legend.student": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "483751660639"
+      },
+      "layout.legend.pinned": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c0d31b04d8bb"
+      },
+      "layout.legend.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7740c3e40e83"
+      },
+      "layout.seats": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4607cbc0131e"
+      },
+      "layout.students": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d4053a48cc0f"
+      },
+      "layout.summary": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bc57528e313c"
+      },
+      "layout.help": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c593a4d500d8"
+      },
+      "seat.where": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d776f4884b8e"
+      },
+      "seat.at": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d776f4884b8e"
+      },
+      "seat.taken": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ccff175bb7ec"
+      },
+      "seat.pinned": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "705ee29ab753"
+      },
+      "seat.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5b330530043b"
+      },
+      "seat.emptyText": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7740c3e40e83"
+      },
+      "seat.dup": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc26494705e2"
+      },
+      "example.badge": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a7483c308d62"
+      },
+      "example.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2559a3258032"
+      },
+      "example.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d7d820b8a9a5"
+      },
+      "emptyState.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cfa60d7bb384"
+      },
+      "emptyState.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4ee7b97f73f5"
+      },
+      "emptyState.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8a232be6a9fa"
+      },
+      "select.seat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5e23294eeecb"
+      },
+      "select.seatPinned": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1e15f9d0bcac"
+      },
+      "select.swapHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9519114d228c"
+      },
+      "select.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4946be1d62e6"
+      },
+      "select.emptyHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "87631281cd94"
+      },
+      "select.student": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f6d5da1f716a"
+      },
+      "select.studentHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cc13d840a564"
+      },
+      "select.pin": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ed2a875361c6"
+      },
+      "select.unpin": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4e08992d007c"
+      },
+      "select.choose": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0ae84db250fd"
+      },
+      "select.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa6cdbf1307"
+      },
+      "unseated.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3426cd4e53d2"
+      },
+      "unseated.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "47f9e99fa4b7"
+      },
+      "pinned.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6d7f9eb9a296"
+      },
+      "pinned.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f220cb02a637"
+      },
+      "pinned.unpin": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a476d6031d39"
+      },
+      "pinned.unpinLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4e08992d007c"
+      },
+      "print.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "48fa1c8ae04f"
+      },
+      "print.className": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ec0f24859fca"
+      },
+      "print.classPlaceholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "793e1862b76c"
+      },
+      "print.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1dc17c89bb79"
+      },
+      "print.titleNamed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d106764326f6"
+      },
+      "print.caption": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "92a6e62c38e3"
+      },
+      "print.button": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bbba55637f25"
+      },
+      "print.copy": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2de70e77fa73"
+      },
+      "roster.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4b11c665a5a3"
+      },
+      "roster.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e3ee225a2f7b"
+      },
+      "roster.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d4053a48cc0f"
+      },
+      "roster.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "33d0fa39c355"
+      },
+      "roster.columns": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "68ec9ccfca2b"
+      },
+      "roster.nameCol": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a39573184330"
+      },
+      "roster.joined": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c8383ade2d4e"
+      },
+      "roster.dupOne": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "687aa291d1e6"
+      },
+      "roster.dupMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4dbda1e2bdd0"
+      },
+      "roster.dropped": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "89ee56bcee4b"
+      },
+      "roster.keep": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e1fdab16012c"
+      },
+      "roster.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "88d314736e26"
+      },
+      "roster.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa6cdbf1307"
+      },
+      "roster.apply": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7f67e7a8a69e"
+      },
+      "roster.column": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b6347105991c"
+      },
+      "roster.nameHeader": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2017d0c142df"
+      },
+      "chooser.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9ca301227ea5"
+      },
+      "chooser.student": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "483751660639"
+      },
+      "chooser.option": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2c3320507e89"
+      },
+      "chooser.optionPinned": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7fe012a37e15"
+      },
+      "chooser.optionNone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4f94de90979c"
+      },
+      "chooser.pin": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ba901962d304"
+      },
+      "chooser.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "50c38b0a4021"
+      },
+      "chooser.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa6cdbf1307"
+      },
+      "chooser.apply": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8e24a80ff357"
+      },
+      "live.both": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9122ff8b1f28"
+      },
+      "live.picked": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b06afcfc3590"
+      },
+      "live.pickedEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9c2ebee52687"
+      },
+      "live.pickedStudent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ed70d6c97bea"
+      },
+      "live.cancelled": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f663f135f3b0"
+      },
+      "live.swapped": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b0dbf8130d1a"
+      },
+      "live.moved": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f3bf4dfc20f3"
+      },
+      "live.placed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2a2eb488112c"
+      },
+      "live.pinnedTo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "61e23a04c5b4"
+      },
+      "live.displacedTo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f3bf4dfc20f3"
+      },
+      "live.displacedOut": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ead6339b74e6"
+      },
+      "live.unpinned": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "73a9a3823b18"
+      },
+      "live.shuffled": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f560ec8441d8"
+      },
+      "live.stayedOne": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bfc755142759"
+      },
+      "live.stayedFew": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5306e0bfe41e"
+      },
+      "live.stayedMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "384fa502d3a8"
+      },
+      "live.needSeat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f66f5029ef7b"
+      },
+      "live.stillNeedSeat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8718c61676a0"
+      },
+      "live.seats": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4b7892c6639b"
+      },
+      "live.unpinnedGone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f1fcac187bf2"
+      },
+      "live.frontTop": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2740c217b55a"
+      },
+      "live.frontBottom": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b63864812ac9"
+      },
+      "live.listCount": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f33ed1793966"
+      },
+      "live.listEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6428855d4184"
+      },
+      "live.listReady": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e7b8fe420110"
+      },
+      "live.listAdded": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "90672c358fc6"
+      },
+      "errors.noStudents": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bd7957af269c"
+      },
+      "errors.allPinned": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b68b8c7e57d2"
+      },
+      "text.head": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "71ece99425d8"
+      },
+      "text.front": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bf9bb3413c53"
+      },
+      "text.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "095ea1dd74b6"
+      },
+      "text.line": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9a21d1b6605c"
+      },
+      "text.sep": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b722d5c1fbf2"
+      },
+      "text.and": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d3658c5031dc"
+      },
+      "text.unseated": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "22d6b1a8db24"
+      },
+      "csv.line": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b4c11b8e3c51"
+      },
+      "csv.pos": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0240a052885a"
+      },
+      "csv.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2017d0c142df"
+      },
+      "csv.pinned": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4a18f29c1a60"
+      },
+      "csv.yes": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a89a2d7a40b9"
+      },
+      "sections.room.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9e838f8e8a72"
+      },
+      "sections.room.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7f123d889e2f"
+      },
+      "sections.pin.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f2adfce820e5"
+      },
+      "sections.pin.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3f1655672048"
+      },
+      "sections.print.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7345e17036c0"
+      },
+      "sections.print.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fc821540e4f6"
+      },
+      "sections.privacy.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d8da42b5c9c7"
+      },
+      "sections.privacy.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "94f6274264a0"
+      }
+    },
+    "rebases": [],
+    "factualKeys": []
+  },
+  "meta": {
+    "title": "座位表產生器｜免費班級座位表製作，線上隨機排座位與列印",
+    "description": "免登入、免安裝的線上教室排座位工具：貼上全班或 Excel 名單，設定排數列數與講台位置即可隨機排座位。可固定或指定座位、點選與拖曳互換，並單獨列印教室座位表或匯出 CSV，名單只在瀏覽器處理不上傳。",
+    "ogImageAlt": "灰藍色的小幽靈抱著藍色工具箱，旁邊浮著尺、鉛筆和計算機"
+  },
+  "nav": "座位表產生器",
+  "h1": "座位表產生器",
+  "lead": "貼上全班名單就能線上排座位，先固定特定同學，排完還能互換微調，直接印出班級座位表。",
+  "toolbar": {
+    "list": "全班名單",
+    "count": {
+      "$plural": {
+        "other": "{n} 人"
+      }
+    },
+    "none": "還沒有名單",
+    "edit": "編輯名單",
+    "add": "加入名單",
+    "rows": "每排幾位",
+    "cols": "排數",
+    "rowsLess": "每排少一位",
+    "rowsMore": "每排多一位",
+    "colsLess": "少一排",
+    "colsMore": "多一排",
+    "front": "講台",
+    "frontTop": "在上面",
+    "frontBottom": "在下面",
+    "shuffle": "隨機換座位"
+  },
+  "layout": {
+    "h2": "教室座位",
+    "gridTop": "教室座位：{cols} 排，每排 {rows} 位，講台在上面",
+    "gridBottom": "教室座位：{cols} 排，每排 {rows} 位，講台在下面",
+    "hint": "用方向鍵在座位間移動，按 Enter 選兩個座位就能互換。",
+    "front": "講台",
+    "legend": {
+      "student": "學生",
+      "pinned": "已固定",
+      "empty": "空位"
+    },
+    "seats": {
+      "$plural": {
+        "other": "{n} 個座位"
+      }
+    },
+    "students": {
+      "$plural": {
+        "other": "{n} 人"
+      }
+    },
+    "summary": "{seats}，{students}。",
+    "help": "點座位再按「固定」，換座位時就不會動；點兩個座位就能互換，也可以把名字拖到座位上固定。"
+  },
+  "seat": {
+    "where": "第 {line} 排第 {pos} 位",
+    "at": "第 {line} 排第 {pos} 位",
+    "taken": "{where}：{name}",
+    "pinned": "{where}：{name}，已固定",
+    "empty": "{where}，空位",
+    "emptyText": "空位",
+    "dup": "{name}（{n}）"
+  },
+  "example": {
+    "badge": "範例",
+    "text": "目前是 {n} 人的範例座位表，最前面兩位已固定。按「編輯名單」換成全班名單。",
+    "clear": "清除範例"
+  },
+  "emptyState": {
+    "title": "加入全班名單，座位就會排好",
+    "text": "可以從 Excel 複製整欄姓名貼上，或一行打一個名字。",
+    "add": "加入名單"
+  },
+  "select": {
+    "seat": "{where}：{name}。",
+    "seatPinned": "{where}：{name}，已固定。",
+    "swapHint": "再點另一個座位就能互換。",
+    "empty": "{where}是空位。",
+    "emptyHint": "點一位學生的座位，他就會移到這裡。",
+    "student": "{name}還沒有座位。",
+    "studentHint": "點一個座位就能安排入座。",
+    "pin": "固定{name}",
+    "unpin": "取消固定{name}",
+    "choose": "指定誰坐這裡",
+    "cancel": "取消"
+  },
+  "unseated": {
+    "text": {
+      "$plural": {
+        "other": "{n} 人還沒有座位。可以多加一排或每排多一位，也可以點名字再點座位。"
+      }
+    },
+    "label": "還沒有座位的學生"
+  },
+  "pinned": {
+    "h2": "固定座位",
+    "none": "目前沒有固定座位。點座位再按「固定」，換座位時就會留在原位。",
+    "unpin": "取消固定",
+    "unpinLabel": "取消固定{name}"
+  },
+  "print": {
+    "h2": "列印預覽",
+    "className": "班級名稱（可不填）",
+    "classPlaceholder": "三年二班",
+    "title": "座位表",
+    "titleNamed": "{name}座位表",
+    "caption": "列印時只印座位表。紙張大小和方向在列印視窗裡選。",
+    "button": "列印座位表",
+    "copy": "複製成文字"
+  },
+  "roster": {
+    "title": "全班名單",
+    "label": "一行一位學生，也可以從 Excel 複製整欄貼上。",
+    "count": {
+      "$plural": {
+        "other": "{n} 人"
+      }
+    },
+    "none": "還沒有名單",
+    "columns": {
+      "$plural": {
+        "other": "共 {n} 欄"
+      }
+    },
+    "nameCol": "名字在哪一欄",
+    "joined": "姓和名已合併成一個名字。",
+    "dupOne": "有 {n} 位都叫「{name}」，座位表會在名字後面加上編號區分。",
+    "dupMany": "有 {n} 個名字重複，座位表會在名字後面加上編號區分。",
+    "dropped": "名單最多 {max} 人，後面的 {n} 人不會加入。",
+    "keep": "已在座位表上的學生會留在原位，新加入的從講台前的空位開始排。",
+    "clear": "清空",
+    "cancel": "取消",
+    "apply": "使用這份名單",
+    "column": "第 {n} 欄",
+    "nameHeader": "姓名"
+  },
+  "chooser": {
+    "title": "誰坐{where}？",
+    "student": "學生",
+    "option": "{name}（{where}）",
+    "optionPinned": "{name}（{where}，已固定）",
+    "optionNone": "{name}（還沒有座位）",
+    "pin": "固定在這個座位",
+    "hint": "固定的學生換座位時不會動。原本坐這裡的人會換到對方原來的座位。",
+    "cancel": "取消",
+    "apply": "坐這裡"
+  },
+  "live": {
+    "both": "{a}{b}",
+    "picked": "已選取{name}，再選另一個座位即可互換。",
+    "pickedEmpty": "已選取空位，再選一位學生即可移過來。",
+    "pickedStudent": "已選取{name}，再選一個座位即可入座。",
+    "cancelled": "已取消選取。",
+    "swapped": "{a}和{b}互換座位。",
+    "moved": "{name}換到{where}。",
+    "placed": "{name}現在坐{where}。",
+    "pinnedTo": "{name}已固定在{where}。",
+    "displacedTo": "{name}換到{where}。",
+    "displacedOut": "{name}現在沒有座位。",
+    "unpinned": "{name}已取消固定。",
+    "shuffled": "座位換好了。",
+    "stayedOne": "{name}固定在原位。",
+    "stayedFew": "{names}固定在原位。",
+    "stayedMany": {
+      "$plural": {
+        "other": "{n} 位固定的學生留在原位。"
+      }
+    },
+    "needSeat": {
+      "$plural": {
+        "other": "{n} 人還沒有座位。"
+      }
+    },
+    "stillNeedSeat": {
+      "$plural": {
+        "other": "還有 {n} 人沒有座位。"
+      }
+    },
+    "seats": {
+      "$plural": {
+        "other": "現在有 {n} 個座位。"
+      }
+    },
+    "unpinnedGone": "{names}原本的座位已移除，並取消固定。",
+    "frontTop": "講台在上面。",
+    "frontBottom": "講台在下面，座位表就像站在講台看全班。",
+    "listCount": {
+      "$plural": {
+        "other": "名單有 {n} 人。"
+      }
+    },
+    "listEmpty": "名單已清空。",
+    "listReady": "準備好就按「隨機換座位」。",
+    "listAdded": {
+      "$plural": {
+        "other": "{n} 位新學生已排進空位。"
+      }
+    }
+  },
+  "errors": {
+    "noStudents": "目前沒有名單，請先加入全班名單。",
+    "allPinned": "所有學生都已固定，請先取消部分固定再換座位。"
+  },
+  "text": {
+    "head": "{title}，{date}",
+    "front": "每排從講台往後數",
+    "empty": "（空位）",
+    "line": "第 {n} 排：{list}",
+    "sep": "、",
+    "and": "和",
+    "unseated": "還沒有座位：{list}"
+  },
+  "csv": {
+    "line": "排",
+    "pos": "位",
+    "name": "姓名",
+    "pinned": "固定",
+    "yes": "是"
+  },
+  "sections": {
+    "room": {
+      "h2": "教室排數與講台方向都能調",
+      "body": [
+        "從 Excel 複製整欄名單就能貼上，排數與每排幾位各可設 1 到 12，最多 144 個座位。講台可放上方或下方，放下方時座位表會轉 180 度，跟站在講台看全班一樣。"
+      ]
+    },
+    "pin": {
+      "h2": "固定座位不重排，排完也能互換",
+      "body": [
+        "需要坐前排或靠門的同學，點座位按「固定」，或用「指定誰坐這裡」選人，之後隨機換座位都會留在原位。排完想微調，點兩個座位就能互換；把名字拖到座位上，他會坐過去並固定。"
+      ]
+    },
+    "print": {
+      "h2": "只印班級座位表，也能複製匯出",
+      "body": [
+        "列印時會略過頁首、說明與廣告，只印座位表，標題可以填班級名稱，貼在教室或留給代課老師都清楚。也能複製文字貼到 LINE，或匯出 CSV 留存。"
+      ]
+    },
+    "privacy": {
+      "h2": "名單不會上傳",
+      "body": [
+        "名單只在瀏覽器裡處理，不會上傳到伺服器。名單和座位表會自動保存在這台裝置，下次不用重貼；按「清除進度」就刪掉，回到範例班級。不同班級可以按「儲存」各存一份、各自命名，之後再載入。"
+      ]
+    }
+  }
+}

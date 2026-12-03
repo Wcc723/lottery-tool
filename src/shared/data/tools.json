@@ -1,0 +1,358 @@
+{
+  "$comment": "由 node scripts/site-data.mjs 產生，不要手改。來源：projects.json 的 live 工具在部署分支上的 tool-card.json，與部落格的 site-card.json；新網址都過了線上檢查。",
+  "schema": 1,
+  "blogShell": "shared",
+  "siteHomes": [
+    "en",
+    "ja",
+    "ko",
+    "de",
+    "es"
+  ],
+  "tools": [
+    {
+      "slug": "sound-effects",
+      "rootLocale": "en",
+      "xDefaultLocale": "en",
+      "shell": "own",
+      "mark": "https://www.casper.tw/sound-effects/brand/a/card-340.webp",
+      "images": [
+        {
+          "src": "https://img.casper.tw/sound-effects/sfx-feature-a.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "src": "https://img.casper.tw/sound-effects/sfx-cat-impacts.webp",
+          "width": 240,
+          "height": 240
+        },
+        {
+          "src": "https://img.casper.tw/sound-effects/sfx-cat-reactions.webp",
+          "width": 240,
+          "height": 240
+        },
+        {
+          "src": "https://img.casper.tw/sound-effects/sfx-cat-ambience.webp",
+          "width": 240,
+          "height": 240
+        }
+      ],
+      "keywords": [
+        "音效",
+        "免費音效",
+        "音效下載",
+        "音效素材",
+        "音效庫",
+        "MP3 音效"
+      ],
+      "locales": {
+        "en": {
+          "url": "https://www.casper.tw/sound-effects/",
+          "name": "Sound Effects",
+          "summary": "Free Sound Effects",
+          "intro": "Play and download sound effects in MP3 with no sign-up: animals, alarms, nature, game sounds and more, all free to use.",
+          "highlights": [
+            "Play any sound right in your browser",
+            "Download MP3 files with no sign-up",
+            "Animals, alarms, nature, games and more",
+            "Search by name or browse by category"
+          ],
+          "cta": "Browse sound effects"
+        },
+        "zh-tw": {
+          "url": "https://www.casper.tw/sound-effects/zh-tw/",
+          "name": "音效庫",
+          "summary": "免費音效庫",
+          "intro": "MP3 音效直接試聽、下載，不用註冊：動物叫聲、警報、大自然、遊戲音效都有，全部可以自由使用。",
+          "highlights": [
+            "在瀏覽器裡直接試聽",
+            "下載 MP3，不用註冊",
+            "動物、警報、大自然、遊戲音效都有",
+            "用名稱搜尋，或照分類瀏覽"
+          ],
+          "cta": "瀏覽音效"
+        },
+        "ja": {
+          "url": "https://www.casper.tw/sound-effects/ja/",
+          "name": "効果音",
+          "summary": "フリー効果音素材"
+        },
+        "ko": {
+          "url": "https://www.casper.tw/sound-effects/ko/",
+          "name": "효과음",
+          "summary": "무료 효과음 다운로드"
+        },
+        "de": {
+          "url": "https://www.casper.tw/sound-effects/de/",
+          "name": "Soundeffekte",
+          "summary": "Kostenlose Soundeffekte"
+        }
+      }
+    },
+    {
+      "slug": "illustrations",
+      "host": "illustrations.casper.tw",
+      "rootLocale": "en",
+      "xDefaultLocale": "en",
+      "shell": "shared",
+      "mark": "https://illustrations.casper.tw/brand/card-340.webp",
+      "images": [
+        {
+          "src": "https://img.casper.tw/illustrations/ill-feature-a.webp",
+          "width": 960,
+          "height": 600
+        }
+      ],
+      "keywords": [
+        "插圖",
+        "免費插圖",
+        "插畫素材",
+        "去背圖",
+        "透明背景 PNG",
+        "可商用素材",
+        "圖庫",
+        "素材"
+      ],
+      "locales": {
+        "en": {
+          "url": "https://illustrations.casper.tw/",
+          "name": "Free Clipart",
+          "summary": "Free clipart and transparent PNG illustrations",
+          "intro": "Cute clipart of animals, food, seasons and everyday things, drawn in matching styles so a whole flyer or slide deck looks like one set. Every image is a transparent PNG you can download right away, with no sign-up.",
+          "highlights": [
+            "Transparent PNG at 512 or 1024 px, plus SVG in some styles",
+            "Free for personal and commercial use, no credit needed",
+            "Browse by topic, in seven styles from Sticker to Pixel Art",
+            "Made for class newsletters, slides, cards and social posts"
+          ],
+          "cta": "Browse free clipart"
+        },
+        "zh-tw": {
+          "url": "https://illustrations.casper.tw/zh-tw/",
+          "name": "免費圖案素材",
+          "summary": "去背 PNG 的免費可愛圖案",
+          "intro": "動物、食物、季節和生活用品的可愛圖案，同一種風格的圖放在一起就像一整套，整份傳單或簡報看起來很統一。每張都是去背 PNG，不用註冊就能馬上下載。",
+          "highlights": [
+            "去背 PNG，512 或 1024 px，部分風格另有 SVG",
+            "個人和商業用途都免費，不用標示出處",
+            "依主題找，共 7 種風格，從貼紙到像素風",
+            "學習單、班級通知、簡報、卡片和社群貼文都好用"
+          ],
+          "cta": "逛逛免費圖案"
+        },
+        "ja": {
+          "url": "https://illustrations.casper.tw/ja/",
+          "name": "フリーイラスト",
+          "summary": "透過PNGの無料イラスト",
+          "intro": "動物や食べ物、季節の行事、身の回りのものまで、かわいいイラストを同じスタイルでそろえました。おたよりやスライドに何点並べても、雰囲気がばらばらになりません。背景が透明なPNGで、会員登録なしですぐにダウンロードできます。",
+          "highlights": [
+            "背景が透明なPNG（512px・1024px）、一部のスタイルはSVGも",
+            "個人・商用どちらも無料、クレジット表記は不要",
+            "テーマ別に探せる（ふんわりフラット、水彩、和風など7つのスタイル）",
+            "おたより、掲示物、スライド、カード、SNSの投稿に"
+          ],
+          "cta": "フリーイラストを見る"
+        }
+      }
+    },
+    {
+      "slug": "free-music",
+      "rootLocale": "en",
+      "xDefaultLocale": "en",
+      "shell": "shared",
+      "mark": "https://www.casper.tw/free-music/brand/card-340.webp",
+      "images": [
+        {
+          "src": "https://img.casper.tw/free-music/bgm-feature-a.webp",
+          "width": 960,
+          "height": 600
+        }
+      ],
+      "keywords": [
+        "背景音樂",
+        "配樂",
+        "Podcast 音樂",
+        "片頭音樂",
+        "睡眠音樂",
+        "專注音樂",
+        "白噪音",
+        "棕噪音"
+      ],
+      "locales": {
+        "en": {
+          "url": "https://www.casper.tw/free-music/",
+          "name": "Free BGM",
+          "summary": "Free music for videos and podcasts",
+          "intro": "Full tracks for videos, podcasts and streams, sorted by what you're making. Download MP3s with no sign-up, or let focus, sleep and lofi music play for hours with a sleep timer.",
+          "highlights": [
+            "Sorted by use: podcasts, intros, gaming, business",
+            "Full MP3 downloads with no sign-up",
+            "Commercial projects included, credit not required",
+            "Focus, sleep and lofi stations with a sleep timer"
+          ],
+          "cta": "Browse free music"
+        },
+        "zh-tw": {
+          "url": "https://www.casper.tw/free-music/zh-tw/",
+          "name": "Free BGM",
+          "summary": "影片、Podcast 免費配樂",
+          "intro": "給影片、Podcast、直播用的完整曲目，依用途分好類。免註冊下載 MP3，也能讓專注、睡眠、lofi 音樂配著睡眠計時一直播。",
+          "highlights": [
+            "照用途挑：Podcast、片頭片尾、遊戲、商用簡報",
+            "免註冊下載完整 MP3",
+            "商用也可以，註明出處不強制",
+            "專注、睡眠、lofi 電台附睡眠計時"
+          ],
+          "cta": "找背景音樂"
+        },
+        "ja": {
+          "url": "https://www.casper.tw/free-music/ja/",
+          "name": "フリーBGM",
+          "summary": "動画・Podcast用の無料BGM",
+          "intro": "動画、ポッドキャスト、配信に使えるフルサイズの曲を、用途別に分類しました。登録不要でMP3をダウンロードでき、作業用・睡眠用・LofiのBGMをスリープタイマー付きで流し続けることもできます。",
+          "highlights": [
+            "ポッドキャスト、オープニング、ゲームなど用途から選べる",
+            "登録不要でMP3をダウンロード",
+            "商用利用OK、クレジット表記は任意",
+            "作業用・睡眠用・Lofiはスリープタイマー付き"
+          ],
+          "cta": "フリーBGMを探す"
+        }
+      }
+    },
+    {
+      "slug": "free-fonts",
+      "rootLocale": "en",
+      "xDefaultLocale": "en",
+      "shell": "shared",
+      "mark": "https://www.casper.tw/free-fonts/brand/card-340.webp",
+      "keywords": [
+        "免費字型",
+        "免費字體",
+        "英文字型",
+        "英文字體",
+        "商用字型",
+        "字型下載"
+      ],
+      "locales": {
+        "en": {
+          "url": "https://www.casper.tw/free-fonts/",
+          "name": "Free Fonts",
+          "summary": "Preview and download original free fonts"
+        },
+        "de": {
+          "url": "https://www.casper.tw/free-fonts/de/",
+          "name": "Free Fonts",
+          "summary": "Kostenlose Schriftarten testen und herunterladen"
+        }
+      }
+    },
+    {
+      "slug": "screen",
+      "rootLocale": "en",
+      "xDefaultLocale": "en",
+      "shell": "shared",
+      "ghost": "spot4",
+      "keywords": [
+        "全螢幕",
+        "純色",
+        "白畫面",
+        "黑畫面",
+        "補光",
+        "壞點測試",
+        "漸層",
+        "螢幕測試"
+      ],
+      "locales": {
+        "en": {
+          "url": "https://www.casper.tw/screen/",
+          "name": "Full Screen Color",
+          "summary": "Full screen solid colors and a dead pixel test"
+        },
+        "zh-tw": {
+          "url": "https://www.casper.tw/screen/zh-tw/",
+          "name": "全螢幕純色畫面",
+          "summary": "全螢幕純色與壞點測試"
+        },
+        "de": {
+          "url": "https://www.casper.tw/screen/de/",
+          "name": "Vollbild-Farbbildschirm",
+          "summary": "Einfarbiges Vollbild und Pixelfehlertest"
+        }
+      }
+    },
+    {
+      "slug": "fancy-text",
+      "rootLocale": "en",
+      "xDefaultLocale": "en",
+      "shell": "shared",
+      "ghost": "spot1",
+      "keywords": [
+        "花體字",
+        "IG 字體",
+        "特殊字體",
+        "英文字體",
+        "複製貼上",
+        "Discord 字體",
+        "草寫",
+        "故障字"
+      ],
+      "locales": {
+        "en": {
+          "url": "https://www.casper.tw/fancy-text/",
+          "name": "Fancy Text",
+          "summary": "Copy and paste 31 Unicode text styles"
+        },
+        "zh-tw": {
+          "url": "https://www.casper.tw/fancy-text/zh-tw/",
+          "name": "花體字",
+          "summary": "英文花體字複製貼上"
+        },
+        "de": {
+          "url": "https://www.casper.tw/fancy-text/de/",
+          "name": "Schriftgenerator",
+          "summary": "31 Schriftstile zum Kopieren und Einfügen"
+        },
+        "es": {
+          "url": "https://www.casper.tw/fancy-text/es/",
+          "name": "Letras bonitas",
+          "summary": "Copia y pega 31 estilos de letras Unicode"
+        }
+      }
+    },
+    {
+      "slug": "toolbox",
+      "rootLocale": "en",
+      "xDefaultLocale": "en",
+      "shell": "shared",
+      "mark": "https://www.casper.tw/toolbox/brand/card-340.webp",
+      "keywords": [
+        "小工具",
+        "反應力測試",
+        "反應速度測試",
+        "圖片取色",
+        "取色器",
+        "Favicon 產生器",
+        "網站圖示"
+      ],
+      "locales": {
+        "en": {
+          "url": "https://www.casper.tw/toolbox/",
+          "name": "Toolbox",
+          "summary": "Free web tools, no account needed"
+        },
+        "zh-tw": {
+          "url": "https://www.casper.tw/toolbox/zh-tw/",
+          "name": "工具箱",
+          "summary": "打開就能用的免費小工具"
+        },
+        "ja": {
+          "url": "https://www.casper.tw/toolbox/ja/",
+          "name": "ツールボックス",
+          "summary": "登録不要の無料Webツール"
+        }
+      }
+    }
+  ]
+}

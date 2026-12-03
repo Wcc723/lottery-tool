@@ -1,0 +1,39 @@
+/* reset 與元素預設（cs.base）。字型、行高、標題字重由 lang.css 依語系給，這裡不重設 font-family 與 line-height。 */
+@layer cs.base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; min-block-size: 100vh; display: flex; flex-direction: column;
+    background: var(--cs-bg); color: var(--cs-text); font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  #app { display: flex; flex-direction: column; flex: 1 0 auto; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 19px; }
+  a { color: var(--cs-link); text-underline-offset: 3px; }
+  a:hover { color: var(--cs-link-hover); }
+  img, svg { display: block; max-inline-size: 100%; }
+  img { block-size: auto; }
+  button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
+  :focus-visible { outline: var(--cs-size-focus-ring) solid var(--cs-primary); outline-offset: var(--cs-size-focus-offset); }
+  /* 跳到主要內容的目標：程式移過去的焦點不畫框 */
+  main:focus { outline: none; }
+  table { border-collapse: collapse; }
+  @media (max-width: 639px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  }
+}
+
+/* 工具類（cs.utilities）：只給螢幕閱讀器的文字 */
+@layer cs.utilities {
+  .cs-vh {
+    position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}

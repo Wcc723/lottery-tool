@@ -1,0 +1,39 @@
+/* 網頁字型（多語版型規格 H.1）：只有 Latin 子集的 Nunito 與 JetBrains Mono，CJK 不載任何網頁字型，交給各語系的系統字型堆疊。
+   檔案在 public/fonts/，從部落格的 theme/fonts/ 複製，檔名帶版本；換檔就換版本號，_headers 設一年 immutable。
+   網址寫 /fonts/…，Vite 建置時補上 base（/<slug>/），audit J26 驗證。
+   字重宣告 200 1000：檔案本身是可變字型，宣告窄了 400 會畫成 700 的粗細。
+   Nunito Fallback 的度量是用樣本句對 macOS Arial 算的，上線前要用 CLS 實測校正。 */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(/fonts/nunito-latin-v1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(/fonts/jetbrains-mono-latin-v1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  size-adjust: 101.4%;
+  ascent-override: 99.7%;
+  descent-override: 34.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 700;
+  size-adjust: 98.2%;
+  ascent-override: 103.0%;
+  descent-override: 36.0%;
+  line-gap-override: 0%;
+}

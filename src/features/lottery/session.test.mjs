@@ -1,0 +1,202 @@
+// node --test src/features/lottery/session.test.mjs：首頁共用狀態的純函式（原型 core.test.mjs 的 LD.session 能不靠 DOM 測的部分）。
+// 會動的部分（use-session.ts：事件、保存、主持台開關）由 e2e 測
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import * as draw from '../../lib/draw.mjs'
+import { parse } from '../../lib/names.mjs'
+import { seeded, withSource } from '../../lib/rng.mjs'
+import {
+  LIMITS, SAMPLE_SIZE, defaults, drawCount, eventConfig, fromSaved, isHomeMode, newPrize, parseList, peopleFor, poolInfo,
+  sampleList, samplePrizes, shortAfterDraw, showLabelFor, toSaved,
+} from './session.mjs'
+
+/** @type {import('./session.mjs').SampleText} */
+const ZH = { person: '用戶 {x}', group: '部門 {n}', nameHeader: '姓名', groupHeader: '部門', title: '年終抽獎', prizes: ['參加獎', '三獎', '二獎', '頭獎', '特別獎'] }
+const col = (/** @type {number} */ i) => `第 ${i + 1} 欄`
+const fresh = () => {
+  const setup = defaults(ZH)
+  return { setup, parsed: parseList(setup, col) }
+}
+
+test('預設值：128 人的假名單（姓名、部門，用戶 C 與用戶 F 各兩個）、五個獎、年終抽獎', () => {
+  const { setup, parsed } = fresh()
+  assert.equal(setup.title, '年終抽獎')
+  assert.equal(parsed.count, SAMPLE_SIZE)
+  assert.deepEqual(parsed.columns, ['姓名', '部門'])
+  assert.equal(parsed.people[0].name, '用戶 A')
+  assert.equal(parsed.people[0].extra['部門'], '部門 1')
+  assert.deepEqual(parsed.duplicates.map((d) => d.name).sort(), ['用戶 C', '用戶 F'])
+  assert.deepEqual(setup.prizes.map((p) => [p.name, p.quota, p.color]), [
+    ['參加獎', 20, 'green'], ['三獎', 5, 'cyan'], ['二獎', 3, 'indigo'], ['頭獎', 1, 'orange'], ['特別獎', 1, 'pink'],
+  ])
+  assert.deepEqual(setup.options, { noRepeat: true, absentExcluded: false, batch: 'one' })
+  assert.deepEqual(setup.range, { from: 1, to: 40, excludeText: '' })
+  assert.equal(showLabelFor('list', setup, parsed), '部門')
+  assert.deepEqual(poolInfo('list', setup, parsed, []), { count: 128, entries: 128, unit: 'person', valid: true })
+  assert.notEqual(defaults(ZH).prizes, setup.prizes, '每次都是新的物件')
+  assert.ok(!sampleList(ZH).includes('\r'), '輸入框用 \\n')
+})
+
+test('訊息檔裡的範例字：每個有首頁的語系都解析得出 128 人與表頭（Neon 改字時要維持表頭是 names.mjs 認得的字）', () => {
+  for (const code of ['zh-tw', 'en']) {
+    const read = (/** @type {string} */ f) => JSON.parse(readFileSync(new URL(`../../i18n/messages/${f}/${code}.json`, import.meta.url), 'utf8'))
+    const tool = read('tool')
+    const home = read('home')
+    const s = home.session.sample
+    /** @type {import('./session.mjs').SampleText} */
+    const text = { person: tool.sample.person, group: tool.sample.group, nameHeader: s.nameHeader, groupHeader: s.groupHeader, title: s.title,
+      prizes: [s.prizes.participation, s.prizes.third, s.prizes.second, s.prizes.first, s.prizes.special] }
+    const setup = defaults(text)
+    const parsed = parseList(setup, col)
+    assert.equal(parsed.count, SAMPLE_SIZE, code)
+    assert.deepEqual(parsed.header, [s.nameHeader, s.groupHeader], `${code} 的表頭要被認出來`)
+    assert.equal(parsed.duplicates.length, 2, code)
+    assert.equal(setup.prizes.length, 5, code)
+    assert.ok(setup.prizes.every((p) => p.name), code)
+  }
+})
+
+test('people 與 poolInfo 跟著模式：號碼跳過、留言每則各算、範圍太大回空的', () => {
+  const { setup, parsed } = fresh()
+  setup.range = { from: 1, to: 40, excludeText: '7, 23' }
+  assert.equal(peopleFor('numbers', setup, parsed, []).length, 38)
+  assert.deepEqual(poolInfo('numbers', setup, parsed, []), { count: 38, entries: 38, unit: 'number', valid: true })
+  const comments = [{ id: 'c-a', name: '@user_a', extra: {} }, { id: 'c-a#2', name: '@user_a', extra: {} }, { id: 'c-b', name: '@user_b', extra: {} }]
+  assert.equal(peopleFor('comments', setup, parsed, comments).length, 3)
+  assert.deepEqual(poolInfo('comments', setup, parsed, comments), { count: 2, entries: 3, unit: 'person', valid: true })
+  setup.options.noRepeat = false
+  assert.equal(poolInfo('comments', setup, parsed, comments).count, 3, '關掉不重複得獎時算筆數')
+  setup.range = { from: 1, to: 999999, excludeText: '' }
+  assert.equal(peopleFor('numbers', setup, parsed, []).length, 0, '範圍太大不丟錯，回空的')
+  assert.equal(poolInfo('numbers', setup, parsed, []).valid, false)
+  setup.range = { from: '５', to: 1, excludeText: '' }
+  assert.deepEqual(poolInfo('numbers', setup, parsed, []), { count: 0, entries: 0, unit: 'number', valid: false })
+  assert.equal(isHomeMode('numbers'), true)
+  assert.equal(isHomeMode('wheel'), false)
+})
+
+test('showLabel：指定的欄、空字串不顯示、只有名單模式有', () => {
+  const { setup, parsed } = fresh()
+  setup.listOptions.showCol = ''
+  assert.equal(showLabelFor('list', setup, parsed), null)
+  setup.listOptions.showCol = '不存在'
+  assert.equal(showLabelFor('list', setup, parsed), '部門')
+  assert.equal(showLabelFor('numbers', setup, parsed), null)
+})
+
+test('eventConfig：名單有表頭時 nameLabel 是表頭的字；號碼的 unit 是 number；事件裡沒有顯示用的字', () => {
+  const { setup, parsed } = fresh()
+  const list = draw.create(eventConfig('list', setup, parsed, []))
+  assert.equal(list.nameLabel, '姓名')
+  assert.equal(list.unit, 'person')
+  assert.equal(list.mode, 'list')
+  assert.equal(list.showLabel, '部門')
+  assert.equal(list.people.length, 128)
+  assert.equal(list.prizes.length, 5)
+  const nums = draw.create(eventConfig('numbers', setup, parsed, []))
+  assert.equal(nums.unit, 'number')
+  assert.equal(nums.nameLabel, null)
+  assert.equal(nums.showLabel, null)
+  setup.listText = '用戶 A\n用戶 B'
+  assert.equal(eventConfig('list', setup, parseList(setup, col), []).nameLabel, null, '沒有表頭')
+  setup.prizes = []
+  assert.equal(draw.create(eventConfig('list', setup, parseList(setup, col), [])).prizes[0].implicit, true)
+})
+
+test('drawCount：一次一位、這個獎剩下的全部、沒設獎項用 quickCount、抽完是 0', () => {
+  const { setup, parsed } = fresh()
+  assert.equal(drawCount(null, setup), 1)
+  const ev = withSource(seeded(1), () => {
+    const e = draw.create(eventConfig('list', setup, parsed, []))
+    draw.drawNext(e, 1)
+    return e
+  })
+  assert.equal(drawCount(ev, setup), 1)
+  setup.options.batch = 'all'
+  assert.equal(drawCount(ev, setup), 19)
+  setup.prizes = []
+  setup.quickCount = 3
+  const quick = draw.create(eventConfig('list', setup, parsed, []))
+  assert.equal(drawCount(quick, setup), 3)
+  const one = draw.create({ people: [{ id: 'a', name: 'A', extra: {} }], prizes: [{ name: 'X', quota: 1 }] })
+  draw.drawNext(one, 1); draw.nextPrize(one)
+  assert.equal(drawCount(one, setup), 0)
+})
+
+test('shortAfterDraw：名單不夠抽才算，獎滿了不算', () => {
+  const ev = draw.create({ people: [{ id: 'a', name: 'A', extra: {} }, { id: 'b', name: 'B', extra: {} }, { id: 'c', name: 'C', extra: {} }], prizes: [{ name: 'X', quota: 5 }] })
+  assert.equal(shortAfterDraw(ev, 2, draw.drawNext(ev, 2).length), false)
+  assert.equal(shortAfterDraw(ev, 2, draw.drawNext(ev, 2).length), true)
+  const full = draw.create({ people: [{ id: 'a', name: 'A', extra: {} }, { id: 'b', name: 'B', extra: {} }], prizes: [{ name: 'X', quota: 1 }] })
+  draw.drawNext(full, 1)
+  assert.equal(shortAfterDraw(full, 1, draw.drawNext(full, 1).length), false)
+})
+
+test('newPrize：名稱重複接數字、下一個顏色、id 不重複', () => {
+  const prizes = samplePrizes(['參加獎', '三獎'])
+  const p = newPrize(prizes, { name: '三獎' })
+  assert.deepEqual(p, { id: 'p3', name: '三獎 2', quota: 1, color: 'indigo' })
+  const q = newPrize([...prizes, p, { ...p, id: 'p4', name: '三獎 3' }], { name: '三獎', quota: 5000 })
+  assert.equal(q.name, '三獎 4')
+  assert.equal(q.id, 'p5')
+  assert.equal(q.quota, LIMITS.quota)
+})
+
+test('保存與還原：來回一樣，事件的撤銷紀錄只留 20 步', () => {
+  const { setup, parsed } = fresh()
+  setup.title = '春酒'
+  setup.options.batch = 'all'
+  const ev = draw.create(eventConfig('list', setup, parsed, []))
+  while (draw.drawNext(ev, 1).length) { /* 參加獎 20 位 */ }
+  draw.nextPrize(ev)
+  for (let i = 0; i < 4; i++) draw.drawNext(ev, 1)
+  const saved = JSON.parse(JSON.stringify(toSaved(setup, ev)))
+  assert.equal(saved.event.undoStack.length, 20)
+  assert.equal(ev.undoStack.length, 25, '原本的事件不動')
+  const back = fromSaved(saved, defaults(ZH))
+  assert.ok(back)
+  assert.deepEqual(back.setup, setup)
+  assert.equal(back.event?.records.length, 24)
+  assert.equal(back.event?.index, 1)
+  assert.equal(draw.isEvent(back.event), true)
+  assert.equal(fromSaved(JSON.parse(JSON.stringify(toSaved(setup, null))), defaults(ZH))?.event, null)
+})
+
+test('還原時不合的欄位用預設值，不是物件回 null，壞掉的事件丟掉', () => {
+  const base = defaults(ZH)
+  assert.equal(fromSaved(null, base), null)
+  assert.equal(fromSaved('x', base), null)
+  assert.equal(fromSaved({ event: null }, base), null, '沒有 setup')
+  const r = fromSaved({
+    setup: {
+      title: 42, listText: 'x'.repeat(LIMITS.listText + 1), quickCount: 'abc',
+      listOptions: { nameCol: -1, header: 'maybe', showCol: '' },
+      range: { from: { bad: 1 }, to: '５０', excludeText: 7 },
+      prizes: [{ id: 'a', name: '頭獎', quota: 0, color: 'gold' }, null, { name: 3 }, { id: 'a', name: '二獎', quota: '2', color: 'red' }],
+      options: { noRepeat: 'no', absentExcluded: true, batch: 'many' },
+    },
+    event: { v: 1, unit: '人' },
+  }, base)
+  assert.ok(r)
+  assert.equal(r.setup.title, '年終抽獎')
+  assert.equal(r.setup.listText, base.listText)
+  assert.equal(r.setup.quickCount, 1)
+  assert.deepEqual(r.setup.listOptions, { nameCol: null, header: 'auto', showCol: '' })
+  assert.deepEqual(r.setup.range, { from: 1, to: '５０', excludeText: '' })
+  assert.deepEqual(r.setup.prizes, [{ id: 'a', name: '頭獎', quota: 1, color: 'green' }, { id: 'a-2', name: '二獎', quota: 2, color: 'red' }])
+  assert.deepEqual(r.setup.options, { noRepeat: true, absentExcluded: true, batch: 'one' })
+  assert.equal(r.event, null)
+  assert.equal(fromSaved({ setup: { prizes: Array.from({ length: LIMITS.prizes + 1 }, () => ({ name: 'x' })) } }, base)?.setup.prizes.length, 5, '太多獎項不收')
+})
+
+test('範例名單也能整份照原型流程抽：一場、撤銷、名字都不是真名', () => {
+  const { setup, parsed } = fresh()
+  const ev = withSource(seeded(9), () => {
+    const e = draw.create(eventConfig('list', setup, parsed, []))
+    draw.drawNext(e, 20)
+    return e
+  })
+  assert.ok(ev.records.every((r) => /^用戶 [A-Z]+$/.test(r.name)))
+  assert.equal(parse(sampleList(ZH)).count, 128)
+})

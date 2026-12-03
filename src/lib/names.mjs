@@ -1,0 +1,372 @@
+// 把貼上的文字變成名單（原型 core/names.js 移植）：CRLF／CR／LF、RFC 4180 的引號 CSV、Excel 複製的 TSV、一行一個名字、
+// 一行用逗號或「、」隔開的名字、表頭判斷、同名、號碼範圍與「跳過這些號碼」。純函式，沒有 DOM，src/lib/names.test.mjs。
+//
+// 顯示用的字由呼叫端傳：沒有表頭時的欄名（defaultLabel，例如訊息檔的「第 {n} 欄」「Column {n}」）、
+// 合併姓與名之後的那一欄（nameLabel）。下面的表頭字表（姓名、部門、Name、Grade…）是判斷規則，不是文案，不進訊息檔。
+//
+// 用法：
+//   parse(text, { nameCol, header: 'auto' | true | false, defaultLabel: (i) => t('session.column', { n: i + 1 }) })
+//     → { mode, rows, header, columns, nameCol, people: [{ id: 'r1', name, extra: { 部門: '部門 1' } }], skippedBlank, duplicates, count, joined }
+//   fromRange(1, 40, [7, 23])   → [{ id: 'n1', name: '1', extra: {} }, …]；不合法回 []，超過 MAX_RANGE 丟 RangeError
+//   rangeCount(1, 40, [7, 23])  → 38（不合法回 -1）
+//   parseExclude('3、7，10～12') → [3, 7, 10, 11, 12]
+
+/**
+ * @typedef {object} Person 名單上的一筆
+ * @property {string} id 列號 r1、r2…（名單）、n7（號碼）；同一個人的第二筆起由 draw.create 接 #2、#3
+ * @property {string} name
+ * @property {Record<string, string>} extra 其他欄位：欄名 → 值
+ * @property {string} [key] 同一個人有好幾筆時共用的 key（貼上留言每則各算）；沒給就是 id 去掉結尾的 #n
+ */
+
+/**
+ * @typedef {object} ParseResult
+ * @property {'empty' | 'csv' | 'tsv' | 'list' | 'lines'} mode 判斷出來的格式
+ * @property {string[][]} rows 去掉空白列與表頭後的資料列
+ * @property {string[] | null} header 表頭列；沒有表頭是 null
+ * @property {string[]} columns 每一欄的名稱（表頭，或 defaultLabel 給的字），不重複
+ * @property {number} nameCol 名字在哪一欄（0 起算）
+ * @property {Person[]} people
+ * @property {number} skippedBlank 略過的空白列與名字空白的列
+ * @property {{ name: string, count: number }[]} duplicates 出現超過一次的名字
+ * @property {number} count people.length
+ * @property {boolean} joined joinNames 把姓與名合成一欄了
+ */
+
+/**
+ * @typedef {object} ParseOptions
+ * @property {number | null} [nameCol] 指定名字在哪一欄；不給就看表頭
+ * @property {'auto' | boolean} [header] 第一列是不是表頭，預設 'auto'
+ * @property {(i: number) => string} [defaultLabel] 沒有表頭時第 i 欄（0 起算）的名稱；不給是 '#1'、'#2'（介面一律要傳訊息檔的字）
+ * @property {boolean} [joinNames] 美式名冊：Last Name、First Name 兩欄，或每行都是「Smith, John」，合成一個名字「John Smith」
+ * @property {string} [nameLabel] joinNames 合併後那一欄的名稱（例如訊息檔的「Name」）；不給沿用 First Name 那一欄的表頭
+ */
+
+export const MAX_RANGE = 100000
+
+const HEADER_CJK = ['姓名', '名字', '名稱', '部門', '單位', '編號', '員編', '員工編號', '工號', '學號', '座號', '班級', '年級',
+  '性別', '組別', '分組', '職稱', '電話', '手機', '信箱', '帳號', '暱稱', '備註', '公司', '科系']
+const HEADER_LATIN = ['name', 'names', 'first name', 'last name', 'full name', 'given name', 'family name', 'student', 'students',
+  'student name', 'department', 'dept', 'team', 'gender', 'sex', 'group', 'grade', 'class', 'email', 'e-mail', 'id',
+  'number', 'title', 'role', 'nickname', 'seat', 'company', 'phone', 'note', 'notes', 'period']
+const NAME_CJK = ['姓名', '名字', '名稱', '暱稱', '帳號']
+const NAME_LATIN = /^(first |last |full |given |student |display |user ?)?names?$|^students?$|^nickname$|^username$/
+
+/** 全形數字換成半形 @param {unknown} s @returns {string} */
+export function normalizeDigits(s) {
+  return String(s ?? '').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+}
+
+/** @param {unknown} c */
+const cleanCell = (c) => String(c ?? '').replace(/[:：]\s*$/, '').trim()
+/** @param {string} s */
+const isCjk = (s) => /[㐀-鿿豈-﫿]/.test(s)
+
+/** 這格看起來像表頭（姓名、部門、Name、Grade…，中文也認「員工姓名」這種結尾） @param {unknown} cell */
+export function isHeaderCell(cell) {
+  const c = cleanCell(cell)
+  if (!c) return false
+  if (isCjk(c)) {
+    if (c.length > 8) return false
+    return HEADER_CJK.some((w) => c === w || (c.length > w.length && c.slice(-w.length) === w))
+  }
+  return HEADER_LATIN.includes(c.toLowerCase().replace(/\s+/g, ' '))
+}
+
+/** 這格表頭是名字那一欄 @param {unknown} cell */
+export function isNameHeader(cell) {
+  const c = cleanCell(cell)
+  if (!c) return false
+  if (isCjk(c)) return NAME_CJK.some((w) => c === w || (c.length > w.length && c.length <= 8 && c.slice(-w.length) === w))
+  return NAME_LATIN.test(c.toLowerCase().replace(/\s+/g, ' '))
+}
+
+/** @param {string[]} row */
+const looksLikeHeader = (row) => !!row?.length && row.some(isHeaderCell)
+
+/**
+ * RFC 4180 的解析，分隔字可以換。引號沒關上回 null
+ * @param {string} text
+ * @param {string} delim
+ * @param {boolean} quotes
+ * @returns {string[][] | null}
+ */
+function delimited(text, delim, quotes) {
+  /** @type {string[][]} */
+  const rows = []
+  /** @type {string[]} */
+  let row = []
+  let field = ''
+  let inQuotes = false
+  let i = 0
+  const n = text.length
+  while (i < n) {
+    const c = text[i]
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 2; continue }
+        inQuotes = false; i++; continue
+      }
+      field += c; i++; continue
+    }
+    if (quotes && c === '"' && field.trim() === '') { inQuotes = true; field = ''; i++; continue }
+    if (c === delim) { row.push(field); field = ''; i++; continue }
+    if (c === '\r' || c === '\n') {
+      row.push(field); rows.push(row); row = []; field = ''
+      i += (c === '\r' && text[i + 1] === '\n') ? 2 : 1
+      continue
+    }
+    field += c; i++
+  }
+  if (inQuotes) return null
+  if (field !== '' || row.length) { row.push(field); rows.push(row) }
+  return rows
+}
+
+/**
+ * 原始的 RFC 4180 列（不判斷表頭、不去空白）；引號沒關上回 null
+ * @param {unknown} text
+ * @param {string} [delim] 預設 ','
+ * @returns {string[][] | null}
+ */
+export const parseDelimited = (text, delim = ',') => delimited(String(text ?? ''), delim, true)
+
+/** @param {string[]} labels */
+function uniqueLabels(labels) {
+  /** @type {Record<string, boolean>} */
+  const seen = Object.create(null)
+  return labels.map((l) => {
+    const base = l
+    let k = 2
+    while (seen[l]) { l = `${base} ${k}`; k++ }
+    seen[l] = true
+    return l
+  })
+}
+
+const FIRST_RE = /^(first|given)( ?names?)?$/
+const LAST_RE = /^(last|family|sur)( ?names?)?$/
+
+/**
+ * 名與姓在哪兩欄，或 null。有表頭：First Name 加 Last Name（given、family、surname 也算）。
+ * 沒表頭：每一行都是「Last, First」（逗號後有空白、兩格都短、沒有數字或 @），美國學校名冊常見的匯出格式
+ * @param {string[] | null} header
+ * @param {string[][]} rows
+ * @param {string} mode
+ * @param {string[]} nonEmpty
+ * @returns {{ first: number, last: number } | null}
+ */
+function nameParts(header, rows, mode, nonEmpty) {
+  if (header) {
+    let f = -1
+    let l = -1
+    header.forEach((h, i) => {
+      const c = cleanCell(h).toLowerCase().replace(/\s+/g, ' ')
+      if (f < 0 && FIRST_RE.test(c)) f = i
+      else if (l < 0 && LAST_RE.test(c)) l = i
+    })
+    return f >= 0 && l >= 0 ? { first: f, last: l } : null
+  }
+  if (mode !== 'csv' || !rows.length) return null
+  /** @param {string} c */
+  const short = (c) => !!c && c.length <= 30 && !/[\d@]/.test(c) && c.split(/\s+/).length <= 3
+  if (!rows.every((r) => r.length === 2 && short(r[0]) && short(r[1]))) return null
+  if (!nonEmpty.every((l) => /^[^,]+,\s+\S[^,]*$/.test(l.trim()))) return null
+  return { first: 1, last: 0 }
+}
+
+/**
+ * 貼上的文字 → 名單
+ * @param {unknown} input
+ * @param {ParseOptions} [opts]
+ * @returns {ParseResult}
+ */
+export function parse(input, opts = {}) {
+  const headerOpt = opts.header == null ? 'auto' : opts.header
+  const defaultLabel = opts.defaultLabel ?? ((/** @type {number} */ i) => `#${i + 1}`)
+  const text = String(input ?? '').replace(/^﻿/, '')
+  const lines = text.split(/\r\n|\r|\n/)
+  const nonEmpty = lines.filter((l) => l.trim() !== '')
+  /** @type {ParseResult} */
+  const result = { mode: 'empty', rows: [], header: null, columns: [], nameCol: 0, people: [], skippedBlank: 0, duplicates: [], count: 0, joined: false }
+  if (!nonEmpty.length) return result
+  while (lines.length && lines[lines.length - 1].trim() === '') lines.pop()
+
+  /** @type {string[][]} */
+  let rows
+  /** @type {ParseResult['mode']} */
+  let mode
+  /** @type {string[] | null} */
+  let forcedHeader = null
+  if (nonEmpty.some((l) => l.includes('\t'))) {
+    mode = 'tsv'
+    rows = delimited(text, '\t', true) || delimited(text, '\t', false) || []
+  } else if (nonEmpty.length === 1) {
+    const line = nonEmpty[0]
+    if (/[,，、;；]/.test(line)) {
+      // 一行有引號的 CSV（"Wang, Xiao Ming",Lee）：引號裡的逗號不切
+      const quoted = line.includes('"') && !/[，、;；]/.test(line) ? delimited(line, ',', true) : null
+      const tokens = quoted && quoted.length === 1 ? quoted[0] : line.split(/[,，、;；]/)
+      const filled = tokens.filter((t) => t.trim() !== '')
+      if (headerOpt === true || (headerOpt !== false && filled.length > 1 && filled.every(isHeaderCell))) {
+        mode = 'csv'
+        rows = []
+        forcedHeader = filled.map(cleanCell)
+      } else {
+        mode = 'list'
+        rows = tokens.map((t) => [t])
+      }
+    } else {
+      mode = 'lines'
+      rows = [[line]]
+    }
+  } else {
+    const withComma = nonEmpty.filter((l) => l.includes(',')).length
+    if (withComma >= Math.ceil(nonEmpty.length / 2)) {
+      mode = 'csv'
+      rows = delimited(text, ',', true) || delimited(text, ',', false) || []
+    } else {
+      mode = 'lines'
+      rows = []
+      for (const l of lines) {
+        if (/[、，]/.test(l)) for (const t of l.split(/[、，]/)) rows.push([t])
+        else rows.push([l])
+      }
+    }
+  }
+
+  let skipped = 0
+  rows = rows.map((r) => r.map((c) => String(c).trim())).filter((r) => {
+    const keep = r.some((c) => c !== '')
+    if (!keep) skipped++
+    return keep
+  })
+
+  let header = forcedHeader
+  if (!header && rows.length) {
+    const useHeader = headerOpt === true || (headerOpt === 'auto' && looksLikeHeader(rows[0]))
+    if (useHeader) header = /** @type {string[]} */ (rows.shift())
+  }
+
+  const joined = opts.joinNames && typeof opts.nameCol !== 'number' ? nameParts(header, rows, mode, nonEmpty) : null
+  if (joined) {
+    const { first: jf, last: jl } = joined
+    /** @param {string[]} r */
+    const rest = (r) => r.filter((_, i) => i !== jf && i !== jl)
+    const firstHeader = header ? cleanCell(header[jf]) : ''
+    rows = rows.map((r) => [[r[jf] || '', r[jl] || ''].filter(Boolean).join(' '), ...rest(r)])
+    if (header) header = [opts.nameLabel || firstHeader, ...rest(header)]
+  }
+
+  let colCount = header ? header.length : 0
+  for (const r of rows) if (r.length > colCount) colCount = r.length
+  if (colCount < 1) colCount = 1
+
+  const labels = uniqueLabels(Array.from({ length: colCount }, (_, ci) => {
+    const h = header && header[ci] ? cleanCell(header[ci]) : ''
+    return h || defaultLabel(ci)
+  }))
+
+  let nameCol = 0
+  if (typeof opts.nameCol === 'number' && opts.nameCol >= 0 && opts.nameCol < colCount) {
+    nameCol = Math.floor(opts.nameCol)
+  } else if (header) {
+    const hi = header.findIndex(isNameHeader)
+    if (hi >= 0) nameCol = hi
+  }
+
+  /** @type {Person[]} */
+  const people = []
+  rows.forEach((r, idx) => {
+    const name = (r[nameCol] || '').trim()
+    if (!name) { skipped++; return }
+    /** @type {Record<string, string>} */
+    const extra = {}
+    for (let c = 0; c < colCount; c++) {
+      if (c === nameCol) continue
+      extra[labels[c]] = r[c] || ''
+    }
+    people.push({ id: `r${idx + 1}`, name, extra })
+  })
+
+  /** @type {Map<string, number>} */
+  const counts = new Map()
+  for (const p of people) counts.set(p.name, (counts.get(p.name) || 0) + 1)
+  /** @type {{ name: string, count: number }[]} */
+  const duplicates = []
+  counts.forEach((count, name) => { if (count > 1) duplicates.push({ name, count }) })
+
+  return { mode, rows, header, columns: labels, nameCol, people, skippedBlank: skipped, duplicates, count: people.length, joined: !!joined }
+}
+
+/**
+ * 整數；全形數字也收。不是整數回 NaN
+ * @param {unknown} v
+ * @returns {number}
+ */
+export function toInt(v) {
+  if (typeof v === 'number') return Number.isFinite(v) ? Math.floor(v) : NaN
+  const s = normalizeDigits(v).trim()
+  if (!/^-?\d+$/.test(s)) return NaN
+  return parseInt(s, 10)
+}
+
+/**
+ * 「3, 7, 10-12」→ [3, 7, 10, 11, 12]，由小到大、不重複。收「、，；」、全形數字、~ ～ － 到 至；看不懂的片段略過
+ * @param {unknown} text
+ * @returns {number[]}
+ */
+export function parseExclude(text) {
+  const s = normalizeDigits(text ?? '').replace(/\s*(?:-|－|–|~|～|到|至)\s*/g, '-')
+  /** @type {Set<number>} */
+  const set = new Set()
+  let budget = MAX_RANGE
+  for (const p of s.split(/[,，、;；\s]+/)) {
+    if (!p) continue
+    const m = /^(\d+)-(\d+)$/.exec(p)
+    if (m) {
+      let a = parseInt(m[1], 10)
+      let b = parseInt(m[2], 10)
+      if (a > b) [a, b] = [b, a]
+      for (let n = a; n <= b && budget > 0; n++, budget--) set.add(n)
+      continue
+    }
+    if (/^\d+$/.test(p)) set.add(parseInt(p, 10))
+  }
+  return [...set].sort((x, y) => x - y)
+}
+
+/**
+ * fromRange 會回幾個號碼；from、to 不是整數或 from > to 回 -1
+ * @param {unknown} from
+ * @param {unknown} to
+ * @param {Iterable<number>} [exclude]
+ * @returns {number}
+ */
+export function rangeCount(from, to, exclude) {
+  const a = toInt(from)
+  const b = toInt(to)
+  if (Number.isNaN(a) || Number.isNaN(b) || a > b) return -1
+  let total = b - a + 1
+  for (const n of new Set(exclude ?? [])) if (n >= a && n <= b) total--
+  return total
+}
+
+/**
+ * 號碼 from 到 to（含），跳過 exclude。不合法回 []；超過 MAX_RANGE 個丟 RangeError
+ * @param {unknown} from
+ * @param {unknown} to
+ * @param {Iterable<number>} [exclude]
+ * @returns {Person[]}
+ */
+export function fromRange(from, to, exclude) {
+  const a = toInt(from)
+  const b = toInt(to)
+  if (Number.isNaN(a) || Number.isNaN(b) || a > b) return []
+  if (b - a + 1 > MAX_RANGE) throw new RangeError(`names.fromRange：最多 ${MAX_RANGE} 個號碼`)
+  const ex = new Set(exclude ?? [])
+  /** @type {Person[]} */
+  const out = []
+  for (let n = a; n <= b; n++) if (!ex.has(n)) out.push({ id: `n${n}`, name: String(n), extra: {} })
+  return out
+}

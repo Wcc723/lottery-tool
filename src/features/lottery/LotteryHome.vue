@@ -1,0 +1,316 @@
+<script setup lang="ts">
+/**
+ * 抽獎工具卡的本體（ToolCard 的 slot）：設定、選項、開始抽獎、得獎名單、手機的分頁與開獎列。
+ * 首頁（名單抽獎、號碼 1 到 N）與留言抽獎頁（mode="comments"，pages/CommentsPage.vue）都用這一個。
+ * Main、Mobile、MobileReady 設計稿；原型 views/main.js。
+ *
+ * 版面：
+ *   桌機（640px 以上）：左「1 誰來抽」（名單、號碼，或留言抽獎的 slot）、右「2 抽什麼」，下面是選項列、動作列、得獎名單
+ *   手機：上面是「名單、獎項、結果」分頁（CSS 依 data-phone-tab 藏其他面板），最後是開獎列（PhoneBar，不固定在視窗底部）
+ *   主持台開著（session.ui.hostOpen）：設定與結果收起來，放 host slot（主持控制台，手機也有自己的大按鈕，開獎列不出現）
+ *   留言抽獎：comments slot 放在左欄；桌機（split）時 commentsSide 放獎項下面、commentsEnd 放動作列後面
+ *
+ * 這裡管的流程：開始抽獎（先檢查、上一場有結果時先問）、繼續開獎、投影模式、改過設定的提醒、
+ * 上次自動保存的進度（一律自動保存，站長 2026-12-03；寫不進去時提示一次）、開獎結束後捲到得獎名單。
+ * 確認框與畫面提示由這裡提供給子元件（home-ui.ts）。字在 messages/home 的 list、numbers、prizes、draw、results；
+ * 留言抽獎頁經 tool.config.mjs 的 messagesFrom 帶上 prizes、draw、results，左欄標題與動作列那句用自己的 comments.*
+ */
+import { computed, nextTick, provide, ref, useId, useTemplateRef, watch } from 'vue'
+import { useI18n } from '../../i18n'
+import { announce } from '../../composables/use-announce'
+import { prefersReducedMotion } from '../../composables/use-reduced-motion'
+import { useSession, useSessionEvent } from './use-session'
+import type { HomeMode } from './session.mjs'
+import { HOME_UI, homeSamples, usePhoneQuery, type ConfirmOptions, type HomeUi, type PhoneTab, type ToastKind } from './home-ui'
+import { eventLive, rangeInfo, setupStale, validate, type Validation } from './setup.mjs'
+import ListSource from './ListSource.vue'
+import NumbersSource from './NumbersSource.vue'
+import PrizeEditor from './PrizeEditor.vue'
+import DrawOptions from './DrawOptions.vue'
+import ResultsPanel from './ResultsPanel.vue'
+import PhoneBar from './PhoneBar.vue'
+import ConfirmDialog from './ConfirmDialog.vue'
+import HomeToast from './HomeToast.vue'
+import HomeIcon from './HomeIcon.vue'
+
+const props = defineProps<{ mode: string }>()
+const i18n = useI18n()
+const { t } = i18n
+const session = useSession()
+const root = useTemplateRef<HTMLDivElement>('root')
+const confirmDlg = useTemplateRef<InstanceType<typeof ConfirmDialog>>('confirmDlg')
+const toast = useTemplateRef<InstanceType<typeof HomeToast>>('toast')
+const listSource = useTemplateRef<InstanceType<typeof ListSource>>('listSource')
+const numbersSource = useTemplateRef<InstanceType<typeof NumbersSource>>('numbersSource')
+const prizeEditor = useTemplateRef<InstanceType<typeof PrizeEditor>>('prizeEditor')
+const results = useTemplateRef<InstanceType<typeof ResultsPanel>>('results')
+
+const isPhone = usePhoneQuery()
+const phoneTab = ref<PhoneTab>('list')
+const samples = homeSamples(t, session.page)
+const ui: HomeUi = {
+  notify: (text: string, kind?: ToastKind) => toast.value?.show(text, kind),
+  confirm: (o: ConfirmOptions) => confirmDlg.value?.ask(o) ?? Promise.resolve(false),
+  isPhone,
+  phoneTab,
+  samples,
+}
+provide(HOME_UI, ui)
+
+const ids = {
+  tabList: useId(), tabPrizes: useId(), tabResults: useId(), panelList: useId(), panelPrizes: useId(), panelOptions: useId(), panelResults: useId(),
+  hint: useId(),
+}
+const mode = computed<HomeMode>(() => (props.mode === 'numbers' || props.mode === 'comments' ? props.mode : 'list'))
+
+// ── 檢查與狀態 ──
+const validation = computed<Validation>(() => validate({
+  mode: mode.value, count: session.pool.count, rangeError: mode.value === 'numbers' ? rangeInfo(session.setup.range).error : null, prizes: session.setup.prizes,
+}))
+const live = computed(() => { void session.rev; return eventLive(session.event) })
+const canContinue = computed(() => live.value && !session.ui.hostOpen)
+const stale = computed(() => { void session.rev; return canContinue.value && setupStale(session.event, session.setup, mode.value, session.people.length) })
+const whyShown = ref(false)
+const whyText = computed(() => (whyShown.value && !validation.value.ok ? t(validation.value.key) : ''))
+watch(() => validation.value.ok, (ok) => { if (ok) whyShown.value = false })
+const restoredHidden = ref(false)
+/** 自動保存一律開著，重新整理就會還原：只在還原了一場沒抽完的開獎時提一句（有「繼續開獎」可以按），其他時候不多說 */
+const showRestored = computed(() => session.restored && canContinue.value && !restoredHidden.value)
+const prizeHint = computed(() => (mode.value === 'comments' && session.setup.prizes.length
+  ? t('prizes.hintComments', { n: session.setup.prizes.length, total: session.setup.prizes.reduce((s, p) => s + p.quota, 0) })
+  : t('prizes.hint')))
+/** 留言抽獎的那句（要錄影就開投影模式）與左欄標題是留言抽獎頁自己的字（messages/comments），只在留言模式用 */
+const actHint = computed(() => t(mode.value === 'comments' ? 'comments.pool.recordHint' : 'draw.hint'))
+const sourceH2 = computed(() => t(mode.value === 'comments' ? 'comments.h2' : 'list.h2'))
+/** 留言抽獎在桌機分兩欄（輸入與規則在左、整理結果與公告在獎項下面、聲明在最後），手機疊成一欄 */
+const split = computed(() => !isPhone.value)
+
+// ── 手機的分頁 ──
+const TABS: PhoneTab[] = ['list', 'prizes', 'results']
+const tabIds: Record<PhoneTab, string> = { list: ids.tabList, prizes: ids.tabPrizes, results: ids.tabResults }
+const tabControls: Record<PhoneTab, string> = {
+  list: ids.panelList, prizes: `${ids.panelPrizes} ${ids.panelOptions}`, results: ids.panelResults,
+}
+const tabLabel = (tab: PhoneTab) => (tab === 'list' ? t(`draw.tabs.${mode.value}`) : t(`draw.tabs.${tab}`))
+const tabCount = (tab: PhoneTab) => {
+  void session.rev
+  const n = tab === 'list' ? session.pool.count : tab === 'prizes' ? session.setup.prizes.length : session.progress?.totalWon ?? 0
+  return n > 0 ? i18n.n(n) : ''
+}
+/** 手機才是分頁：tabpanel 的 role 與名稱只在手機加（桌機三塊都看得到，不是分頁） */
+const panel = (tab: PhoneTab) => (isPhone.value ? { role: 'tabpanel', 'aria-labelledby': tabIds[tab] } : {})
+async function setTab(tab: PhoneTab, focus = false) {
+  phoneTab.value = tab
+  if (!focus) return
+  await nextTick()
+  root.value?.querySelector<HTMLButtonElement>(`#${CSS.escape(tabIds[tab])}`)?.focus()
+}
+function onTabKey(e: KeyboardEvent, tab: PhoneTab) {
+  const i = TABS.indexOf(tab)
+  const n = TABS.length
+  const j = e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1
+  if (j < 0) return
+  e.preventDefault()
+  void setTab(TABS[j], true)
+}
+
+// ── 換模式（首頁的名單、號碼）：分頁回到名單。留言抽獎在自己的頁，範例獎項一開始就是那頁的（home-ui.ts） ──
+watch(mode, () => {
+  phoneTab.value = 'list'
+  whyShown.value = false
+})
+
+// ── 開始、繼續、投影 ──
+function scrollIntoView(el: Element | null | undefined) {
+  el?.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+}
+async function showWhy(v: Validation) {
+  if (v.ok) return
+  whyShown.value = true
+  announce(t(v.key), { assertive: true })
+  if (v.field === 'prizes') await setTab('prizes')
+  else if (v.field !== 'comments') await setTab('list')
+  await nextTick()
+  if (v.field === 'list') listSource.value?.focus()
+  else if (v.field === 'range') numbersSource.value?.focus()
+  else if (v.field === 'prizes' && v.prize != null) prizeEditor.value?.focusPrize(v.prize)
+}
+/** 上一場有結果時先問（結果會被清掉） */
+async function confirmStartOver() {
+  const ev = session.event
+  if (!ev || !ev.records.length) return true
+  const won = ev.records.filter((r) => r.status === 'won').length
+  return ui.confirm({
+    title: t('draw.restart.title'), message: t('draw.restart.message', { n: won }), confirm: t('draw.restart.confirm'), danger: true,
+  })
+}
+async function onStart() {
+  const v = validation.value
+  if (!v.ok) return showWhy(v)
+  if (!(await confirmStartOver())) return
+  if (!session.startEvent()) ui.notify(t('draw.errors.listEmpty'), 'warn')
+}
+function onContinue() {
+  session.openHost()
+}
+async function onProjector() {
+  if (live.value) {
+    if (!session.ui.hostOpen) session.openHost()
+    session.openProjector()
+    return
+  }
+  const v = validation.value
+  if (!v.ok) return showWhy(v)
+  if (!(await confirmStartOver())) return
+  if (session.startEvent()) session.openProjector('waiting')
+}
+
+useSessionEvent('started', () => { restoredHidden.value = true })
+useSessionEvent('loaded', () => { restoredHidden.value = true })
+useSessionEvent('cleared', () => { whyShown.value = false })
+useSessionEvent('saveFailed', () => ui.notify(t('draw.storage.failed'), 'warn'))
+watch(() => session.ui.hostOpen, async (open) => {
+  if (!open) return
+  await nextTick()
+  scrollIntoView(root.value?.closest('.lt-card'))
+})
+useSessionEvent('ended', async () => {
+  if (isPhone.value) phoneTab.value = 'results'
+  await nextTick()
+  const heading = results.value?.root()
+  scrollIntoView(heading)
+  results.value?.focusHeading()
+})
+</script>
+
+<template>
+  <div ref="root" class="lt-home" :data-phone-tab="phoneTab" :data-host="session.ui.hostOpen ? 'open' : undefined">
+    <p v-if="showRestored && !session.ui.hostOpen" class="lt-note lt-home__restored" role="status">
+      <HomeIcon name="info" />
+      <span class="lt-home__restored-text">{{ t('draw.restored') }}</span>
+      <button v-if="canContinue" type="button" class="b3d-lite lt-btn-sm" @click="onContinue">{{ t('draw.continue') }}</button>
+    </p>
+
+    <!-- 主持台開著時只是藏起來（v-show），名單框、展開的欄位、得獎名單的範例狀態都留著 -->
+    <div v-show="!session.ui.hostOpen" class="lt-home__setup">
+      <div class="lt-home__tabs" role="tablist" :aria-label="t('draw.tabs.label')">
+        <button
+          v-for="tab in TABS"
+          :id="tabIds[tab]"
+          :key="tab"
+          type="button"
+          role="tab"
+          class="lt-home__tab"
+          :aria-selected="phoneTab === tab ? 'true' : 'false'"
+          :aria-controls="tabControls[tab]"
+          :tabindex="phoneTab === tab ? 0 : -1"
+          @click="setTab(tab)"
+          @keydown="onTabKey($event, tab)"
+        >
+          <span>{{ tabLabel(tab) }}</span>
+          <span v-if="tabCount(tab)" class="lt-home__tab-count">{{ tabCount(tab) }}</span>
+        </button>
+      </div>
+
+      <div class="lt-home__grid">
+        <section :id="ids.panelList" class="lt-home__col" data-panel="list" v-bind="panel('list')">
+          <div class="lt-home__step">
+            <span class="lt-home__num" aria-hidden="true">1</span>
+            <h2 class="lt-home__h2">{{ sourceH2 }}</h2>
+          </div>
+          <ListSource v-if="mode !== 'comments'" v-show="mode === 'list'" ref="listSource" />
+          <NumbersSource v-if="mode === 'numbers'" ref="numbersSource" />
+          <slot v-if="mode === 'comments'" name="comments" :split="split" />
+        </section>
+        <section :id="ids.panelPrizes" class="lt-home__col" data-panel="prizes" v-bind="panel('prizes')">
+          <div class="lt-home__step">
+            <span class="lt-home__num" aria-hidden="true">2</span>
+            <h2 class="lt-home__h2">{{ t('prizes.h2') }}</h2>
+            <span class="lt-home__step-hint">{{ prizeHint }}</span>
+          </div>
+          <PrizeEditor ref="prizeEditor" />
+          <slot v-if="mode === 'comments'" name="commentsSide" :split="split" />
+        </section>
+      </div>
+
+      <DrawOptions :id="ids.panelOptions" data-panel="prizes" />
+
+      <div class="lt-home__actions">
+        <div class="lt-home__actrow">
+          <button type="button" class="b3d lt-home__start" @click="onStart">{{ t('draw.start') }}</button>
+          <button v-if="canContinue" type="button" class="b3d-lite" @click="onContinue">
+            <HomeIcon name="play" />{{ t('draw.continue') }}
+          </button>
+          <button type="button" class="b3d-lite" :aria-describedby="ids.hint" @click="onProjector">
+            <HomeIcon name="projector" />{{ t('draw.projector') }}
+          </button>
+          <span :id="ids.hint" class="lt-home__acthint">{{ actHint }}</span>
+        </div>
+        <p v-if="whyText" class="lt-note lt-home__why">{{ whyText }}</p>
+        <p v-if="stale" class="lt-home__stale"><HomeIcon name="info" :size="16" /><span>{{ t('draw.stale') }}</span></p>
+      </div>
+      <slot v-if="mode === 'comments'" name="commentsEnd" :split="split" />
+
+      <ResultsPanel :id="ids.panelResults" ref="results" data-panel="results" v-bind="panel('results')" @continue="onContinue" />
+
+      <PhoneBar :validation="validation" :stale="stale" @start="onStart" @continue="onContinue" @why="showWhy(validation)" />
+    </div>
+
+    <slot v-if="session.ui.hostOpen" name="host" />
+
+    <ConfirmDialog ref="confirmDlg" />
+    <HomeToast ref="toast" />
+  </div>
+</template>
+
+<style>
+@layer cs.components {
+  .lt-home { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .lt-home__restored { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block-end: calc(14px + var(--cs-shadow-depth)); }
+  .lt-home__restored .lt-icon { color: var(--cs-link); }
+  .lt-home__restored-text { flex: 1 1 240px; }
+  .lt-home__setup { display: contents; }
+  .lt-home__tabs { display: none; }
+  .lt-home__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .lt-home__col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .lt-home__step { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .lt-home__num {
+    display: inline-flex; align-items: center; justify-content: center; inline-size: 30px; block-size: 30px; border-radius: 50%;
+    background: var(--cs-primary); color: #fff; font-family: var(--cs-font-en); font-size: 16px; font-weight: 800;
+  }
+  .lt-home__h2 { font-size: 22px; }
+  .lt-home__step-hint { color: var(--cs-text-2); font-size: 14px; }
+  .lt-home__actions { display: flex; flex-direction: column; gap: 12px; }
+  .lt-home__actrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-block-end: var(--cs-shadow-depth); }
+  .lt-home__start { min-block-size: 56px; padding-inline: 32px; font-size: 18px; }
+  .lt-home__acthint { flex: 1 1 260px; color: var(--cs-text-2); font-size: 14px; line-height: 1.6; }
+  .lt-home__why { background: var(--cs-yellow-50); border: 1px solid var(--cs-yellow-200); }
+  .lt-home__stale { display: flex; align-items: center; gap: 6px; color: var(--cs-text-2); font-size: 14px; }
+
+  @media (min-width: 960px) {
+    .lt-home__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
+  }
+
+  @media (max-width: 639px) {
+    .lt-home { gap: 16px; }
+    .lt-home__step { display: none; }
+    .lt-home__actions { display: none; }
+    .lt-home__tabs {
+      position: sticky; inset-block-start: 0; z-index: 4; display: flex; gap: 4px; padding: 4px;
+      border-radius: var(--cs-radius-input); background: var(--cs-section);
+    }
+    .lt-home__tab {
+      display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 6px; min-block-size: var(--cs-size-tap); padding: 0 8px;
+      border: 0; border-radius: var(--cs-radius-sm); background: transparent; color: var(--cs-text-2); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .lt-home__tab[aria-selected='true'] { background: var(--cs-bg); color: var(--cs-text); font-weight: 800; box-shadow: 0 2px 0 var(--cs-line-2); }
+    .lt-home__tab-count { color: var(--cs-text-2); font-family: var(--cs-font-mono); font-size: 13px; font-weight: 700; }
+    .lt-home[data-phone-tab='list'] [data-panel='prizes'],
+    .lt-home[data-phone-tab='list'] [data-panel='results'],
+    .lt-home[data-phone-tab='prizes'] [data-panel='list'],
+    .lt-home[data-phone-tab='prizes'] [data-panel='results'],
+    .lt-home[data-phone-tab='results'] [data-panel='list'],
+    .lt-home[data-phone-tab='results'] [data-panel='prizes'] { display: none; }
+  }
+}
+</style>

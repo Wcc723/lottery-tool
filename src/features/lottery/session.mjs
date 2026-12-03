@@ -1,0 +1,352 @@
+// 首頁共用的抽獎狀態：純函式部分（原型 core/session.js 的預設值、範例資料、保存與還原、poolInfo、drawCount、people）。
+// 會動的狀態、事件、保存在 use-session.ts；這裡不碰 Vue、不碰 localStorage。src/features/lottery/session.test.mjs。
+//
+// 兩塊狀態：
+//   setup：設定畫面的東西（活動名稱、名單文字、號碼範圍、獎項、選項），使用者勾「這台裝置保存進度」才存
+//   event：進行中或最後一場的開獎（lib/draw.mjs 的 DrawEvent），也一起存（撤銷紀錄只留 20 步）
+// 首頁的模式（list、numbers、comments）看網址的 #hash（features/modes），不存。
+// 貼上留言抽出來的帳號（commentsPeople）是別人的帳號，不存：要接著開獎靠 event 裡的名單快照。
+//
+// 範例資料一看就是假的（build-plan 第 9 節）：128 人，名字是 tool.sample.person（用戶 A…），部門 1 到 4，
+// 用戶 C、用戶 F 各兩個（示範同名提醒）；獎項是參加獎 20、三獎 5、二獎 3、頭獎 1、特別獎 1；活動名稱「年終抽獎」。字都從訊息檔來。
+import { MAX_RANGE, fromRange, parse, parseExclude, rangeCount, toInt } from '../../lib/names.mjs'
+import { isEvent, personKey, progress, toJSON } from '../../lib/draw.mjs'
+import { csvStringify } from '../../lib/csv.mjs'
+import { isToneKey, nextTone } from '../../lib/palette.mjs'
+import { sampleGroup, sampleNames } from '../../lib/sample.mjs'
+
+/** @typedef {import('../../lib/names.mjs').Person} Person */
+/** @typedef {import('../../lib/names.mjs').ParseResult} ParseResult */
+/** @typedef {import('../../lib/draw.mjs').DrawEvent} DrawEvent */
+/** @typedef {import('../../lib/draw.mjs').CreateConfig} CreateConfig */
+/** @typedef {import('../../lib/draw.mjs').Unit} Unit */
+/** @typedef {'list' | 'numbers' | 'comments'} HomeMode */
+
+/**
+ * @typedef {object} SetupPrize 設定畫面的一個獎項
+ * @property {string} id
+ * @property {string} name
+ * @property {number} quota 名額 1 到 LIMITS.quota
+ * @property {string} color 色票的 key（lib/palette.mjs）
+ */
+
+/**
+ * @typedef {object} ListOptions
+ * @property {number | null} nameCol 名字在哪一欄；null 看表頭
+ * @property {'auto' | boolean} header 第一列是不是表頭
+ * @property {string | null} showCol 名字旁邊顯示哪一欄；null 是第一個其他欄、'' 是不顯示
+ */
+
+/**
+ * @typedef {object} RangeInput 號碼 1 到 N（輸入框的值，數字或字串都收）
+ * @property {number | string} from
+ * @property {number | string} to
+ * @property {string} excludeText 跳過的號碼，例如「7, 23」
+ */
+
+/**
+ * @typedef {object} DrawOptions
+ * @property {boolean} noRepeat 不重複得獎（預設開）
+ * @property {boolean} absentExcluded 不在場的預設：false 放回名單（預設）、true 不放回
+ * @property {'one' | 'all'} batch 每按一次抽 1 位，或這個獎剩下的名額一次抽完
+ */
+
+/**
+ * @typedef {object} SetupState
+ * @property {string} title 活動名稱（投影畫面上方）
+ * @property {string} listText 名單輸入框的文字
+ * @property {ListOptions} listOptions
+ * @property {RangeInput} range
+ * @property {SetupPrize[]} prizes 由小獎排到大獎，開獎照這個順序
+ * @property {number} quickCount 沒設獎項時每按一次抽幾位（1 到 LIMITS.quickCount）
+ * @property {DrawOptions} options
+ */
+
+/**
+ * @typedef {object} SampleText 範例資料的字（訊息檔：tool.sample.person、tool.sample.group、home 的 session.sample.*）
+ * @property {string} person 名字的樣式「用戶 {x}」
+ * @property {string} group 分組欄的樣式「部門 {n}」
+ * @property {string} nameHeader 「姓名」：要是 lib/names.mjs 認得的表頭字
+ * @property {string} groupHeader 「部門」：同上
+ * @property {string} title 「年終抽獎」
+ * @property {string[]} prizes 五個獎項名稱，由小到大
+ */
+
+/**
+ * @typedef {object} PoolInfo 現在的名單有多少可以抽
+ * @property {number} count 可以抽的人數（號碼模式是號碼數；留言開了不重複得獎時是帳號數）
+ * @property {number} entries 筆數（留言每則各算時比 count 多）
+ * @property {Unit} unit 'person' 或 'number'
+ * @property {boolean} valid false：號碼範圍不合法或超過 MAX_RANGE
+ */
+
+/** @typedef {{ setup: SetupState, event: DrawEvent | null }} SavedSession localStorage 裡 data 的形狀（外面包 { v, savedAt }） */
+
+export const SESSION_VERSION = 1
+export const HOME_MODES = /** @type {const} */ (['list', 'numbers', 'comments'])
+export const SAMPLE_SIZE = 128
+export const SAMPLE_QUOTAS = [20, 5, 3, 1, 1]
+export const SAMPLE_COLORS = ['green', 'cyan', 'indigo', 'orange', 'pink']
+/** 存檔時事件的撤銷紀錄只留幾步（localStorage 有容量上限） */
+export const SAVED_UNDO_LIMIT = 20
+/** 讀回來的資料的上限：超過就不收那個欄位 */
+export const LIMITS = { title: 200, listText: 2_000_000, excludeText: 10_000, rangeField: 12, prizes: 100, prizeName: 200, prizeId: 64, quota: 999, quickCount: 99 }
+
+/** @param {unknown} m @returns {m is HomeMode} */
+export const isHomeMode = (m) => HOME_MODES.includes(/** @type {HomeMode} */ (m))
+
+/**
+ * 範例名單的 CSV 文字：表頭「姓名,部門」，之後 count 列「用戶 A,部門 1」…
+ * @param {SampleText} s
+ * @param {number} [count]
+ */
+export function sampleList(s, count = SAMPLE_SIZE) {
+  const rows = sampleNames(count, s.person).map((name, i) => [name, sampleGroup(i, s.group)])
+  return csvStringify([[s.nameHeader, s.groupHeader], ...rows], { guard: false }).replace(/\r\n/g, '\n')
+}
+
+/**
+ * 範例獎項：names 依序配 SAMPLE_QUOTAS 與 SAMPLE_COLORS
+ * @param {readonly string[]} names
+ * @returns {SetupPrize[]}
+ */
+export const samplePrizes = (names) => names.map((name, i) => ({
+  id: `p${i + 1}`, name, quota: SAMPLE_QUOTAS[i] ?? 1, color: SAMPLE_COLORS[i] ?? nextTone(SAMPLE_COLORS.slice(0, i)),
+}))
+
+/**
+ * 預設的設定（第一次打開、「全部重來」）
+ * @param {SampleText} s
+ * @returns {SetupState}
+ */
+export function defaults(s) {
+  return {
+    title: s.title,
+    listText: sampleList(s),
+    listOptions: { nameCol: null, header: 'auto', showCol: null },
+    range: { from: 1, to: 40, excludeText: '' },
+    prizes: samplePrizes(s.prizes),
+    quickCount: 1,
+    options: { noRepeat: true, absentExcluded: false, batch: 'one' },
+  }
+}
+
+// ── 名單 ─────────────────────────────────────────────────────────────
+
+/**
+ * 解析名單輸入框
+ * @param {SetupState} setup
+ * @param {(i: number) => string} defaultLabel 沒有表頭時第 i 欄的名稱（訊息檔 session.column）
+ * @returns {ParseResult}
+ */
+export function parseList(setup, defaultLabel) {
+  const o = setup.listOptions
+  return parse(setup.listText, { nameCol: o.nameCol, header: o.header ?? 'auto', defaultLabel })
+}
+
+/** @param {SetupState} setup */
+const excludeOf = (setup) => parseExclude(setup.range.excludeText)
+
+/**
+ * 這個模式要抽的名單：名單的解析結果、號碼 from 到 to（範圍不合法或太大回 []）、留言抽出來的帳號
+ * @param {HomeMode} mode
+ * @param {SetupState} setup
+ * @param {ParseResult} parsed
+ * @param {readonly Person[]} commentsPeople
+ * @returns {Person[]}
+ */
+export function peopleFor(mode, setup, parsed, commentsPeople) {
+  if (mode === 'numbers') {
+    try { return fromRange(setup.range.from, setup.range.to, excludeOf(setup)) } catch { return [] }
+  }
+  if (mode === 'comments') return commentsPeople.slice()
+  return parsed.people
+}
+
+/**
+ * 這個模式有多少可以抽
+ * @param {HomeMode} mode
+ * @param {SetupState} setup
+ * @param {ParseResult} parsed
+ * @param {readonly Person[]} commentsPeople
+ * @returns {PoolInfo}
+ */
+export function poolInfo(mode, setup, parsed, commentsPeople) {
+  if (mode === 'numbers') {
+    const n = rangeCount(setup.range.from, setup.range.to, excludeOf(setup))
+    const span = toInt(setup.range.to) - toInt(setup.range.from) + 1
+    const count = Math.max(0, n)
+    return { count, entries: count, unit: 'number', valid: n >= 0 && span <= MAX_RANGE }
+  }
+  if (mode === 'comments') {
+    const keys = new Set(commentsPeople.map(personKey))
+    return { count: setup.options.noRepeat ? keys.size : commentsPeople.length, entries: commentsPeople.length, unit: 'person', valid: true }
+  }
+  return { count: parsed.count, entries: parsed.count, unit: 'person', valid: true }
+}
+
+/**
+ * 名字旁邊顯示哪一欄（主持台、投影、結果）；只有名單模式有，沒有就是 null
+ * @param {HomeMode} mode
+ * @param {SetupState} setup
+ * @param {ParseResult} parsed
+ * @returns {string | null}
+ */
+export function showLabelFor(mode, setup, parsed) {
+  if (mode !== 'list') return null
+  const extras = parsed.columns.filter((_, i) => i !== parsed.nameCol)
+  const want = setup.listOptions.showCol
+  if (want === '') return null
+  if (want && extras.includes(want)) return want
+  return extras.length ? extras[0] : null
+}
+
+/**
+ * 開始抽獎時給 draw.create 的設定（名單是當下的快照，之後改設定不影響這一場）
+ * @param {HomeMode} mode
+ * @param {SetupState} setup
+ * @param {ParseResult} parsed
+ * @param {readonly Person[]} commentsPeople
+ * @returns {CreateConfig}
+ */
+export function eventConfig(mode, setup, parsed, commentsPeople) {
+  const nameLabel = mode === 'list' && parsed.header && parsed.columns[parsed.nameCol] ? parsed.columns[parsed.nameCol] : null
+  return {
+    title: setup.title,
+    people: peopleFor(mode, setup, parsed, commentsPeople),
+    prizes: setup.prizes.map((p) => ({ id: p.id, name: p.name, quota: p.quota, color: p.color })),
+    options: { noRepeat: setup.options.noRepeat, absentExcluded: setup.options.absentExcluded },
+    unit: mode === 'numbers' ? 'number' : 'person',
+    nameLabel,
+    showLabel: showLabelFor(mode, setup, parsed),
+    mode,
+  }
+}
+
+/**
+ * 按一次抽幾位（空白鍵、「抽下一位」、投影畫面都用）：沒設獎項時是 quickCount，batch 'all' 是這個獎剩下的名額，否則 1；都抽完了是 0
+ * @param {DrawEvent | null} event
+ * @param {SetupState} setup
+ */
+export function drawCount(event, setup) {
+  if (!event) return 1
+  const g = progress(event)
+  if (g.done) return 0
+  if (g.implicit) return Math.max(1, Math.floor(setup.quickCount) || 1)
+  if (setup.options.batch === 'all') return Math.max(1, g.remainingQuota || 1)
+  return 1
+}
+
+/**
+ * 抽完之後是不是「名單不夠抽」（不只是這個獎滿了）
+ * @param {DrawEvent} event
+ * @param {number} requested 這次要抽幾位
+ * @param {number} got 實際抽出幾位
+ */
+export function shortAfterDraw(event, requested, got) {
+  const g = progress(event)
+  return !g.done && !g.full && g.eligibleCount === 0 && got < Math.max(1, Math.floor(requested) || 1)
+}
+
+/**
+ * 新的獎項（還沒加進去）：名稱重複時接「 2」「 3」，顏色是下一個沒用過的，id 不跟現有的重複
+ * @param {readonly SetupPrize[]} prizes
+ * @param {{ name: string, quota?: number }} cfg
+ * @returns {SetupPrize}
+ */
+export function newPrize(prizes, cfg) {
+  const names = prizes.map((p) => p.name)
+  const base = String(cfg.name ?? '').trim()
+  let name = base
+  for (let k = 2; base && names.includes(name); k++) name = `${base} ${k}`
+  const ids = new Set(prizes.map((p) => p.id))
+  let n = prizes.length + 1
+  while (ids.has(`p${n}`)) n++
+  return { id: `p${n}`, name, quota: clampInt(cfg.quota ?? 1, 1, LIMITS.quota), color: nextTone(prizes.map((p) => p.color)) }
+}
+
+// ── 保存與還原 ───────────────────────────────────────────────────────
+
+/**
+ * localStorage 要存的東西（usePersist 外面會包 { v, savedAt }）
+ * @param {SetupState} setup
+ * @param {DrawEvent | null} event
+ * @returns {SavedSession}
+ */
+export function toSaved(setup, event) {
+  return {
+    setup: JSON.parse(JSON.stringify(setup)),
+    event: event ? toJSON(event, { undoLimit: SAVED_UNDO_LIMIT }) : null,
+  }
+}
+
+/** @param {unknown} v @param {number} min @param {number} max @param {number} [fallback] */
+function clampInt(v, min, max, fallback = min) {
+  const n = Math.floor(Number(v))
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback
+}
+/** @param {unknown} x @returns {x is Record<string, unknown>} */
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x)
+/** @param {unknown} v @param {number} max */
+const str = (v, max) => (typeof v === 'string' && v.length <= max ? v : null)
+
+/**
+ * 讀回來的東西（可能被改過、寫到一半、是別的版本）整理成能用的狀態。每個欄位各自驗，不合的用 base 的值；
+ * 整份不是物件、或沒有 setup 就回 null（usePersist 會刪掉那個 key）。事件不合 lib/draw.mjs 的 isEvent 就丟掉
+ * @param {unknown} data
+ * @param {SetupState} base 預設值（defaults(...)）
+ * @returns {SavedSession | null}
+ */
+export function fromSaved(data, base) {
+  if (!isObj(data) || !isObj(data.setup)) return null
+  const s = data.setup
+  const b = base
+  /** @type {SetupState} */
+  const setup = {
+    title: str(s.title, LIMITS.title) ?? b.title,
+    listText: str(s.listText, LIMITS.listText) ?? b.listText,
+    listOptions: { ...b.listOptions },
+    range: { ...b.range },
+    prizes: b.prizes.map((p) => ({ ...p })),
+    quickCount: s.quickCount == null ? b.quickCount : clampInt(s.quickCount, 1, LIMITS.quickCount, b.quickCount),
+    options: { ...b.options },
+  }
+  if (isObj(s.listOptions)) {
+    const o = s.listOptions
+    if (o.nameCol === null || (Number.isInteger(o.nameCol) && /** @type {number} */ (o.nameCol) >= 0 && /** @type {number} */ (o.nameCol) < 1000)) setup.listOptions.nameCol = /** @type {number | null} */ (o.nameCol)
+    if (o.header === 'auto' || o.header === true || o.header === false) setup.listOptions.header = o.header
+    if (o.showCol === null || str(o.showCol, LIMITS.prizeName) !== null) setup.listOptions.showCol = /** @type {string | null} */ (o.showCol)
+  }
+  if (isObj(s.range)) {
+    for (const k of /** @type {const} */ (['from', 'to'])) {
+      const v = s.range[k]
+      if ((typeof v === 'number' && Number.isFinite(v)) || str(v, LIMITS.rangeField) !== null) setup.range[k] = /** @type {number | string} */ (v)
+    }
+    const ex = str(s.range.excludeText, LIMITS.excludeText)
+    if (ex !== null) setup.range.excludeText = ex
+  }
+  if (Array.isArray(s.prizes) && s.prizes.length <= LIMITS.prizes) {
+    /** @type {SetupPrize[]} */
+    const list = []
+    const ids = new Set()
+    for (const raw of s.prizes) {
+      if (!isObj(raw)) continue
+      const name = str(raw.name, LIMITS.prizeName)
+      if (name === null) continue
+      let id = str(raw.id, LIMITS.prizeId) || `p${list.length + 1}`
+      while (ids.has(id)) id = `${id}-${list.length + 1}`
+      ids.add(id)
+      const color = isToneKey(raw.color) ? raw.color : nextTone(list.map((p) => p.color))
+      list.push({ id, name, quota: clampInt(raw.quota, 1, LIMITS.quota, 1), color })
+    }
+    setup.prizes = list
+  }
+  if (isObj(s.options)) {
+    const o = s.options
+    if (typeof o.noRepeat === 'boolean') setup.options.noRepeat = o.noRepeat
+    if (typeof o.absentExcluded === 'boolean') setup.options.absentExcluded = o.absentExcluded
+    if (o.batch === 'one' || o.batch === 'all') setup.options.batch = o.batch
+  }
+  const event = isEvent(data.event) ? data.event : null
+  return { setup, event }
+}

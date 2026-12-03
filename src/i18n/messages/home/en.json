@@ -1,0 +1,3872 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": "2026-12-03",
+    "review": {
+      "meta.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e7ccad713106",
+        "c": "0fd404616f21"
+      },
+      "meta.description": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3b0ddf6f14bf",
+        "c": "06a5ef102641"
+      },
+      "meta.ogImageAlt": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0798c47695c4",
+        "c": "7911a4f29b8e"
+      },
+      "h1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ae4baaabb384",
+        "c": "1a484b91c299"
+      },
+      "lead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1b4e633fb9eb",
+        "c": "80ca54d9d971"
+      },
+      "list.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "da8d83da23e7",
+        "c": "df7832f887d5"
+      },
+      "list.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fba0d948417b",
+        "c": "bd63967e1ea4"
+      },
+      "list.labelShort": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "435ebce464d5",
+        "c": "061ad4632b20"
+      },
+      "list.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6e78256cb29d",
+        "c": "bf4e68ab3bae"
+      },
+      "list.emptyHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "73c602b9f315",
+        "c": "736ec1fd1328"
+      },
+      "list.sampleBadge": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a7483c308d62",
+        "c": "45d7f174a782"
+      },
+      "list.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8931fa5bf6c4",
+        "c": "43191612c028"
+      },
+      "list.colNote.header": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e7617b62d236",
+        "c": "ea0e01eaa12f"
+      },
+      "list.colNote.columns": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5d9a22f442e2",
+        "c": "6306d9f2931a"
+      },
+      "list.colNote.columnsShow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2cc80e65b7db",
+        "c": "2335de48b70d"
+      },
+      "list.columns.toggle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6e548c129b64",
+        "c": "0a57d93fef8d"
+      },
+      "list.columns.nameCol": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "758948987200",
+        "c": "a16f4897d731"
+      },
+      "list.columns.showCol": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d031303ee784",
+        "c": "bd28783b609e"
+      },
+      "list.columns.showNone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8ac1e7261c7d",
+        "c": "ed559e094754"
+      },
+      "list.columns.header": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7f1ba65f4f0e",
+        "c": "407836e63f4b"
+      },
+      "list.dup.withShow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b5fc8dbaf11c",
+        "c": "6dac06b2bb0f"
+      },
+      "list.dup.noShow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8ce4f09baf14",
+        "c": "0fb9e87468c2"
+      },
+      "list.dup.separator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b722d5c1fbf2",
+        "c": "f240463dada0"
+      },
+      "list.dup.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7958d81f7863",
+        "c": "ffa16762b41f"
+      },
+      "list.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "88d314736e26",
+        "c": "d0f86d209326"
+      },
+      "list.loadSample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1a01c0b18645",
+        "c": "81d652630cc8"
+      },
+      "list.paste": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "201551632980",
+        "c": "9f61e78a8d00"
+      },
+      "list.pasteFallback": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8b74c62058bf",
+        "c": "02155b41c53f"
+      },
+      "list.clearConfirm.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9c7682c18879",
+        "c": "53697d74536f"
+      },
+      "list.clearConfirm.message": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d42d8fbd02be",
+        "c": "f53281289fd4"
+      },
+      "list.clearConfirm.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "88d314736e26",
+        "c": "457f94f6c2d8"
+      },
+      "list.import.noNames": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3b6b14fc6f40",
+        "c": "9716dba4f80e"
+      },
+      "list.import.replaceTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ffb11e3b7f06",
+        "c": "59dcddbe8e7a"
+      },
+      "list.import.replaceMessage": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ac8565455a25",
+        "c": "e46b4f527b39"
+      },
+      "list.import.replace": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fb23bb281a03",
+        "c": "617b01aff4d3"
+      },
+      "list.import.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d35af504f82b",
+        "c": "299417383743"
+      },
+      "list.live.cleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c3831b5dc065",
+        "c": "855b10703580"
+      },
+      "list.live.sampleLoaded": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5bb97921e2ee",
+        "c": "8f59e9fe4b56"
+      },
+      "list.live.pasted": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "eb3267ed8d5d",
+        "c": "a7e4800a8aad"
+      },
+      "numbers.lead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fb9f096dc03a",
+        "c": "53e60914c33c"
+      },
+      "numbers.from": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1db6d22771e7",
+        "c": "702140636ff3"
+      },
+      "numbers.to": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5e3ce9e34fd1",
+        "c": "b3214a20e45a"
+      },
+      "numbers.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "296bf6d456b9",
+        "c": "c45f41f88104"
+      },
+      "numbers.skip": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1fd295360edd",
+        "c": "2277dc60d005"
+      },
+      "numbers.skipPlaceholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "482a18826bc2",
+        "c": "fb8d93a0108f"
+      },
+      "numbers.skipHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "24a3042f684d",
+        "c": "e19349c083ce"
+      },
+      "numbers.skipped": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "242f8a0bac9a",
+        "c": "18046ce810bb"
+      },
+      "numbers.outside": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8889f82bfef5",
+        "c": "6764d1701ab8"
+      },
+      "numbers.listSeparator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b722d5c1fbf2",
+        "c": "f240463dada0"
+      },
+      "numbers.listMore": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0cb3da897dba",
+        "c": "0cb3da897dba"
+      },
+      "numbers.errors.missing": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "63462c02416e",
+        "c": "a40435854e27"
+      },
+      "numbers.errors.order": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0f99f073f225",
+        "c": "95e9555afe18"
+      },
+      "numbers.errors.tooMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c655ad738a4f",
+        "c": "590dadf455a7"
+      },
+      "numbers.errors.allSkipped": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4ecff4fb3c39",
+        "c": "f0639a68ab3f"
+      },
+      "prizes.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "762866f387db",
+        "c": "47b454d0a8c9"
+      },
+      "prizes.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9347a22e1344",
+        "c": "b4707134903b"
+      },
+      "prizes.hintComments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "36508dd6a93c",
+        "c": "9efeffe7b063"
+      },
+      "prizes.phoneHead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ba3fa0bf1c70",
+        "c": "4373bde00c23"
+      },
+      "prizes.quotaHead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e3ea4dde3229",
+        "c": "007c958e3890"
+      },
+      "prizes.listLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5d727084d24d",
+        "c": "62a1ef0858d3"
+      },
+      "prizes.namePlaceholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "87cfb79271ed",
+        "c": "0ac2343f72be"
+      },
+      "prizes.nameLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f5337db206e3",
+        "c": "7c6e5af06150"
+      },
+      "prizes.editLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "075a05d94560",
+        "c": "b5b22797dc69"
+      },
+      "prizes.dragLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c87a146f8c11",
+        "c": "88896370940e"
+      },
+      "prizes.quotaLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d2826fd086c4",
+        "c": "667a6d4104cc"
+      },
+      "prizes.quotaDec": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5b00f4b192f0",
+        "c": "bc1dc17eb435"
+      },
+      "prizes.quotaInc": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bfd0c62f08eb",
+        "c": "bd9b868291e5"
+      },
+      "prizes.quotaUnit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "24facd6746d1",
+        "c": "c14c84cf8b0d"
+      },
+      "prizes.moveUp": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0527e3d16607",
+        "c": "688f446fd4e6"
+      },
+      "prizes.moveDown": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "84e0cde04bf4",
+        "c": "439ee64f5b40"
+      },
+      "prizes.deleteLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e25c62003010",
+        "c": "555240ffcca4"
+      },
+      "prizes.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4a640c1fa536",
+        "c": "3a1cbbbc4bc1"
+      },
+      "prizes.none.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5ff3c9cd9e23",
+        "c": "3f6acf74c00e"
+      },
+      "prizes.none.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e42ddae924c1",
+        "c": "8a8cb502ce3a"
+      },
+      "prizes.pick.label.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3cb498400cfe",
+        "c": "2d6a39cae8c5"
+      },
+      "prizes.pick.label.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e5e5ea4909ee",
+        "c": "7389f7f54b78"
+      },
+      "prizes.pick.dec.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2ded997520c2",
+        "c": "f6d30dff8ba1"
+      },
+      "prizes.pick.dec.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6927a1b6a769",
+        "c": "253e2cbff5e1"
+      },
+      "prizes.pick.inc.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c8e9f1e0f203",
+        "c": "637e32d68919"
+      },
+      "prizes.pick.inc.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5921efe25d6d",
+        "c": "d368e121bf0b"
+      },
+      "prizes.pick.value.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8931fa5bf6c4",
+        "c": "43191612c028"
+      },
+      "prizes.pick.value.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "99573a84ad09",
+        "c": "c45f41f88104"
+      },
+      "prizes.loadSample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "20d18f261de8",
+        "c": "78ffcae48661"
+      },
+      "prizes.summary.none.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "31331a643825",
+        "c": "1e68c22879c2"
+      },
+      "prizes.summary.none.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "803a7617899f",
+        "c": "37f0d0863161"
+      },
+      "prizes.summary.repeat.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "801b3a581318",
+        "c": "62a8c64d49d1"
+      },
+      "prizes.summary.repeat.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3a504a9eb927",
+        "c": "5a219e7e109d"
+      },
+      "prizes.summary.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a63895fe9d03",
+        "c": "7de28ea312cb"
+      },
+      "prizes.summary.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5a07166b6c2f",
+        "c": "ec613e95d651"
+      },
+      "prizes.summary.over.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bc4951e7f28a",
+        "c": "31bacb942025"
+      },
+      "prizes.summary.over.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "668ac13a6916",
+        "c": "99d3e7f37923"
+      },
+      "prizes.summary.tip": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6f5ee9cf9cdb",
+        "c": "4972e6d56a46"
+      },
+      "prizes.sampleNote": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c357387e5ac6",
+        "c": "a432b7368038"
+      },
+      "prizes.clearSample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "705472c9246a",
+        "c": "dfc8d3123619"
+      },
+      "prizes.commentsSample.winners": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4a802b4f6bc1",
+        "c": "007c958e3890"
+      },
+      "prizes.commentsSample.backup": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8deffc2a1b8a",
+        "c": "136b27d6932e"
+      },
+      "prizes.deleteConfirm.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3ba3e3f8c096",
+        "c": "a8d892f4bcef"
+      },
+      "prizes.deleteConfirm.message": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7b61bbddeaf6",
+        "c": "f081e2af8e0d"
+      },
+      "prizes.deleteConfirm.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0a6fe6b8fd4c",
+        "c": "b26de372b4b0"
+      },
+      "prizes.live.added": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d2b8f49aaaed",
+        "c": "60a410e9a70f"
+      },
+      "prizes.live.deleted": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "16e0ee495dc5",
+        "c": "ffeb07e1070b"
+      },
+      "prizes.live.moved": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "07a6747fe831",
+        "c": "a81388294fbe"
+      },
+      "prizes.live.sampleLoaded": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5f2b1575777c",
+        "c": "12c62ffd082b"
+      },
+      "prizes.live.sampleCleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "44d60b26468b",
+        "c": "869eee647a16"
+      },
+      "prizes.sheet.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "afc441ca4a03",
+        "c": "925e1e9bb3b3"
+      },
+      "prizes.sheet.position": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1b9a71b4dfda",
+        "c": "56820f3bf1d4"
+      },
+      "prizes.sheet.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8785d2d7e932",
+        "c": "6cc5df35f033"
+      },
+      "prizes.sheet.color": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "567aa578d3d9",
+        "c": "fe18958cedd6"
+      },
+      "prizes.sheet.order": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a0160b59f079",
+        "c": "f17ec392013e"
+      },
+      "prizes.sheet.up": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e714c00855ba",
+        "c": "7c45896dd36c"
+      },
+      "prizes.sheet.down": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "160451289ec3",
+        "c": "a54e2783c6b4"
+      },
+      "prizes.sheet.delete": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9fd40cda2163",
+        "c": "2e91a8592fa9"
+      },
+      "prizes.sheet.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5a73ae60f30b",
+        "c": "16552c2580bb"
+      },
+      "prizes.colors.green": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "22e19e39aa58",
+        "c": "02ac55d10971"
+      },
+      "prizes.colors.cyan": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "17378f5aee2e",
+        "c": "c41fc7a3bfb2"
+      },
+      "prizes.colors.indigo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "aa9b2115c423",
+        "c": "18bcdd7e7610"
+      },
+      "prizes.colors.orange": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e09db65a4ecf",
+        "c": "c0791affd499"
+      },
+      "prizes.colors.pink": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d17ea63825d6",
+        "c": "c22d32e96577"
+      },
+      "prizes.colors.purple": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "088cadca96e6",
+        "c": "00b8b82a179d"
+      },
+      "prizes.colors.red": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "961d16c8c706",
+        "c": "16e79cb27d1a"
+      },
+      "prizes.colors.yellow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2aeb5e41a59c",
+        "c": "205c15626790"
+      },
+      "prizes.colors.teal": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3d7f55ada576",
+        "c": "5cb5ed8f907e"
+      },
+      "draw.start": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "575ede513824",
+        "c": "3898b83682db"
+      },
+      "draw.continue": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d3fd33bc46bf",
+        "c": "c36a6a9bd83e"
+      },
+      "draw.projector": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "180e2e3d1495",
+        "c": "12ddae85d3aa"
+      },
+      "draw.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b9c24295b020",
+        "c": "68233b2b0535"
+      },
+      "draw.restored": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "17732865b2cb",
+        "c": "24ba238100ae"
+      },
+      "draw.stale": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4beeecf8e7ec",
+        "c": "f7773c5b39b4"
+      },
+      "draw.restart.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8d2083c3ecc4",
+        "c": "e3db08828135"
+      },
+      "draw.restart.message": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e05595d87730",
+        "c": "a642f82d9d1f"
+      },
+      "draw.restart.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "26ee8a4d3897",
+        "c": "8d2d300aea4e"
+      },
+      "draw.confirm.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4fa6cdbf1307",
+        "c": "c0774c185060"
+      },
+      "draw.errors.listEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ae0e4e9db859",
+        "c": "8558b2a5cf16"
+      },
+      "draw.errors.numbersEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f94e03caa1a7",
+        "c": "8f39694624ed"
+      },
+      "draw.errors.commentsEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d6c1ad983b1d",
+        "c": "05bc9df98a64"
+      },
+      "draw.errors.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7a4e37ab2072",
+        "c": "8ffed060cfb5"
+      },
+      "draw.tabs.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2dd70da26641",
+        "c": "1747bebe1891"
+      },
+      "draw.tabs.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2af24c61edb1",
+        "c": "df7832f887d5"
+      },
+      "draw.tabs.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "30642ab928bf",
+        "c": "49b3b8476bf4"
+      },
+      "draw.tabs.comments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dc10c2ec64e9",
+        "c": "e7e71da0dc9a"
+      },
+      "draw.tabs.prizes": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "12c79c505175",
+        "c": "47b454d0a8c9"
+      },
+      "draw.tabs.results": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f35d4e86ebe3",
+        "c": "2e2e4747e4c8"
+      },
+      "draw.options.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "813699c62ae0",
+        "c": "2871130cbb00"
+      },
+      "draw.options.hintNoRepeat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "63560065f3ea",
+        "c": "04297c626a0a"
+      },
+      "draw.options.hintRepeat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "13131a52de8a",
+        "c": "4c5db592090e"
+      },
+      "draw.options.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f87d9c7ece1d",
+        "c": "189c67d822c5"
+      },
+      "draw.options.titleHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "99d85ebbe9ab",
+        "c": "613cbd502951"
+      },
+      "draw.options.titlePlaceholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5b74774f7c61",
+        "c": "d3461b5a8b1f"
+      },
+      "draw.options.noRepeat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "de19753626c5",
+        "c": "04297c626a0a"
+      },
+      "draw.options.batch": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6bdfc4dc566c",
+        "c": "ee16c67d1f0f"
+      },
+      "draw.options.batchOne.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "42bce0fc30e2",
+        "c": "f1925f913b9f"
+      },
+      "draw.options.batchOne.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4a723ee21b94",
+        "c": "894d71e21a10"
+      },
+      "draw.options.batchAll": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3238d1df162b",
+        "c": "fe167236e154"
+      },
+      "draw.storage.failed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "176a95e44f5a",
+        "c": "37a47100783b"
+      },
+      "draw.bar.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4f72d8f053e2",
+        "c": "6d81142151ca"
+      },
+      "draw.bar.allDone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0bba8ef8a177",
+        "c": "28bb9dada26b"
+      },
+      "draw.bar.allDoneQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0bba8ef8a177",
+        "c": "4ba178ac448c"
+      },
+      "draw.bar.doneSub": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ec94c7971f2c",
+        "c": "c98cdaddffe3"
+      },
+      "draw.bar.doneSubQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6d09cd64eb8c",
+        "c": "d6572e834518"
+      },
+      "draw.bar.quick.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "64d16c727c91",
+        "c": "440b4d1ece07"
+      },
+      "draw.bar.quick.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "334894f51269",
+        "c": "9e4bcd01302b"
+      },
+      "draw.bar.wonSoFar": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a53fc61051e6",
+        "c": "19f8ebebd3d5"
+      },
+      "draw.bar.prizeLive": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fc3023afd160",
+        "c": "a600d086a50d"
+      },
+      "draw.bar.prizePlan": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dc5ff0462ecb",
+        "c": "e7f68acfe978"
+      },
+      "draw.bar.current": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "83c245fe547b",
+        "c": "00930a704caf"
+      },
+      "draw.bar.full": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "929d0795d61c",
+        "c": "b62d782f5579"
+      },
+      "draw.bar.short.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5412aa148070",
+        "c": "4519c102e553"
+      },
+      "draw.bar.short.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c52d0999eb40",
+        "c": "6ebb3e4a061f"
+      },
+      "draw.bar.short.comments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0b4c8af3253c",
+        "c": "49f7e0b80676"
+      },
+      "draw.bar.used.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "58a456721c72",
+        "c": "b001383bcfd1"
+      },
+      "draw.bar.used.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3e8bbf2891f1",
+        "c": "99a36c3d0526"
+      },
+      "draw.bar.used.comments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "cf471d5d23a0",
+        "c": "e0ff0fe86963"
+      },
+      "draw.bar.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d38b222f51fe",
+        "c": "0495adda6966"
+      },
+      "draw.bar.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "37d77552d006",
+        "c": "e40424fb0567"
+      },
+      "draw.bar.pool.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f532ab6bf2ab",
+        "c": "43191612c028"
+      },
+      "draw.bar.pool.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9aeee07ac6e7",
+        "c": "c45f41f88104"
+      },
+      "draw.bar.start": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "575ede513824",
+        "c": "3898b83682db"
+      },
+      "draw.bar.continue": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d3fd33bc46bf",
+        "c": "c36a6a9bd83e"
+      },
+      "draw.bar.drawOne": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "cde7314331de",
+        "c": "dbe74b2301d5"
+      },
+      "draw.bar.drawBatch": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "edcaa4cd77cc",
+        "c": "e48946cc0884"
+      },
+      "draw.bar.drawQuick.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "84c2d84f62e7",
+        "c": "7a410c35c7d4"
+      },
+      "draw.bar.drawQuick.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "eb6072ecd1ed",
+        "c": "04970cd27f4c"
+      },
+      "draw.bar.next": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "26c6c18718d7",
+        "c": "530346fa0a7d"
+      },
+      "draw.bar.end": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b9ac5acb6052",
+        "c": "fd5c4aab091e"
+      },
+      "draw.demo.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fd8f79b38555",
+        "c": "1fbdc3a1f601"
+      },
+      "draw.demo.steps.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3a54fd108b4b",
+        "c": "7e9cea48ea75"
+      },
+      "draw.demo.steps.1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5d0f73475d1a",
+        "c": "9afd62886631"
+      },
+      "draw.demo.steps.2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2c3a74a5e6a8",
+        "c": "b42653889184"
+      },
+      "draw.demo.pause": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5817600d1b53",
+        "c": "d1d26dea6ce5"
+      },
+      "draw.demo.play": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c16ae8639a4a",
+        "c": "3d258d8432f1"
+      },
+      "draw.demo.reduced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a36d5cd93fc2",
+        "c": "aa2829ecd7ad"
+      },
+      "draw.demo.prize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6071087ef743",
+        "c": "8f6b997a8a34"
+      },
+      "draw.demo.pop": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d5456336b35a",
+        "c": "8e299d8aaa7b"
+      },
+      "results.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4357d9f8d503",
+        "c": "007c958e3890"
+      },
+      "results.meta.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "eefcc976607c",
+        "c": "dcd4de3cb363"
+      },
+      "results.meta.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a53fc61051e6",
+        "c": "a2b3e6023154"
+      },
+      "results.meta.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a5dc4fbe5219",
+        "c": "f3922a157e2a"
+      },
+      "results.undo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c50e3d95c02a",
+        "c": "675036bd3758"
+      },
+      "results.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fafa67b289c4",
+        "c": "ae4a03bccb44"
+      },
+      "results.clearConfirm.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "59789157fabf",
+        "c": "a82c94f40c72"
+      },
+      "results.clearConfirm.message": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bd58dec55f73",
+        "c": "c51bb41d2627"
+      },
+      "results.clearConfirm.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bf4fe3c6119d",
+        "c": "ae4a03bccb44"
+      },
+      "results.status.implicit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a53fc61051e6",
+        "c": "a2b3e6023154"
+      },
+      "results.status.full": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1df0b4c7274b",
+        "c": "0dca42485a7e"
+      },
+      "results.status.current": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bb715210a4dc",
+        "c": "7608fb43aa02"
+      },
+      "results.status.short": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "57d5b32bf259",
+        "c": "d7eef3cb7cc4"
+      },
+      "results.absent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "da4b6414af66",
+        "c": "0f2f0b4fac1f"
+      },
+      "results.redraw": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "02fec593945f",
+        "c": "401e8cdf0393"
+      },
+      "results.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "08cfb349bd45",
+        "c": "aa2bc2e52e94"
+      },
+      "results.chipTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a5de3ae8ecc1",
+        "c": "6cac8ce45e5b"
+      },
+      "results.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "50f980bbeab0",
+        "c": "0948c26977af"
+      },
+      "results.less": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e7a332eab73c",
+        "c": "44fa5184d5c5"
+      },
+      "results.empty.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8b07ff04a965",
+        "c": "faa1e16fcd02"
+      },
+      "results.empty.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9dc8bb524b56",
+        "c": "c9e99becaac0"
+      },
+      "results.first": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "92acb449a222",
+        "c": "ce270b90edb6"
+      },
+      "results.planQuota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "808eb7c2e4e1",
+        "c": "65ce5e84a0e4"
+      },
+      "results.why": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "48ad32ed286c",
+        "c": "0e72c0504e69"
+      },
+      "results.live.cleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a9ff3241c792",
+        "c": "aaaffe4bf5de"
+      },
+      "host.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5b3405c30c56",
+        "c": "6d81142151ca"
+      },
+      "host.status": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "351de51dd63c",
+        "c": "a80957176988"
+      },
+      "host.local.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0b68d659a874",
+        "c": "5cbb05d8f50a"
+      },
+      "host.local.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f2851c846efe",
+        "c": "e1ed63fe7aa8"
+      },
+      "host.local.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d94988454060",
+        "c": "88c95698fd30"
+      },
+      "host.projector": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "180e2e3d1495",
+        "c": "12ddae85d3aa"
+      },
+      "host.end": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b9ac5acb6052",
+        "c": "fd5c4aab091e"
+      },
+      "host.progress.prize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "aeecd4549caf",
+        "c": "fba6315b7e5b"
+      },
+      "host.progress.prizeWon": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fc3023afd160",
+        "c": "a600d086a50d"
+      },
+      "host.progress.quickWon": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a53fc61051e6",
+        "c": "1e9b60408266"
+      },
+      "host.progress.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d38b222f51fe",
+        "c": "0495adda6966"
+      },
+      "host.progress.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "37d77552d006",
+        "c": "e40424fb0567"
+      },
+      "host.progress.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "12ee4460c1c1",
+        "c": "dac429aac186"
+      },
+      "host.progress.total": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6d09cd64eb8c",
+        "c": "8bd965763de0"
+      },
+      "host.short.empty.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c3c4e1e7a75d",
+        "c": "ed4d8f9561c2"
+      },
+      "host.short.empty.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "82a1c329a674",
+        "c": "52ececf6e90a"
+      },
+      "host.short.empty.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "40fffbd5ef1d",
+        "c": "bf1528fe0977"
+      },
+      "host.short.next.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5a6d52867cc9",
+        "c": "bb456d0f05ce"
+      },
+      "host.short.next.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8daf2684e39a",
+        "c": "72f84202bb08"
+      },
+      "host.short.next.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1225a19c96c2",
+        "c": "58b94c458c24"
+      },
+      "host.short.finish.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e3d771fbafef",
+        "c": "77dca274c391"
+      },
+      "host.short.finish.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f058f0a7035f",
+        "c": "68d1068d4a24"
+      },
+      "host.short.finish.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6b2fd81526c7",
+        "c": "186a278da695"
+      },
+      "host.card.kicker": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a1937a5365a7",
+        "c": "8605ce17b1d8"
+      },
+      "host.card.quickKicker.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1db4575897c0",
+        "c": "7fb695208df8"
+      },
+      "host.card.quickKicker.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0cf20cdebdfb",
+        "c": "b854f9cb4b76"
+      },
+      "host.card.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bf9060ea72a4",
+        "c": "aa2bc2e52e94"
+      },
+      "host.card.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "69e527e19816",
+        "c": "29f5aa3f0000"
+      },
+      "host.card.unit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "24facd6746d1",
+        "c": "a96b8fc5a1ee"
+      },
+      "host.card.unitOpen.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "24facd6746d1",
+        "c": "a96b8fc5a1ee"
+      },
+      "host.card.unitOpen.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3be4c7406d21",
+        "c": "a96b8fc5a1ee"
+      },
+      "host.card.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d38b222f51fe",
+        "c": "0495adda6966"
+      },
+      "host.card.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "eeb23e0c8068",
+        "c": "e40424fb0567"
+      },
+      "host.card.need.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0da5a3d4bb59",
+        "c": "7b3d2b0d5523"
+      },
+      "host.card.need.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "463312dba3d5",
+        "c": "7b3d2b0d5523"
+      },
+      "host.card.per.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b524583b4e8a",
+        "c": "51b1d0ba7fdb"
+      },
+      "host.card.per.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5ffb8b872779",
+        "c": "51b1d0ba7fdb"
+      },
+      "host.card.full": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "cd03ce200d3e",
+        "c": "6e6c2618ab31"
+      },
+      "host.card.fullNext": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "658e01f6a47a",
+        "c": "ac721d294bd2"
+      },
+      "host.card.fullLast": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "be89b1b17395",
+        "c": "bd10543bcb43"
+      },
+      "host.reveal.ready": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a181b71336e9",
+        "c": "219134a617e3"
+      },
+      "host.reveal.again": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a111a49733b4",
+        "c": "89947912410f"
+      },
+      "host.reveal.idleHint.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4421a3be4e36",
+        "c": "4603c25bf56f"
+      },
+      "host.reveal.idleHint.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "38df53f11d5e",
+        "c": "85eb355a7f49"
+      },
+      "host.reveal.rolling": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ea300ba72750",
+        "c": "f209f1c86ca4"
+      },
+      "host.reveal.rollingMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fde17b3ee9ce",
+        "c": "1e057288b5b5"
+      },
+      "host.reveal.rollingMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5887594f3bd3",
+        "c": "7bdd549be198"
+      },
+      "host.reveal.direct": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8cd9037033c7",
+        "c": "a2dca78bb088"
+      },
+      "host.reveal.slot.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6f1fe7537e11",
+        "c": "3d9dd1b323ee"
+      },
+      "host.reveal.slot.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "028d2b98559c",
+        "c": "3892b8a82db8"
+      },
+      "host.reveal.many.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "24052db6f7e7",
+        "c": "f18d95d942a9"
+      },
+      "host.reveal.many.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "724f22fb71dc",
+        "c": "0c2df093559e"
+      },
+      "host.reveal.replaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8ef2be9b0779",
+        "c": "61f202758d36"
+      },
+      "host.draw.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "cde7314331de",
+        "c": "dbe74b2301d5"
+      },
+      "host.draw.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dc068ff76171",
+        "c": "6dc57a3e639e"
+      },
+      "host.drawMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fde17b3ee9ce",
+        "c": "bed70055547d"
+      },
+      "host.drawMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e0c8a38e4317",
+        "c": "36af8df26ca3"
+      },
+      "host.nextTo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "09aacd90c53a",
+        "c": "2876d9641c6b"
+      },
+      "host.empty.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "094be7c97b9b",
+        "c": "b5ec57fda463"
+      },
+      "host.empty.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "908fd4a2cf1a",
+        "c": "fb4d031a9f80"
+      },
+      "host.empty.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "08c077f1c179",
+        "c": "2e48e5497d7f"
+      },
+      "host.actions.next": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "26c6c18718d7",
+        "c": "530346fa0a7d"
+      },
+      "host.actions.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b90096905aa1",
+        "c": "a7efc01a5f62"
+      },
+      "host.actions.undo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c50e3d95c02a",
+        "c": "675036bd3758"
+      },
+      "host.keys.space": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d64f10608226",
+        "c": "82dd231086d8"
+      },
+      "host.keys.enter": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ed9140d42148",
+        "c": "ed9140d42148"
+      },
+      "host.keys.esc": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "31b20928b851",
+        "c": "31b20928b851"
+      },
+      "host.keys.n": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f9dfd61493ca",
+        "c": "f9dfd61493ca"
+      },
+      "host.keys.z": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "468bcc9e8c2c",
+        "c": "468bcc9e8c2c"
+      },
+      "host.keys.p": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e25572d3e5a4",
+        "c": "e25572d3e5a4"
+      },
+      "host.keys.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "29c14749b209",
+        "c": "81a27afa210f"
+      },
+      "host.stepper.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c5256e463b92",
+        "c": "95dd33788e47"
+      },
+      "host.stepper.less.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2ded997520c2",
+        "c": "47bf4146875f"
+      },
+      "host.stepper.less.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6927a1b6a769",
+        "c": "3b603593ced3"
+      },
+      "host.stepper.more.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c8e9f1e0f203",
+        "c": "c92f99e6fe46"
+      },
+      "host.stepper.more.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5921efe25d6d",
+        "c": "f547e0f77e23"
+      },
+      "host.stepper.unit.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "485336b42db5",
+        "c": "7d6b34aaa546"
+      },
+      "host.stepper.unit.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3be4c7406d21",
+        "c": "5f89b2230251"
+      },
+      "host.winners.titleQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c7663229561b",
+        "c": "39d0121b7fd5"
+      },
+      "host.winners.absent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "da4b6414af66",
+        "c": "0f2f0b4fac1f"
+      },
+      "host.winners.redrawn": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "02fec593945f",
+        "c": "401e8cdf0393"
+      },
+      "host.winners.note.putBackReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "adcca9430385",
+        "c": "548c235ab6d8"
+      },
+      "host.winners.note.putBackAlone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ee249d57e508",
+        "c": "2ca11c9ce0f1"
+      },
+      "host.winners.note.keptOutReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b320e67a1b6b",
+        "c": "1c2c3e943309"
+      },
+      "host.winners.note.keptOutAlone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "da54ce23d48e",
+        "c": "54d875ed792e"
+      },
+      "host.winners.absentBtn": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "586982efb045",
+        "c": "1db769a49e98"
+      },
+      "host.winners.absentBtnLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f1798592cb0e",
+        "c": "ef518fa694ec"
+      },
+      "host.winners.menuTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fca5c36459fe",
+        "c": "5ad5d0008605"
+      },
+      "host.winners.putBack": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "adb5dc855595",
+        "c": "b5f288afebc4"
+      },
+      "host.winners.putBackHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "32f5797ed82d",
+        "c": "ce22f2e5e7f0"
+      },
+      "host.winners.keepOut": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3ef892718e00",
+        "c": "8332d4fe9330"
+      },
+      "host.winners.keepOutHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b8a7bf2218e1",
+        "c": "5da2c55bc87b"
+      },
+      "host.winners.redraw": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d64b0b14e982",
+        "c": "61f202758d36"
+      },
+      "host.winners.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4fa6cdbf1307",
+        "c": "c0774c185060"
+      },
+      "host.order.h": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a0160b59f079",
+        "c": "ed9562536aff"
+      },
+      "host.order.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "55a513940a5b",
+        "c": "f2be3253cd5c"
+      },
+      "host.order.won": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "27eb31e668a0",
+        "c": "1e9b60408266"
+      },
+      "host.order.wonOf": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6cfb7271a14e",
+        "c": "5aee7b966019"
+      },
+      "host.order.fullState": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9f1232c74622",
+        "c": "14e41b4d69eb"
+      },
+      "host.order.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "08cfb349bd45",
+        "c": "eeb9866a47e7"
+      },
+      "host.order.total": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "579c92bb05c2",
+        "c": "3c25a104b8f0"
+      },
+      "host.order.totalOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a53fc61051e6",
+        "c": "d69daf0f152e"
+      },
+      "host.finished.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "12ee4460c1c1",
+        "c": "7b9a695b5897"
+      },
+      "host.finished.titleQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0bba8ef8a177",
+        "c": "4ba178ac448c"
+      },
+      "host.finished.body": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "87c005e6c027",
+        "c": "9e50fc4ee73f"
+      },
+      "host.finished.results": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e5f29eb50558",
+        "c": "720e3fbddd90"
+      },
+      "host.finished.copy": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e9192b3f82dd",
+        "c": "0d72f00ed780"
+      },
+      "host.bonus.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b90096905aa1",
+        "c": "a7efc01a5f62"
+      },
+      "host.bonus.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8785d2d7e932",
+        "c": "0ac2343f72be"
+      },
+      "host.bonus.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e3ea4dde3229",
+        "c": "007c958e3890"
+      },
+      "host.bonus.unit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "24facd6746d1",
+        "c": "e0b98a23477a"
+      },
+      "host.bonus.less": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "45fb0f9fdcac",
+        "c": "dda047dc1d60"
+      },
+      "host.bonus.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8c09d37e9205",
+        "c": "a8970cc54510"
+      },
+      "host.bonus.where": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "631dfe7724d8",
+        "c": "566068d862ba"
+      },
+      "host.bonus.whereEnd": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7d8a89aa0a24",
+        "c": "59d3af8ce63d"
+      },
+      "host.bonus.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4fa6cdbf1307",
+        "c": "c0774c185060"
+      },
+      "host.bonus.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dc43774794c6",
+        "c": "3a1cbbbc4bc1"
+      },
+      "host.bonus.errors.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "03ed128d5d8f",
+        "c": "cd52b094d386"
+      },
+      "host.notice.nextLeft": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ff5758be825f",
+        "c": "6e405e29b5f9"
+      },
+      "host.notice.nothingToUndo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a81bcf80f0d6",
+        "c": "8abb7527a9f5"
+      },
+      "host.notice.bonusAdded": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "874565af519b",
+        "c": "85af12647c36"
+      },
+      "host.notice.selected": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "63c7fa1c6fac",
+        "c": "ad6f9ecf0bd0"
+      },
+      "host.live.one.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d9bd27b0357a",
+        "c": "b321109a9504"
+      },
+      "host.live.one.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6a5f91c7d1b9",
+        "c": "349d35644123"
+      },
+      "host.live.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f948dc7fd926",
+        "c": "847cd32c24ad"
+      },
+      "host.live.many.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a7b6b3393d69",
+        "c": "767ac354caf2"
+      },
+      "host.live.many.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "38278c210d0b",
+        "c": "5d4fa37ef141"
+      },
+      "host.live.quickMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d7329d96cc72",
+        "c": "8c1a53902fa8"
+      },
+      "host.live.quickMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ac8441945374",
+        "c": "b80df24c2485"
+      },
+      "host.live.replacement": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "889c9bc45407",
+        "c": "9c2b9cba4ffc"
+      },
+      "host.live.extra": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2f3811428cfa",
+        "c": "ebabd48b98aa"
+      },
+      "host.live.sep": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b722d5c1fbf2",
+        "c": "f240463dada0"
+      },
+      "host.live.short.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5412aa148070",
+        "c": "839319d5fd38"
+      },
+      "host.live.short.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c52d0999eb40",
+        "c": "dafdc1184711"
+      },
+      "host.live.short.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0b4c8af3253c",
+        "c": "2ab88d33ebda"
+      },
+      "host.live.shortRedraw.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2e91a8ecf66d",
+        "c": "5889634e86e7"
+      },
+      "host.live.shortRedraw.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ec92f97a450d",
+        "c": "ad88df792221"
+      },
+      "host.live.shortRedraw.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "851476497b39",
+        "c": "efc56fb13e8a"
+      },
+      "projector.open": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "180e2e3d1495",
+        "c": "12ddae85d3aa"
+      },
+      "projector.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "df4286d988c2",
+        "c": "12ddae85d3aa"
+      },
+      "projector.url": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f8e5c236e989",
+        "c": "17ac8e3400d4"
+      },
+      "projector.progress.prize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "aeecd4549caf",
+        "c": "fba6315b7e5b"
+      },
+      "projector.progress.prizeWon": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a092811cab52",
+        "c": "d613b360c3c2"
+      },
+      "projector.progress.quickWon": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a53fc61051e6",
+        "c": "1e9b60408266"
+      },
+      "projector.progress.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "12ee4460c1c1",
+        "c": "91d3d4653ea0"
+      },
+      "projector.reveal.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1cfe7df0c6a0",
+        "c": "45e5a26ee818"
+      },
+      "projector.reveal.congrats": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6c81351ea9cd",
+        "c": "b1a626c36699"
+      },
+      "projector.reveal.congratsReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "154d1a69ffa2",
+        "c": "c76a61a98bde"
+      },
+      "projector.reveal.rolling": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ea300ba72750",
+        "c": "f209f1c86ca4"
+      },
+      "projector.reveal.rollingReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0a326639533e",
+        "c": "a3639c35f53a"
+      },
+      "projector.reveal.rollingMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fde17b3ee9ce",
+        "c": "1e057288b5b5"
+      },
+      "projector.reveal.rollingMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5887594f3bd3",
+        "c": "7bdd549be198"
+      },
+      "projector.reveal.congratsMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bcba4b4b92de",
+        "c": "6d23540d5e08"
+      },
+      "projector.reveal.congratsMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "39918e32c551",
+        "c": "488e8de9fe89"
+      },
+      "projector.reveal.moreCells.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "71f7a1bd0bbf",
+        "c": "659261005f7e"
+      },
+      "projector.reveal.moreCells.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e884e6f47887",
+        "c": "659261005f7e"
+      },
+      "projector.slots.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e3a96a5ea9e3",
+        "c": "e8eaf43204be"
+      },
+      "projector.slots.titleCount": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7acbd06a061a",
+        "c": "0959c9dde554"
+      },
+      "projector.slots.titleQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "419561cce9b1",
+        "c": "afcfafb0aa1e"
+      },
+      "projector.slots.wait": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6eafde336a8e",
+        "c": "3e52f04f92e0"
+      },
+      "projector.slots.pending": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ea300ba72750",
+        "c": "f209f1c86ca4"
+      },
+      "projector.slots.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "845a51227246",
+        "c": "faa1e16fcd02"
+      },
+      "projector.waiting.ready": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a181b71336e9",
+        "c": "c5cb9ac55142"
+      },
+      "projector.waiting.again": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a111a49733b4",
+        "c": "b49d494fc2e5"
+      },
+      "projector.waiting.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "074506392077",
+        "c": "09ee99502c67"
+      },
+      "projector.waiting.quotaLeft": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5253158e073c",
+        "c": "9a00d8a34970"
+      },
+      "projector.waiting.quotaOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e294950aee5a",
+        "c": "2fc98e606bec"
+      },
+      "projector.waiting.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d38b222f51fe",
+        "c": "921ff26fa47a"
+      },
+      "projector.waiting.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "37d77552d006",
+        "c": "e40424fb0567"
+      },
+      "projector.waiting.preview": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ac9155336c18",
+        "c": "ac914722b5af"
+      },
+      "projector.done.kicker": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0bba8ef8a177",
+        "c": "4ba178ac448c"
+      },
+      "projector.done.h": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "115d5a75beae",
+        "c": "7c16385ea675"
+      },
+      "projector.done.summary": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4c0c8041c9ce",
+        "c": "711707550924"
+      },
+      "projector.done.summaryQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6d09cd64eb8c",
+        "c": "d6572e834518"
+      },
+      "projector.order.h": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "919a1c9a8564",
+        "c": "ed9562536aff"
+      },
+      "projector.order.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "08cfb349bd45",
+        "c": "eeb9866a47e7"
+      },
+      "projector.order.status.doneFull": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a0af7f26878e",
+        "c": "bd8389d4d4e0"
+      },
+      "projector.order.status.donePartial": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "282bb72e2eb7",
+        "c": "3df2dc282e1e"
+      },
+      "projector.order.status.doneOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ecf6e77ffaff",
+        "c": "1e9b60408266"
+      },
+      "projector.order.status.currentFresh": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "03fb73917ee6",
+        "c": "06a550c6a944"
+      },
+      "projector.order.status.currentFreshOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ddd2a20bc604",
+        "c": "ebe389c5515f"
+      },
+      "projector.order.status.currentGoing": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f71cc46d1cd3",
+        "c": "313a2b2db33c"
+      },
+      "projector.order.status.currentGoingOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0f3702cb51ea",
+        "c": "f5fea4489289"
+      },
+      "projector.order.status.upcoming": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "27eb31e668a0",
+        "c": "fa7f0767d5eb"
+      },
+      "projector.order.status.upcomingOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d4029e77d4e7",
+        "c": "69d9f48accd7"
+      },
+      "projector.keys.space": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d64f10608226",
+        "c": "82dd231086d8"
+      },
+      "projector.keys.esc": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "31b20928b851",
+        "c": "31b20928b851"
+      },
+      "projector.keys.start": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7941c18d926d",
+        "c": "3898b83682db"
+      },
+      "projector.keys.draw.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "cde7314331de",
+        "c": "dbe74b2301d5"
+      },
+      "projector.keys.draw.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dc068ff76171",
+        "c": "6dc57a3e639e"
+      },
+      "projector.keys.next": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "26c6c18718d7",
+        "c": "530346fa0a7d"
+      },
+      "projector.keys.finish": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f84f40eb65cc",
+        "c": "fd5c4aab091e"
+      },
+      "projector.keys.exit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "51a714a9cd73",
+        "c": "938aacb119b2"
+      },
+      "projector.keys.close": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e1489fce8571",
+        "c": "5822f9ef2474"
+      },
+      "projector.keys.fullscreen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "405d395dcf75",
+        "c": "d09b8d2367fa"
+      },
+      "projector.keys.fullscreenExit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "02ceb85777bb",
+        "c": "0d150b9879b4"
+      },
+      "projector.keys.order": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6199fba6e1a2",
+        "c": "6d824cee4bde"
+      },
+      "projector.msg.empty.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c711f4b69633",
+        "c": "210081106d73"
+      },
+      "projector.msg.empty.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "353d8cb33135",
+        "c": "3ad4fc4a7100"
+      },
+      "projector.msg.empty.comments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5f3d453971bb",
+        "c": "a7e2572df089"
+      },
+      "projector.msg.nextLeft": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a4994794069c",
+        "c": "22387596a2c7"
+      },
+      "projector.msg.nothingToUndo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a81bcf80f0d6",
+        "c": "8abb7527a9f5"
+      },
+      "projector.msg.selected": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "63c7fa1c6fac",
+        "c": "ad6f9ecf0bd0"
+      },
+      "session.column": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b6347105991c",
+        "c": "b172c0cd455d"
+      },
+      "session.sample.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5cd7c5747f03",
+        "c": "000405a8d87e"
+      },
+      "session.sample.nameHeader": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2017d0c142df",
+        "c": "6cc5df35f033"
+      },
+      "session.sample.groupHeader": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b7c61bcd74a3",
+        "c": "535365ad3c07"
+      },
+      "session.sample.prizes.participation": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3ae3dd83978b",
+        "c": "dad3c464738b"
+      },
+      "session.sample.prizes.third": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7fd462667835",
+        "c": "99424aaa5a37"
+      },
+      "session.sample.prizes.second": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7bf1b5ae74bf",
+        "c": "238670717e94"
+      },
+      "session.sample.prizes.first": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "25961b7f9b80",
+        "c": "8f946c9433a5"
+      },
+      "session.sample.prizes.special": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5cc16160a84d",
+        "c": "dded4465d1ff"
+      },
+      "session.prize.untitled": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a759895201ad",
+        "c": "008caa181e4b"
+      },
+      "session.prize.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dec5885ef61c",
+        "c": "b5c56dd8c68d"
+      },
+      "session.prize.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bf9060ea72a4",
+        "c": "aa2bc2e52e94"
+      },
+      "session.prize.new": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d444de1f2cba",
+        "c": "88bb5e97a648"
+      },
+      "session.csv.prize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "12c79c505175",
+        "c": "4a437dbaeb01"
+      },
+      "session.csv.slot": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ad842119da58",
+        "c": "1a092fbf09e0"
+      },
+      "session.csv.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2017d0c142df",
+        "c": "6cc5df35f033"
+      },
+      "session.csv.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "30642ab928bf",
+        "c": "fa8ee022981c"
+      },
+      "session.csv.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "55437eded768",
+        "c": "8a10a023803d"
+      },
+      "session.csv.time": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8b298b31ccb1",
+        "c": "bbf063c475b0"
+      },
+      "session.csv.status": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0591b7c98063",
+        "c": "7eeef5d98649"
+      },
+      "session.csv.note": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1da21b8d9051",
+        "c": "a267073a5143"
+      },
+      "session.csv.won": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "609cd66c00c6",
+        "c": "d9471832ff39"
+      },
+      "session.csv.absent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "da4b6414af66",
+        "c": "0f2f0b4fac1f"
+      },
+      "session.csv.absentReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "784e8e1e8463",
+        "c": "3f0a3010061f"
+      },
+      "session.csv.absentAlone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5800ce5621c3",
+        "c": "fc2a28dc8fb5"
+      },
+      "session.csv.putBack": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "adb5dc855595",
+        "c": "1d219532cef6"
+      },
+      "session.csv.notPutBack": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3ef892718e00",
+        "c": "0e4c8f973051"
+      },
+      "session.csv.noteJoin": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "009dd406a082",
+        "c": "2ba5be66adf0"
+      },
+      "session.csv.replaces": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "967ffbe073ad",
+        "c": "d5ce4d921d53"
+      },
+      "session.text.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "68e81be8e34e",
+        "c": "a976fe63a382"
+      },
+      "session.text.line": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "14fc9494c10b",
+        "c": "0ba6abf1a414"
+      },
+      "session.text.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "cadf0f82032b",
+        "c": "2a9b0bb52c5e"
+      },
+      "session.text.extra": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2f3811428cfa",
+        "c": "ebabd48b98aa"
+      },
+      "session.text.separator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b722d5c1fbf2",
+        "c": "f240463dada0"
+      },
+      "session.undo.draw": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "db6412c0f48c",
+        "c": "99ab8dd1efd1"
+      },
+      "session.undo.drawMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4fa8416c67e2",
+        "c": "1f2ec426e97c"
+      },
+      "session.undo.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f69f33f5cb20",
+        "c": "1329bf26b6ab"
+      },
+      "session.undo.quickMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "59fd82a92f2f",
+        "c": "5ed05bf7f0a4"
+      },
+      "session.undo.absent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7c5f3ee66245",
+        "c": "3dd13f1b15e5"
+      },
+      "session.undo.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7edece596bc6",
+        "c": "2f51e0c9862b"
+      },
+      "session.undo.next": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9f218c707988",
+        "c": "87c601aa70ab"
+      },
+      "session.undo.select": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ebb6ca3f72d1",
+        "c": "87c601aa70ab"
+      },
+      "session.undo.selectDone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "859aba72ff54",
+        "c": "4a8b2e32fc7c"
+      },
+      "session.undo.other": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "51f997455891",
+        "c": "63db43aa2c7c"
+      },
+      "sections.party.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bc21883c1f1f",
+        "c": "5ea014d2f916"
+      },
+      "sections.party.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b2dd36de006c",
+        "c": "56c5e6d9799c"
+      },
+      "sections.class.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8008823ca49d",
+        "c": "b132ba5a4a9b"
+      },
+      "sections.class.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7806ab76d04a",
+        "c": "dddfc0b5bd0c"
+      },
+      "sections.fair.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5c9758609021",
+        "c": "5948250a6574"
+      },
+      "sections.fair.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "68eea38498da",
+        "c": "4c616dfe4dda"
+      },
+      "sections.privacy.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2d199858af7f",
+        "c": "2a2cd5ac73df"
+      },
+      "sections.privacy.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "09c40108f908",
+        "c": "c4b213247cbd"
+      }
+    },
+    "rebases": [],
+    "factualKeys": []
+  },
+  "meta": {
+    "title": "Free Raffle Generator and Random Name Picker for Events",
+    "description": "Draw one or more winners from a name list or number range with no repeats. Run multi-prize raffles in your browser and export CSV records, with no sign-up.",
+    "ogImageAlt": "A little slate-blue ghost hugging a blue toolbox, with a ruler, a pencil and a calculator floating around it"
+  },
+  "h1": "Raffle Generator & Random Name Picker",
+  "lead": "Paste your entry list or set a number range to draw winners without repeats. Add prizes in order, redraw if a winner is not present, and export a CSV record.",
+  "list": {
+    "h2": "Entry list",
+    "label": "Entry list. Enter one name per line, or paste from a spreadsheet with extra columns.",
+    "labelShort": "One name per line",
+    "empty": "Add names to your entry list, or switch to “Number Draw”.",
+    "emptyHint": "You can also paste from a spreadsheet or import a CSV, TSV, or TXT file.",
+    "sampleBadge": "Sample",
+    "count": {
+      "$plural": {
+        "one": "{n} name",
+        "other": "{n} names"
+      }
+    },
+    "colNote": {
+      "header": "“{name}” is used as the header row, not an entry.",
+      "columns": "Found {n} columns. Drawing from “{name}”, with names only in projector mode.",
+      "columnsShow": "Found {n} columns. Drawing from “{name}”, with “{show}” also shown in projector mode."
+    },
+    "columns": {
+      "toggle": "Choose columns",
+      "nameCol": "Column to draw",
+      "showCol": "Extra column in projector mode",
+      "showNone": "None (names only)",
+      "header": "First row is a header"
+    },
+    "dup": {
+      "withShow": {
+        "$plural": {
+          "one": "{n} duplicate name: {names}. “{show}” appears next to the winner so you can tell them apart.",
+          "other": "{n} duplicate names: {names}. “{show}” appears next to the winner so you can tell them apart."
+        }
+      },
+      "noShow": {
+        "$plural": {
+          "one": "{n} duplicate name: {names}. Add a column such as team or ID to tell them apart.",
+          "other": "{n} duplicate names: {names}. Add a column such as team or ID to tell them apart."
+        }
+      },
+      "separator": ", ",
+      "more": ", and more"
+    },
+    "clear": "Clear",
+    "loadSample": "Load sample list",
+    "paste": "Paste",
+    "pasteFallback": "Tap and hold the text box, then tap “Paste”.",
+    "clearConfirm": {
+      "title": "Clear the entry list?",
+      "message": {
+        "$plural": {
+          "one": "This removes {n} name from your entry list.",
+          "other": "This removes all {n} names from your entry list."
+        }
+      },
+      "confirm": "Clear list"
+    },
+    "import": {
+      "noNames": "Couldn’t find any names in “{name}”. Check the file and try again.",
+      "replaceTitle": "Replace your entry list with “{name}”?",
+      "replaceMessage": "Importing replaces your current entry list of {from} with {to} names from this file.",
+      "replace": "Replace list",
+      "done": {
+        "$plural": {
+          "one": "Imported {n} name from “{name}”.",
+          "other": "Imported {n} names from “{name}”."
+        }
+      }
+    },
+    "live": {
+      "cleared": "Entry list cleared.",
+      "sampleLoaded": "Loaded sample list with {n} names.",
+      "pasted": {
+        "$plural": {
+          "one": "Pasted. Your entry list now has {n} name.",
+          "other": "Pasted. Your entry list now has {n} names."
+        }
+      }
+    }
+  },
+  "numbers": {
+    "lead": "Set a range to draw numbers without an entry list.",
+    "from": "From",
+    "to": "To",
+    "count": {
+      "$plural": {
+        "one": "{n} number",
+        "other": "{n} numbers"
+      }
+    },
+    "skip": "Numbers to skip (optional)",
+    "skipPlaceholder": "Example: 7, 20-25",
+    "skipHint": "Exclude absent students or missing tickets. Separate numbers with commas, or type a range like 20-25.",
+    "skipped": {
+      "$plural": {
+        "one": "{n} number skipped: {list}",
+        "other": "{n} numbers skipped: {list}"
+      }
+    },
+    "outside": {
+      "$plural": {
+        "one": "{n} is outside your range, so it’s ignored.",
+        "other": "{n} are outside your range, so they’re ignored."
+      }
+    },
+    "listSeparator": ", ",
+    "listMore": "{list}…",
+    "errors": {
+      "missing": "Enter both “From” and “To” numbers.",
+      "order": "“To” must be greater than or equal to “From”. Adjust the range.",
+      "tooMany": "This range is too large. Keep it to {max} numbers or fewer.",
+      "allSkipped": "All numbers in this range are skipped. Remove some skipped numbers or widen the range."
+    }
+  },
+  "prizes": {
+    "h2": "Prizes",
+    "hint": "List the smallest prize first. Drawn top to bottom.",
+    "hintComments": "Prizes: {n}, winners: {total}. Drawn in order from the top.",
+    "phoneHead": "List the smallest prize first. Tap any prize to edit.",
+    "quotaHead": "Winners",
+    "listLabel": "Prize list, drawn from top to bottom",
+    "namePlaceholder": "Prize name",
+    "nameLabel": "Name for prize {n}",
+    "editLabel": "Edit {name}, prize {n}",
+    "dragLabel": "Reorder {name}. Drag or press the up and down arrow keys.",
+    "quotaLabel": "Number of winners for {name}",
+    "quotaDec": "Decrease winners for {name}",
+    "quotaInc": "Increase winners for {name}",
+    "quotaUnit": {
+      "$plural": {
+        "one": "winner",
+        "other": "winners"
+      }
+    },
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "deleteLabel": "Delete {name}",
+    "add": "Add prize",
+    "none": {
+      "title": "No prizes added",
+      "text": "You can run a draw without prizes, or add prizes starting with the smallest one."
+    },
+    "pick": {
+      "label": {
+        "person": "Names per draw",
+        "number": "Numbers per draw"
+      },
+      "dec": {
+        "person": "Decrease names per draw",
+        "number": "Decrease numbers per draw"
+      },
+      "inc": {
+        "person": "Increase names per draw",
+        "number": "Increase numbers per draw"
+      },
+      "value": {
+        "person": {
+          "$plural": {
+            "one": "{n} name",
+            "other": "{n} names"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "{n} number",
+            "other": "{n} numbers"
+          }
+        }
+      }
+    },
+    "loadSample": "Load sample prizes",
+    "summary": {
+      "none": {
+        "person": {
+          "$plural": {
+            "one": "With the prize list empty, each draw picks {n} name.",
+            "other": "With the prize list empty, each draw picks {n} names."
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "With the prize list empty, each draw picks {n} number.",
+            "other": "With the prize list empty, each draw picks {n} numbers."
+          }
+        }
+      },
+      "repeat": {
+        "person": "Prizes: {n}, winners: {total}, names: {pool}. Anyone on the entry list can win more than once.",
+        "number": "Prizes: {n}, winners: {total}, numbers: {pool}. The same number can be drawn more than once."
+      },
+      "left": {
+        "person": "Prizes: {n}, winners: {total}, names: {pool}, with {left} left on the entry list.",
+        "number": "Prizes: {n}, winners: {total}, numbers: {pool}, with {left} left in the pool."
+      },
+      "over": {
+        "person": "Prizes: {n}, winners: {total}, names: {pool}. Your entry list is short by {over}, so some winner spots won’t be filled.",
+        "number": "Prizes: {n}, winners: {total}, numbers: {pool}. Your number pool is short by {over}, so some winner spots won’t be filled."
+      },
+      "tip": "Skip prizes if you only need to pick winners."
+    },
+    "sampleNote": "Sample prizes are loaded. Edit or replace them for your event.",
+    "clearSample": "Clear sample prizes",
+    "commentsSample": {
+      "winners": "Winners",
+      "backup": "Alternates"
+    },
+    "deleteConfirm": {
+      "title": "Delete “{name}”?",
+      "message": {
+        "$plural": {
+          "one": "This will remove the prize and its {n} winner spot.",
+          "other": "This will remove the prize and its {n} winner spots."
+        }
+      },
+      "confirm": "Delete"
+    },
+    "live": {
+      "added": "Added “{name}” at the bottom.",
+      "deleted": "Deleted “{name}”.",
+      "moved": "Moved “{name}” to position {n}.",
+      "sampleLoaded": "Loaded 5 sample prizes.",
+      "sampleCleared": "The sample prizes were cleared, and your prize list is now empty."
+    },
+    "sheet": {
+      "title": "Edit prize",
+      "position": "Prize {n} of {total}",
+      "name": "Name",
+      "color": "Color",
+      "order": "Draw order",
+      "up": "Move earlier",
+      "down": "Move later",
+      "delete": "Delete prize",
+      "done": "Done"
+    },
+    "colors": {
+      "green": "Green",
+      "cyan": "Cyan",
+      "indigo": "Indigo",
+      "orange": "Orange",
+      "pink": "Pink",
+      "purple": "Purple",
+      "red": "Red",
+      "yellow": "Yellow",
+      "teal": "Teal"
+    }
+  },
+  "draw": {
+    "start": "Start draw",
+    "continue": "Resume draw",
+    "projector": "Projector mode",
+    "hint": "Press Space to draw the next winner. Use projector mode to fill the screen, and press Esc to return to the draw controls.",
+    "restored": "Restored progress auto-saved on this device.",
+    "stale": "Edits won’t affect the current draw. Finish this draw and start a new one to use them.",
+    "restart": {
+      "title": "Start a new draw?",
+      "message": {
+        "$plural": {
+          "one": "Starting over clears {n} winner from the last draw. Copy or export your results first to keep them.",
+          "other": "Starting over clears {n} winners from the last draw. Copy or export your results first to keep them."
+        }
+      },
+      "confirm": "Start new draw"
+    },
+    "confirm": {
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "listEmpty": "Your entry list is empty. Paste or import names to begin.",
+      "numbersEmpty": "There are no numbers to draw. Check your range and skipped numbers.",
+      "commentsEmpty": "No comments available. Paste your comments first.",
+      "quota": "Set at least 1 winner for each prize."
+    },
+    "tabs": {
+      "label": "Draw sections",
+      "list": "Entry list",
+      "numbers": "Numbers",
+      "comments": "Comments",
+      "prizes": "Prizes",
+      "results": "Results"
+    },
+    "options": {
+      "more": "More options",
+      "hintNoRepeat": "No repeat winners",
+      "hintRepeat": "Repeat winners allowed",
+      "title": "Event name",
+      "titleHint": "Shown in projector mode",
+      "titlePlaceholder": "Example: Holiday party raffle",
+      "noRepeat": "No repeat winners",
+      "batch": "Each draw picks",
+      "batchOne": {
+        "person": "1 name",
+        "number": "1 number"
+      },
+      "batchAll": "All winners for this prize"
+    },
+    "storage": {
+      "failed": "Your browser blocked storage, which can happen in a private window or when storage is full. You can still run the draw, but reloading will clear your progress."
+    },
+    "bar": {
+      "label": "Draw controls",
+      "allDone": "All prizes drawn",
+      "allDoneQuick": "Draw complete",
+      "doneSub": "Prizes: {prizes} · Winners: {n}",
+      "doneSubQuick": {
+        "$plural": {
+          "one": "{n} winner drawn",
+          "other": "{n} winners drawn"
+        }
+      },
+      "quick": {
+        "person": {
+          "$plural": {
+            "one": "No prizes: draw {n} name",
+            "other": "No prizes: draw {n} names"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "No prizes: draw {n} number",
+            "other": "No prizes: draw {n} numbers"
+          }
+        }
+      },
+      "wonSoFar": "Drawn so far: {n}",
+      "prizeLive": "{prize}: {won} of {quota}",
+      "prizePlan": "{prize}: draw {quota}",
+      "current": "Prize {i} of {n}",
+      "full": "Prize complete",
+      "short": {
+        "list": "Not enough names left",
+        "numbers": "Not enough numbers left",
+        "comments": "Not enough comments left"
+      },
+      "used": {
+        "list": "No names left to draw",
+        "numbers": "No numbers left to draw",
+        "comments": "No comments left to draw"
+      },
+      "left": {
+        "person": {
+          "$plural": {
+            "one": "{n} name left",
+            "other": "{n} names left"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "{n} number left",
+            "other": "{n} numbers left"
+          }
+        }
+      },
+      "pool": {
+        "person": {
+          "$plural": {
+            "one": "{n} name",
+            "other": "{n} names"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "{n} number",
+            "other": "{n} numbers"
+          }
+        }
+      },
+      "start": "Start draw",
+      "continue": "Resume draw",
+      "drawOne": "Draw next",
+      "drawBatch": {
+        "$plural": {
+          "one": "Draw {n} winner",
+          "other": "Draw {n} winners"
+        }
+      },
+      "drawQuick": {
+        "person": {
+          "$plural": {
+            "one": "Draw {n} name",
+            "other": "Draw {n} names"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "Draw {n} number",
+            "other": "Draw {n} numbers"
+          }
+        }
+      },
+      "next": "Next prize",
+      "end": "Finish draw"
+    },
+    "demo": {
+      "h2": "Run a draw in three steps",
+      "steps": [
+        "Paste your entry list, or switch to “Number Draw”.",
+        "List your prizes from smallest to largest and set each winner count.",
+        "Select “Start draw”. Names roll by and stop on the winner."
+      ],
+      "pause": "Pause demo",
+      "play": "Play demo",
+      "reduced": "Motion is reduced on your device, so the demo skips the animation and shows the result.",
+      "prize": "{prize} · {n} of {total}",
+      "pop": "{name}, {group}"
+    }
+  },
+  "results": {
+    "h2": "Winners",
+    "meta": {
+      "none": "Not started",
+      "count": "Drawn: {n}",
+      "quota": "Drawn: {n} of {total}"
+    },
+    "undo": "Undo",
+    "clear": "Clear winners",
+    "clearConfirm": {
+      "title": "Clear all winners?",
+      "message": "This removes every winner and not-present record from this draw and can’t be undone. Copy or export your results first to keep them.",
+      "confirm": "Clear winners"
+    },
+    "status": {
+      "implicit": "Drawn: {n}",
+      "full": "{n} of {quota}, complete",
+      "current": "{n} of {quota}, in progress",
+      "short": "{n} of {quota}, incomplete"
+    },
+    "absent": "Not present",
+    "redraw": "Redrawn",
+    "bonus": "Bonus prize",
+    "chipTitle": "#{n}, {time}",
+    "more": {
+      "$plural": {
+        "one": "Show {n} more",
+        "other": "Show {n} more"
+      }
+    },
+    "less": "Show less",
+    "empty": {
+      "title": "No winners yet",
+      "text": "Winners appear here by prize with draw times, including redraws when someone is not present. You can copy the results as text or export a CSV."
+    },
+    "first": "First up",
+    "planQuota": "0 of {n}",
+    "why": "“Copy text” and “Export CSV” are available once you draw winners. Results appear here by prize with draw times and any redraws.",
+    "live": {
+      "cleared": "All winners have been cleared."
+    }
+  },
+  "host": {
+    "label": "Draw controls",
+    "status": "Draw in progress",
+    "local": {
+      "person": {
+        "$plural": {
+          "one": "{n} name stays on this device",
+          "other": "{n} names stay on this device"
+        }
+      },
+      "number": {
+        "$plural": {
+          "one": "{n} number stays on this device",
+          "other": "{n} numbers stay on this device"
+        }
+      },
+      "account": {
+        "$plural": {
+          "one": "{n} entry stays on this device",
+          "other": "{n} entries stay on this device"
+        }
+      }
+    },
+    "projector": "Projector mode",
+    "end": "Finish draw",
+    "progress": {
+      "prize": "Prize {index} of {count}",
+      "prizeWon": "{prize}: {won} of {quota}",
+      "quickWon": "{n} drawn",
+      "left": {
+        "person": {
+          "$plural": {
+            "one": "{n} name left",
+            "other": "{n} names left"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "{n} number left",
+            "other": "{n} numbers left"
+          }
+        }
+      },
+      "done": {
+        "$plural": {
+          "one": "Prize drawn",
+          "other": "All {n} prizes drawn"
+        }
+      },
+      "total": {
+        "$plural": {
+          "one": "{n} winner total",
+          "other": "{n} winners total"
+        }
+      }
+    },
+    "short": {
+      "empty": {
+        "person": "Every name on the entry list has been drawn. Select “Finish draw” to view the results.",
+        "number": "Every number has been drawn. Select “Finish draw” to view the results.",
+        "account": "Every entry on the list has been drawn. Select “Finish draw” to view the results."
+      },
+      "next": {
+        "person": {
+          "$plural": {
+            "one": "There are no names left. {prize} still has {n} open spot. Select “Next prize” or “Finish draw”.",
+            "other": "There are no names left. {prize} still has {n} open spots. Select “Next prize” or “Finish draw”."
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "There are no numbers left. {prize} still has {n} open spot. Select “Next prize” or “Finish draw”.",
+            "other": "There are no numbers left. {prize} still has {n} open spots. Select “Next prize” or “Finish draw”."
+          }
+        },
+        "account": {
+          "$plural": {
+            "one": "There are no entries left. {prize} still has {n} open spot. Select “Next prize” or “Finish draw”.",
+            "other": "There are no entries left. {prize} still has {n} open spots. Select “Next prize” or “Finish draw”."
+          }
+        }
+      },
+      "finish": {
+        "person": {
+          "$plural": {
+            "one": "There are no names left. {prize} still has {n} open spot. Select “Finish draw” to view the results.",
+            "other": "There are no names left. {prize} still has {n} open spots. Select “Finish draw” to view the results."
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "There are no numbers left. {prize} still has {n} open spot. Select “Finish draw” to view the results.",
+            "other": "There are no numbers left. {prize} still has {n} open spots. Select “Finish draw” to view the results."
+          }
+        },
+        "account": {
+          "$plural": {
+            "one": "There are no entries left. {prize} still has {n} open spot. Select “Finish draw” to view the results.",
+            "other": "There are no entries left. {prize} still has {n} open spots. Select “Finish draw” to view the results."
+          }
+        }
+      }
+    },
+    "card": {
+      "kicker": "Now drawing: prize {n}",
+      "quickKicker": {
+        "person": {
+          "$plural": {
+            "one": "No prizes set: {n} name per draw",
+            "other": "No prizes set: {n} names per draw"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "No prizes set: {n} number per draw",
+            "other": "No prizes set: {n} numbers per draw"
+          }
+        }
+      },
+      "bonus": "Bonus prize",
+      "count": "{won}/{quota}",
+      "unit": "drawn",
+      "unitOpen": {
+        "person": "drawn",
+        "number": "drawn"
+      },
+      "left": {
+        "person": {
+          "$plural": {
+            "one": "{n} name left",
+            "other": "{n} names left"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "{n} number left",
+            "other": "{n} numbers left"
+          }
+        }
+      },
+      "need": {
+        "person": "{n} more to draw",
+        "number": "{n} more to draw"
+      },
+      "per": {
+        "person": "{n} per draw",
+        "number": "{n} per draw"
+      },
+      "full": "All drawn",
+      "fullNext": {
+        "$plural": {
+          "one": "The winner for {prize} is drawn. Up next: {next}. Select “Next prize” or press Space.",
+          "other": "All {n} winners for {prize} are drawn. Up next: {next}. Select “Next prize” or press Space."
+        }
+      },
+      "fullLast": {
+        "$plural": {
+          "one": "The winner for {prize} is drawn. That was the last prize. Select “Finish draw” or press Space.",
+          "other": "All {n} winners for {prize} are drawn. That was the last prize. Select “Finish draw” or press Space."
+        }
+      }
+    },
+    "reveal": {
+      "ready": "Ready",
+      "again": "Next draw",
+      "idleHint": {
+        "person": "Select “Draw next” or press Space.",
+        "number": "Select “Draw next number” or press Space."
+      },
+      "rolling": "Drawing",
+      "rollingMany": {
+        "person": "Drawing {n} winners",
+        "number": "Drawing {n} numbers"
+      },
+      "direct": "Shown right away",
+      "slot": {
+        "person": "Winner {n}",
+        "number": "Number {n}"
+      },
+      "many": {
+        "person": "{n} winners drawn",
+        "number": "{n} numbers drawn"
+      },
+      "replaced": "Redraw"
+    },
+    "draw": {
+      "person": "Draw next",
+      "number": "Draw next number"
+    },
+    "drawMany": {
+      "person": "Draw {n} winners",
+      "number": "Draw {n} numbers"
+    },
+    "nextTo": "Next prize: {prize}",
+    "empty": {
+      "person": "All names drawn",
+      "number": "All numbers drawn",
+      "account": "All entries drawn"
+    },
+    "actions": {
+      "next": "Next prize",
+      "bonus": "Add bonus prize",
+      "undo": "Undo"
+    },
+    "keys": {
+      "space": "Space",
+      "enter": "Enter",
+      "esc": "Esc",
+      "n": "N",
+      "z": "Z",
+      "p": "P",
+      "hint": "Keyboard shortcuts: press {space} or {enter} to draw, {n} for the next prize, {z} to undo, {p} to open projector mode, and {esc} to close it."
+    },
+    "stepper": {
+      "label": "Count per draw",
+      "less": {
+        "person": "Draw 1 fewer name",
+        "number": "Draw 1 fewer number"
+      },
+      "more": {
+        "person": "Draw 1 more name",
+        "number": "Draw 1 more number"
+      },
+      "unit": {
+        "person": {
+          "$plural": {
+            "one": "name",
+            "other": "names"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "number",
+            "other": "numbers"
+          }
+        }
+      }
+    },
+    "winners": {
+      "titleQuick": "Drawn so far",
+      "absent": "Not present",
+      "redrawn": "Redrawn",
+      "note": {
+        "putBackReplaced": "Put back in list, redrawn",
+        "putBackAlone": "Put back in list, none left to redraw",
+        "keptOutReplaced": "Left out, redrawn",
+        "keptOutAlone": "Left out, none left to redraw"
+      },
+      "absentBtn": "Mark not present",
+      "absentBtnLabel": "Mark {name} not present and redraw",
+      "menuTitle": "{name} isn’t present. Draw a replacement for this spot.",
+      "putBack": "Put back in list",
+      "putBackHint": "Can still win a later prize",
+      "keepOut": "Leave out",
+      "keepOutHint": "Out for the rest of this draw",
+      "redraw": "Redraw",
+      "cancel": "Cancel"
+    },
+    "order": {
+      "h": "Prize order",
+      "hint": "Select any prize to draw it now. Once it’s done, the draw returns to where you left off.",
+      "won": "{n} drawn",
+      "wonOf": "{won} of {quota}",
+      "fullState": ", complete",
+      "bonus": "Bonus",
+      "total": "Total drawn: {won} of {quota}",
+      "totalOpen": "Total drawn: {n}"
+    },
+    "finished": {
+      "title": {
+        "$plural": {
+          "one": "Draw complete",
+          "other": "All {n} prizes drawn"
+        }
+      },
+      "titleQuick": "Draw complete",
+      "body": {
+        "$plural": {
+          "one": "{n} winner total. Select “View results” to copy the list or export a CSV, including entries marked not present.",
+          "other": "{n} winners total. Select “View results” to copy the list or export a CSV, including entries marked not present."
+        }
+      },
+      "results": "View results",
+      "copy": "Copy winners list"
+    },
+    "bonus": {
+      "title": "Add bonus prize",
+      "name": "Prize name",
+      "quota": "Winners",
+      "unit": "winners",
+      "less": "Decrease winners",
+      "more": "Increase winners",
+      "where": "This bonus prize goes right after “{prize}” in the prize order, so you’ll draw it next.",
+      "whereEnd": "All other prizes are complete, so this bonus prize goes at the end. You can draw it right away.",
+      "cancel": "Cancel",
+      "add": "Add prize",
+      "errors": {
+        "quota": "Enter a whole number from 1 to 999."
+      }
+    },
+    "notice": {
+      "nextLeft": {
+        "$plural": {
+          "one": "“{prize}” still has {n} open spot. Select it in the prize order to go back.",
+          "other": "“{prize}” still has {n} open spots. Select it in the prize order to go back."
+        }
+      },
+      "nothingToUndo": "Nothing to undo",
+      "bonusAdded": {
+        "$plural": {
+          "one": "Added bonus prize “{prize}” ({n} winner)",
+          "other": "Added bonus prize “{prize}” ({n} winners)"
+        }
+      },
+      "selected": "Now drawing: {prize}"
+    },
+    "live": {
+      "one": {
+        "person": "Winner {slot} for {prize}: {who}.",
+        "number": "Number {slot} for {prize}: {who}."
+      },
+      "quick": "Drawn: {who}.",
+      "many": {
+        "person": "{n} winners drawn for {prize}: {who}.",
+        "number": "{n} numbers drawn for {prize}: {who}."
+      },
+      "quickMany": {
+        "person": "{n} winners drawn: {who}.",
+        "number": "{n} numbers drawn: {who}."
+      },
+      "replacement": "{absent} marked not present. Redrawn: {who}.",
+      "extra": "{name} ({extra})",
+      "sep": ", ",
+      "short": {
+        "person": "No names left to draw.",
+        "number": "No numbers left to draw.",
+        "account": "No accounts left to draw."
+      },
+      "shortRedraw": {
+        "person": "No names left to redraw.",
+        "number": "No numbers left to redraw.",
+        "account": "No accounts left to redraw."
+      }
+    }
+  },
+  "projector": {
+    "open": "Projector mode",
+    "label": "Projector mode",
+    "url": "casper.tw/lottery-tool/en",
+    "progress": {
+      "prize": "Prize {index} of {count}",
+      "prizeWon": "{prize} {won}/{quota}",
+      "quickWon": "{n} drawn",
+      "done": {
+        "$plural": {
+          "one": "1 prize drawn",
+          "other": "All {n} prizes drawn"
+        }
+      }
+    },
+    "reveal": {
+      "label": "Winner reveal",
+      "congrats": "Congratulations",
+      "congratsReplaced": "Redraw winner",
+      "rolling": "Drawing",
+      "rollingReplaced": "Redrawing",
+      "rollingMany": {
+        "person": "Drawing {n} winners",
+        "number": "Drawing {n} numbers"
+      },
+      "congratsMany": {
+        "person": "Here are the {n} winners",
+        "number": "Here are the {n} winning numbers"
+      },
+      "moreCells": {
+        "person": "{n} more",
+        "number": "{n} more"
+      }
+    },
+    "slots": {
+      "title": "{prize} winners",
+      "titleCount": "{prize} winners ({won}/{quota})",
+      "titleQuick": "Drawn ({n})",
+      "wait": "Open",
+      "pending": "Drawing",
+      "empty": "No winners yet"
+    },
+    "waiting": {
+      "ready": "Ready to draw",
+      "again": "Up next",
+      "quota": {
+        "$plural": {
+          "one": "({n} winner)",
+          "other": "({n} winners)"
+        }
+      },
+      "quotaLeft": "({n} left)",
+      "quotaOpen": "(no limit)",
+      "left": {
+        "person": {
+          "$plural": {
+            "one": "{n} person left",
+            "other": "{n} people left"
+          }
+        },
+        "number": {
+          "$plural": {
+            "one": "{n} number left",
+            "other": "{n} numbers left"
+          }
+        }
+      },
+      "preview": "Press Space to start. Your draw controls stay in sync behind this screen."
+    },
+    "done": {
+      "kicker": "Draw complete",
+      "h": "Congratulations to all winners",
+      "summary": {
+        "$plural": {
+          "one": "Prizes: {count} · Winners: {n}",
+          "other": "Prizes: {count} · Winners: {n}"
+        }
+      },
+      "summaryQuick": {
+        "$plural": {
+          "one": "{n} winner drawn",
+          "other": "{n} winners drawn"
+        }
+      }
+    },
+    "order": {
+      "h": "Prize order",
+      "bonus": "Bonus",
+      "status": {
+        "doneFull": "{n} drawn, done",
+        "donePartial": "{won} of {quota} drawn",
+        "doneOpen": "{n} drawn",
+        "currentFresh": {
+          "$plural": {
+            "one": "{n} winner, up next",
+            "other": "{n} winners, up next"
+          }
+        },
+        "currentFreshOpen": "No limit, up next",
+        "currentGoing": "{won} of {quota}, drawing now",
+        "currentGoingOpen": "{n} drawn, drawing now",
+        "upcoming": {
+          "$plural": {
+            "one": "{n} winner",
+            "other": "{n} winners"
+          }
+        },
+        "upcomingOpen": "No limit"
+      }
+    },
+    "keys": {
+      "space": "Space",
+      "esc": "Esc",
+      "start": "Start draw",
+      "draw": {
+        "person": "Draw next",
+        "number": "Draw next number"
+      },
+      "next": "Next prize",
+      "finish": "Finish draw",
+      "exit": "Exit",
+      "close": "Exit projector mode",
+      "fullscreen": "Full screen",
+      "fullscreenExit": "Exit full screen",
+      "order": "Switch prize"
+    },
+    "msg": {
+      "empty": {
+        "list": "Your entry list is empty. Exit projector mode to add names.",
+        "numbers": "The number range isn’t valid. Exit projector mode to fix it.",
+        "comments": "No eligible entries yet. Exit projector mode to update the list."
+      },
+      "nextLeft": {
+        "$plural": {
+          "one": "{prize} still has {n} open spot. Press Z to go back.",
+          "other": "{prize} still has {n} open spots. Press Z to go back."
+        }
+      },
+      "nothingToUndo": "Nothing to undo",
+      "selected": "Now drawing: {prize}"
+    }
+  },
+  "session": {
+    "column": "Column {n}",
+    "sample": {
+      "title": "Holiday party raffle",
+      "nameHeader": "Name",
+      "groupHeader": "Department",
+      "prizes": {
+        "participation": "Door prize",
+        "third": "Third prize",
+        "second": "Second prize",
+        "first": "First prize",
+        "special": "Grand prize"
+      }
+    },
+    "prize": {
+      "untitled": "Untitled prize",
+      "quick": "Draw",
+      "bonus": "Bonus prize",
+      "new": "New prize"
+    },
+    "csv": {
+      "prize": "Prize",
+      "slot": "Order",
+      "name": "Name",
+      "number": "Number",
+      "account": "Account",
+      "time": "Time",
+      "status": "Status",
+      "note": "Note",
+      "won": "Winner",
+      "absent": "Not present",
+      "absentReplaced": "Not present, replaced by “{name}”",
+      "absentAlone": "Not present, no entries left to redraw",
+      "putBack": "put back in list",
+      "notPutBack": "left out",
+      "noteJoin": "{note}; {more}",
+      "replaces": "Replacement for “{name}”"
+    },
+    "text": {
+      "title": "{title}: winners",
+      "line": "{prize}: {list}",
+      "quick": "Drawn",
+      "extra": "{name} ({extra})",
+      "separator": ", "
+    },
+    "undo": {
+      "draw": "Undo drawing “{name}” for {prize}",
+      "drawMany": "Undo drawing {n} for {prize}, including “{name}”",
+      "quick": "Undo drawing “{name}”",
+      "quickMany": "Undo drawing {n}, including “{name}”",
+      "absent": "Undo redraw for “{name}” (not present)",
+      "bonus": "Undo adding bonus prize “{prize}”",
+      "next": "Undo and return to “{prize}”",
+      "select": "Undo and return to “{prize}”",
+      "selectDone": "Undo prize switch",
+      "other": "Undo last action"
+    }
+  },
+  "sections": {
+    "party": {
+      "h2": "How to run a raffle with multiple prizes",
+      "body": [
+        "List up to 100 prizes in your prize order, and leave no repeat winners on so nobody wins twice. If a winner is not present, mark them to redraw and either put them back in the list or leave them out. Afterward, export a CSV record with timestamps and redraw notes."
+      ]
+    },
+    "class": {
+      "h2": "Picking students or numbers in the classroom",
+      "body": [
+        "To draw without prizes, clear the sample prizes first, then call on students or pick an order one name at a time. Switch to Number Draw to pick from a range such as 1 to 40 and skip absent numbers. Open projector mode to display each pick in large type."
+      ]
+    },
+    "fair": {
+      "h2": "Is the random draw really fair?",
+      "body": [
+        "Every draw uses your browser’s built-in cryptographic random number generator with rejection sampling, giving every entry the exact same chance of being picked. The winning name or number is chosen before the reveal animation begins, so the motion only displays the result. Turning on reduced motion skips the animation."
+      ]
+    },
+    "privacy": {
+      "h2": "Does my list stay on this device?",
+      "body": [
+        "Your entry list, prizes, and results stay in your browser and are never uploaded to a server. Your draw is auto-saved on this device, so refreshing the page lets you pick up where you left off. Use “Save copy” to keep up to 20 named setups, or “Clear progress” to reset."
+      ]
+    }
+  }
+}

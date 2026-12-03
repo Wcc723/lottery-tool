@@ -1,0 +1,11 @@
+{
+  "$comment": "示範內容（字數計算，規格 K 節）的檔案清單。init-tool.mjs 沒有 --keep-demo 時刪掉 remove 列的檔案或資料夾、清空 messageDirs，再寫一個只有根語系、內容待寫的首頁（HomePage.vue 與 messages/home、messages/tool 的根語系檔）。新增示範檔時記得加進來。",
+  "remove": [
+    "src/pages/AboutPage.vue",
+    "src/pages/CjkCountingPage.vue",
+    "src/features/counter"
+  ],
+  "messageDirs": [
+    "src/i18n/messages"
+  ]
+}

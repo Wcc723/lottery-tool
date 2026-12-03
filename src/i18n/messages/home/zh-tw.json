@@ -1,0 +1,3567 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": "2026-12-03",
+    "review": {
+      "meta.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e7ccad713106"
+      },
+      "meta.description": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3b0ddf6f14bf"
+      },
+      "meta.ogImageAlt": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0798c47695c4"
+      },
+      "h1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ae4baaabb384"
+      },
+      "lead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1b4e633fb9eb"
+      },
+      "list.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "da8d83da23e7"
+      },
+      "list.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fba0d948417b"
+      },
+      "list.labelShort": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "435ebce464d5"
+      },
+      "list.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6e78256cb29d"
+      },
+      "list.emptyHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "73c602b9f315"
+      },
+      "list.sampleBadge": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a7483c308d62"
+      },
+      "list.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8931fa5bf6c4"
+      },
+      "list.colNote.header": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e7617b62d236"
+      },
+      "list.colNote.columns": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5d9a22f442e2"
+      },
+      "list.colNote.columnsShow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2cc80e65b7db"
+      },
+      "list.columns.toggle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6e548c129b64"
+      },
+      "list.columns.nameCol": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "758948987200"
+      },
+      "list.columns.showCol": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d031303ee784"
+      },
+      "list.columns.showNone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8ac1e7261c7d"
+      },
+      "list.columns.header": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7f1ba65f4f0e"
+      },
+      "list.dup.withShow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b5fc8dbaf11c"
+      },
+      "list.dup.noShow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8ce4f09baf14"
+      },
+      "list.dup.separator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b722d5c1fbf2"
+      },
+      "list.dup.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7958d81f7863"
+      },
+      "list.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "88d314736e26"
+      },
+      "list.loadSample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1a01c0b18645"
+      },
+      "list.paste": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "201551632980"
+      },
+      "list.pasteFallback": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8b74c62058bf"
+      },
+      "list.clearConfirm.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9c7682c18879"
+      },
+      "list.clearConfirm.message": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d42d8fbd02be"
+      },
+      "list.clearConfirm.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "88d314736e26"
+      },
+      "list.import.noNames": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3b6b14fc6f40"
+      },
+      "list.import.replaceTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ffb11e3b7f06"
+      },
+      "list.import.replaceMessage": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ac8565455a25"
+      },
+      "list.import.replace": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fb23bb281a03"
+      },
+      "list.import.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d35af504f82b"
+      },
+      "list.live.cleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c3831b5dc065"
+      },
+      "list.live.sampleLoaded": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5bb97921e2ee"
+      },
+      "list.live.pasted": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "eb3267ed8d5d"
+      },
+      "numbers.lead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fb9f096dc03a"
+      },
+      "numbers.from": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1db6d22771e7"
+      },
+      "numbers.to": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5e3ce9e34fd1"
+      },
+      "numbers.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "296bf6d456b9"
+      },
+      "numbers.skip": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1fd295360edd"
+      },
+      "numbers.skipPlaceholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "482a18826bc2"
+      },
+      "numbers.skipHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "24a3042f684d"
+      },
+      "numbers.skipped": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "242f8a0bac9a"
+      },
+      "numbers.outside": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8889f82bfef5"
+      },
+      "numbers.listSeparator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b722d5c1fbf2"
+      },
+      "numbers.listMore": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0cb3da897dba"
+      },
+      "numbers.errors.missing": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "63462c02416e"
+      },
+      "numbers.errors.order": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0f99f073f225"
+      },
+      "numbers.errors.tooMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c655ad738a4f"
+      },
+      "numbers.errors.allSkipped": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4ecff4fb3c39"
+      },
+      "prizes.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "762866f387db"
+      },
+      "prizes.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9347a22e1344"
+      },
+      "prizes.hintComments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "36508dd6a93c"
+      },
+      "prizes.phoneHead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ba3fa0bf1c70"
+      },
+      "prizes.quotaHead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e3ea4dde3229"
+      },
+      "prizes.listLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5d727084d24d"
+      },
+      "prizes.namePlaceholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "87cfb79271ed"
+      },
+      "prizes.nameLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f5337db206e3"
+      },
+      "prizes.editLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "075a05d94560"
+      },
+      "prizes.dragLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c87a146f8c11"
+      },
+      "prizes.quotaLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d2826fd086c4"
+      },
+      "prizes.quotaDec": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5b00f4b192f0"
+      },
+      "prizes.quotaInc": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bfd0c62f08eb"
+      },
+      "prizes.quotaUnit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "24facd6746d1"
+      },
+      "prizes.moveUp": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0527e3d16607"
+      },
+      "prizes.moveDown": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "84e0cde04bf4"
+      },
+      "prizes.deleteLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e25c62003010"
+      },
+      "prizes.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4a640c1fa536"
+      },
+      "prizes.none.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5ff3c9cd9e23"
+      },
+      "prizes.none.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e42ddae924c1"
+      },
+      "prizes.pick.label.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3cb498400cfe"
+      },
+      "prizes.pick.label.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e5e5ea4909ee"
+      },
+      "prizes.pick.dec.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2ded997520c2"
+      },
+      "prizes.pick.dec.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6927a1b6a769"
+      },
+      "prizes.pick.inc.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c8e9f1e0f203"
+      },
+      "prizes.pick.inc.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5921efe25d6d"
+      },
+      "prizes.pick.value.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8931fa5bf6c4"
+      },
+      "prizes.pick.value.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "99573a84ad09"
+      },
+      "prizes.loadSample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "20d18f261de8"
+      },
+      "prizes.summary.none.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "31331a643825"
+      },
+      "prizes.summary.none.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "803a7617899f"
+      },
+      "prizes.summary.repeat.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "801b3a581318"
+      },
+      "prizes.summary.repeat.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3a504a9eb927"
+      },
+      "prizes.summary.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a63895fe9d03"
+      },
+      "prizes.summary.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5a07166b6c2f"
+      },
+      "prizes.summary.over.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bc4951e7f28a"
+      },
+      "prizes.summary.over.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "668ac13a6916"
+      },
+      "prizes.summary.tip": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6f5ee9cf9cdb"
+      },
+      "prizes.sampleNote": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c357387e5ac6"
+      },
+      "prizes.clearSample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "705472c9246a"
+      },
+      "prizes.commentsSample.winners": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4a802b4f6bc1"
+      },
+      "prizes.commentsSample.backup": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8deffc2a1b8a"
+      },
+      "prizes.deleteConfirm.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3ba3e3f8c096"
+      },
+      "prizes.deleteConfirm.message": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7b61bbddeaf6"
+      },
+      "prizes.deleteConfirm.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0a6fe6b8fd4c"
+      },
+      "prizes.live.added": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d2b8f49aaaed"
+      },
+      "prizes.live.deleted": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "16e0ee495dc5"
+      },
+      "prizes.live.moved": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "07a6747fe831"
+      },
+      "prizes.live.sampleLoaded": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5f2b1575777c"
+      },
+      "prizes.live.sampleCleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "44d60b26468b"
+      },
+      "prizes.sheet.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "afc441ca4a03"
+      },
+      "prizes.sheet.position": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1b9a71b4dfda"
+      },
+      "prizes.sheet.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8785d2d7e932"
+      },
+      "prizes.sheet.color": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "567aa578d3d9"
+      },
+      "prizes.sheet.order": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a0160b59f079"
+      },
+      "prizes.sheet.up": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e714c00855ba"
+      },
+      "prizes.sheet.down": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "160451289ec3"
+      },
+      "prizes.sheet.delete": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9fd40cda2163"
+      },
+      "prizes.sheet.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5a73ae60f30b"
+      },
+      "prizes.colors.green": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "22e19e39aa58"
+      },
+      "prizes.colors.cyan": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "17378f5aee2e"
+      },
+      "prizes.colors.indigo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "aa9b2115c423"
+      },
+      "prizes.colors.orange": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e09db65a4ecf"
+      },
+      "prizes.colors.pink": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d17ea63825d6"
+      },
+      "prizes.colors.purple": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "088cadca96e6"
+      },
+      "prizes.colors.red": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "961d16c8c706"
+      },
+      "prizes.colors.yellow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2aeb5e41a59c"
+      },
+      "prizes.colors.teal": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3d7f55ada576"
+      },
+      "draw.start": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "575ede513824"
+      },
+      "draw.continue": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d3fd33bc46bf"
+      },
+      "draw.projector": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "180e2e3d1495"
+      },
+      "draw.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b9c24295b020"
+      },
+      "draw.restored": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "17732865b2cb"
+      },
+      "draw.stale": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4beeecf8e7ec"
+      },
+      "draw.restart.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8d2083c3ecc4"
+      },
+      "draw.restart.message": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e05595d87730"
+      },
+      "draw.restart.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "26ee8a4d3897"
+      },
+      "draw.confirm.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa6cdbf1307"
+      },
+      "draw.errors.listEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ae0e4e9db859"
+      },
+      "draw.errors.numbersEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f94e03caa1a7"
+      },
+      "draw.errors.commentsEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d6c1ad983b1d"
+      },
+      "draw.errors.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7a4e37ab2072"
+      },
+      "draw.tabs.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2dd70da26641"
+      },
+      "draw.tabs.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2af24c61edb1"
+      },
+      "draw.tabs.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "30642ab928bf"
+      },
+      "draw.tabs.comments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc10c2ec64e9"
+      },
+      "draw.tabs.prizes": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "12c79c505175"
+      },
+      "draw.tabs.results": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f35d4e86ebe3"
+      },
+      "draw.options.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "813699c62ae0"
+      },
+      "draw.options.hintNoRepeat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "63560065f3ea"
+      },
+      "draw.options.hintRepeat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "13131a52de8a"
+      },
+      "draw.options.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f87d9c7ece1d"
+      },
+      "draw.options.titleHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "99d85ebbe9ab"
+      },
+      "draw.options.titlePlaceholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5b74774f7c61"
+      },
+      "draw.options.noRepeat": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "de19753626c5"
+      },
+      "draw.options.batch": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6bdfc4dc566c"
+      },
+      "draw.options.batchOne.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "42bce0fc30e2"
+      },
+      "draw.options.batchOne.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4a723ee21b94"
+      },
+      "draw.options.batchAll": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3238d1df162b"
+      },
+      "draw.storage.failed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "176a95e44f5a"
+      },
+      "draw.bar.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4f72d8f053e2"
+      },
+      "draw.bar.allDone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0bba8ef8a177"
+      },
+      "draw.bar.allDoneQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0bba8ef8a177"
+      },
+      "draw.bar.doneSub": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ec94c7971f2c"
+      },
+      "draw.bar.doneSubQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6d09cd64eb8c"
+      },
+      "draw.bar.quick.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "64d16c727c91"
+      },
+      "draw.bar.quick.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "334894f51269"
+      },
+      "draw.bar.wonSoFar": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a53fc61051e6"
+      },
+      "draw.bar.prizeLive": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fc3023afd160"
+      },
+      "draw.bar.prizePlan": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc5ff0462ecb"
+      },
+      "draw.bar.current": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "83c245fe547b"
+      },
+      "draw.bar.full": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "929d0795d61c"
+      },
+      "draw.bar.short.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5412aa148070"
+      },
+      "draw.bar.short.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c52d0999eb40"
+      },
+      "draw.bar.short.comments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0b4c8af3253c"
+      },
+      "draw.bar.used.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "58a456721c72"
+      },
+      "draw.bar.used.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3e8bbf2891f1"
+      },
+      "draw.bar.used.comments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cf471d5d23a0"
+      },
+      "draw.bar.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d38b222f51fe"
+      },
+      "draw.bar.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "37d77552d006"
+      },
+      "draw.bar.pool.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f532ab6bf2ab"
+      },
+      "draw.bar.pool.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9aeee07ac6e7"
+      },
+      "draw.bar.start": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "575ede513824"
+      },
+      "draw.bar.continue": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d3fd33bc46bf"
+      },
+      "draw.bar.drawOne": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cde7314331de"
+      },
+      "draw.bar.drawBatch": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "edcaa4cd77cc"
+      },
+      "draw.bar.drawQuick.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "84c2d84f62e7"
+      },
+      "draw.bar.drawQuick.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "eb6072ecd1ed"
+      },
+      "draw.bar.next": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "26c6c18718d7"
+      },
+      "draw.bar.end": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b9ac5acb6052"
+      },
+      "draw.demo.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fd8f79b38555"
+      },
+      "draw.demo.steps.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3a54fd108b4b"
+      },
+      "draw.demo.steps.1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5d0f73475d1a"
+      },
+      "draw.demo.steps.2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2c3a74a5e6a8"
+      },
+      "draw.demo.pause": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5817600d1b53"
+      },
+      "draw.demo.play": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c16ae8639a4a"
+      },
+      "draw.demo.reduced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a36d5cd93fc2"
+      },
+      "draw.demo.prize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6071087ef743"
+      },
+      "draw.demo.pop": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d5456336b35a"
+      },
+      "results.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4357d9f8d503"
+      },
+      "results.meta.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "eefcc976607c"
+      },
+      "results.meta.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a53fc61051e6"
+      },
+      "results.meta.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a5dc4fbe5219"
+      },
+      "results.undo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c50e3d95c02a"
+      },
+      "results.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fafa67b289c4"
+      },
+      "results.clearConfirm.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "59789157fabf"
+      },
+      "results.clearConfirm.message": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bd58dec55f73"
+      },
+      "results.clearConfirm.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bf4fe3c6119d"
+      },
+      "results.status.implicit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a53fc61051e6"
+      },
+      "results.status.full": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1df0b4c7274b"
+      },
+      "results.status.current": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bb715210a4dc"
+      },
+      "results.status.short": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "57d5b32bf259"
+      },
+      "results.absent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "da4b6414af66"
+      },
+      "results.redraw": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "02fec593945f"
+      },
+      "results.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "08cfb349bd45"
+      },
+      "results.chipTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a5de3ae8ecc1"
+      },
+      "results.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "50f980bbeab0"
+      },
+      "results.less": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e7a332eab73c"
+      },
+      "results.empty.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8b07ff04a965"
+      },
+      "results.empty.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9dc8bb524b56"
+      },
+      "results.first": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "92acb449a222"
+      },
+      "results.planQuota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "808eb7c2e4e1"
+      },
+      "results.why": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "48ad32ed286c"
+      },
+      "results.live.cleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a9ff3241c792"
+      },
+      "host.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5b3405c30c56"
+      },
+      "host.status": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "351de51dd63c"
+      },
+      "host.local.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0b68d659a874"
+      },
+      "host.local.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f2851c846efe"
+      },
+      "host.local.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d94988454060"
+      },
+      "host.projector": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "180e2e3d1495"
+      },
+      "host.end": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b9ac5acb6052"
+      },
+      "host.progress.prize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "aeecd4549caf"
+      },
+      "host.progress.prizeWon": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fc3023afd160"
+      },
+      "host.progress.quickWon": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a53fc61051e6"
+      },
+      "host.progress.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d38b222f51fe"
+      },
+      "host.progress.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "37d77552d006"
+      },
+      "host.progress.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "12ee4460c1c1"
+      },
+      "host.progress.total": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6d09cd64eb8c"
+      },
+      "host.short.empty.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c3c4e1e7a75d"
+      },
+      "host.short.empty.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "82a1c329a674"
+      },
+      "host.short.empty.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "40fffbd5ef1d"
+      },
+      "host.short.next.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5a6d52867cc9"
+      },
+      "host.short.next.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8daf2684e39a"
+      },
+      "host.short.next.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1225a19c96c2"
+      },
+      "host.short.finish.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e3d771fbafef"
+      },
+      "host.short.finish.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f058f0a7035f"
+      },
+      "host.short.finish.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6b2fd81526c7"
+      },
+      "host.card.kicker": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a1937a5365a7"
+      },
+      "host.card.quickKicker.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1db4575897c0"
+      },
+      "host.card.quickKicker.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0cf20cdebdfb"
+      },
+      "host.card.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bf9060ea72a4"
+      },
+      "host.card.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "69e527e19816"
+      },
+      "host.card.unit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "24facd6746d1"
+      },
+      "host.card.unitOpen.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "24facd6746d1"
+      },
+      "host.card.unitOpen.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3be4c7406d21"
+      },
+      "host.card.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d38b222f51fe"
+      },
+      "host.card.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "eeb23e0c8068"
+      },
+      "host.card.need.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0da5a3d4bb59"
+      },
+      "host.card.need.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "463312dba3d5"
+      },
+      "host.card.per.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b524583b4e8a"
+      },
+      "host.card.per.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5ffb8b872779"
+      },
+      "host.card.full": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cd03ce200d3e"
+      },
+      "host.card.fullNext": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "658e01f6a47a"
+      },
+      "host.card.fullLast": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "be89b1b17395"
+      },
+      "host.reveal.ready": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a181b71336e9"
+      },
+      "host.reveal.again": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a111a49733b4"
+      },
+      "host.reveal.idleHint.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4421a3be4e36"
+      },
+      "host.reveal.idleHint.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "38df53f11d5e"
+      },
+      "host.reveal.rolling": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ea300ba72750"
+      },
+      "host.reveal.rollingMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fde17b3ee9ce"
+      },
+      "host.reveal.rollingMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5887594f3bd3"
+      },
+      "host.reveal.direct": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8cd9037033c7"
+      },
+      "host.reveal.slot.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6f1fe7537e11"
+      },
+      "host.reveal.slot.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "028d2b98559c"
+      },
+      "host.reveal.many.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "24052db6f7e7"
+      },
+      "host.reveal.many.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "724f22fb71dc"
+      },
+      "host.reveal.replaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8ef2be9b0779"
+      },
+      "host.draw.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cde7314331de"
+      },
+      "host.draw.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc068ff76171"
+      },
+      "host.drawMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fde17b3ee9ce"
+      },
+      "host.drawMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e0c8a38e4317"
+      },
+      "host.nextTo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "09aacd90c53a"
+      },
+      "host.empty.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "094be7c97b9b"
+      },
+      "host.empty.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "908fd4a2cf1a"
+      },
+      "host.empty.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "08c077f1c179"
+      },
+      "host.actions.next": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "26c6c18718d7"
+      },
+      "host.actions.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b90096905aa1"
+      },
+      "host.actions.undo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c50e3d95c02a"
+      },
+      "host.keys.space": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d64f10608226"
+      },
+      "host.keys.enter": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ed9140d42148"
+      },
+      "host.keys.esc": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "31b20928b851"
+      },
+      "host.keys.n": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f9dfd61493ca"
+      },
+      "host.keys.z": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "468bcc9e8c2c"
+      },
+      "host.keys.p": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e25572d3e5a4"
+      },
+      "host.keys.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "29c14749b209"
+      },
+      "host.stepper.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c5256e463b92"
+      },
+      "host.stepper.less.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2ded997520c2"
+      },
+      "host.stepper.less.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6927a1b6a769"
+      },
+      "host.stepper.more.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c8e9f1e0f203"
+      },
+      "host.stepper.more.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5921efe25d6d"
+      },
+      "host.stepper.unit.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "485336b42db5"
+      },
+      "host.stepper.unit.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3be4c7406d21"
+      },
+      "host.winners.titleQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c7663229561b"
+      },
+      "host.winners.absent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "da4b6414af66"
+      },
+      "host.winners.redrawn": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "02fec593945f"
+      },
+      "host.winners.note.putBackReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "adcca9430385"
+      },
+      "host.winners.note.putBackAlone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ee249d57e508"
+      },
+      "host.winners.note.keptOutReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b320e67a1b6b"
+      },
+      "host.winners.note.keptOutAlone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "da54ce23d48e"
+      },
+      "host.winners.absentBtn": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "586982efb045"
+      },
+      "host.winners.absentBtnLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f1798592cb0e"
+      },
+      "host.winners.menuTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fca5c36459fe"
+      },
+      "host.winners.putBack": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "adb5dc855595"
+      },
+      "host.winners.putBackHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "32f5797ed82d"
+      },
+      "host.winners.keepOut": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3ef892718e00"
+      },
+      "host.winners.keepOutHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b8a7bf2218e1"
+      },
+      "host.winners.redraw": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d64b0b14e982"
+      },
+      "host.winners.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa6cdbf1307"
+      },
+      "host.order.h": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a0160b59f079"
+      },
+      "host.order.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "55a513940a5b"
+      },
+      "host.order.won": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "27eb31e668a0"
+      },
+      "host.order.wonOf": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6cfb7271a14e"
+      },
+      "host.order.fullState": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9f1232c74622"
+      },
+      "host.order.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "08cfb349bd45"
+      },
+      "host.order.total": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "579c92bb05c2"
+      },
+      "host.order.totalOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a53fc61051e6"
+      },
+      "host.finished.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "12ee4460c1c1"
+      },
+      "host.finished.titleQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0bba8ef8a177"
+      },
+      "host.finished.body": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "87c005e6c027"
+      },
+      "host.finished.results": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e5f29eb50558"
+      },
+      "host.finished.copy": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e9192b3f82dd"
+      },
+      "host.bonus.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b90096905aa1"
+      },
+      "host.bonus.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8785d2d7e932"
+      },
+      "host.bonus.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e3ea4dde3229"
+      },
+      "host.bonus.unit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "24facd6746d1"
+      },
+      "host.bonus.less": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "45fb0f9fdcac"
+      },
+      "host.bonus.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8c09d37e9205"
+      },
+      "host.bonus.where": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "631dfe7724d8"
+      },
+      "host.bonus.whereEnd": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7d8a89aa0a24"
+      },
+      "host.bonus.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa6cdbf1307"
+      },
+      "host.bonus.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc43774794c6"
+      },
+      "host.bonus.errors.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "03ed128d5d8f"
+      },
+      "host.notice.nextLeft": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ff5758be825f"
+      },
+      "host.notice.nothingToUndo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a81bcf80f0d6"
+      },
+      "host.notice.bonusAdded": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "874565af519b"
+      },
+      "host.notice.selected": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "63c7fa1c6fac"
+      },
+      "host.live.one.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d9bd27b0357a"
+      },
+      "host.live.one.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6a5f91c7d1b9"
+      },
+      "host.live.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f948dc7fd926"
+      },
+      "host.live.many.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a7b6b3393d69"
+      },
+      "host.live.many.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "38278c210d0b"
+      },
+      "host.live.quickMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d7329d96cc72"
+      },
+      "host.live.quickMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ac8441945374"
+      },
+      "host.live.replacement": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "889c9bc45407"
+      },
+      "host.live.extra": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2f3811428cfa"
+      },
+      "host.live.sep": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b722d5c1fbf2"
+      },
+      "host.live.short.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5412aa148070"
+      },
+      "host.live.short.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c52d0999eb40"
+      },
+      "host.live.short.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0b4c8af3253c"
+      },
+      "host.live.shortRedraw.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2e91a8ecf66d"
+      },
+      "host.live.shortRedraw.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ec92f97a450d"
+      },
+      "host.live.shortRedraw.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "851476497b39"
+      },
+      "projector.open": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "180e2e3d1495"
+      },
+      "projector.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "df4286d988c2"
+      },
+      "projector.url": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f8e5c236e989"
+      },
+      "projector.progress.prize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "aeecd4549caf"
+      },
+      "projector.progress.prizeWon": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a092811cab52"
+      },
+      "projector.progress.quickWon": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a53fc61051e6"
+      },
+      "projector.progress.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "12ee4460c1c1"
+      },
+      "projector.reveal.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1cfe7df0c6a0"
+      },
+      "projector.reveal.congrats": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6c81351ea9cd"
+      },
+      "projector.reveal.congratsReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "154d1a69ffa2"
+      },
+      "projector.reveal.rolling": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ea300ba72750"
+      },
+      "projector.reveal.rollingReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0a326639533e"
+      },
+      "projector.reveal.rollingMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fde17b3ee9ce"
+      },
+      "projector.reveal.rollingMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5887594f3bd3"
+      },
+      "projector.reveal.congratsMany.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bcba4b4b92de"
+      },
+      "projector.reveal.congratsMany.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "39918e32c551"
+      },
+      "projector.reveal.moreCells.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "71f7a1bd0bbf"
+      },
+      "projector.reveal.moreCells.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e884e6f47887"
+      },
+      "projector.slots.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e3a96a5ea9e3"
+      },
+      "projector.slots.titleCount": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7acbd06a061a"
+      },
+      "projector.slots.titleQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "419561cce9b1"
+      },
+      "projector.slots.wait": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6eafde336a8e"
+      },
+      "projector.slots.pending": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ea300ba72750"
+      },
+      "projector.slots.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "845a51227246"
+      },
+      "projector.waiting.ready": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a181b71336e9"
+      },
+      "projector.waiting.again": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a111a49733b4"
+      },
+      "projector.waiting.quota": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "074506392077"
+      },
+      "projector.waiting.quotaLeft": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5253158e073c"
+      },
+      "projector.waiting.quotaOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e294950aee5a"
+      },
+      "projector.waiting.left.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d38b222f51fe"
+      },
+      "projector.waiting.left.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "37d77552d006"
+      },
+      "projector.waiting.preview": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ac9155336c18"
+      },
+      "projector.done.kicker": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0bba8ef8a177"
+      },
+      "projector.done.h": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "115d5a75beae"
+      },
+      "projector.done.summary": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4c0c8041c9ce"
+      },
+      "projector.done.summaryQuick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6d09cd64eb8c"
+      },
+      "projector.order.h": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "919a1c9a8564"
+      },
+      "projector.order.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "08cfb349bd45"
+      },
+      "projector.order.status.doneFull": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a0af7f26878e"
+      },
+      "projector.order.status.donePartial": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "282bb72e2eb7"
+      },
+      "projector.order.status.doneOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ecf6e77ffaff"
+      },
+      "projector.order.status.currentFresh": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "03fb73917ee6"
+      },
+      "projector.order.status.currentFreshOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ddd2a20bc604"
+      },
+      "projector.order.status.currentGoing": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f71cc46d1cd3"
+      },
+      "projector.order.status.currentGoingOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0f3702cb51ea"
+      },
+      "projector.order.status.upcoming": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "27eb31e668a0"
+      },
+      "projector.order.status.upcomingOpen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d4029e77d4e7"
+      },
+      "projector.keys.space": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d64f10608226"
+      },
+      "projector.keys.esc": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "31b20928b851"
+      },
+      "projector.keys.start": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7941c18d926d"
+      },
+      "projector.keys.draw.person": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cde7314331de"
+      },
+      "projector.keys.draw.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc068ff76171"
+      },
+      "projector.keys.next": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "26c6c18718d7"
+      },
+      "projector.keys.finish": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f84f40eb65cc"
+      },
+      "projector.keys.exit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "51a714a9cd73"
+      },
+      "projector.keys.close": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e1489fce8571"
+      },
+      "projector.keys.fullscreen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "405d395dcf75"
+      },
+      "projector.keys.fullscreenExit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "02ceb85777bb"
+      },
+      "projector.keys.order": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6199fba6e1a2"
+      },
+      "projector.msg.empty.list": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c711f4b69633"
+      },
+      "projector.msg.empty.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "353d8cb33135"
+      },
+      "projector.msg.empty.comments": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5f3d453971bb"
+      },
+      "projector.msg.nextLeft": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a4994794069c"
+      },
+      "projector.msg.nothingToUndo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a81bcf80f0d6"
+      },
+      "projector.msg.selected": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "63c7fa1c6fac"
+      },
+      "session.column": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b6347105991c"
+      },
+      "session.sample.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5cd7c5747f03"
+      },
+      "session.sample.nameHeader": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2017d0c142df"
+      },
+      "session.sample.groupHeader": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b7c61bcd74a3"
+      },
+      "session.sample.prizes.participation": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3ae3dd83978b"
+      },
+      "session.sample.prizes.third": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7fd462667835"
+      },
+      "session.sample.prizes.second": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7bf1b5ae74bf"
+      },
+      "session.sample.prizes.first": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "25961b7f9b80"
+      },
+      "session.sample.prizes.special": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5cc16160a84d"
+      },
+      "session.prize.untitled": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a759895201ad"
+      },
+      "session.prize.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dec5885ef61c"
+      },
+      "session.prize.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bf9060ea72a4"
+      },
+      "session.prize.new": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d444de1f2cba"
+      },
+      "session.csv.prize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "12c79c505175"
+      },
+      "session.csv.slot": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ad842119da58"
+      },
+      "session.csv.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2017d0c142df"
+      },
+      "session.csv.number": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "30642ab928bf"
+      },
+      "session.csv.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "55437eded768"
+      },
+      "session.csv.time": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8b298b31ccb1"
+      },
+      "session.csv.status": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0591b7c98063"
+      },
+      "session.csv.note": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1da21b8d9051"
+      },
+      "session.csv.won": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "609cd66c00c6"
+      },
+      "session.csv.absent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "da4b6414af66"
+      },
+      "session.csv.absentReplaced": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "784e8e1e8463"
+      },
+      "session.csv.absentAlone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5800ce5621c3"
+      },
+      "session.csv.putBack": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "adb5dc855595"
+      },
+      "session.csv.notPutBack": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3ef892718e00"
+      },
+      "session.csv.noteJoin": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "009dd406a082"
+      },
+      "session.csv.replaces": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "967ffbe073ad"
+      },
+      "session.text.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "68e81be8e34e"
+      },
+      "session.text.line": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "14fc9494c10b"
+      },
+      "session.text.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cadf0f82032b"
+      },
+      "session.text.extra": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2f3811428cfa"
+      },
+      "session.text.separator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b722d5c1fbf2"
+      },
+      "session.undo.draw": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "db6412c0f48c"
+      },
+      "session.undo.drawMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa8416c67e2"
+      },
+      "session.undo.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f69f33f5cb20"
+      },
+      "session.undo.quickMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "59fd82a92f2f"
+      },
+      "session.undo.absent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7c5f3ee66245"
+      },
+      "session.undo.bonus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7edece596bc6"
+      },
+      "session.undo.next": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9f218c707988"
+      },
+      "session.undo.select": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ebb6ca3f72d1"
+      },
+      "session.undo.selectDone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "859aba72ff54"
+      },
+      "session.undo.other": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "51f997455891"
+      },
+      "sections.privacy.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2d199858af7f"
+      },
+      "sections.privacy.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "09c40108f908"
+      },
+      "sections.fair.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5c9758609021"
+      },
+      "sections.fair.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "68eea38498da"
+      },
+      "sections.party.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bc21883c1f1f"
+      },
+      "sections.party.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b2dd36de006c"
+      },
+      "sections.class.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8008823ca49d"
+      },
+      "sections.class.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7806ab76d04a"
+      }
+    },
+    "rebases": [],
+    "factualKeys": []
+  },
+  "meta": {
+    "title": "免費線上抽獎工具：隨機抽籤不重複、名單不上雲端｜抽獎大師",
+    "description": "免登入線上抽獎工具，適合尾牙與上課抽籤。貼上 Excel 表格或匯入 CSV，不限人數，支援數字抽籤與複製貼上 IG、FB、Threads 留言。提供多獎項、不在場重抽與匯出 CSV，名單只在瀏覽器處理，不上傳伺服器。",
+    "ogImageAlt": "灰藍色的小幽靈抱著藍色工具箱，旁邊浮著尺、鉛筆和計算機"
+  },
+  "h1": "抽獎大師",
+  "lead": "免登入的線上抽獎工具，支援名單抽獎、號碼 1 到 N 與 IG、FB、Threads（脆）留言抽獎，預設不重複得獎，也能設定多個獎項，得獎者不在場就重抽。",
+  "list": {
+    "h2": "誰來抽",
+    "label": "一行一位，或從 Excel 複製表格貼上（可含部門欄）",
+    "labelShort": "名單，一行一位",
+    "empty": "先貼上名單，或改用號碼 1 到 N",
+    "emptyHint": "也能匯入 CSV 檔，或從 Excel 複製表格貼上",
+    "sampleBadge": "範例",
+    "count": "{n} 人",
+    "colNote": {
+      "header": "第一行「{name}」當作標題，不算在名單裡",
+      "columns": "偵測到 {n} 欄：抽「{name}」，投影時只顯示名字",
+      "columnsShow": "偵測到 {n} 欄：抽「{name}」，投影時加上「{show}」"
+    },
+    "columns": {
+      "toggle": "調整欄位",
+      "nameCol": "抽哪一欄",
+      "showCol": "投影時加上",
+      "showNone": "不加，只顯示名字",
+      "header": "第一行是標題"
+    },
+    "dup": {
+      "withShow": "有 {n} 組同名同姓（{names}），抽到時會一起顯示「{show}」，避免上台認錯人。",
+      "noShow": "有 {n} 組同名同姓（{names}），建議加一欄部門或編號，抽到時才分得出是誰。",
+      "separator": "、",
+      "more": "等"
+    },
+    "clear": "清空",
+    "loadSample": "載入範例",
+    "paste": "貼上",
+    "pasteFallback": "長按名單輸入框，再選「貼上」。",
+    "clearConfirm": {
+      "title": "清空名單？",
+      "message": "名單裡的 {n} 人會全部刪除。",
+      "confirm": "清空"
+    },
+    "import": {
+      "noNames": "「{name}」裡沒有讀到名單，請確認檔案內容後再試。",
+      "replaceTitle": "用「{name}」取代目前的名單？",
+      "replaceMessage": "目前名單的 {from} 人會換成檔案裡的 {to} 人。",
+      "replace": "取代",
+      "done": "已匯入「{name}」：{n} 人"
+    },
+    "live": {
+      "cleared": "已清空名單",
+      "sampleLoaded": "已載入範例名單，{n} 人",
+      "pasted": "已貼上名單，目前 {n} 人"
+    }
+  },
+  "numbers": {
+    "lead": "上課抽座號、活動抽號碼牌，不用打名單。",
+    "from": "從",
+    "to": "到",
+    "count": "共 {n} 個號碼",
+    "skip": "跳過這些號碼（選填，用逗號分開）",
+    "skipPlaceholder": "例如 7, 23",
+    "skipHint": "請假或缺號可填在這裡，連續號碼可寫成 20-25。",
+    "skipped": "會跳過 {n} 個：{list}。",
+    "outside": "範圍外的 {n} 個不算。",
+    "listSeparator": "、",
+    "listMore": "{list}…",
+    "errors": {
+      "missing": "請填「從」和「到」的號碼。",
+      "order": "號碼範圍不對：「到」要大於或等於「從」。",
+      "tooMany": "號碼最多 {max} 個，請把範圍縮小。",
+      "allSkipped": "所有號碼都已跳過，請調整跳過的號碼或範圍。"
+    }
+  },
+  "prizes": {
+    "h2": "抽什麼",
+    "hint": "由小獎排到大獎，開獎照這個順序",
+    "hintComments": "共 {n} 項、{total} 名，照這個順序抽",
+    "phoneHead": "由小獎排到大獎，點名稱可編輯",
+    "quotaHead": "名額",
+    "listLabel": "獎項，開獎順序由上到下",
+    "namePlaceholder": "獎項名稱",
+    "nameLabel": "獎項名稱（第 {n} 項）",
+    "editLabel": "編輯獎項：{name}，第 {n} 項",
+    "dragLabel": "拖曳排序：{name}（也可以用上下方向鍵移動）",
+    "quotaLabel": "「{name}」的名額",
+    "quotaDec": "減少「{name}」的名額",
+    "quotaInc": "增加「{name}」的名額",
+    "quotaUnit": "名",
+    "moveUp": "往前移：{name}",
+    "moveDown": "往後移：{name}",
+    "deleteLabel": "刪除獎項：{name}",
+    "add": "新增獎項",
+    "none": {
+      "title": "還沒設獎項",
+      "text": "沒設獎項時會單純抽籤。尾牙要照順序開獎，就從最小的獎開始新增。"
+    },
+    "pick": {
+      "label": {
+        "person": "每次抽幾人",
+        "number": "每次抽幾個"
+      },
+      "dec": {
+        "person": "少抽 1 人",
+        "number": "少抽 1 個"
+      },
+      "inc": {
+        "person": "多抽 1 人",
+        "number": "多抽 1 個"
+      },
+      "value": {
+        "person": "{n} 人",
+        "number": "{n} 個"
+      }
+    },
+    "loadSample": "載入範例獎項（年終抽獎 5 項）",
+    "summary": {
+      "none": {
+        "person": "還沒設獎項，會單純抽 {n} 人。",
+        "number": "還沒設獎項，會單純抽 {n} 個號碼。"
+      },
+      "repeat": {
+        "person": "共 {n} 項、{total} 名；名單 {pool} 人，可以重複得獎。",
+        "number": "共 {n} 項、{total} 名；號碼 {pool} 個，同一個號碼可以重複抽到。"
+      },
+      "left": {
+        "person": "共 {n} 項、{total} 名；名單 {pool} 人，全部抽完還剩 {left} 人沒中。",
+        "number": "共 {n} 項、{total} 名；號碼 {pool} 個，全部抽完還剩 {left} 個沒抽到。"
+      },
+      "over": {
+        "person": "共 {n} 項、{total} 名，比名單 {pool} 人多出 {over} 名，最後的獎會抽不滿。",
+        "number": "共 {n} 項、{total} 名，比 {pool} 個號碼多出 {over} 名，最後的獎會抽不滿。"
+      },
+      "tip": "沒設獎項時，會單純抽籤。"
+    },
+    "sampleNote": "先放年終抽獎的範例，可以直接改。",
+    "clearSample": "清除範例獎項",
+    "commentsSample": {
+      "winners": "得獎者",
+      "backup": "備取"
+    },
+    "deleteConfirm": {
+      "title": "刪除「{name}」？",
+      "message": "這個獎項和 {n} 個名額會一起刪除。",
+      "confirm": "刪除"
+    },
+    "live": {
+      "added": "已新增「{name}」，排在最後",
+      "deleted": "已刪除「{name}」",
+      "moved": "「{name}」已移到第 {n} 項",
+      "sampleLoaded": "已載入範例獎項",
+      "sampleCleared": "已清除範例獎項，改為單純抽籤"
+    },
+    "sheet": {
+      "title": "編輯獎項",
+      "position": "第 {n} 項／共 {total} 項",
+      "name": "名稱",
+      "color": "顏色",
+      "order": "開獎順序",
+      "up": "往前",
+      "down": "往後",
+      "delete": "刪除這個獎項",
+      "done": "完成"
+    },
+    "colors": {
+      "green": "綠色",
+      "cyan": "青色",
+      "indigo": "靛色",
+      "orange": "橘色",
+      "pink": "粉紅色",
+      "purple": "紫色",
+      "red": "紅色",
+      "yellow": "黃色",
+      "teal": "青綠色"
+    }
+  },
+  "draw": {
+    "start": "開始抽獎",
+    "continue": "繼續開獎",
+    "projector": "投影模式",
+    "hint": "開獎時按空白鍵抽下一位。投影模式會蓋滿整個畫面，按 Esc 回到開獎台。",
+    "restored": "已載入這台裝置上次保存的進度。",
+    "stale": "改過的設定不會套用到這一場，結束這一場再重新開始，就會用新設定。",
+    "restart": {
+      "title": "重新開始抽獎？",
+      "message": "上一場的得獎名單（{n} 名）會清掉。要留著的話，先按「複製」或「匯出 CSV」。",
+      "confirm": "重新開始"
+    },
+    "confirm": {
+      "cancel": "取消"
+    },
+    "errors": {
+      "listEmpty": "名單還是空的，先貼上或匯入名單。",
+      "numbersEmpty": "沒有號碼可以抽，先確認號碼範圍或跳過的號碼。",
+      "commentsEmpty": "還沒有符合資格的留言，先貼上留言或調整規則。",
+      "quota": "每個獎項的名額至少要 1 名。"
+    },
+    "tabs": {
+      "label": "抽獎設定",
+      "list": "名單",
+      "numbers": "號碼",
+      "comments": "留言",
+      "prizes": "獎項",
+      "results": "結果"
+    },
+    "options": {
+      "more": "更多設定",
+      "hintNoRepeat": "不重複",
+      "hintRepeat": "可重複",
+      "title": "活動名稱",
+      "titleHint": "投影時顯示",
+      "titlePlaceholder": "例如：年終抽獎",
+      "noRepeat": "不重複得獎",
+      "batch": "每按一次抽",
+      "batchOne": {
+        "person": "1 人",
+        "number": "1 個"
+      },
+      "batchAll": "這個獎的全部名額"
+    },
+    "storage": {
+      "failed": "瀏覽器目前無法保存資料（可能是無痕視窗或空間已滿），重新整理後進度會消失。"
+    },
+    "bar": {
+      "label": "開獎",
+      "allDone": "全部抽完了",
+      "allDoneQuick": "全部抽完了",
+      "doneSub": "{prizes} 個獎項，共抽出 {n} 名",
+      "doneSubQuick": "共抽出 {n} 名",
+      "quick": {
+        "person": "還沒設獎項：抽 {n} 人",
+        "number": "還沒設獎項：抽 {n} 個"
+      },
+      "wonSoFar": "已抽 {n} 名",
+      "prizeLive": "{prize} {won}／{quota} 名",
+      "prizePlan": "{prize} {quota} 名",
+      "current": "目前獎項：第 {i}／{n} 項",
+      "full": "這個獎抽完了",
+      "short": {
+        "list": "名單不夠抽了",
+        "numbers": "號碼不夠抽了",
+        "comments": "帳號不夠抽了"
+      },
+      "used": {
+        "list": "名單都抽過了",
+        "numbers": "號碼都抽過了",
+        "comments": "帳號都抽過了"
+      },
+      "left": {
+        "person": "還剩 {n} 人可抽",
+        "number": "還剩 {n} 個號碼可抽"
+      },
+      "pool": {
+        "person": "名單 {n} 人",
+        "number": "號碼 {n} 個"
+      },
+      "start": "開始抽獎",
+      "continue": "繼續開獎",
+      "drawOne": "抽下一位",
+      "drawBatch": "抽出 {n} 位",
+      "drawQuick": {
+        "person": "抽 {n} 人",
+        "number": "抽 {n} 個"
+      },
+      "next": "下一個獎項",
+      "end": "結束並看結果"
+    },
+    "demo": {
+      "h2": "三步驟開獎",
+      "steps": [
+        "貼上名單，或切到「號碼 1 到 N」。",
+        "列出獎項和名額，由小獎排到大獎。",
+        "按「開始抽獎」，名字滾動後停下來的就是得獎者。"
+      ],
+      "pause": "暫停示範",
+      "play": "播放示範",
+      "reduced": "裝置已開啟「減少動態效果」，示範會直接顯示結果，不播動畫。",
+      "prize": "{prize}　第 {n}／{total} 名",
+      "pop": "{name}　{group}"
+    }
+  },
+  "results": {
+    "h2": "得獎名單",
+    "meta": {
+      "none": "還沒開始抽",
+      "count": "已抽 {n} 名",
+      "quota": "已抽 {n}／{total} 名"
+    },
+    "undo": "撤銷上一次",
+    "clear": "清除得獎名單",
+    "clearConfirm": {
+      "title": "清除得獎名單？",
+      "message": "這一場的得獎名單和不在場紀錄都會清除，無法撤銷。要留著的話，先按「複製」或「匯出 CSV」。",
+      "confirm": "清除"
+    },
+    "status": {
+      "implicit": "已抽 {n} 名",
+      "full": "{n}／{quota} 名，抽完了",
+      "current": "{n}／{quota} 名，進行中",
+      "short": "{n}／{quota} 名，沒抽滿"
+    },
+    "absent": "不在場",
+    "redraw": "重抽",
+    "bonus": "加碼",
+    "chipTitle": "第 {n} 位，{time}",
+    "more": "展開其餘 {n} 位",
+    "less": "收合",
+    "empty": {
+      "title": "還沒有得獎者",
+      "text": "得獎者會照獎項列在這裡，附上抽出時間，可以複製或匯出 CSV。不在場重抽也會記下來。"
+    },
+    "first": "先開",
+    "planQuota": "0／{n} 名",
+    "why": "抽出第一位後就能複製或匯出 CSV。得獎者會照獎項列在這裡，附上抽出時間，不在場重抽也會記下來。",
+    "live": {
+      "cleared": "已清除得獎名單"
+    }
+  },
+  "host": {
+    "label": "開獎台",
+    "status": "開獎中",
+    "local": {
+      "person": "名單 {n} 人，只在瀏覽器處理",
+      "number": "號碼 {n} 個，只在瀏覽器處理",
+      "account": "留言 {n} 則，只在瀏覽器處理"
+    },
+    "projector": "投影模式",
+    "end": "結束並看結果",
+    "progress": {
+      "prize": "第 {index} 項／共 {count} 項",
+      "prizeWon": "{prize} {won}／{quota} 名",
+      "quickWon": "已抽 {n} 名",
+      "left": {
+        "person": "還剩 {n} 人可抽",
+        "number": "還剩 {n} 個號碼可抽"
+      },
+      "done": "{n} 個獎項都抽完了",
+      "total": "共抽出 {n} 名"
+    },
+    "short": {
+      "empty": {
+        "person": "已經沒有人可抽了，可以按「結束並看結果」。",
+        "number": "已經沒有號碼可抽了，可以按「結束並看結果」。",
+        "account": "已經沒有帳號可抽了，可以按「結束並看結果」。"
+      },
+      "next": {
+        "person": "名單不夠抽：{prize}還有 {n} 個名額，但已經沒有人可抽了。可以換下一個獎項，或按「結束並看結果」。",
+        "number": "號碼不夠抽：{prize}還有 {n} 個名額，但已經沒有號碼可抽了。可以換下一個獎項，或按「結束並看結果」。",
+        "account": "帳號不夠抽：{prize}還有 {n} 個名額，但已經沒有帳號可抽了。可以換下一個獎項，或按「結束並看結果」。"
+      },
+      "finish": {
+        "person": "名單不夠抽：{prize}還有 {n} 個名額，但已經沒有人可抽了。可以按「結束並看結果」收尾。",
+        "number": "號碼不夠抽：{prize}還有 {n} 個名額，但已經沒有號碼可抽了。可以按「結束並看結果」收尾。",
+        "account": "帳號不夠抽：{prize}還有 {n} 個名額，但已經沒有帳號可抽了。可以按「結束並看結果」收尾。"
+      }
+    },
+    "card": {
+      "kicker": "目前獎項 · 第 {n} 項",
+      "quickKicker": {
+        "person": "沒有設獎項，每次抽 {n} 人",
+        "number": "沒有設獎項，每次抽 {n} 個"
+      },
+      "bonus": "加碼獎",
+      "count": "{won}／{quota}",
+      "unit": "名",
+      "unitOpen": {
+        "person": "名",
+        "number": "個"
+      },
+      "left": {
+        "person": "還剩 {n} 人可抽",
+        "number": "還剩 {n} 個可抽"
+      },
+      "need": {
+        "person": "還要抽 {n} 位",
+        "number": "還要抽 {n} 個"
+      },
+      "per": {
+        "person": "每次 {n} 人",
+        "number": "每次 {n} 個"
+      },
+      "full": "抽完了",
+      "fullNext": "{prize} {n} 名都抽完了。下一個是「{next}」，按「下一個獎項」或空白鍵繼續。",
+      "fullLast": "{prize} {n} 名都抽完了。這是最後一個獎項，按「結束並看結果」或空白鍵收尾。"
+    },
+    "reveal": {
+      "ready": "準備抽",
+      "again": "繼續抽",
+      "idleHint": {
+        "person": "按「抽下一位」或空白鍵開始",
+        "number": "按「抽下一個號碼」或空白鍵開始"
+      },
+      "rolling": "抽獎中",
+      "rollingMany": {
+        "person": "一次抽 {n} 位",
+        "number": "一次抽 {n} 個"
+      },
+      "direct": "直接出結果",
+      "slot": {
+        "person": "第 {n} 位",
+        "number": "第 {n} 個"
+      },
+      "many": {
+        "person": "一次抽出 {n} 位",
+        "number": "一次抽出 {n} 個"
+      },
+      "replaced": "重抽補上"
+    },
+    "draw": {
+      "person": "抽下一位",
+      "number": "抽下一個號碼"
+    },
+    "drawMany": {
+      "person": "一次抽 {n} 位",
+      "number": "一次抽 {n} 個號碼"
+    },
+    "nextTo": "下一個獎項：{prize}",
+    "empty": {
+      "person": "名單抽完了",
+      "number": "號碼抽完了",
+      "account": "帳號抽完了"
+    },
+    "actions": {
+      "next": "下一個獎項",
+      "bonus": "插入加碼獎",
+      "undo": "撤銷上一次"
+    },
+    "keys": {
+      "space": "空白鍵",
+      "enter": "Enter",
+      "esc": "Esc",
+      "n": "N",
+      "z": "Z",
+      "p": "P",
+      "hint": "快捷鍵：{space} 或 {enter} 抽下一位，{n} 下一個獎項，{z} 撤銷，{p} 投影模式，投影時按 {esc} 離開"
+    },
+    "stepper": {
+      "label": "每次抽",
+      "less": {
+        "person": "少抽 1 人",
+        "number": "少抽 1 個"
+      },
+      "more": {
+        "person": "多抽 1 人",
+        "number": "多抽 1 個"
+      },
+      "unit": {
+        "person": "人",
+        "number": "個"
+      }
+    },
+    "winners": {
+      "titleQuick": "已抽出",
+      "absent": "不在場",
+      "redrawn": "重抽",
+      "note": {
+        "putBackReplaced": "已放回名單，已重抽",
+        "putBackAlone": "已放回名單，沒有人可以補上",
+        "keptOutReplaced": "不放回，已重抽",
+        "keptOutAlone": "不放回，沒有人可以補上"
+      },
+      "absentBtn": "不在場，重抽",
+      "absentBtnLabel": "{name}不在場，重抽",
+      "menuTitle": "{name}不在場，重抽一位補上",
+      "putBack": "放回名單",
+      "putBackHint": "之後的獎項還可能抽到",
+      "keepOut": "不放回",
+      "keepOutHint": "這一場不會再抽到",
+      "redraw": "重抽一位",
+      "cancel": "取消"
+    },
+    "order": {
+      "h": "開獎順序",
+      "hint": "點獎項就能直接改抽，抽完會回到原本的順序。",
+      "won": "{n} 名",
+      "wonOf": "{won}／{quota} 名",
+      "fullState": "，抽完了",
+      "bonus": "加碼",
+      "total": "已抽 {won}／{quota} 名",
+      "totalOpen": "已抽 {n} 名"
+    },
+    "finished": {
+      "title": "{n} 個獎項都抽完了",
+      "titleQuick": "全部抽完了",
+      "body": "共抽出 {n} 名。到結果頁可以複製得獎名單、匯出 CSV（含不在場紀錄）。",
+      "results": "看結果",
+      "copy": "複製得獎名單"
+    },
+    "bonus": {
+      "title": "插入加碼獎",
+      "name": "名稱",
+      "quota": "名額",
+      "unit": "名",
+      "less": "減少名額",
+      "more": "增加名額",
+      "where": "會排在「{prize}」後面，{prize}抽完就輪到它。",
+      "whereEnd": "目前的獎項都抽完了，加碼獎會排在最後，接著就能抽。",
+      "cancel": "取消",
+      "add": "加入",
+      "errors": {
+        "quota": "名額請填 1 到 999 的整數"
+      }
+    },
+    "notice": {
+      "nextLeft": "{prize}還有 {n} 個名額沒抽，要回去抽就在「開獎順序」點它。",
+      "nothingToUndo": "沒有可以撤銷的動作",
+      "bonusAdded": "已插入加碼獎「{prize}」（{n} 名）",
+      "selected": "改抽「{prize}」"
+    },
+    "live": {
+      "one": {
+        "person": "{prize}第 {slot} 位：{who}",
+        "number": "{prize}第 {slot} 個：{who}"
+      },
+      "quick": "抽出：{who}",
+      "many": {
+        "person": "{prize}抽出 {n} 位：{who}",
+        "number": "{prize}抽出 {n} 個：{who}"
+      },
+      "quickMany": {
+        "person": "抽出 {n} 位：{who}",
+        "number": "抽出 {n} 個：{who}"
+      },
+      "replacement": "{absent}不在場，重抽補上：{who}",
+      "extra": "{name}（{extra}）",
+      "sep": "、",
+      "short": {
+        "person": "名單不夠抽了",
+        "number": "號碼不夠抽了",
+        "account": "帳號不夠抽了"
+      },
+      "shortRedraw": {
+        "person": "名單不夠抽，沒有人可以補上",
+        "number": "號碼不夠抽，沒有號碼可以補上",
+        "account": "帳號不夠抽，沒有帳號可以補上"
+      }
+    }
+  },
+  "projector": {
+    "open": "投影模式",
+    "label": "投影畫面",
+    "url": "casper.tw/lottery-tool",
+    "progress": {
+      "prize": "第 {index} 項／共 {count} 項",
+      "prizeWon": "{prize} {won}／{quota}",
+      "quickWon": "已抽 {n} 名",
+      "done": "{n} 個獎項都抽完了"
+    },
+    "reveal": {
+      "label": "揭曉",
+      "congrats": "恭喜",
+      "congratsReplaced": "重抽補上，恭喜",
+      "rolling": "抽獎中",
+      "rollingReplaced": "重抽中",
+      "rollingMany": {
+        "person": "一次抽 {n} 位",
+        "number": "一次抽 {n} 個"
+      },
+      "congratsMany": {
+        "person": "恭喜這 {n} 位",
+        "number": "恭喜這 {n} 個號碼"
+      },
+      "moreCells": {
+        "person": "還有 {n} 位",
+        "number": "還有 {n} 個"
+      }
+    },
+    "slots": {
+      "title": "{prize}得獎者",
+      "titleCount": "{prize}得獎者 {won}／{quota}",
+      "titleQuick": "已抽出 {n} 名",
+      "wait": "待抽",
+      "pending": "抽獎中",
+      "empty": "還沒有人"
+    },
+    "waiting": {
+      "ready": "準備抽",
+      "again": "繼續抽",
+      "quota": "（{n} 名）",
+      "quotaLeft": "（剩 {n} 名）",
+      "quotaOpen": "（不限名額）",
+      "left": {
+        "person": "還剩 {n} 人可抽",
+        "number": "還剩 {n} 個號碼可抽"
+      },
+      "preview": "按空白鍵開始，開獎台會同步更新"
+    },
+    "done": {
+      "kicker": "全部抽完了",
+      "h": "恭喜所有得獎者",
+      "summary": "{count} 個獎項，共 {n} 名",
+      "summaryQuick": "共抽出 {n} 名"
+    },
+    "order": {
+      "h": "獎項順序",
+      "bonus": "加碼",
+      "status": {
+        "doneFull": "{n} 名，抽完了",
+        "donePartial": "抽了 {won}／{quota} 名",
+        "doneOpen": "抽出 {n} 名",
+        "currentFresh": "{n} 名，準備抽",
+        "currentFreshOpen": "不限名額，準備抽",
+        "currentGoing": "{won}／{quota} 名，進行中",
+        "currentGoingOpen": "{n} 名，進行中",
+        "upcoming": "{n} 名",
+        "upcomingOpen": "不限名額"
+      }
+    },
+    "keys": {
+      "space": "空白鍵",
+      "esc": "Esc",
+      "start": "開始抽",
+      "draw": {
+        "person": "抽下一位",
+        "number": "抽下一個號碼"
+      },
+      "next": "下一個獎項",
+      "finish": "完成抽獎",
+      "exit": "離開",
+      "close": "離開投影模式",
+      "fullscreen": "全螢幕",
+      "fullscreenExit": "結束全螢幕",
+      "order": "換獎項"
+    },
+    "msg": {
+      "empty": {
+        "list": "名單是空的，先離開投影模式再貼上名單",
+        "numbers": "號碼範圍有誤，先離開投影模式再設定號碼",
+        "comments": "還沒有符合資格的留言，先離開投影模式再貼上留言"
+      },
+      "nextLeft": "{prize}還有 {n} 個名額沒抽，按 Z 可以回去",
+      "nothingToUndo": "沒有可以撤銷的動作",
+      "selected": "改抽「{prize}」"
+    }
+  },
+  "session": {
+    "column": "第 {n} 欄",
+    "sample": {
+      "title": "年終抽獎",
+      "nameHeader": "姓名",
+      "groupHeader": "部門",
+      "prizes": {
+        "participation": "參加獎",
+        "third": "三獎",
+        "second": "二獎",
+        "first": "頭獎",
+        "special": "特別獎"
+      }
+    },
+    "prize": {
+      "untitled": "未命名獎項",
+      "quick": "抽籤",
+      "bonus": "加碼獎",
+      "new": "新獎項"
+    },
+    "csv": {
+      "prize": "獎項",
+      "slot": "順序",
+      "name": "姓名",
+      "number": "號碼",
+      "account": "帳號",
+      "time": "時間",
+      "status": "狀態",
+      "note": "備註",
+      "won": "得獎",
+      "absent": "不在場",
+      "absentReplaced": "不在場，由「{name}」補上",
+      "absentAlone": "不在場，沒有人可以補上",
+      "putBack": "放回名單",
+      "notPutBack": "不放回",
+      "noteJoin": "{note}；{more}",
+      "replaces": "重抽，補上「{name}」的位置"
+    },
+    "text": {
+      "title": "{title} 得獎名單",
+      "line": "{prize}：{list}",
+      "quick": "抽出",
+      "extra": "{name}（{extra}）",
+      "separator": "、"
+    },
+    "undo": {
+      "draw": "撤銷：{prize}抽出「{name}」",
+      "drawMany": "撤銷：{prize}抽出「{name}」等 {n} 筆",
+      "quick": "撤銷：抽出「{name}」",
+      "quickMany": "撤銷：抽出「{name}」等 {n} 筆",
+      "absent": "撤銷：「{name}」不在場重抽",
+      "bonus": "撤銷：插入加碼獎「{prize}」",
+      "next": "撤銷：換到下一個獎項，回到「{prize}」",
+      "select": "撤銷：改抽其他獎項，回到「{prize}」",
+      "selectDone": "撤銷：改抽其他獎項",
+      "other": "撤銷上一步"
+    }
+  },
+  "sections": {
+    "privacy": {
+      "h2": "名單會上傳嗎？",
+      "body": [
+        "名單只在瀏覽器裡處理，不會上傳到伺服器。進度會自動保存在這台裝置，下次打開還在，不想留了就按「清除進度」。想留好幾份，可以按「儲存」各自命名，之後再載入。"
+      ]
+    },
+    "fair": {
+      "h2": "線上抽獎公平嗎？",
+      "body": [
+        "用瀏覽器內建的密碼學亂數抽獎，每個結果的機率都一樣。開獎時會先決定得獎者，名字滾動只負責揭曉，停下來的就是結果。"
+      ]
+    },
+    "party": {
+      "h2": "尾牙、春酒多獎項怎麼抽？",
+      "body": [
+        "先從小獎到大獎排好獎項與名額，預設不重複得獎，開獎台會顯示目前進度與剩餘人數。得獎者不在場可按「不在場，重抽」，臨時也能插入加碼獎，完整紀錄都能匯出 CSV。"
+      ]
+    },
+    "class": {
+      "h2": "上課抽座號、抽號碼怎麼用？",
+      "body": [
+        "不用打名單，切到「號碼 1 到 N」，填好座號或編號範圍就能抽，請假或缺號也能先跳過。"
+      ]
+    }
+  }
+}

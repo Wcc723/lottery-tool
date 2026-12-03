@@ -1,0 +1,1272 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": "2026-12-03",
+    "review": {
+      "meta.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f0a25313fc76"
+      },
+      "meta.description": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4244832adda8"
+      },
+      "meta.ogImageAlt": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0798c47695c4"
+      },
+      "nav": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8582f9654e31"
+      },
+      "h1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c61b4426d6cd"
+      },
+      "lead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e2ca18c5fd40"
+      },
+      "sections.copy.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c100a760ebf7"
+      },
+      "sections.copy.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3abd859062b3"
+      },
+      "sections.rules.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6b0a078f73e8"
+      },
+      "sections.rules.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "308f32346498"
+      },
+      "sections.fair.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "28378a89d3c0"
+      },
+      "sections.fair.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e08d56845221"
+      },
+      "sections.privacy.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "105cdd2f95a3"
+      },
+      "sections.privacy.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "61d9ef39414a"
+      },
+      "comments.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "da8d83da23e7"
+      },
+      "comments.platform.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4a944026f554"
+      },
+      "comments.platform.ig": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0cf4b130c544"
+      },
+      "comments.platform.threads": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "12c7fcbcb50c"
+      },
+      "comments.platform.fb": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "edabb60349a2"
+      },
+      "comments.unit.ig": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc10c2ec64e9"
+      },
+      "comments.unit.threads": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "462cc65e2912"
+      },
+      "comments.unit.fb": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc10c2ec64e9"
+      },
+      "comments.hint.ig": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0e6ae70e9392"
+      },
+      "comments.hint.threads": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4469b2124095"
+      },
+      "comments.hint.fb": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2527e1b3d98b"
+      },
+      "comments.paste.sampleBadge": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a7483c308d62"
+      },
+      "comments.paste.sampleNote": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f212b998aa88"
+      },
+      "comments.paste.loadSample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1a01c0b18645"
+      },
+      "comments.paste.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "88d314736e26"
+      },
+      "comments.notice.nothing": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "358c1f99b6c9"
+      },
+      "comments.notice.suggest": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "448a1669165b"
+      },
+      "comments.notice.switchTo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5a0f3843442b"
+      },
+      "comments.notice.skippedPost": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "25ae4d1c4328"
+      },
+      "comments.coverage.got": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6f71fffbd7b4"
+      },
+      "comments.coverage.total": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "28bd1132b2ee"
+      },
+      "comments.coverage.totalUnit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9b1f64225a21"
+      },
+      "comments.coverage.percent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "75fce7946a21"
+      },
+      "comments.coverage.low": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d10f5072def5"
+      },
+      "comments.coverage.ok": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8dc98255c638"
+      },
+      "comments.coverage.over": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "10636889efcc"
+      },
+      "comments.coverage.fill": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d3803adaa894"
+      },
+      "comments.coverage.threads": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e235d7322a1d"
+      },
+      "comments.coverage.merged": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1e450d48f068"
+      },
+      "comments.rules.h3": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5087fb8bc529"
+      },
+      "comments.rules.count.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a690ec887a6a"
+      },
+      "comments.rules.count.once": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "25c300919ee2"
+      },
+      "comments.rules.count.each": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8cef0c24395e"
+      },
+      "comments.rules.count.onceHelp": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5da32ea53cea"
+      },
+      "comments.rules.count.eachHelp": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6d2587652857"
+      },
+      "comments.rules.keywords.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "455a225de9bf"
+      },
+      "comments.rules.keywords.help": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4269a80eda1f"
+      },
+      "comments.rules.keywords.mode": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2e45dc685fa6"
+      },
+      "comments.rules.keywords.any": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "427c6f217829"
+      },
+      "comments.rules.keywords.all": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3f98bc326ff7"
+      },
+      "comments.rules.exclude.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b649884f3dd6"
+      },
+      "comments.rules.exclude.help": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c2ba16c65948"
+      },
+      "comments.rules.tags.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0b951b69d8d1"
+      },
+      "comments.rules.tags.unit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0240a052885a"
+      },
+      "comments.rules.tags.lessLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "942a967e202e"
+      },
+      "comments.rules.tags.moreLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6843d0ffe8af"
+      },
+      "comments.rules.tags.help": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1cf00ae89df0"
+      },
+      "comments.rules.tags.fbOff": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0e9d55d1054a"
+      },
+      "comments.empty.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5fbdaa390abc"
+      },
+      "comments.empty.body": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5cb8138ba534"
+      },
+      "comments.result.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "18c304108aab"
+      },
+      "comments.result.eligible": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "85d3c8c1ba6c"
+      },
+      "comments.result.people": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "485336b42db5"
+      },
+      "comments.result.entries": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e7c5d6d6995e"
+      },
+      "comments.result.subOnce": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9c537378bf1b"
+      },
+      "comments.result.subEach": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "59147efd2e44"
+      },
+      "comments.result.rejected": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a62bf5608388"
+      },
+      "comments.result.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b00d90ba5736"
+      },
+      "comments.result.private": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "372f710ce8eb"
+      },
+      "comments.result.listLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5582ce61c6d1"
+      },
+      "comments.result.account": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "55437eded768"
+      },
+      "comments.result.reason": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "499506a536ab"
+      },
+      "comments.result.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "50f23478e685"
+      },
+      "comments.result.breakdown": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4ccaafa6bff8"
+      },
+      "comments.result.breakdownItem": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "24e7a0ff71ae"
+      },
+      "comments.result.separator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b722d5c1fbf2"
+      },
+      "comments.result.eachNote": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8fecfac7e076"
+      },
+      "comments.result.reasons.dup": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "833d24e63e77"
+      },
+      "comments.result.reasons.kw": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7e8ab8b348fd"
+      },
+      "comments.result.reasons.ex": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4db8529de4de"
+      },
+      "comments.result.reasons.tag": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fe9ae9b71103"
+      },
+      "comments.result.notes.quote": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7a5be3a420de"
+      },
+      "comments.result.notes.noText": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0b088c86e3b6"
+      },
+      "comments.result.notes.tags": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "71ccd5a7b792"
+      },
+      "comments.result.notes.nth": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "28e6a3786b21"
+      },
+      "comments.pool.people": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "69432efe1fc6"
+      },
+      "comments.pool.entries": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d3731c2510c6"
+      },
+      "comments.pool.recordHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6815bb854366"
+      },
+      "comments.announce.h3": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "58e3bd7bf6dd"
+      },
+      "comments.announce.mask": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "fab7e7ea7c09"
+      },
+      "comments.announce.copy": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7d835979764d"
+      },
+      "comments.announce.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a41b84a2a0d7"
+      },
+      "comments.announce.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "68e81be8e34e"
+      },
+      "comments.announce.titlePlain": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4357d9f8d503"
+      },
+      "comments.announce.quick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4a802b4f6bc1"
+      },
+      "comments.announce.subOf": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "579c92bb05c2"
+      },
+      "comments.announce.sub": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6ead8a3e1345"
+      },
+      "comments.announce.line": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f89035d55783"
+      },
+      "comments.announce.separator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b722d5c1fbf2"
+      },
+      "comments.announce.footPeople": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8b91ec4eb936"
+      },
+      "comments.announce.footEntries": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "261ddd5274de"
+      },
+      "comments.announce.footWhen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0a13b8110e2e"
+      },
+      "comments.announce.footEnd": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9a3b9343b701"
+      },
+      "comments.disclaimer": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "75e69763dfeb"
+      },
+      "comments.column.comment": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc10c2ec64e9"
+      },
+      "comments.confirm.sampleTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "391792b03d25"
+      },
+      "comments.confirm.sampleBody": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c21e7c9f32f4"
+      },
+      "comments.confirm.sampleOk": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bc48d17b564b"
+      },
+      "comments.confirm.clearTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a238addf78ff"
+      },
+      "comments.confirm.clearBody": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5735dd079b93"
+      },
+      "comments.confirm.clearOk": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "88d314736e26"
+      },
+      "comments.confirm.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa6cdbf1307"
+      },
+      "comments.live.summaryPeople": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b63c99e438b7"
+      },
+      "comments.live.summaryEntries": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "47cce92b9fb8"
+      },
+      "comments.live.platform": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9b047dc597a7"
+      },
+      "comments.live.sample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "badaa40b23a8"
+      },
+      "comments.live.cleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1337fe5c1074"
+      },
+      "comments.sample.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "13875e9f3eb4"
+      },
+      "comments.sample.shopName": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1be3bdc092e9"
+      },
+      "comments.sample.staffName": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "12c078607d67"
+      },
+      "comments.sample.post": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f1666861495d"
+      },
+      "comments.sample.plus.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4585537d14cb"
+      },
+      "comments.sample.plus.1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ea10c3a00dc6"
+      },
+      "comments.sample.plus.2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d11c7543bb4b"
+      },
+      "comments.sample.plus.3": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "92d035c30625"
+      },
+      "comments.sample.plus.4": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "206729fd8d52"
+      },
+      "comments.sample.plus.5": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2658f19100dc"
+      },
+      "comments.sample.plus.6": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7e1120779f8e"
+      },
+      "comments.sample.plus.7": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8034056b4d26"
+      },
+      "comments.sample.plus.8": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1a3f485c58e8"
+      },
+      "comments.sample.plus.9": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a8c0166593b2"
+      },
+      "comments.sample.plus.10": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1c51cfafc1f5"
+      },
+      "comments.sample.plus.11": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "21c80894c3ea"
+      },
+      "comments.sample.plus.12": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5a2cca0d079d"
+      },
+      "comments.sample.plus.13": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f4d20dd9737d"
+      },
+      "comments.sample.again.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "46bc478c6a26"
+      },
+      "comments.sample.again.1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c21bd55b7b8c"
+      },
+      "comments.sample.again.2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e1c62aa8669a"
+      },
+      "comments.sample.again.3": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2d876ffee0e2"
+      },
+      "comments.sample.again.4": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4edcad4f9962"
+      },
+      "comments.sample.again.5": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0b5d9b50360a"
+      },
+      "comments.sample.other.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "26a161bda9d5"
+      },
+      "comments.sample.other.1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "be306d43b338"
+      },
+      "comments.sample.other.2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6300dd3188ed"
+      },
+      "comments.sample.other.3": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "42d81b3486d9"
+      },
+      "comments.sample.other.4": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c371bcdcc63e"
+      },
+      "comments.sample.other.5": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "24ea5fb3f325"
+      },
+      "comments.sample.other.6": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8630d9a0ce6f"
+      },
+      "comments.sample.other.7": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d3ad9cc19009"
+      },
+      "comments.sample.other.8": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "73f9fe6ffc67"
+      },
+      "comments.sample.other.9": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f1db60c9c32a"
+      },
+      "comments.sample.shopNote": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "34a8d8db5d8b"
+      },
+      "comments.sample.shopThanks": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e8395cbc17af"
+      },
+      "comments.sample.staffNote": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cd43a9e56c54"
+      },
+      "comments.eligible.open": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0e4998caf3f2"
+      },
+      "comments.eligible.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0b3df5c6ac66"
+      },
+      "comments.eligible.summaryOnce": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9a9582066aad"
+      },
+      "comments.eligible.summaryEach": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ffd4042bbd31"
+      },
+      "comments.eligible.search": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa56feddb06"
+      },
+      "comments.eligible.found": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4f1025a33770"
+      },
+      "comments.eligible.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b49af7e88179"
+      },
+      "comments.eligible.chances": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a7be9cb8baa3"
+      },
+      "comments.eligible.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4c1538aa7c99"
+      },
+      "comments.eligible.showMore": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9990aca4d2ac"
+      },
+      "comments.eligible.close": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "689e2ed29cd7"
+      },
+      "comments.eligible.listLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ca3f8b349747"
+      }
+    },
+    "rebases": [],
+    "factualKeys": []
+  },
+  "meta": {
+    "title": "IG 留言抽獎｜FB、Threads（脆）免費抽獎工具，免登入不連帳號",
+    "description": "免費免登入的 IG、FB、Threads（脆）貼文抽獎工具：整頁複製貼上留言，自動找出帳號，依關鍵字、標記朋友與排除帳號篩選，可選一人一次或每則各算。支援投影模式公開抽獎與複製得獎公告，留言不上傳伺服器。",
+    "ogImageAlt": "灰藍色的小幽靈抱著藍色工具箱，旁邊浮著尺、鉛筆和計算機"
+  },
+  "nav": "留言抽獎",
+  "h1": "IG、FB、Threads（脆）留言抽獎",
+  "lead": "免費免登入，也不會連到你的帳號。把貼文留言整頁複製貼上，自動找出帳號、照規則刷掉不合格留言，抽出得獎者後可直接複製得獎公告。",
+  "sections": {
+    "copy": {
+      "h2": "IG、FB、Threads 留言怎麼貼？",
+      "body": [
+        "用電腦版打開貼文、展開留言，按 Ctrl+A（Mac 按 ⌘A）全選複製貼上；Facebook 要先改成「所有留言」，Threads 捲到回覆都載入。留言很多可分次接著貼，重複的只算一次，填上留言數就能看貼到幾成。"
+      ]
+    },
+    "rules": {
+      "h2": "可以只抽有關鍵字、有標記朋友的留言嗎？",
+      "body": [
+        "可以。設定關鍵字或 #標籤、排除帳號與至少標記幾位朋友後，被刷掉的留言會寫出原因，也能按「預覽名單」確認符合資格的帳號。計算方式可選一人一次或每則各算；因粉專活動規定，選 Facebook 時不檢查標記。"
+      ]
+    },
+    "fair": {
+      "h2": "怎麼讓粉絲相信抽獎是公平的？",
+      "body": [
+        "用瀏覽器內建的密碼學亂數抽獎，每個符合資格的帳號機率都一樣。要錄影公開抽獎過程，開投影模式再錄，只會錄到抽獎畫面。抽完可以複製得獎公告貼回貼文，帳號預設遮住一部分，完整紀錄也能匯出 CSV 留存。"
+      ]
+    },
+    "privacy": {
+      "h2": "要登入 IG、FB 嗎？留言會上傳嗎？",
+      "body": [
+        "不用登入也不連帳號，只讀貼上的文字，與 Meta、Threads 沒有合作關係。留言只在瀏覽器處理、不會上傳。規則會自動保存在這台裝置；按「開始抽獎」後，抽獎用的帳號、留言與開獎紀錄也會保存，按「清除進度」就刪掉。"
+      ]
+    }
+  },
+  "comments": {
+    "h2": "誰來抽",
+    "platform": {
+      "label": "留言來自",
+      "ig": "Instagram",
+      "threads": "Threads",
+      "fb": "Facebook"
+    },
+    "unit": {
+      "ig": "留言",
+      "threads": "回覆",
+      "fb": "留言"
+    },
+    "hint": {
+      "ig": "在電腦版打開貼文，把留言都展開後按 Ctrl+A（Mac 按 ⌘A）全選整頁，複製後貼進來。",
+      "threads": "在電腦版打開貼文，往下捲到回覆都載入，按 Ctrl+A（Mac 按 ⌘A）全選整頁，複製後貼進來。",
+      "fb": "留言排序先改成「所有留言」並展開回覆，再按 Ctrl+A（Mac 按 ⌘A）全選整頁，複製後貼進來。"
+    },
+    "paste": {
+      "sampleBadge": "範例",
+      "sampleNote": "這是範例留言，直接貼上就會取代",
+      "loadSample": "載入範例",
+      "clear": "清空"
+    },
+    "notice": {
+      "nothing": "讀不到留言。確認上面選的平台對不對（目前是 {platform}），且是全選整頁後複製的。",
+      "suggest": "這段看起來像 {platform} 的留言。",
+      "switchTo": "改成 {platform}",
+      "skippedPost": "貼文內文不算{unit}，已略過。"
+    },
+    "coverage": {
+      "got": "貼到 {n} 則{unit}",
+      "total": "貼文顯示",
+      "totalUnit": "則",
+      "percent": "{pct}%",
+      "low": "留言很多時常會貼不全，可以分幾次接著貼在最下面，同一則只算一次。",
+      "ok": "差不多都貼到了。",
+      "over": "貼到的比貼文顯示的還多，可能是回覆也算進去了，確認一下貼文上的數字。",
+      "fill": "填上貼文顯示的{unit}數，就能看有沒有貼全。留言很多的貼文，頁面不一定會把每一則都載入。",
+      "threads": "Threads 不顯示總回覆數，沒辦法比對有沒有貼全。往下捲到底、回覆都載入了再複製，也可以分幾次貼。",
+      "merged": "重複貼到的 {n} 則已經合併，同一則只算一次。"
+    },
+    "rules": {
+      "h3": "留言規則",
+      "count": {
+        "label": "計算方式",
+        "once": "一人一次",
+        "each": "每則各算",
+        "onceHelp": "同一個帳號留很多則，只算一次。",
+        "eachHelp": "留越多則，抽中機會越大。"
+      },
+      "keywords": {
+        "label": "必須包含關鍵字",
+        "help": "輸入留言須包含的文字或 #標籤（多組用逗號隔開），不分全形半形與大小寫，留空就不檢查。",
+        "mode": "有 {n} 個關鍵字",
+        "any": "有一個就算",
+        "all": "全部都要有"
+      },
+      "exclude": {
+        "label": "排除帳號",
+        "help": "可填自己和工作人員，用逗號隔開。"
+      },
+      "tags": {
+        "label": "至少標記幾位朋友",
+        "unit": "位",
+        "lessLabel": "少一位",
+        "moreLabel": "多一位",
+        "help": "0 代表不檢查。選 Facebook 時這項會停用。",
+        "fbOff": "選 Facebook 時停用：粉專活動規定不能要求參加者標記朋友。"
+      }
+    },
+    "empty": {
+      "title": "先在上方貼上留言",
+      "body": "貼上後會自動找出帳號、照規則整理。想先看格式，按「載入範例」。"
+    },
+    "result": {
+      "label": "名單整理結果",
+      "eligible": "符合資格",
+      "people": "人",
+      "entries": "則{unit}",
+      "subOnce": "整理自 {total} 則{unit}",
+      "subEach": "來自 {people} 人，共貼到 {total} 則",
+      "rejected": "被刷掉的 {n} 則",
+      "none": "沒有被刷掉的{unit}",
+      "private": "這份只有你看得到，不會出現在公告",
+      "listLabel": "被刷掉的留言",
+      "account": "帳號",
+      "reason": "原因",
+      "more": "還有 {n} 則沒有列出",
+      "breakdown": "{list}。",
+      "breakdownItem": "{reason} {n} 則",
+      "separator": "、",
+      "eachNote": "同一人的每一則都算進去。",
+      "reasons": {
+        "dup": "重複",
+        "kw": "沒有關鍵字",
+        "ex": "在排除名單",
+        "tag": "標記不夠"
+      },
+      "notes": {
+        "quote": "「{text}」",
+        "noText": "（沒有文字）",
+        "tags": "標記 {got} 位，需 {need} 位",
+        "nth": "同帳號第 {n} 則"
+      }
+    },
+    "pool": {
+      "people": "抽獎名單 {n} 人",
+      "entries": "抽獎名單 {entries} 則（{people} 人）",
+      "recordHint": "要錄影公開抽獎過程，開投影模式再錄，只會錄到抽獎畫面。"
+    },
+    "announce": {
+      "h3": "得獎公告預覽",
+      "mask": "遮住部分帳號",
+      "copy": "複製公告",
+      "empty": "抽完獎後，這裡會出現可以直接貼回貼文的得獎公告。",
+      "title": "{title} 得獎名單",
+      "titlePlain": "得獎名單",
+      "quick": "得獎者",
+      "subOf": "已抽 {won}／{quota} 名",
+      "sub": "已抽 {won} 名",
+      "line": "{name}：{list}",
+      "separator": "、",
+      "footPeople": "共 {people} 人符合資格",
+      "footEntries": "共 {entries} 則{unit}符合資格（{people} 人）",
+      "footWhen": "{count}，{when} 抽出。",
+      "footEnd": "{count}。"
+    },
+    "disclaimer": "抽獎大師與 Meta、Threads 沒有合作關係。不用登入，也不會連到你的帳號，只讀你貼上的文字。",
+    "column": {
+      "comment": "留言"
+    },
+    "confirm": {
+      "sampleTitle": "換成範例留言？",
+      "sampleBody": "原本貼上的留言會換成範例，規則會留著。",
+      "sampleOk": "換成範例",
+      "clearTitle": "清空貼上的留言？",
+      "clearBody": "貼上的 {n} 則{unit}會清空，規則會留著。",
+      "clearOk": "清空",
+      "cancel": "取消"
+    },
+    "live": {
+      "summaryPeople": "符合資格 {n} 人，被刷掉 {rejected} 則",
+      "summaryEntries": "符合資格 {n} 則{unit}，被刷掉 {rejected} 則",
+      "platform": "已改成 {platform}，重新整理留言",
+      "sample": "已載入範例留言",
+      "cleared": "已清空貼上的留言"
+    },
+    "sample": {
+      "title": "聖誕抽獎",
+      "shopName": "範例小舖",
+      "staffName": "範例小舖 小編",
+      "post": "🎄 聖誕抽獎 🎄 留言「聖誕快樂」並標記一位朋友，週五晚上 9 點抽 3 位送手作香氛蠟燭！",
+      "plus": [
+        "聖誕快樂 想要這組！",
+        "聖誕快樂 已追蹤 已分享",
+        "聖誕快樂 一起許願",
+        "聖誕快樂 好想要 🙏",
+        "聖誕快樂 已分享到限動",
+        "聖誕快樂\n已按讚 已追蹤",
+        "聖誕快樂 期待開獎 ✨",
+        "聖誕快樂 這組好可愛",
+        "聖誕快樂 送給自己的禮物 🎄",
+        "聖誕快樂 希望中獎",
+        "聖誕快樂 第一次留言，希望好運",
+        "聖誕快樂 求中 🙏🙏",
+        "聖誕快樂 已按讚已追蹤",
+        "聖誕快樂 拜託讓我中一次"
+      ],
+      "again": [
+        "聖誕快樂 再留一次",
+        "聖誕快樂 再來",
+        "聖誕快樂 多留一則增加機會",
+        "聖誕快樂 再許願一次 🙏",
+        "聖誕快樂 第二次 ✨",
+        "聖誕快樂 拜託拜託"
+      ],
+      "other": [
+        "好可愛 想抽",
+        "已追蹤",
+        "想要！",
+        "請問什麼時候開獎？",
+        "❤️❤️❤️",
+        "已分享",
+        "這個顏色好看",
+        "求中",
+        "可以寄外島嗎？",
+        "已私訊"
+      ],
+      "shopNote": "謝謝大家參加，週五晚上開獎",
+      "shopThanks": "謝謝支持 ❤️",
+      "staffNote": "提醒大家：週五晚上 9 點開獎喔！"
+    },
+    "eligible": {
+      "open": "預覽名單",
+      "title": "符合資格的名單",
+      "summaryOnce": "共 {n} 人，每人一次機會",
+      "summaryEach": "共 {people} 人、{entries} 則{unit}，每則一次機會",
+      "search": "搜尋帳號",
+      "found": "找到 {n} 人",
+      "none": "找不到這個帳號",
+      "chances": "{n} 次機會",
+      "more": "還有 {n} 人，往下捲動會接著列出",
+      "showMore": "再列出 {n} 人",
+      "close": "關閉",
+      "listLabel": "符合資格的帳號"
+    }
+  }
+}

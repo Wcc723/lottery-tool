@@ -1,0 +1,1328 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": "2026-12-03",
+    "review": {
+      "meta.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fd061ce99db3",
+        "c": "efbb58ca02f5"
+      },
+      "meta.description": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2e5e440cc270",
+        "c": "5acb2c2e2d35"
+      },
+      "meta.ogImageAlt": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0798c47695c4",
+        "c": "7911a4f29b8e"
+      },
+      "nav": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fae6770d74cc",
+        "c": "be52ab52de25"
+      },
+      "h1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fae6770d74cc",
+        "c": "c6c5c56ae72d"
+      },
+      "lead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4a1a80cc2e89",
+        "c": "0e3bae2d4a2a"
+      },
+      "setup.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fb64192595f4",
+        "c": "804d6e2e8c37"
+      },
+      "roster.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2af24c61edb1",
+        "c": "a7b5ba125b0d"
+      },
+      "roster.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9bf616f72522",
+        "c": "ab3b2a38bab5"
+      },
+      "roster.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d4053a48cc0f",
+        "c": "97556f58599d"
+      },
+      "roster.columns": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "eeb1a4465cc1",
+        "c": "d9b831fe17b2"
+      },
+      "roster.dupes": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "80b5f0b1e1f8",
+        "c": "1fdd44a5d3a5"
+      },
+      "roster.dupLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dc26494705e2",
+        "c": "defff694d75f"
+      },
+      "roster.column": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b6347105991c",
+        "c": "b172c0cd455d"
+      },
+      "roster.nameHeader": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2017d0c142df",
+        "c": "6cc5df35f033"
+      },
+      "roster.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "88d314736e26",
+        "c": "457f94f6c2d8"
+      },
+      "roster.badge": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a7483c308d62",
+        "c": "45d7f174a782"
+      },
+      "roster.live.cleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c3831b5dc065",
+        "c": "a383468bd741"
+      },
+      "roster.live.imported": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "11e93b11d5c3",
+        "c": "c6060818c2be"
+      },
+      "split.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "154975d08668",
+        "c": "96aac3a9a6b0"
+      },
+      "split.legend": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e4ab9571c78d",
+        "c": "233a9fecf6e3"
+      },
+      "split.byCount": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6b24c94864c9",
+        "c": "5cd90850a6f9"
+      },
+      "split.bySize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4a8a94f3f743",
+        "c": "5b0ffb4f6cdd"
+      },
+      "split.countLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dbcc892a0baa",
+        "c": "5cd90850a6f9"
+      },
+      "split.sizeLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9e5fcbf4b41a",
+        "c": "5b0ffb4f6cdd"
+      },
+      "split.countMinus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4f4ad558c83b",
+        "c": "8011e504473c"
+      },
+      "split.countPlus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ae9bcf8791fe",
+        "c": "199a9b543600"
+      },
+      "split.sizeMinus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1e7e73dcbec0",
+        "c": "cb02875c2d09"
+      },
+      "split.sizePlus": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1e647f57dab4",
+        "c": "056abed46e4d"
+      },
+      "split.start": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2a1ee84436ae",
+        "c": "670120acf685"
+      },
+      "split.summary.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dc0c527ba604",
+        "c": "403ef42aa7c3"
+      },
+      "split.summary.part": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4758731f24c2",
+        "c": "fe45ecb0fb2d"
+      },
+      "split.summary.countExact": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6c8597d1306e",
+        "c": "df5da9ac9f6a"
+      },
+      "split.summary.countUneven": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "859c54cceea0",
+        "c": "2cb84c03194f"
+      },
+      "split.summary.sizeExact": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "252ed8021ad1",
+        "c": "6ab159f3a85e"
+      },
+      "split.summary.sizeJoinOne": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b9445b9c07b0",
+        "c": "607ded6e9f9a"
+      },
+      "split.summary.sizeJoin": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "603c1cc27663",
+        "c": "b8e3521b4899"
+      },
+      "split.summary.sizeExtra": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1c513f7da56e",
+        "c": "3f78bba1ffc8"
+      },
+      "rules.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0e0ef24b33a3",
+        "c": "bffbf4285d4f"
+      },
+      "rules.optional": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "984aa5c73149",
+        "c": "4f29f48c6bce"
+      },
+      "rules.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f1e84988e7bb",
+        "c": "54e25d41da9d"
+      },
+      "rules.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7a4a538de37d",
+        "c": "29b11f79f586"
+      },
+      "rules.kinds.apart": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "daba6db022bd",
+        "c": "fc6541f28554"
+      },
+      "rules.kinds.together": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bbd1d3968bfa",
+        "c": "415171330018"
+      },
+      "rules.kinds.balance": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "526f61dd85ba",
+        "c": "ec701c0342d3"
+      },
+      "rules.balanceRow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "52727a5808b8",
+        "c": "0220186f9cb4"
+      },
+      "rules.columnSelect": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0799325d2392",
+        "c": "6c432dd8bf56"
+      },
+      "rules.pickColumn": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b42188c27a08",
+        "c": "cad8cd212559"
+      },
+      "rules.off": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "806274b4d4b3",
+        "c": "81ef482876ca"
+      },
+      "rules.editLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0e79ba69f832",
+        "c": "0160f2788484"
+      },
+      "rules.deleteLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1d334e529556",
+        "c": "aafebd61a65b"
+      },
+      "rules.deleteBalance": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "cb71fc4387f8",
+        "c": "e20dadd383b3"
+      },
+      "rules.missing": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "be5ee6136bce",
+        "c": "0fedc5959aeb"
+      },
+      "rules.desc.short": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "aeccf590bf23",
+        "c": "c701d70919c2"
+      },
+      "rules.desc.column": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "eabaf585c8dc",
+        "c": "f228a1a2d955"
+      },
+      "rules.live.added": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "dadc7c307674",
+        "c": "e77de2752462"
+      },
+      "rules.live.saved": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ef1a98e0a83d",
+        "c": "40f0d3c4b19c"
+      },
+      "rules.live.deleted": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fa7b40fd5a36",
+        "c": "4c5d99b6c57a"
+      },
+      "dialog.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f1e84988e7bb",
+        "c": "54e25d41da9d"
+      },
+      "dialog.edit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "369d3e77cfc9",
+        "c": "8839cc914362"
+      },
+      "dialog.kind": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d4170c970c8e",
+        "c": "4d6b6656d20f"
+      },
+      "dialog.desc.apart": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7c9290a352b8",
+        "c": "ed937b874f4b"
+      },
+      "dialog.desc.together": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e584cad61d26",
+        "c": "10287306c231"
+      },
+      "dialog.desc.balance": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f001c496efd2",
+        "c": "ff1776eaafda"
+      },
+      "dialog.noColumn": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d6494609e87c",
+        "c": "514e36cb72e7"
+      },
+      "dialog.hasBalance": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bd2dfd4d25f8",
+        "c": "8f4b6d0767a3"
+      },
+      "dialog.pick": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "09dc66d2c1b1",
+        "c": "eecdff006236"
+      },
+      "dialog.search": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3f9c180f0b66",
+        "c": "09a47a4a7723"
+      },
+      "dialog.noMatch": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "07a502e9a8f2",
+        "c": "07ca5bb0b15b"
+      },
+      "dialog.selected": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "3ae62485769e",
+        "c": "22848e2b9994"
+      },
+      "dialog.noPeople": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "74c6ea5f58a3",
+        "c": "672fc5f2d0a3"
+      },
+      "dialog.needTwo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9623cd6c5763",
+        "c": "653c16a8da1a"
+      },
+      "dialog.column": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f0a71360a223",
+        "c": "3530ac1f4046"
+      },
+      "dialog.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "4fa6cdbf1307",
+        "c": "c0774c185060"
+      },
+      "dialog.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ea5d7d635f07",
+        "c": "54e25d41da9d"
+      },
+      "dialog.save": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7a6ed8808560",
+        "c": "c1db83d165ed"
+      },
+      "problems.then": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bc147232ca13",
+        "c": "77d060bc871a"
+      },
+      "problems.offUntil": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6651e7c0c8f7",
+        "c": "f996ddbde47c"
+      },
+      "problems.remove": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c42e4fdbeaea",
+        "c": "fc56e252a677"
+      },
+      "problems.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c7900433b77e",
+        "c": "672fc5f2d0a3"
+      },
+      "problems.tooFewPeople": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "be4a0a3e83ed",
+        "c": "a5d81f0382e4"
+      },
+      "problems.badCount": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c74254448d0c",
+        "c": "0320026b4ad5"
+      },
+      "problems.badSize": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "581ee38629e7",
+        "c": "d4b2c4db3435"
+      },
+      "problems.tooManyGroups": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "19b9344d83fe",
+        "c": "b936ed6b8e88"
+      },
+      "problems.sizeTooBig": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ef003d524ff6",
+        "c": "4dc35affb8b8"
+      },
+      "problems.oneGroup": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "da6452c8b160",
+        "c": "50201da8fb7d"
+      },
+      "problems.togetherTooBig.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "50a27f8e571f",
+        "c": "492a3f89879e"
+      },
+      "problems.togetherTooBig.countEven": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2a1db9c0e6a6",
+        "c": "a22bd9edfe03"
+      },
+      "problems.togetherTooBig.countUneven": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "8220cea2c5cd",
+        "c": "0b2e2a5c5355"
+      },
+      "problems.togetherTooBig.sizeEven": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "51f840b593fa",
+        "c": "6f9714f2cb4f"
+      },
+      "problems.togetherTooBig.sizeUneven": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9b225ef21b82",
+        "c": "a3873b661028"
+      },
+      "problems.togetherTooBig.fixOr": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "af1df095351d",
+        "c": "545a8011f2a9"
+      },
+      "problems.togetherTooBig.removeOnly": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bc51119a456e",
+        "c": "ee2e5d220bc6"
+      },
+      "problems.togetherPack.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a3ad6d265aec",
+        "c": "aed9702c8500"
+      },
+      "problems.togetherPack.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "13cbf1583f16",
+        "c": "5a20da14f855"
+      },
+      "problems.apartTooMany.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "97bc8ba3ee34",
+        "c": "40a681d049a3"
+      },
+      "problems.apartTooMany.fixOr": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9e6cd56191f2",
+        "c": "545a8011f2a9"
+      },
+      "problems.apartTooMany.removeOnly": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5b4adf16bbf0",
+        "c": "ee2e5d220bc6"
+      },
+      "problems.conflict.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "bf723be2e02c",
+        "c": "e144f7726cb9"
+      },
+      "problems.conflict.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "066ccb5ae590",
+        "c": "fe9ca7d58d74"
+      },
+      "problems.tooFewNames.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1a908294da73",
+        "c": "b48e8fa779f4"
+      },
+      "problems.tooFewNames.missing": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "efca588be26f",
+        "c": "50b1e73c8a97"
+      },
+      "problems.balanceNoColumns.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f48881e51a45",
+        "c": "453808d2a34b"
+      },
+      "problems.balanceNoColumns.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7ac124e115a9",
+        "c": "c56ee3a64e37"
+      },
+      "problems.balanceMissing": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1e17e39537fe",
+        "c": "92d7732b8473"
+      },
+      "problems.balancePick.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0638908e86bc",
+        "c": "96cba24663a6"
+      },
+      "problems.balancePick.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "551eeb2a66c5",
+        "c": "07664e2d7421"
+      },
+      "problems.balanceDuplicate.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f7ae90985a5b",
+        "c": "8f4b6d0767a3"
+      },
+      "problems.balanceDuplicate.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "33d62c0eb694",
+        "c": "162f8ada1f87"
+      },
+      "problems.unsatisfiable.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d9689b832d8e",
+        "c": "c04568a9aadd"
+      },
+      "problems.unsatisfiable.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "557e112d8196",
+        "c": "73001f7e2686"
+      },
+      "problems.unknown.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d059c49496b3",
+        "c": "ede1beee1892"
+      },
+      "problems.unknown.text": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a7e55c82fe23",
+        "c": "115c1dce8c85"
+      },
+      "fix.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2e5dd31ae386",
+        "c": "a637e59dfb3d"
+      },
+      "fix.size": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "64f2cd983917",
+        "c": "9c842aed1f5f"
+      },
+      "fix.countInline": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2e5dd31ae386",
+        "c": "b0ff2e7c0b9e"
+      },
+      "fix.sizeInline": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "64f2cd983917",
+        "c": "98d0a3dee0f5"
+      },
+      "fix.countDone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "64d3573e5506",
+        "c": "535295d02c33"
+      },
+      "fix.sizeDone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9f929d4c2dec",
+        "c": "94466108a56e"
+      },
+      "groups.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d03e3d808451",
+        "c": "81c19d5d6b84"
+      },
+      "groups.meta": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7f4d4f464a9a",
+        "c": "7df6f23f47ae"
+      },
+      "groups.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d2793e7b3d02",
+        "c": "738bf4f8cc83"
+      },
+      "groups.copy": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "092ed6f5fd20",
+        "c": "b75c7a816882"
+      },
+      "groups.reshuffle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b062ac0c2367",
+        "c": "ce47885ba4b2"
+      },
+      "groups.present": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "79d24ea067c7",
+        "c": "51032fe4f3e1"
+      },
+      "groups.redoLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "25e0d1b56a39",
+        "c": "0791115fda7e"
+      },
+      "groups.redoTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "30957b9dcbf1",
+        "c": "95e2b7f334b0"
+      },
+      "groups.emptyTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d2b984501a05",
+        "c": "dde91420a200"
+      },
+      "groups.emptyText": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7aa0f436f040",
+        "c": "11149be70aca"
+      },
+      "groups.stale": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b91e6880c936",
+        "c": "2bed5a77fe94"
+      },
+      "groups.blank": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "89fb91ceee2e",
+        "c": "77aece3c407d"
+      },
+      "groups.applied.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2acfadf742f9",
+        "c": "871c66109d51"
+      },
+      "groups.applied.line": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "18a54ec52edb",
+        "c": "457b31bf562c"
+      },
+      "groups.applied.apart": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "974c844cc134",
+        "c": "dc7fa76a2abb"
+      },
+      "groups.applied.together": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "87388f218dd5",
+        "c": "ba63dd91fa10"
+      },
+      "groups.applied.balanceUniform": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "6b26a6d2ce74",
+        "c": "b947be4ed033"
+      },
+      "groups.applied.balanceExact": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "9d2e5bce4503",
+        "c": "1fde974f153e"
+      },
+      "groups.applied.balanceEven": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "7900b10eb81c",
+        "c": "fce9256f6d33"
+      },
+      "groups.applied.balanceRough": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d0543e38ad08",
+        "c": "652bb7c22570"
+      },
+      "groups.applied.join.pair": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2cd189edd462",
+        "c": "5e51c3b6e37f"
+      },
+      "groups.applied.join.middle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2cd189edd462",
+        "c": "651e67e37d60"
+      },
+      "groups.applied.join.end": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2cd189edd462",
+        "c": "5e51c3b6e37f"
+      },
+      "groups.off.one": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "37db1453f80e",
+        "c": "b12ede62ff8c"
+      },
+      "groups.off.many": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1892f968808c",
+        "c": "31a389189a54"
+      },
+      "groups.foot.part": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ba8aa0b7c80f",
+        "c": "ba8aa0b7c80f"
+      },
+      "groups.foot.numbers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "f99524574e4e",
+        "c": "c7dcfa3ccfaa"
+      },
+      "groups.text.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "0ea71a931ba8",
+        "c": "5713711e0563"
+      },
+      "groups.text.line": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "a0a9afb57f93",
+        "c": "6f5fda4fbe75"
+      },
+      "groups.csv.group": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "b7fdab0ad238",
+        "c": "b0e7e3b47dfb"
+      },
+      "groups.csv.order": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ad842119da58",
+        "c": "1a092fbf09e0"
+      },
+      "groups.csv.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "2017d0c142df",
+        "c": "6cc5df35f033"
+      },
+      "groups.live.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e5e751861ef1",
+        "c": "7703bc4f11e3"
+      },
+      "groups.live.redone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "43dba647bbe5",
+        "c": "bcf8aab0d608"
+      },
+      "groups.live.partial": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "ec61291e1358",
+        "c": "4a7b61e72ec5"
+      },
+      "groups.live.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "1e8ebb468d0e",
+        "c": "ce5a8ab78f93"
+      },
+      "present.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c5017d537c7a",
+        "c": "b41b917f4e5b"
+      },
+      "present.exit": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e4d3fc42591b",
+        "c": "938aacb119b2"
+      },
+      "present.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "03bcc79326ae",
+        "c": "2f8f0959e63d"
+      },
+      "present.fullscreen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "405d395dcf75",
+        "c": "56b0d7b4a119"
+      },
+      "present.exitFullscreen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "5c959a6cdfd1",
+        "c": "0d150b9879b4"
+      },
+      "sample.column": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "cae58049a16c",
+        "c": "078a7e368447"
+      },
+      "sample.valueA": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "34e3543d9852",
+        "c": "7a02ffd63c91"
+      },
+      "sample.valueB": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "40adaa98d4ab",
+        "c": "ab368c7481a3"
+      },
+      "list.pair": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d8b807918d45",
+        "c": "b14292560157"
+      },
+      "list.middle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d8b807918d45",
+        "c": "651e67e37d60"
+      },
+      "list.end": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d8b807918d45",
+        "c": "5e51c3b6e37f"
+      },
+      "sections.rules.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "02da0ea95f5a",
+        "c": "5430c3b87eb5"
+      },
+      "sections.rules.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "993d0288c1ca",
+        "c": "c7792768ebea"
+      },
+      "sections.present.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "d5edde705088",
+        "c": "818739eae1b8"
+      },
+      "sections.present.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "e51b8549bf9e",
+        "c": "74e3bbb2899f"
+      },
+      "sections.privacy.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "c5eec5a4f5ff",
+        "c": "9fa6d6d599e0"
+      },
+      "sections.privacy.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": "fea9ecae8bd2",
+        "c": "fa73d0e4ad11"
+      }
+    },
+    "rebases": [],
+    "factualKeys": []
+  },
+  "meta": {
+    "title": "Free Random Group Generator with Rules for Classrooms",
+    "description": "Split a class list into random groups or pairs by group count or size. Keep students apart or together, balance by a column, and export CSV.",
+    "ogImageAlt": "A little slate-blue ghost hugging a blue toolbox, with a ruler, a pencil and a calculator floating around it"
+  },
+  "nav": "Random group generator",
+  "h1": "Random Group Generator",
+  "lead": "Paste your class list to split students into random groups or pairs. Add optional rules to keep students apart, keep partners together, or balance groups by one column.",
+  "setup": {
+    "label": "Group setup"
+  },
+  "roster": {
+    "h2": "Class list",
+    "label": "Class list. Enter one student per line, or paste from a spreadsheet to keep columns like Homeroom.",
+    "count": {
+      "$plural": {
+        "one": "{n} student",
+        "other": "{n} students"
+      }
+    },
+    "columns": "{n} columns: {list}",
+    "dupes": "Duplicate names: {list}. They are numbered (1), (2) on group cards in list order.",
+    "dupLabel": "{name} ({n})",
+    "column": "Column {n}",
+    "nameHeader": "Name",
+    "clear": "Clear list",
+    "badge": "Sample",
+    "live": {
+      "cleared": "Class list cleared.",
+      "imported": "Imported {name}."
+    }
+  },
+  "split": {
+    "h2": "Group settings",
+    "legend": "Split by",
+    "byCount": "Number of groups",
+    "bySize": "People per group",
+    "countLabel": "Number of groups",
+    "sizeLabel": "People per group",
+    "countMinus": "Decrease groups",
+    "countPlus": "Increase groups",
+    "sizeMinus": "Decrease people per group",
+    "sizePlus": "Increase people per group",
+    "start": "Make groups",
+    "summary": {
+      "empty": "Add your class list to preview how groups will split.",
+      "part": {
+        "$plural": {
+          "one": "{n} group of {size}",
+          "other": "{n} groups of {size}"
+        }
+      },
+      "countExact": "{n} students split into {g} groups of {size}.",
+      "countUneven": "{n} students split into {g} groups: {small} and {big}.",
+      "sizeExact": "{n} students split into {g} groups of {size}, with no one left over.",
+      "sizeJoinOne": "{n} students split into {g} groups of {size}. The extra student joins Group 1.",
+      "sizeJoin": "{n} students split into {g} groups of {size}. The {r} extra students join Groups 1 to {r}.",
+      "sizeExtra": "{n} students split into {g} groups of up to {size}. The last group has {r}."
+    }
+  },
+  "rules": {
+    "h2": "Rules",
+    "optional": "Optional",
+    "add": "Add rule",
+    "empty": "Groups are fully random until you add a rule. You can keep students apart, keep them together, or balance by column.",
+    "kinds": {
+      "apart": "Keep apart",
+      "together": "Keep together",
+      "balance": "Balance by column"
+    },
+    "balanceRow": "Balance by {column}",
+    "columnSelect": "Column to balance by",
+    "pickColumn": "Select a column",
+    "off": "Not applied",
+    "editLabel": "Edit rule: {kind}, {list}",
+    "deleteLabel": "Delete rule: {kind}",
+    "deleteBalance": "Delete rule: balance by {column}",
+    "missing": "Not in the class list: {list}. Skipped for now.",
+    "desc": {
+      "short": "Spread {values} evenly",
+      "column": "Spread {column} evenly across groups"
+    },
+    "live": {
+      "added": "Rule added.",
+      "saved": "Rule updated.",
+      "deleted": "Rule deleted."
+    }
+  },
+  "dialog": {
+    "add": "Add rule",
+    "edit": "Edit rule",
+    "kind": "Rule type",
+    "desc": {
+      "apart": "Put selected students in different groups.",
+      "together": "Put selected students in the same group, like lab partners.",
+      "balance": "Spread a column like Homeroom evenly across all groups."
+    },
+    "noColumn": "Add a column like Homeroom to your class list first.",
+    "hasBalance": "You can balance by only one column at a time.",
+    "pick": "Select 2 or more students",
+    "search": "Search names",
+    "noMatch": "No matching names",
+    "selected": {
+      "$plural": {
+        "one": "{n} student selected",
+        "other": "{n} students selected"
+      }
+    },
+    "noPeople": "Add your class list first.",
+    "needTwo": "Select at least 2 students.",
+    "column": "Column",
+    "cancel": "Cancel",
+    "confirm": "Add rule",
+    "save": "Save"
+  },
+  "problems": {
+    "then": "{first} {second}",
+    "offUntil": "This rule stays off until then.",
+    "remove": {
+      "$plural": {
+        "one": "remove a student",
+        "other": "remove {n} students"
+      }
+    },
+    "empty": "Add your class list first.",
+    "tooFewPeople": "Add at least 2 students to make groups.",
+    "badCount": "Choose at least 2 groups.",
+    "badSize": "Choose at least 2 students per group.",
+    "tooManyGroups": "You have {n} students, so you can’t make {g} groups. Choose fewer groups.",
+    "sizeTooBig": "You have {n} students, so you can’t make groups of {size}. Choose a smaller group size.",
+    "oneGroup": "With groups of {size}, everyone ends up in one group. Choose a smaller group size.",
+    "togetherTooBig": {
+      "title": "These {k} students won’t fit in one group.",
+      "countEven": "With {g} groups, each group fits {max} students.",
+      "countUneven": "With {g} groups, the largest group fits {max} students.",
+      "sizeEven": "With groups of {size}, each group fits {max} students.",
+      "sizeUneven": "With groups of {size}, the largest group fits {max} students.",
+      "fixOr": "To fix this, {fix} or {remove}.",
+      "removeOnly": "To fix this, {remove}."
+    },
+    "togetherPack": {
+      "title": "Your “Keep together” rules won’t fit in {g} groups.",
+      "text": "Choose fewer groups or remove a student."
+    },
+    "apartTooMany": {
+      "title": "Can’t keep these {m} students apart with only {g} groups.",
+      "fixOr": "To fix this, {fix} or {remove}.",
+      "removeOnly": "To fix this, {remove}."
+    },
+    "conflict": {
+      "title": "{a} and {b} can’t be both together and apart.",
+      "text": "They’re in both a “Keep together” rule and a “Keep apart” rule. Remove one student from either rule."
+    },
+    "tooFewNames": {
+      "title": "This rule needs at least 2 students from your class list.",
+      "missing": "Not on your class list: {list}."
+    },
+    "balanceNoColumns": {
+      "title": "Your class list only has names.",
+      "text": "Add a column such as Homeroom to balance groups."
+    },
+    "balanceMissing": "Your class list doesn’t have a “{column}” column.",
+    "balancePick": {
+      "title": "No column selected.",
+      "text": "Select a column to balance groups."
+    },
+    "balanceDuplicate": {
+      "title": "You can balance by only one column at a time.",
+      "text": "This rule stays off until you delete the other balance rule."
+    },
+    "unsatisfiable": {
+      "title": "This rule conflicts with your other rules.",
+      "text": "Choose more groups or remove a student."
+    },
+    "unknown": {
+      "title": "There’s a problem with this rule.",
+      "text": "This rule is off."
+    }
+  },
+  "fix": {
+    "count": "Use {n} groups",
+    "size": "Use groups of {n}",
+    "countInline": "use {n} groups",
+    "sizeInline": "use groups of {n}",
+    "countDone": "Updated to {n} groups.",
+    "sizeDone": "Updated to groups of {n}."
+  },
+  "groups": {
+    "h2": "Groups",
+    "meta": "{g} groups, {people}",
+    "name": "Group {n}",
+    "copy": "Copy text",
+    "reshuffle": "Reshuffle all",
+    "present": "Present",
+    "redoLabel": "Reshuffle Group {n}",
+    "redoTitle": "Reshuffle this group",
+    "emptyTitle": "Add your class list, then select “Make groups”",
+    "emptyText": "Your groups will appear here so you can present, copy, or export them.",
+    "stale": "Your settings changed. Select “Make groups” to update.",
+    "blank": "blank",
+    "applied": {
+      "none": "No rules applied. Groups are fully random.",
+      "line": "Rules applied: {list}.",
+      "apart": "{list} are kept apart",
+      "together": "{list} are kept together",
+      "balanceUniform": "every group has {n} each of {values}",
+      "balanceExact": "every group has {counts}",
+      "balanceEven": "{column} is spread evenly",
+      "balanceRough": "{column} is balanced as closely as your other rules allow ({value}: {min} to {max} per group)",
+      "join": {
+        "pair": "{a}, and {b}",
+        "middle": "{a}, {b}",
+        "end": "{a}, and {b}"
+      }
+    },
+    "off": {
+      "one": "The “{kind}” rule is off. Check the rules above to fix it.",
+      "many": {
+        "$plural": {
+          "one": "{n} rule is off. Check the rules above to fix it.",
+          "other": "{n} rules are off. Check the rules above to fix them."
+        }
+      }
+    },
+    "foot": {
+      "part": "{value} {n}",
+      "numbers": "{column}: {values}"
+    },
+    "text": {
+      "title": "Groups ({meta})",
+      "line": "{group}: {list}"
+    },
+    "csv": {
+      "group": "Group",
+      "order": "Order",
+      "name": "Name"
+    },
+    "live": {
+      "done": "Groups ready: {meta}.",
+      "redone": "Reshuffled Group {group}: {list}.",
+      "partial": {
+        "$plural": {
+          "one": "Swapped {n} student in Group {group}. The others stayed in place because of your rules.",
+          "other": "Swapped {n} students in Group {group}. The others stayed in place because of your rules."
+        }
+      },
+      "none": "Group {group} can’t be reshuffled without breaking a rule."
+    }
+  },
+  "present": {
+    "label": "Groups presentation view",
+    "exit": "Exit",
+    "hint": "Press Esc to exit",
+    "fullscreen": "Enter full screen",
+    "exitFullscreen": "Exit full screen"
+  },
+  "sample": {
+    "column": "Homeroom",
+    "valueA": "Room A",
+    "valueB": "Room B"
+  },
+  "list": {
+    "pair": "{a} and {b}",
+    "middle": "{a}, {b}",
+    "end": "{a}, and {b}"
+  },
+  "sections": {
+    "rules": {
+      "h2": "How to make groups with rules",
+      "body": [
+        "Add optional rules to keep certain students apart, keep partners together, or balance groups by one spreadsheet column such as homeroom. Every rule you set is always met. If a rule cannot be satisfied with your group count, the tool names the conflict, explains why, and offers a one-click fix."
+      ]
+    },
+    "present": {
+      "h2": "Showing groups to the class and reshuffling",
+      "body": [
+        "Press “Present” to show all groups full screen in the same tab with large text for your classroom board, then press Esc to return. Need to change one group without resetting the rest? Reshuffle a single group while students tied by a rule stay put, or copy text and export CSV."
+      ]
+    },
+    "privacy": {
+      "h2": "Does my class list stay on this device?",
+      "body": [
+        "Your class list never leaves your browser and is not uploaded to a server. Your current groups and rules are auto-saved on this device, and you can store up to 20 named class lists with “Save copy”. Clearing progress resets the screen without deleting your saved copies."
+      ]
+    }
+  }
+}

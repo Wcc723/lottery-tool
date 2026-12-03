@@ -1,0 +1,10 @@
+/* 全站樣式的入口（多語版型規格 A.8）。圖層順序先宣告，後面 import 的檔案與元件的 <style> 都照這個順序疊：
+   cs.base（reset、lang.css 的語系預設）< cs.components（頁首頁尾、按鈕、卡片、頁面版型）< cs.utilities（cs-vh 這類工具類）。
+   tokens.css 只有 :root 的自訂屬性，不放圖層。 */
+@layer cs.base, cs.components, cs.utilities;
+@import '../shared/tokens/tokens.css';
+@import '../shared/shell/i18n/lang.css';
+@import './fonts.css';
+@import './base.css';
+@import './components.css';
+@import './lottery.css';

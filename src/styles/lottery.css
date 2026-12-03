@@ -1,0 +1,181 @@
+/* 抽獎大師共用的介面元件（cs.components）：頁首區、抽法選單與工具卡、單選片、拖放區、其他抽籤工具、儲存與清除進度、對話框，以及給各功能用的面板與欄位。
+   從工具箱（/toolbox/）的共用樣式改成 lt- 前綴。各功能自己的樣式寫在自己的 .vue（<style> 裡包 @layer cs.components）。
+   色彩、圓角、陰影一律用 token；觸控目標至少 44px；文字對比至少 4.5:1。 */
+@layer cs.components {
+  /* 每頁的開頭：沒有圖，讓工具本體早一點出現 */
+  .lt-hero { display: flex; flex-direction: column; gap: 10px; padding-block: 12px 24px; }
+
+  /* 工具區（ToolCard）：上面是抽法選單，下面是工具卡 */
+  .lt-tool { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  /* 工具卡。overflow: clip（不支援的瀏覽器退回 hidden）裁掉圓角外面，又不變成捲動容器，
+     卡片裡的 position: sticky（首頁手機的分頁列、轉盤手機的「轉」列）才黏得住視窗 */
+  .lt-card { gap: 0; padding: 0; overflow: hidden; overflow: clip; }
+  .lt-card__body { display: flex; flex-direction: column; gap: 24px; padding: 24px; min-width: 0; }
+
+  /* 抽法選單：框框上方獨立的一排膠囊連結（站長 2026-12-03），目前那個是實心藍。手機左右滑、不折行。
+     捲動容器會裁掉焦點框，所以四周留 6px（焦點框 3px 加間距 3px），再用負邊界對齊卡片 */
+  .lt-modes { min-width: 0; }
+  .lt-modes__list {
+    display: flex; gap: 8px; margin: -6px; padding: 6px 6px calc(6px + var(--cs-shadow-depth-xs)); list-style: none;
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .lt-modes__list::-webkit-scrollbar { display: none; }
+  .lt-modes__list > li { flex: none; }
+  .lt-modes__tab {
+    display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--cs-size-tap); padding: 8px 18px; white-space: nowrap;
+    border: var(--cs-size-border) solid var(--cs-line-2); border-radius: var(--cs-radius-pill); background: var(--cs-bg);
+    box-shadow: 0 var(--cs-shadow-depth-xs) 0 var(--cs-line-2);
+    color: var(--cs-text-2); font-size: 15px; font-weight: 700; text-decoration: none;
+  }
+  .lt-modes__tab:hover { border-color: var(--cs-blue-200); background: var(--cs-soft); color: var(--cs-link); }
+  .lt-modes__tab[aria-current] {
+    border-color: var(--cs-blue-btn-edge); background: var(--cs-blue-btn-face); box-shadow: 0 var(--cs-shadow-depth-xs) 0 var(--cs-blue-btn-edge);
+    color: var(--cs-blue-btn-text);
+  }
+  .lt-modes__tab[aria-current]:hover { background: var(--cs-blue-btn-hover); color: var(--cs-blue-btn-text); }
+  .lt-modes__tab:focus-visible { outline: var(--cs-size-focus-ring) solid var(--cs-primary); outline-offset: 2px; }
+
+  /* 頁尾前的本站其他抽籤工具 */
+  .lt-more { display: flex; flex-direction: column; gap: 16px; padding-block: 48px 0; }
+  .lt-more__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .lt-more__item { position: relative; gap: 6px; padding: 16px 20px; }
+  .lt-more__link { font-size: 17px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+  .lt-more__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--cs-radius-card); }
+  .lt-more__item p { color: var(--cs-text-2); font-size: 15px; }
+
+  /* 給各功能用的面板與欄位（960px 以上 .lt-panel--split 左右兩欄） */
+  .lt-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lt-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .lt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-block-end: var(--cs-shadow-depth); }
+  .lt-label { padding: 0; color: var(--cs-text-2); font-size: 14px; font-weight: 700; }
+  .lt-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .lt-input, .lt-select, .lt-textarea {
+    inline-size: 100%; min-block-size: var(--cs-size-tap); padding: 8px 14px;
+    border: var(--cs-size-border) solid var(--cs-line-2); border-radius: var(--cs-radius-input); background: var(--cs-bg); color: var(--cs-text); font-size: 16px;
+  }
+  .lt-textarea { min-block-size: 180px; resize: vertical; line-height: var(--cs-lang-lh-body); }
+  .lt-input:focus, .lt-select:focus, .lt-textarea:focus { border-color: var(--cs-primary); outline: none; box-shadow: 0 0 0 3px var(--cs-subtle); }
+  .lt-check { display: inline-flex; align-items: center; gap: 12px; min-block-size: var(--cs-size-tap); font-size: 16px; cursor: pointer; }
+  .lt-check input { inline-size: 20px; block-size: 20px; flex: none; margin: 0; accent-color: var(--cs-primary); }
+  .lt-btn-sm { min-height: var(--cs-size-tap); padding: 6px 14px; font-size: 14px; }
+
+  /* 單選片（SegControl） */
+  .lt-seg { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .lt-seg legend { margin-block-end: 8px; }
+  .lt-seg__row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lt-seg__item { position: relative; display: inline-flex; cursor: pointer; }
+  .lt-chip {
+    display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--cs-size-tap); padding: 6px 16px;
+    border: var(--cs-size-border) solid var(--cs-line-2); border-radius: var(--cs-radius-button); background: var(--cs-bg);
+    color: var(--cs-text-2); font-size: 15px; font-weight: 700; text-align: center;
+  }
+  .lt-seg__item:hover .lt-chip { background: var(--cs-section); }
+  .lt-seg__item input:checked + .lt-chip { border-color: var(--cs-link); background: var(--cs-soft); color: var(--cs-link); }
+  .lt-seg__item input:focus-visible + .lt-chip { outline: var(--cs-size-focus-ring) solid var(--cs-primary); outline-offset: var(--cs-size-focus-offset); }
+  .lt-seg__item input:disabled + .lt-chip { opacity: .5; cursor: not-allowed; }
+
+  /* 沒有 JavaScript 時才出現的說明。不用 <noscript>：瀏覽器把它的內容當文字，hydration 會對不上 */
+  .lt-nojs { display: none; }
+  @media (scripting: none) { .lt-nojs { display: block; } }
+
+  /* 匯入名單檔（TextDropZone） */
+  .lt-drop {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px 20px;
+    border: var(--cs-size-border) dashed var(--cs-blue-300); border-radius: var(--cs-radius-card); background: var(--cs-soft); text-align: center;
+  }
+  .lt-drop--over { border-style: solid; border-color: var(--cs-primary); background: var(--cs-subtle); }
+  .lt-drop--compact { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 8px 16px; padding: 14px 16px; text-align: start; }
+  .lt-drop__btn:focus-within { outline: var(--cs-size-focus-ring) solid var(--cs-primary); outline-offset: var(--cs-size-focus-offset); }
+  .lt-drop__hint { color: var(--cs-text-2); font-size: 15px; }
+  /* 手機沒有拖放：純觸控的裝置不顯示這句 */
+  @media (hover: none) and (pointer: coarse) { .lt-drop__hint { display: none; } }
+  .lt-drop__private { color: var(--cs-text-2); font-size: 14px; }
+  .lt-drop__error { color: var(--cs-red-600); font-size: 15px; font-weight: 700; }
+
+  .lt-note { padding: 14px 18px; border-radius: var(--cs-radius-callout); background: var(--cs-soft); color: var(--cs-text); font-size: 15px; line-height: var(--cs-lang-lh-body); }
+  .lt-note--warn { background: var(--cs-yellow-50); border: 1px solid var(--cs-yellow-200); }
+
+  @media (min-width: 960px) {
+    .lt-card__body { padding: 28px; }
+    .lt-panel--split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
+  }
+  @media (max-width: 639px) {
+    .lt-hero { padding-block: 4px 20px; }
+    .lt-card__body { padding: 16px; gap: 20px; }
+    .lt-tool { gap: 12px; }
+    /* 手機：選單捲到螢幕邊緣（頁面左右留白 16px） */
+    .lt-modes__list { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+    .lt-modes__tab { padding-inline: 16px; }
+  }
+
+  /* 「儲存」與「清除進度」（SaveBar） */
+  .lt-savebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block-end: var(--cs-shadow-depth); }
+  .lt-savebar__clear, .lt-saves__text {
+    display: inline-flex; align-items: center; min-block-size: var(--cs-size-tap); padding: 0 6px; border: 0; background: none;
+    color: var(--cs-text-2); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  .lt-savebar__clear:hover, .lt-saves__text:hover { color: var(--cs-link); }
+  .lt-savebar__status { color: var(--cs-green-700); font-size: 14px; font-weight: 700; }
+  .lt-savebar__blocked { flex-basis: 100%; color: var(--cs-text-2); font-size: 14px; }
+
+  /* 一般的對話框（<dialog>.showModal()）：儲存、清除進度的確認 */
+  .lt-dialog {
+    inline-size: min(520px, calc(100vw - 32px)); max-block-size: calc(100dvh - 32px); padding: 24px; overflow: auto;
+    border: 0; border-radius: var(--cs-radius-card); background: var(--cs-bg); color: var(--cs-text); box-shadow: 0 12px 32px rgb(3 22 51 / .18);
+  }
+  .lt-dialog::backdrop { background: rgb(3 22 51 / .45); }
+  .lt-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .lt-dialog__title { font-size: 20px; line-height: 1.4; }
+  .lt-dialog__text { margin-block-start: 8px; color: var(--cs-text-2); font-size: 16px; line-height: var(--cs-lang-lh-body); }
+  .lt-dialog__x {
+    display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: var(--cs-size-tap); block-size: var(--cs-size-tap);
+    margin: -10px -10px 0 0; border: 0; border-radius: var(--cs-radius-pill); background: none; color: var(--cs-text-2); cursor: pointer;
+  }
+  .lt-dialog__x:hover { background: var(--cs-section); color: var(--cs-text); }
+  .lt-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-block-start: 20px; padding-block-end: var(--cs-shadow-depth); }
+
+  .lt-saves__new { display: flex; flex-direction: column; gap: 6px; margin-block-start: 16px; }
+  .lt-saves__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block-end: var(--cs-shadow-depth); }
+  .lt-saves__row > .lt-input { flex: 1 1 200px; inline-size: auto; min-inline-size: 0; }
+  .lt-saves__note { color: var(--cs-text-2); font-size: 14px; }
+  .lt-saves__list { margin-block-start: 20px; padding-block-start: 16px; border-block-start: 1px solid var(--cs-line); }
+  .lt-saves__h { color: var(--cs-text-2); font-size: 14px; font-weight: 700; }
+  .lt-saves__list ul { display: flex; flex-direction: column; margin: 8px 0 0; padding: 0; list-style: none; }
+  .lt-saves__item {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-block: 8px;
+    border-block-end: 1px solid var(--cs-line);
+  }
+  .lt-saves__item:last-child { border-block-end: 0; }
+  .lt-saves__item > form { flex: 1 1 100%; }
+  .lt-saves__info { display: flex; flex-direction: column; min-inline-size: 0; flex: 1 1 160px; }
+  .lt-saves__name { font-weight: 700; overflow-wrap: anywhere; }
+  .lt-saves__time { color: var(--cs-mute); font-size: 13px; }
+  .lt-saves__ask { flex: 1 1 200px; font-size: 15px; overflow-wrap: anywhere; }
+  .lt-saves__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-block-end: var(--cs-shadow-depth-xs); }
+  .lt-saves__msg { margin-block-start: 12px; color: var(--cs-text-2); font-size: 14px; }
+  /* 狀態列一直留在畫面上（空的也是），螢幕閱讀器才念得到之後放進去的字 */
+  .lt-saves__msg:empty { margin: 0; }
+  .lt-saves__danger { --face: var(--cs-red-btn-face); --edge: var(--cs-red-btn-edge); --on: var(--cs-red-btn-text); --hover: var(--cs-red-btn-hover); }
+
+  /* 蓋滿畫面的舞台（StageDialog）：投影、分組投影、攤位模式。dvh 讓手機網址列收合時也蓋滿 */
+  .lt-stage {
+    position: fixed; inset: 0; inline-size: 100vw; block-size: 100dvh; max-inline-size: none; max-block-size: none;
+    margin: 0; padding: 0; border: 0; background: var(--cs-bg); color: var(--cs-text); overflow: auto;
+  }
+  .lt-stage::backdrop { background: var(--cs-bg); }
+  .lt-stage--dark { background: var(--cs-blue-900); color: #fff; }
+  .lt-stage--dark::backdrop { background: var(--cs-blue-900); }
+
+  /* 列印：各功能把不要印的區塊標 .lt-no-print（換座位只印座位表）。廣告要不要在列印時藏，見 build-plan.md 的待查 */
+  @media print { .lt-no-print { display: none !important; } }
+
+  /* Windows 高對比：系統會拿掉底色與陰影，選中狀態與主按鈕的外形要另外畫 */
+  @media (forced-colors: active) {
+    .b3d { border: var(--cs-size-border) solid ButtonText; }
+    .lt-seg__item input:checked + .lt-chip,
+    .lt-modes__tab[aria-current] {
+      forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText;
+    }
+  }
+}

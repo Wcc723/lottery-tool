@@ -1,0 +1,1427 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": "2026-12-03",
+    "review": {
+      "meta.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "592b009ef4a9"
+      },
+      "meta.description": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "33d7b206da34"
+      },
+      "meta.ogImageAlt": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0798c47695c4"
+      },
+      "nav": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cf9122083cf5"
+      },
+      "h1": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cf9122083cf5"
+      },
+      "lead": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "231b2e3083c0"
+      },
+      "toolbar.fullscreen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "405d395dcf75"
+      },
+      "toolbar.booth": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d194279e1df4"
+      },
+      "toolbar.presets": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1f1da41811f5"
+      },
+      "presets.food.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b9ee9bedd3eb"
+      },
+      "presets.food.items.beefNoodles": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bf024b94ad62"
+      },
+      "presets.food.items.dumplings": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "06211ad78de6"
+      },
+      "presets.food.items.bento": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "92a9c76efcdf"
+      },
+      "presets.food.items.ramen": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e6bcde514eb3"
+      },
+      "presets.food.items.curry": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ca7258890793"
+      },
+      "presets.food.items.friedRice": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d9f980e926e2"
+      },
+      "presets.food.items.potstickers": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7678ef0db438"
+      },
+      "presets.food.items.sushi": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e800e9621b34"
+      },
+      "presets.food.items.hotpot": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "77bb122f4cc2"
+      },
+      "presets.food.items.pasta": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "866825fa6d93"
+      },
+      "presets.food.items.malatang": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ec92d1b5ea00"
+      },
+      "presets.food.items.braisedPork": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d6a213cbc080"
+      },
+      "presets.truth.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d4d57c8fe622"
+      },
+      "presets.truth.items.truth": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "833d298167a9"
+      },
+      "presets.truth.items.dare": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b023627b55dc"
+      },
+      "presets.truth.items.switch": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8d8547b778bb"
+      },
+      "presets.truth.items.skip": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "15ca856ec63b"
+      },
+      "presets.truth.items.again": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "93620b5761a8"
+      },
+      "presets.numbers.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "582a97e31d66"
+      },
+      "presets.numbers.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3f405af962ef"
+      },
+      "presets.yesno.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "21d190eb8182"
+      },
+      "presets.yesno.items.yes": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a89a2d7a40b9"
+      },
+      "presets.yesno.items.no": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "971d44575422"
+      },
+      "sample.stall.cup": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ebb92c483acd"
+      },
+      "sample.stall.toteBag": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "92c3899262a0"
+      },
+      "sample.stall.sticker": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "32f596786f63"
+      },
+      "sample.stall.again": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "93620b5761a8"
+      },
+      "sample.stall.thanks": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "53c63b7f7b76"
+      },
+      "stage.spin": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0a9ea6c5ae2e"
+      },
+      "stage.spinLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "272596afbb40"
+      },
+      "stage.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f4756bab81e6"
+      },
+      "stage.ariaEmpty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "699b4680edcc"
+      },
+      "stage.ariaList": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "50b4f3dd8cf2"
+      },
+      "stage.ariaListMore": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "445c51948475"
+      },
+      "stage.ariaMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6ecc45193413"
+      },
+      "stage.separator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b722d5c1fbf2"
+      },
+      "stage.fair": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "19863abbaa16"
+      },
+      "result.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0f902dcfd496"
+      },
+      "result.none": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b803e6d38d96"
+      },
+      "result.spinning": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7051b3a1e792"
+      },
+      "result.left": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "15e355fb2688"
+      },
+      "result.unlimited": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8a75358a4a2a"
+      },
+      "result.again": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d981c9f25a54"
+      },
+      "items.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "aafe6502b8aa"
+      },
+      "items.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ea5d7d635f07"
+      },
+      "items.summary.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "301a740d8bd5"
+      },
+      "items.summary.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "99573a84ad09"
+      },
+      "items.summary.left": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c4ca586c4001"
+      },
+      "items.summary.sold": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b2e7d767fbb2"
+      },
+      "items.summary.out": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "39936016ee2c"
+      },
+      "items.summary.separator": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7877e89f2517"
+      },
+      "items.sampleBadge": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a7483c308d62"
+      },
+      "items.sampleStall": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "feaea0b5f518"
+      },
+      "items.sampleFood": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7818115f54f2"
+      },
+      "items.clearSample": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5ec937d55569"
+      },
+      "items.untitled": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9e84ef77d8ed"
+      },
+      "items.weightTag": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "570643067c89"
+      },
+      "items.left": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "15e355fb2688"
+      },
+      "items.soldOut": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "22d0c2bbe57b"
+      },
+      "items.pct": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a64b35d0b769"
+      },
+      "items.pctTiny": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5c9bda52dcbf"
+      },
+      "items.emptyTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2bee18a4e1d1"
+      },
+      "items.emptyBody": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ad66b642d81b"
+      },
+      "items.removed.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c977b904d998"
+      },
+      "items.removed.restoreAll": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "72df40443195"
+      },
+      "items.removed.listLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "55d41843e3f2"
+      },
+      "items.removed.restore": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "eadae1bf44c8"
+      },
+      "items.removed.restoreLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "809314633104"
+      },
+      "items.removed.noName": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "15d90228b4ac"
+      },
+      "items.paste": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "83770feea0c0"
+      },
+      "items.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b7b3212d39d4"
+      },
+      "items.autoRemove": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fd002db23ed"
+      },
+      "items.autoRemoveHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9537bbf3e194"
+      },
+      "items.dialog.addTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "81b6e903b5c2"
+      },
+      "items.dialog.editTitle": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d2a18cb42a51"
+      },
+      "items.dialog.name": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8785d2d7e932"
+      },
+      "items.dialog.nameError": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "64e917af7931"
+      },
+      "items.dialog.color": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "567aa578d3d9"
+      },
+      "items.dialog.weight": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "10ef0997da14"
+      },
+      "items.dialog.weightError": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0cc80be92920"
+      },
+      "items.dialog.stock": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a490e8958456"
+      },
+      "items.dialog.stockPlaceholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8a75358a4a2a"
+      },
+      "items.dialog.stockHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ea2cca1ea04b"
+      },
+      "items.dialog.stockError": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "564f01591b10"
+      },
+      "items.dialog.delete": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "44a1664487ea"
+      },
+      "items.dialog.add": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ea5d7d635f07"
+      },
+      "items.dialog.done": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5a73ae60f30b"
+      },
+      "items.colors.green": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "22e19e39aa58"
+      },
+      "items.colors.cyan": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9cd481cb774e"
+      },
+      "items.colors.indigo": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "aa9b2115c423"
+      },
+      "items.colors.orange": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e09db65a4ecf"
+      },
+      "items.colors.pink": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d17ea63825d6"
+      },
+      "items.colors.purple": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "088cadca96e6"
+      },
+      "items.colors.red": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "961d16c8c706"
+      },
+      "items.colors.yellow": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2aeb5e41a59c"
+      },
+      "items.colors.teal": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3d7f55ada576"
+      },
+      "log.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "218a8806f2cd"
+      },
+      "log.export": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "31c91dec3940"
+      },
+      "log.summary.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "44fc58e15882"
+      },
+      "log.summary.count": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4d176bc76cf6"
+      },
+      "log.summary.given": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7e6e22e6290f"
+      },
+      "log.sampleBadge": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a7483c308d62"
+      },
+      "log.columns.time": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8b298b31ccb1"
+      },
+      "log.columns.result": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f35d4e86ebe3"
+      },
+      "log.columns.left": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "00fc6b0bad70"
+      },
+      "log.left": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "15e355fb2688"
+      },
+      "log.unlimited": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8a75358a4a2a"
+      },
+      "log.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dfd6e3009170"
+      },
+      "log.more": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6144bb1c9b12"
+      },
+      "log.clear": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "eec5fafacea2"
+      },
+      "log.csv.index": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f013d1af77fb"
+      },
+      "log.csv.time": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8b298b31ccb1"
+      },
+      "log.csv.result": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f35d4e86ebe3"
+      },
+      "log.csv.left": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "00fc6b0bad70"
+      },
+      "log.csv.unlimited": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8a75358a4a2a"
+      },
+      "booth.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d194279e1df4"
+      },
+      "booth.presentLabel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "61c0264bf6b0"
+      },
+      "booth.brand": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5b20b3afd44b"
+      },
+      "booth.stock": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c4ca586c4001"
+      },
+      "booth.exitHold": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2130400e12c2"
+      },
+      "booth.holding": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "91ab95321adf"
+      },
+      "booth.exitPresent": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5c959a6cdfd1"
+      },
+      "booth.ready": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6657cf77775a"
+      },
+      "booth.result": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0f902dcfd496"
+      },
+      "booth.spinKey": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d64f10608226"
+      },
+      "booth.holdHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bf074bbd9eab"
+      },
+      "booth.leave.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7f1429eb1f54"
+      },
+      "booth.leave.body": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a44b5e7ecfbc"
+      },
+      "booth.leave.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "d754e1e0fdeb"
+      },
+      "dialogs.cancel": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4fa6cdbf1307"
+      },
+      "dialogs.preset.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cdbe58f2e081"
+      },
+      "dialogs.preset.body": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4cabe2dac5a8"
+      },
+      "dialogs.preset.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "776a6ce9886a"
+      },
+      "dialogs.numbers.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "582a97e31d66"
+      },
+      "dialogs.numbers.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "8ac13999ed51"
+      },
+      "dialogs.numbers.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "c9743cc48be1"
+      },
+      "dialogs.numbers.error": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "6223a33463c0"
+      },
+      "dialogs.numbers.warn": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4cabe2dac5a8"
+      },
+      "dialogs.numbers.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0c22666f0e4d"
+      },
+      "dialogs.paste.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "83770feea0c0"
+      },
+      "dialogs.paste.label": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "aafe6502b8aa"
+      },
+      "dialogs.paste.placeholder": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0938ac17af66"
+      },
+      "dialogs.paste.hint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7f4bd5bd6577"
+      },
+      "dialogs.paste.mode": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9c620d512069"
+      },
+      "dialogs.paste.replace": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e82a989f5e91"
+      },
+      "dialogs.paste.replaceHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9bac041189c6"
+      },
+      "dialogs.paste.append": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5336ddb19ad6"
+      },
+      "dialogs.paste.appendHint": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "4feb59c8271d"
+      },
+      "dialogs.paste.empty": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "f894bd3ffc88"
+      },
+      "dialogs.paste.tooMany": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3cd68243acb7"
+      },
+      "dialogs.paste.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "dc43774794c6"
+      },
+      "dialogs.clearItems.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5068b8e9faae"
+      },
+      "dialogs.clearItems.body": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2c33a65498f9"
+      },
+      "dialogs.clearItems.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "88d314736e26"
+      },
+      "dialogs.clearLog.title": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "57e8a48a7c6d"
+      },
+      "dialogs.clearLog.body": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "7b780ddd2be3"
+      },
+      "dialogs.clearLog.confirm": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "bf4fe3c6119d"
+      },
+      "notices.noItems": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cd77a9dc5829"
+      },
+      "notices.allGone": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "cd0d30e1794d"
+      },
+      "notices.maxItems": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "eab73e2afe32"
+      },
+      "notices.saveFailed": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "26c39fe2738f"
+      },
+      "notices.nothingToExport": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "ae7067aba815"
+      },
+      "notices.logCleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "9f4302cf6aa6"
+      },
+      "live.result": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b484aa5e4930"
+      },
+      "live.resultLeft": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "632c2ef1f441"
+      },
+      "live.preset": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "88871b74a311"
+      },
+      "live.pasted": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "77a38ce37aae"
+      },
+      "live.added": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "aed33b924778"
+      },
+      "live.updated": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5ad5a694a15c"
+      },
+      "live.deleted": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "3e345928514d"
+      },
+      "live.deletedUntitled": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5a64c6ab8f23"
+      },
+      "live.restored": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "b1140a129a98"
+      },
+      "live.restoredAll": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "be4259bda98c"
+      },
+      "live.sampleCleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2250525c8995"
+      },
+      "live.itemsCleared": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "0a1d450dc92b"
+      },
+      "sections.many.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "a2ab26434739"
+      },
+      "sections.many.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "5710179b7a49"
+      },
+      "sections.weight.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "2363be5da0f7"
+      },
+      "sections.weight.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "368baf06e65f"
+      },
+      "sections.booth.h2": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "1c5c126cd6c8"
+      },
+      "sections.booth.body.0": {
+        "by": "casper",
+        "at": "2026-12-03",
+        "s": null,
+        "c": "e542619abf2e"
+      }
+    },
+    "rebases": [],
+    "factualKeys": []
+  },
+  "meta": {
+    "title": "轉盤抽籤｜免費線上轉盤，自訂權重、獎品庫存與抽中移除",
+    "description": "免費免登入的線上隨機轉盤，貼上項目就能轉，最多 1,000 項。內建吃什麼、真心話大冒險、數字與是非預設，支援權重、獎品庫存、抽中自動移除與攤位模式，轉出紀錄可匯出 CSV，資料只在瀏覽器處理不上傳。",
+    "ogImageAlt": "灰藍色的小幽靈抱著藍色工具箱，旁邊浮著尺、鉛筆和計算機"
+  },
+  "nav": "轉盤抽籤",
+  "h1": "轉盤抽籤",
+  "lead": "免費免登入的線上轉盤，貼上項目就能開始。吃什麼、真心話大冒險或攤位轉獎品，隨機轉一下就決定。",
+  "toolbar": {
+    "fullscreen": "全螢幕",
+    "booth": "攤位模式",
+    "presets": "預設清單"
+  },
+  "presets": {
+    "food": {
+      "label": "吃什麼",
+      "items": {
+        "beefNoodles": "牛肉麵",
+        "dumplings": "水餃",
+        "bento": "便當",
+        "ramen": "拉麵",
+        "curry": "咖哩飯",
+        "friedRice": "炒飯",
+        "potstickers": "鍋貼",
+        "sushi": "壽司",
+        "hotpot": "火鍋",
+        "pasta": "義大利麵",
+        "malatang": "麻辣燙",
+        "braisedPork": "滷肉飯"
+      }
+    },
+    "truth": {
+      "label": "真心話大冒險",
+      "items": {
+        "truth": "真心話",
+        "dare": "大冒險",
+        "switch": "換人回答",
+        "skip": "跳過一次",
+        "again": "再轉一次"
+      }
+    },
+    "numbers": {
+      "label": "數字 1 到 N",
+      "name": "數字 1 到 {n}"
+    },
+    "yesno": {
+      "label": "是非",
+      "items": {
+        "yes": "是",
+        "no": "否"
+      }
+    }
+  },
+  "sample": {
+    "stall": {
+      "cup": "杯子",
+      "toteBag": "帆布袋",
+      "sticker": "貼紙",
+      "again": "再轉一次",
+      "thanks": "謝謝參加"
+    }
+  },
+  "stage": {
+    "spin": "轉",
+    "spinLabel": "轉動轉盤",
+    "empty": "還沒有可以轉的項目",
+    "ariaEmpty": "轉盤：還沒有可以轉的項目",
+    "ariaList": "轉盤共 {n} 個區塊，大小依權重：{names}。指針停在{at}",
+    "ariaListMore": "轉盤共 {n} 個區塊，大小依權重：{names}等 {n} 個。指針停在{at}",
+    "ariaMany": "轉盤共 {n} 個項目，區塊太窄不顯示文字，指針下方顯示{at}",
+    "separator": "、",
+    "fair": "先用密碼學亂數決定結果，轉盤停下才揭曉"
+  },
+  "result": {
+    "label": "這次轉到",
+    "none": "還沒轉",
+    "spinning": "轉動中…",
+    "left": "剩 {n} 份",
+    "unlimited": "不限",
+    "again": "拿掉再轉"
+  },
+  "items": {
+    "h2": "項目",
+    "add": "新增",
+    "summary": {
+      "empty": "還沒有項目",
+      "count": "{n} 個",
+      "left": "獎品還剩 {n} 份",
+      "sold": "{n} 個送完",
+      "out": "{n} 個已拿掉",
+      "separator": "，"
+    },
+    "sampleBadge": "範例",
+    "sampleStall": "攤位抽獎範例，獎品、庫存和紀錄都是示範，點項目就能改。",
+    "sampleFood": "「吃什麼」的範例，點項目就能改。",
+    "clearSample": "清空範例",
+    "untitled": "第 {n} 個項目",
+    "weightTag": "權重 {n}",
+    "left": "剩 {n} 份",
+    "soldOut": "送完",
+    "pct": "{n}%",
+    "pctTiny": "<1%",
+    "emptyTitle": "先新增項目，或選預設清單",
+    "emptyBody": "一行一個貼上也可以，像是午餐選項、獎品或座號",
+    "removed": {
+      "title": "已拿掉 {n} 個",
+      "restoreAll": "全部放回",
+      "listLabel": "已拿掉的項目",
+      "restore": "放回",
+      "restoreLabel": "把{name}放回轉盤",
+      "noName": "（未命名）"
+    },
+    "paste": "貼上清單",
+    "clear": "清空項目",
+    "autoRemove": "抽中自動移除",
+    "autoRemoveHint": "轉到的項目會從轉盤拿掉，適合排順序",
+    "dialog": {
+      "addTitle": "新增項目",
+      "editTitle": "編輯項目",
+      "name": "名稱",
+      "nameError": "請輸入名稱",
+      "color": "顏色",
+      "weight": "權重",
+      "weightError": "權重請輸入 1 到 {max} 的整數",
+      "stock": "庫存（份）",
+      "stockPlaceholder": "不限",
+      "stockHint": "留空是不限份數",
+      "stockError": "庫存請輸入 0 到 {max} 的整數，或留空",
+      "delete": "刪除項目",
+      "add": "新增",
+      "done": "完成"
+    },
+    "colors": {
+      "green": "綠色",
+      "cyan": "青藍色",
+      "indigo": "靛色",
+      "orange": "橘色",
+      "pink": "粉紅色",
+      "purple": "紫色",
+      "red": "紅色",
+      "yellow": "黃色",
+      "teal": "青綠色"
+    }
+  },
+  "log": {
+    "h2": "轉出紀錄",
+    "export": "匯出 CSV",
+    "summary": {
+      "empty": "還沒轉過",
+      "count": "共轉 {n} 次",
+      "given": "共轉 {n} 次，送出 {given} 份獎品"
+    },
+    "sampleBadge": "範例",
+    "columns": {
+      "time": "時間",
+      "result": "結果",
+      "left": "剩幾份"
+    },
+    "left": "剩 {n} 份",
+    "unlimited": "不限",
+    "empty": "還沒轉過。每次轉完都會記下時間和剩餘份數，收攤後可匯出 CSV 對帳。",
+    "more": "只列出最近 {shown} 筆，匯出 CSV 有全部 {n} 筆。",
+    "clear": "清除紀錄",
+    "csv": {
+      "index": "第幾轉",
+      "time": "時間",
+      "result": "結果",
+      "left": "剩幾份",
+      "unlimited": "不限"
+    }
+  },
+  "booth": {
+    "label": "攤位模式",
+    "presentLabel": "全螢幕轉盤",
+    "brand": "抽獎大師 · 轉盤",
+    "stock": "獎品還剩 {n} 份",
+    "exitHold": "長按 2 秒離開",
+    "holding": "繼續按住…",
+    "exitPresent": "離開全螢幕",
+    "ready": "按下「轉」開始",
+    "result": "這次轉到",
+    "spinKey": "空白鍵",
+    "holdHint": "長按這個按鈕 2 秒才能離開",
+    "leave": {
+      "title": "離開攤位模式？",
+      "body": "離開後會回到設定畫面。如果不小心按到，按「取消」繼續攤位模式。",
+      "confirm": "離開攤位模式"
+    }
+  },
+  "dialogs": {
+    "cancel": "取消",
+    "preset": {
+      "title": "換成「{name}」？",
+      "body": "會取代目前的 {n} 個項目和庫存，轉出紀錄會留著。",
+      "confirm": "換掉"
+    },
+    "numbers": {
+      "title": "數字 1 到 N",
+      "label": "從 1 到",
+      "hint": "最多 {max}。超過 100 個時區塊不顯示文字，改在指針下方顯示指到的數字。",
+      "error": "請輸入 {min} 到 {max} 的整數",
+      "warn": "會取代目前的 {n} 個項目和庫存，轉出紀錄會留著。",
+      "confirm": "換成這組數字"
+    },
+    "paste": {
+      "title": "貼上清單",
+      "label": "項目",
+      "placeholder": "一行一個，例如：\n牛肉麵\n水餃\n便當",
+      "hint": "也能用逗號、頓號隔開，或貼上 Excel 複製的欄位。要設權重和庫存可寫「帆布袋, 2, 5」（名稱、權重、庫存）。",
+      "mode": "貼上方式",
+      "replace": "取代目前的項目",
+      "replaceHint": "轉出紀錄會留著",
+      "append": "加在後面",
+      "appendHint": "目前 {n} 個項目都留著",
+      "empty": "沒有讀到項目，請一行輸入一個",
+      "tooMany": "最多 {max} 個項目，這次讀到 {n} 個，請刪減後再試",
+      "confirm": "加入"
+    },
+    "clearItems": {
+      "title": "清空所有項目？",
+      "body": "轉盤上的 {n} 個項目和庫存都會刪掉，轉出紀錄會留著。",
+      "confirm": "清空"
+    },
+    "clearLog": {
+      "title": "清除轉出紀錄？",
+      "body": "這 {n} 筆紀錄都會刪掉，庫存不會變。需要對帳請先匯出 CSV。",
+      "confirm": "清除"
+    }
+  },
+  "notices": {
+    "noItems": "請先新增項目，或選一組預設清單再轉",
+    "allGone": "轉盤上沒有項目了：獎品已送完，或都已拿掉。請調整庫存，或按「全部放回」再轉。",
+    "maxItems": "最多 {max} 個項目",
+    "saveFailed": "無法保存在這台裝置，關掉頁面後資料會不見。",
+    "nothingToExport": "還沒有紀錄可以匯出",
+    "logCleared": "已清除紀錄"
+  },
+  "live": {
+    "result": "轉到{name}",
+    "resultLeft": "轉到{name}，剩 {n} 份",
+    "preset": "已換成「{name}」，共 {n} 個項目",
+    "pasted": "已加入 {n} 個項目",
+    "added": "已新增{name}",
+    "updated": "已更新{name}",
+    "deleted": "已刪除{name}",
+    "deletedUntitled": "已刪除項目",
+    "restored": "已把{name}放回轉盤",
+    "restoredAll": "已全部放回轉盤",
+    "sampleCleared": "已清空範例，從頭開始",
+    "itemsCleared": "已清空項目"
+  },
+  "sections": {
+    "many": {
+      "h2": "線上轉盤最多能放幾個項目？",
+      "body": [
+        "最多可放 1,000 個項目，一行一個、用逗號分開，或直接從 Excel 複製貼上都行。超過 100 項時區塊太窄不寫字，改在指針下方顯示指到的項目。"
+      ]
+    },
+    "weight": {
+      "h2": "轉盤可以自訂機率或權重嗎？",
+      "body": [
+        "可以，點一下項目就能設權重 1 到 999。權重直接畫成區塊大小，權重 2 的區塊是權重 1 的兩倍寬，機率也是兩倍，轉盤上看到的大小就是實際機率。"
+      ]
+    },
+    "booth": {
+      "h2": "攤位轉獎品怎麼控管份數與對帳？",
+      "body": [
+        "點一下獎品就能設庫存，轉到就扣 1 份，送完自動拿掉。攤位模式會收起設定，平板擺著就能轉；進度會自動保存在這台裝置，休眠或重新整理也還在。每一轉都有紀錄，收攤後匯出 CSV 對帳。"
+      ]
+    }
+  }
+}
