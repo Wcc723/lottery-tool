@@ -129,14 +129,14 @@ export function makeSaveId(now = Date.now(), random = Math.random) {
   return `s${Math.max(0, Math.floor(now)).toString(36)}${tail}`
 }
 
-/** 繁中照設計稿用 24 小時制（12/3 14:05）；其他語系用 Intl 的寫法（Dec 3, 2:05 PM） */
-const TIME_OPTIONS = {
-  'zh-tw': { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' },
-}
+/** 其他語系用 Intl 的寫法（Dec 3, 2:05 PM） */
 const DEFAULT_OPTIONS = { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }
+const pad2 = (/** @type {number} */ n) => String(n).padStart(2, '0')
 
 /**
  * 存檔的時間（也是預設名稱）：月、日、時、分；不是今年的加上年份。只在瀏覽器、使用者操作之後呼叫（時區與 ICU 跟 SSR 可能不同）
+ * 繁中照設計稿用 24 小時制（12/3 14:05、2025/1/2 09:00），自己組字：ICU 78（Node 22.23 起）的 zh-Hant-TW
+ * 在日期與時間之間放的不是一般空白，交給 Intl 結果會跟著執行環境變（2026-12-03 Workers Builds 的測試因此失敗）
  * @param {Date | string | number} d
  * @param {string} code 語系代碼
  * @param {Date} [now]
@@ -144,7 +144,11 @@ const DEFAULT_OPTIONS = { month: 'short', day: 'numeric', hour: 'numeric', minut
 export function formatSaveTime(d, code, now = new Date()) {
   const date = d instanceof Date ? d : new Date(d)
   if (Number.isNaN(date.getTime())) return ''
-  const base = TIME_OPTIONS[code] ?? DEFAULT_OPTIONS
-  const opts = date.getFullYear() === now.getFullYear() ? base : { year: 'numeric', ...base }
+  const sameYear = date.getFullYear() === now.getFullYear()
+  if (code === 'zh-tw') {
+    const day = `${date.getMonth() + 1}/${date.getDate()}`
+    return `${sameYear ? '' : `${date.getFullYear()}/`}${day} ${pad2(date.getHours())}:${pad2(date.getMinutes())}`
+  }
+  const opts = sameYear ? DEFAULT_OPTIONS : { year: 'numeric', ...DEFAULT_OPTIONS }
   return new Intl.DateTimeFormat(getLocale(code).intl, /** @type {Intl.DateTimeFormatOptions} */ (opts)).format(date)
 }
