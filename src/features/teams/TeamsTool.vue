@@ -16,6 +16,7 @@ import { prefersReducedMotion } from '../../composables/use-reduced-motion'
 import TeamsIcon from './TeamsIcon.vue'
 import GroupCards from './GroupCards.vue'
 import RuleDialog from './RuleDialog.vue'
+import { track } from '../../core/track.mjs'
 import { useTeams } from './use-teams'
 import type { RulePayload } from './use-teams'
 import type { Fix } from './groups.mjs'
@@ -91,6 +92,8 @@ function onColumn(id: string, e: Event) {
 function start() {
   const ok = tm.run()
   fresh.value = ok
+  // 分好才送（名單空的、條件排不出來時 run 回 false）
+  if (ok) track('teams_split')
   void nextTick(() => {
     const el = resultsEl.value
     if (!el) return

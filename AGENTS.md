@@ -21,7 +21,7 @@
 | `src/pages/` | `HomePage`（抽獎，名單與號碼兩個同頁模式）、`CommentsPage`（留言抽獎，只有 zh-tw，用首頁同一套抽獎）、`WheelPage`、`TeamsPage`、`SeatsPage`：`PageHero`、`ToolCard`（抽法分頁列加工具本體）、`Sections`、`MoreTools` |
 | `src/features/<功能>/` | 那個功能的元件、composable（`use-*.ts`）與純邏輯（`.mjs` 加同名 `.test.mjs`），功能之間不互相 import；共用的放 `src/lib/` |
 | `src/lib/` | 跨功能的純邏輯（亂數、名單解析、抽獎引擎、CSV，從原型移植）；`sample.mjs` 是範例資料的編號（用戶 A、用戶 B…） |
-| `src/core/` | 共用的瀏覽器程式：複製（`clipboard.ts`）、下載與 CSV（`download.ts`，加 BOM）、讀名單檔（`text-file.mjs`：UTF-16、UTF-8、Big5） |
+| `src/core/` | 共用的瀏覽器程式：複製（`clipboard.ts`）、下載與 CSV（`download.ts`，加 BOM）、讀名單檔（`text-file.mjs`：UTF-16、UTF-8、Big5）、GA4 事件（`track.mjs`：`lottery_spin`、`teams_split`、`lottery_export_csv`、`lottery_draw`，事件清單在 workspace 的 `docs/architecture/analytics-events.md`） |
 | `src/components/` | 共用元件：`PageHero`、`ToolCard`、`ModeTabs`、`MoreTools`、`SegControl`、`CopyButton`、`TextDropZone`、`StageDialog`（投影與攤位模式的全畫面 `<dialog>`），加範本的頁框 |
 | `src/styles/lottery.css` | 共用的工具卡、分頁列、面板、欄位、單選片、拖放區；各功能自己的樣式寫在 `.vue` 的 `@layer cs.components` |
 | `messages/tool/<code>.json` | 每頁都載入的字：`modes`（抽法分頁）、`common`、`file`（匯入與錯誤）、`storage`、`saves`（自動保存與命名存檔）、`sample`（範例名字的樣式）、`cards.<頁>` |

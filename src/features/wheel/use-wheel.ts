@@ -20,6 +20,7 @@ import { announce } from '../../composables/use-announce'
 import { prefersReducedMotion } from '../../composables/use-reduced-motion'
 import { csvFilename, csvStringify } from '../../lib/csv.mjs'
 import { downloadCsv } from '../../core/download'
+import { track } from '../../core/track.mjs'
 import * as W from './wheel.mjs'
 import type { LabelLayout, LastResult, PresetKey, Sector, SpinPlan, WheelItem, WheelState } from './wheel.mjs'
 import { sampleState } from './sample.mjs'
@@ -207,6 +208,8 @@ function createWheelStore() {
     if (opts.removeLast && !W.canSpinAgain(state)) return
     const p = W.startSpin(state, opts)
     if (!p) { tell(noItemsText(), 'warn'); return }
+    // 真的開始轉才送（正在轉、沒有項目、全部送完都在上面擋掉）；轉盤鈕、攤位模式、空白鍵、「拿掉再轉」都經過這裡，一次只送一筆
+    track('lottery_spin')
     if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
       reveal(p)
       return
@@ -295,6 +298,7 @@ function createWheelStore() {
       unlimited: t('log.csv.unlimited'),
     })
     downloadCsv(csvStringify(rows), csvFilename('wheel'))
+    track('lottery_export_csv')
   }
 
   /* ---------- 生命週期 ---------- */
