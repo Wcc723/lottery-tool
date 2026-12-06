@@ -3,6 +3,9 @@
 // 快取是一年 immutable，要換圖就換檔名，這裡跟著改。圖裡不放文字，alt 依用途：裝飾用的給空字串。
 // 抽獎大師的用法照設計稿（workspace 的 lottery-design-brief）：每隻都要有用途，只放在白、淺灰、藍 50 這類淺底；
 // 深色投影畫面要放的話，墊一塊淺色圓底再放
+// nav.mjs 只用標準 JavaScript（只 import 同資料夾的 site.mjs），Node（plan 經 tool.config.mjs 讀這份）與 Vite 都能 import
+import { SHELL_LOGO } from '../shared/shell/nav.mjs'
+
 const GHOST_BASE = 'https://img.casper.tw/brand/ghost'
 
 // 工具畫面裡的 spin、cheer、think 改用下面的 MASCOT（2026-12-03）；全站工具清單的卡片照舊是轉著轉盤的小幽靈（tool.config.mjs 的 card.ghost: 'spot3'）
@@ -11,22 +14,23 @@ export const GHOST = {
   notFound: { src: `${GHOST_BASE}/s-pose3.webp`, width: 340, height: 340 },
 }
 
-// 工具畫面裡的角色：抽獎大師專屬的白色小精靈（2026-12-03 第二輪，取代同一天第一輪的禮物盒），臉照全站小幽靈的畫法，
-// 胸前一條藍緞帶（#0D6EFD）繫著金獎牌，跟頁首 logo 同一隻，圖裡沒有字。spin 一手揮、一手扶著轉盤；cheer 雙手舉高、兩顆黃星星；
-// think 手托下巴、旁邊一個空的想法泡泡。340 × 340 透明 WebP，角色約佔畫布 90%；只放淺底，深底墊淺色圓底（投影的 .lt-pj__mascot 縮到 82%）。
+// 工具畫面裡的角色：抽獎大師專屬的 Q 版女主持人（站長 2026-12-06「抽獎角色換成女性好了」，6 版候選裡選了 D；
+// 取代 12-03 第二輪的白色小精靈），深棕高馬尾、藍色西裝外套（#0D6EFD）、藍緞帶繫著金獎牌、拿麥克風，圖裡沒有字。
+// spin 一手拿麥克風、一手扶著轉盤；cheer 一手舉高、一手拿麥克風、兩顆黃星星（就是候選 D 那張）；think 手指托下巴、
+// 另一手垂著拿麥克風、旁邊一個空的想法泡泡。檔名加 host- 前綴，跟白色小精靈的 spin、cheer、think 分開（換圖就換檔名）。
+// 340 × 340 透明 WebP，角色連道具約佔畫布 90%；只放淺底，深底墊淺色圓底（投影的 .lt-pj__mascot 縮到 82%）。
 // 404、分享圖、全站工具清單的卡片（tool.config.mjs 的 card.ghost）照舊用上面的全站小幽靈。
-// 待辦（上線前）：現在先放在 public/brand/mascot/ 給本機預覽。站長認可角色後上傳到 img.casper.tw，agent 可以代傳（新的物件 key，
-// 例如 brand/lottery-mascot/<名稱>.webp，不覆蓋、不刪除既有物件），這裡改成那個網址，再刪掉 public/brand/mascot/
-// Node（scripts/i18n/plan.mjs 讀 OG_DEFAULT_IMAGE）沒有 import.meta.env，用不到 MASCOT，給根路徑就好；Vite 建置時是 base（/lottery-tool/）
-const MASCOT_BASE = `${import.meta.env ? import.meta.env.BASE_URL : '/'}brand/mascot`
+// 圖在 img.casper.tw/brand/lottery-mascot/（站長 2026-12-06 看過三個姿勢「可以，照這樣上」後由 agent 上傳，不覆蓋、不刪除既有物件）。
+// 12-03 到 12-06 白色小精靈放在 repo 的 public/brand/mascot/，那時沒有上傳 img.casper.tw，換成這隻時一起刪掉
+const MASCOT_BASE = 'https://img.casper.tw/brand/lottery-mascot'
 
 export const MASCOT = {
   // 轉盤旁邊揮手、期待（投影的等待畫面、揭曉動畫進行中）
-  spin: { src: `${MASCOT_BASE}/spin.webp`, width: 340, height: 340 },
+  spin: { src: `${MASCOT_BASE}/host-spin.webp`, width: 340, height: 340 },
   // 歡呼：抽出得獎者、揭曉
-  cheer: { src: `${MASCOT_BASE}/cheer.webp`, width: 340, height: 340 },
+  cheer: { src: `${MASCOT_BASE}/host-cheer.webp`, width: 340, height: 340 },
   // 思考：空狀態、還沒有名單
-  think: { src: `${MASCOT_BASE}/think.webp`, width: 340, height: 340 },
+  think: { src: `${MASCOT_BASE}/host-think.webp`, width: 340, height: 340 },
 }
 
 /** @typedef {{ logo: string, favicon?: string, appleTouchIcon?: string }} ToolBrandConfig */
@@ -44,17 +48,14 @@ export const MASCOT = {
  * 404 的 title 尾巴換成工具名（scripts/i18n/plan.mjs 的 notFoundTitle()，audit J24 用同一支）。各頁的 title 本來就不接站名
  * （siteNameInTitle: false），J12 照舊。og:site_name、JSON-LD、頁尾署名、分享圖照舊是全站（背景音樂站也是這樣）；
  * Google 搜尋結果的網站名稱與網站圖示以主機名稱為單位，照舊是卡斯伯工具。
- * 圖：白色小精靈胸前一條藍緞帶繫著金獎牌，藍底 #0D6EFD（2026-12-03 生圖；透明圓角方塊的 logo、不透明滿版藍底的分頁圖示）。
- * 待辦（上線前）：現在先放在 public/brand/ 給本機預覽。站長認可後上傳到 img.casper.tw，agent 可以代傳（新的物件 key，
- * 例如 brand/lottery-tool/<名稱>，不覆蓋、不刪除既有物件，做法在 workspace 的 docs/architecture/deploy.md），這裡改成那個網址，
- * 再刪掉 public/brand/ 的這幾個檔。public/brand/ 另外有 logo-256.webp、favicon-48.png、favicon.ico（同一套圖的其他尺寸），頁面沒有引用，
- * 上傳時一起決定要不要留。路徑寫完整的 /lottery-tool/…：plan（Node）也讀這份，沒有 import.meta.env
+ * 圖（站長 2026-12-06「抽獎大師的 Logo 還是用深色的小精靈」）：logo 改回全站頁首的灰藍小幽靈，直接用共用外殼的 SHELL_LOGO.src
+ * （shared/shell/nav.mjs，img.casper.tw/brand/ghost/s-logo.webp），全站換圖時跟著換。不給 favicon、appleTouchIcon：
+ * 分頁圖示回到全站的 FAVICON_URL（shared/shell/site.mjs），不輸出 apple-touch-icon，跟其他工具一樣。站名「抽獎大師」（en「Random Draw」）照舊。
+ * 12-03 第二輪的白色小精靈 logo 與藍底分頁圖示（public/brand/ 的 logo-128.webp 等 6 個檔）2026-12-06 刪掉，不再上傳 img.casper.tw。
  * @type {ToolBrandConfig | null}
  */
 export const TOOL_BRAND = {
-  logo: '/lottery-tool/brand/logo-128.webp',
-  favicon: '/lottery-tool/brand/favicon-144.png',
-  appleTouchIcon: '/lottery-tool/brand/apple-touch-icon-180.png',
+  logo: SHELL_LOGO.src,
 }
 
 /**

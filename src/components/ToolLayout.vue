@@ -7,7 +7,7 @@
  *   - 頁尾工具組是 entry.siteTools（plan 從 tools.json 算好，自己那支標 current）；空陣列時整組不出，頁首也不出「工具」
  *   - 全站首頁與關於連結的退路看 entry.siteHomes（tools.json 的 siteHomes），aria-current 看 entry.currentUrl
  * 404（kind 'not-found'）用 compact 頁首：只放語言選單與選單鈕。
- * 字標：brand.mjs 的 TOOL_BRAND 有值時換成抽獎大師自己的 logo 與站名（SiteHeader 的 toolBrand，站名是這個語系的 tool.name，
+ * 字標：brand.mjs 的 TOOL_BRAND 有值時換成 TOOL_BRAND.logo（2026-12-06 起是全站的灰藍小幽靈）與站名（SiteHeader 的 toolBrand，站名是這個語系的 tool.name，
  * 連這個語系的工具首頁，下一行小字連回全站首頁；站長 2026-12-03）。null 時傳 null，頁首跟沒有這個 prop 時逐字相同。頁尾不傳，照舊是全站品牌。
  */
 import { computed } from 'vue'

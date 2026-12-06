@@ -1,11 +1,13 @@
 // 這支工具自己的品牌（brand.mjs 的 TOOL_BRAND，站長 2026-12-03「Logo 也幫我換下，站名直接叫做抽獎大師」）：null 時一切照全站；
-// 有值時欄位要齊、圖檔要在 public/ 裡，站名是各語系訊息檔的 tool.name。
+// 有值時欄位要齊、圖檔要在 public/ 裡或 img.casper.tw，站名是各語系訊息檔的 tool.name。
+// 站長 2026-12-06「抽獎大師的 Logo 還是用深色的小精靈」：logo 是全站頁首的灰藍小幽靈（SHELL_LOGO），分頁圖示照全站（不給 favicon、appleTouchIcon）。
 // head（分頁圖示）與 404 的 title 在 scripts/head/inject.test.mjs、scripts/i18n/plan.test.mjs、scripts/audit/platform-checks.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import config from '../tool.config.mjs'
+import { SHELL_LOGO } from '../shared/shell/nav.mjs'
 import { TOOL_BRAND, toolBrandFor } from './brand.mjs'
 
 const PUBLIC = fileURLToPath(new URL('../../public/', import.meta.url))
@@ -31,6 +33,13 @@ test('TOOL_BRAND 有值時：logo、favicon、appleTouchIcon 指到 public/ 裡�
   if (TOOL_BRAND.appleTouchIcon) assert.match(TOOL_BRAND.appleTouchIcon, /\.png$/, 'apple-touch-icon 用 PNG')
   for (const code of config.locales) assert.ok(typeof toolName(code) === 'string' && toolName(code).trim(), `${code} 的 tool.name 有字`)
   assert.equal(toolName('zh-tw'), '抽獎大師', '站長 2026-12-03：站名直接叫做抽獎大師')
+})
+
+test('站長 2026-12-06：頁首 logo 是全站的灰藍小幽靈（SHELL_LOGO），分頁圖示與 apple-touch-icon 照全站', () => {
+  assert.ok(TOOL_BRAND, '站名「抽獎大師」照舊，TOOL_BRAND 不是 null')
+  assert.equal(TOOL_BRAND.logo, SHELL_LOGO.src, 'logo 跟全站頁首同一張圖')
+  assert.equal(TOOL_BRAND.favicon, undefined, '不給 favicon：分頁圖示是全站的 FAVICON_URL')
+  assert.equal(TOOL_BRAND.appleTouchIcon, undefined, '不給 appleTouchIcon：不輸出 apple-touch-icon')
 })
 
 test('tool.config.mjs 的 toolBrand 就是 TOOL_BRAND（plan、head、audit 從 config 讀）', () => {
