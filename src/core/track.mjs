@@ -9,15 +9,17 @@
 //   teams_split         分組成功（features/teams/TeamsTool.vue 的 start；名單空的、條件不合時不送）
 //   lottery_export_csv  轉盤紀錄匯出 CSV（features/wheel/use-wheel.ts 的 exportCsv；沒有紀錄時不送）
 //   lottery_draw        開獎抽出得獎者（features/lottery/use-session.ts 的 drawNext；主持台、投影、手機底部列都經過它，
-//                       沒抽出人時不送）。首頁的名單、號碼兩個模式是 #hash 分的，pagePath 分不出來，所以帶 source：
-//                       值是這場開獎自己的 mode（ev.mode），不是網址現在的 #hash；舊存檔沒有 mode 才退回目前分頁
+//                       沒抽出人時不送）。首頁的名單、號碼兩個模式是 #hash 分的，pagePath 分不出來，所以帶 trigger：
+//                       值是這場開獎自己的 mode（ev.mode），不是網址現在的 #hash；舊存檔沒有 mode 才退回目前分頁。
+//                       參數名不能叫 source：GA4 會把名為 source、medium、campaign、term、content 的事件參數當成流量來源，
+//                       12-04 起把工作階段來源蓋成 list、numbers、comments（2026-12-06 改名）
 
 /** @typedef {'lottery_spin' | 'teams_split' | 'lottery_export_csv'} PlainEvent 不帶參數的事件 */
-/** @typedef {'list' | 'numbers' | 'comments'} DrawSource lottery_draw 的 source：這場開獎的 mode（ev.mode） */
+/** @typedef {'list' | 'numbers' | 'comments'} DrawSource lottery_draw 的 trigger：這場開獎的 mode（ev.mode） */
 
 /** 不帶參數的事件 */
 export const PLAIN_EVENTS = /** @type {const} */ (['lottery_spin', 'teams_split', 'lottery_export_csv'])
-/** lottery_draw 的 source 只收這幾個值（draw.mjs 的 DrawMode；還原的存檔只檢查是不是字串），其他的不帶 source */
+/** lottery_draw 的 trigger 只收這幾個值（draw.mjs 的 DrawMode；還原的存檔只檢查是不是字串），其他的不帶 trigger */
 export const DRAW_SOURCES = /** @type {const} */ (['list', 'numbers', 'comments'])
 
 /**
@@ -47,8 +49,8 @@ export function track(name) {
 
 /**
  * 開獎抽出得獎者（每抽出一次送一次）
- * @param {DrawSource} source
+ * @param {DrawSource} source 送成 trigger 參數
  */
 export function trackDraw(source) {
-  send('lottery_draw', DRAW_SOURCES.includes(source) ? { source } : {})
+  send('lottery_draw', DRAW_SOURCES.includes(source) ? { trigger: source } : {})
 }

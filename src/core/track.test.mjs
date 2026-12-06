@@ -48,18 +48,22 @@ test('track 不認得的事件名不送', () => {
   assert.deepEqual(calls, [])
 })
 
-test('lottery_draw 帶 source（這場開獎的 mode）', () => {
+test('lottery_draw 帶 trigger（這場開獎的 mode）', () => {
   const calls = withWindow('ok', () => {
     for (const s of DRAW_SOURCES) trackDraw(s)
   })
   assert.deepEqual(calls, [
-    ['event', 'lottery_draw', { source: 'list' }],
-    ['event', 'lottery_draw', { source: 'numbers' }],
-    ['event', 'lottery_draw', { source: 'comments' }],
+    ['event', 'lottery_draw', { trigger: 'list' }],
+    ['event', 'lottery_draw', { trigger: 'numbers' }],
+    ['event', 'lottery_draw', { trigger: 'comments' }],
   ])
+  // GA4 會把這些名字的事件參數當成流量來源（12-04 的 source 把工作階段來源蓋成 list、numbers、comments）
+  for (const [, , params] of calls) {
+    for (const key of Object.keys(params)) assert.ok(!['source', 'medium', 'campaign', 'term', 'content'].includes(key), key)
+  }
 })
 
-test('lottery_draw 的 source 不是已知的 mode 時不帶（不把別的字送進 GA）', () => {
+test('lottery_draw 的 mode 不是已知的值時不帶 trigger（不把別的字送進 GA）', () => {
   const calls = withWindow('ok', () => {
     trackDraw('用戶 A')
     trackDraw(undefined)

@@ -397,7 +397,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       const n = count ?? perPressOf(ev, setup)
       const records = draw.drawNext(ev, n)
       // GA 的 lottery_draw：真的抽出人才送。主持台、投影、手機底部列、空白鍵都經過這裡，一次只送一筆；
-      // 首頁的名單、號碼是 #hash 分的（pagePath 分不出來），所以帶這場開獎自己的 mode（ev.mode）當 source：
+      // 首頁的名單、號碼是 #hash 分的（pagePath 分不出來），所以帶這場開獎自己的 mode（ev.mode）當 trigger 參數：
       // 開獎中切分頁、從沒有 hash 的網址還原或「繼續開獎」時，網址的 mode 跟這場不同。舊存檔沒有 mode 才退回目前分頁。
       // 不在場重抽、撤銷不送
       if (records.length > 0) trackDraw(ev.mode ?? mode.value)
