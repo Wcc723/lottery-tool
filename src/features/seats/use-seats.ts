@@ -114,13 +114,14 @@ export function useSeats(focus: (target: FocusTarget) => void) {
     focusIdx.value = displayOrder(state.value.rows, state.value.cols, state.value.front)[0]
   }
   const persist = usePersist('seats', {
+    locale: i18n.locale,
     version: SAVE_VERSION,
     save,
     load,
     watch: () => [state.value, rosterText.value, nameCol.value, className.value, example.value],
     onClear: reset,
   })
-  const saves = useSaves('seats', { version: SAVE_VERSION, save, load })
+  const saves = useSaves('seats', { locale: i18n.locale, version: SAVE_VERSION, save, load })
   /** 畫面上有使用者自己的東西：載入另一份之前要先問（只有範例班級時不問） */
   const hasData = computed(() => !example.value && (counts.value.students > 0 || !!className.value.trim()))
 

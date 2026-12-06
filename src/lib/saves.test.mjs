@@ -8,9 +8,11 @@ import {
 
 const entry = (id, name = `存檔 ${id}`, extra = {}) => ({ id, name, savedAt: '2026-12-03T06:05:00.000Z', v: 1, data: { list: ['用戶 A'] }, ...extra })
 
-test('key', () => {
-  assert.equal(savesKey('wheel'), 'cs-lottery-tool-wheel-saves')
-  assert.equal(savesKey('draw'), 'cs-lottery-tool-draw-saves')
+test('key：根語系沿用上線時的 key，其他語系多一段語系代碼', () => {
+  assert.equal(savesKey('wheel', 'zh-tw'), 'cs-lottery-tool-wheel-saves')
+  assert.equal(savesKey('draw', 'zh-tw'), 'cs-lottery-tool-draw-saves')
+  assert.equal(savesKey('draw', 'en'), 'cs-lottery-tool-en-draw-saves')
+  assert.equal(savesKey('teams', 'en'), 'cs-lottery-tool-en-teams-saves')
 })
 
 test('cleanSaveName：控制字元、連續空白、長度', () => {

@@ -181,13 +181,14 @@ export function useTeams() {
   }
   const save = () => toSaved(state)
   const persist = usePersist('teams', {
+    locale,
     version: TEAMS_VERSION,
     save,
     load,
     watch: () => [state.listText, state.split, state.count, state.size, state.rules, state.result, state.sample],
     onClear: reset,
   })
-  const saves = useSaves('teams', { version: TEAMS_VERSION, save, load })
+  const saves = useSaves('teams', { locale, version: TEAMS_VERSION, save, load })
   /** 畫面上有使用者自己的東西：載入另一份之前要先問（只有範例時不問） */
   const hasData = computed(() => (!state.sample && people.value.length > 0) || state.rules.length > 0)
 

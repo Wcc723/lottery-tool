@@ -2,10 +2,11 @@
 // 跟自動保存（lib/persist.mjs、composables/use-persist.ts）分開：自動保存只有一份、一直蓋掉；這裡每份各自留著，直到使用者刪掉。
 // 純函式，src/lib/saves.test.mjs；讀寫 localStorage 在 composables/use-saves.ts，畫面在 components/SaveBar.vue。
 //
-// key：cs-lottery-tool-<頁>-saves（頁是 draw、wheel、teams、seats、comments），內容 { v: 1, items: SaveEntry[] }，新的在前面。
+// key：cs-lottery-tool-<頁>-saves（頁是 draw、wheel、teams、seats、comments），根語系以外多一段語系：cs-lottery-tool-en-draw-saves
+// （各語系分開，跟自動保存一樣，lib/persist.mjs 的 persistKeyFor）。內容 { v: 1, items: SaveEntry[] }，新的在前面。
 // 每份的 data 是那頁自動保存用的同一種資料（各頁 usePersist 的 save()），v 是那頁的資料版本；載入時由那頁的 load() 再驗。
 
-import { PERSIST_PREFIX } from './persist.mjs'
+import { persistKeyFor } from './persist.mjs'
 import { getLocale } from '../shared/shell/i18n/locales.mjs'
 
 /** 存檔清單本身的格式版本 */
@@ -22,8 +23,11 @@ export const SAVE_NAMES = /** @type {const} */ (['draw', 'wheel', 'teams', 'seat
  * @typedef {{ id: string, name: string, savedAt: string }} SaveMeta 列表用（不帶 data）
  */
 
-/** @param {string} name 頁：SAVE_NAMES 其中一個 */
-export const savesKey = (name) => `${PERSIST_PREFIX}${name}-saves`
+/**
+ * @param {string} name 頁：SAVE_NAMES 其中一個
+ * @param {string} locale 語系代碼（根語系的 key 沒有語系段）
+ */
+export const savesKey = (name, locale) => `${persistKeyFor(name, locale)}-saves`
 
 /**
  * 名稱：去掉控制字元、連續空白收成一個、頭尾空白拿掉、最多 MAX_SAVE_NAME 個字。整理完是空的回 ''（呼叫端用預設名稱）

@@ -39,7 +39,8 @@ export function isPhoneWidth(): boolean {
 }
 
 function createWheelStore() {
-  const { t } = useI18n()
+  const i18n = useI18n()
+  const { t } = i18n
   const stallName = (k: string) => t(`sample.stall.${k}`)
   const presetName = (preset: string) => (k: string) => t(`presets.${preset}.items.${k}`)
 
@@ -163,6 +164,7 @@ function createWheelStore() {
   }
 
   const persist = usePersist<WheelState>('wheel', {
+    locale: i18n.locale,
     version: 1,
     save,
     load,
@@ -170,7 +172,7 @@ function createWheelStore() {
     onError: () => tell(t('notices.saveFailed'), 'warn'),
     onClear: reset,
   })
-  const saves = useSaves('wheel', { version: 1, save, load })
+  const saves = useSaves('wheel', { locale: i18n.locale, version: 1, save, load })
 
   /* ---------- 轉動 ---------- */
 

@@ -2,7 +2,7 @@
  * 「儲存」：使用者自己命名、可以存多份（站長 2026-12-03「用戶按儲存則可以儲存多個並獨立命名」）。畫面在 components/SaveBar.vue，
  * 純邏輯（格式、檢查、名稱）在 lib/saves.mjs。跟自動保存（use-persist.ts）分開：自動保存只有一份、一直蓋掉；這裡每份留著直到刪掉。
  *
- *   - key：cs-lottery-tool-<name>-saves（draw、wheel、teams、seats、comments），每頁最多 MAX_SAVES（20）份，新的在前面
+ *   - key：cs-lottery-tool-<name>-saves（draw、wheel、teams、seats、comments；根語系以外多一段語系，cs-lottery-tool-en-draw-saves），每頁最多 MAX_SAVES（20）份，新的在前面
  *   - 每份的 data 用那頁自動保存的同一個 save()、load()（各頁 usePersist 的那兩個），version 也一樣：讀回來由 load() 驗
  *   - 不掛 lifecycle：只在使用者操作時讀寫（打開對話框時 refresh()），SSR 與 hydration 不碰 localStorage
  *   - 每次改動都先重讀一次再寫（別的分頁可能也改過），寫不進去回 'failed'（多半是空間滿了），拿不到 localStorage 回 'blocked'
@@ -27,6 +27,8 @@ export type SaveName = (typeof SAVE_NAMES)[number]
 export type SaveResult = 'ok' | 'full' | 'name' | 'missing' | 'invalid' | 'failed' | 'blocked'
 
 export interface SavesOptions<T> {
+  /** 這頁的語系（useI18n().locale）：跟自動保存一樣，根語系以外的語系各自一個 key */
+  locale: string
   /** 那頁資料的版本（跟 usePersist 的 version 一樣）；存的時候記下來，載入時不合就是 'invalid'。預設 1 */
   version?: number
   /** 要存的東西（純 JSON），跟 usePersist 的 save 一樣 */
@@ -60,7 +62,7 @@ function storage(): Storage | null {
 }
 
 export function useSaves<T>(name: SaveName, opts: SavesOptions<T>): Saves {
-  const key = savesKey(name)
+  const key = savesKey(name, opts.locale)
   const version = opts.version ?? 1
   const items = shallowRef<readonly SaveMeta[]>([])
   const blocked = shallowRef(false)

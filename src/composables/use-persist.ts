@@ -3,6 +3,8 @@
  * 不用勾選；使用者按「清除進度」（components/SaveBar.vue）才刪掉。使用者自己命名、存多份的「儲存」是另一個機制（use-saves.ts）。
  *
  *   - key 一律是 cs-lottery-tool-<name>：首頁 draw、轉盤 wheel、分組 teams、座位 seats、留言抽獎頁 comments（PERSIST_NAMES）。
+ *     根語系（zh-tw）以外的語系多一段語系代碼，例如 cs-lottery-tool-en-draw：各語系的進度分開存，英文頁不會讀到繁中頁存的範例
+ *     （站長 2026-12-06，lib/persist.mjs 的 persistKeyFor）。opts.locale 一定要給
  *     comments 在 2026-12-03 之前只存留言規則（那時留言抽獎在首頁），之後存整頁（抽獎設定與事件加規則），舊資料讀到就當沒存過、刪掉
  *   - 存的內容是 { v, savedAt, data }（lib/persist.mjs）；v 跟傳進來的 version 不合、或 load() 回 false，就當沒存過，並刪掉那個 key
  *   - 只在 onMounted 之後讀寫，全部包 try/catch：無痕視窗、停用網站資料、額度滿了時照常能用，blocked 變 true，
@@ -14,6 +16,7 @@
  *
  * 用法（在元件 setup 裡呼叫）：
  *   const persist = usePersist('wheel', {
+ *     locale: i18n.locale,                                    // 這頁的語系，決定 key
  *     version: 1,
  *     save: () => ({ items: items.value, log: log.value }),   // 要存的純 JSON
  *     load: (data) => { const ok = sanitize(data); if (ok) apply(ok); return !!ok },   // 讀回來的東西可能被改過，自己驗
@@ -25,16 +28,18 @@
  * lifecycle: 'manual' 時不掛 onMounted、onBeforeUnmount，由呼叫端自己 start()、stop()（use-session.ts 用：整個 app 一份）。
  */
 import { computed, getCurrentInstance, onBeforeUnmount, onMounted, readonly, ref, watch, type Ref, type WatchStopHandle } from 'vue'
-import { PERSIST_PREFIX, decodeSaved, encodeSaved, fingerprint, sameAsBaseline } from '../lib/persist.mjs'
+import { PERSIST_PREFIX, decodeSaved, encodeSaved, fingerprint, persistKeyFor, sameAsBaseline } from '../lib/persist.mjs'
 
 export { PERSIST_PREFIX }
 export const PERSIST_NAMES = ['draw', 'wheel', 'teams', 'seats', 'comments'] as const
 export type PersistName = (typeof PERSIST_NAMES)[number]
 export const SAVE_DELAY = 400
 
-export const persistKey = (name: PersistName) => `${PERSIST_PREFIX}${name}`
+export const persistKey = (name: PersistName, locale: string): string => persistKeyFor(name, locale)
 
 export interface PersistOptions<T> {
+  /** 這頁的語系（useI18n().locale）：根語系的 key 沒有語系段，其他語系各自一個 key */
+  locale: string
   /** 資料格式的版本；讀回來的 v 不同就當沒存過。預設 1 */
   version?: number
   /** 要存的東西（純 JSON：只有物件、陣列、字串、數字、布林、null） */
@@ -84,7 +89,7 @@ function storage(): Storage | null {
 }
 
 export function usePersist<T>(name: PersistName, opts: PersistOptions<T>): Persist {
-  const key = persistKey(name)
+  const key = persistKey(name, opts.locale)
   const version = opts.version ?? 1
   const delay = opts.delay ?? SAVE_DELAY
   const mounted = ref(false)

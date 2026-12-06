@@ -7,6 +7,26 @@
 export const PERSIST_PREFIX = 'cs-lottery-tool-'
 
 /**
+ * 各語系的進度分開存（站長 2026-12-06「英文版的案例，應該用英文的」：共用一個 key 時，在繁中頁抽過、存下來的
+ * 範例名單與獎項，英文頁打開會整份讀回來）。根語系（tool.config.mjs 的 rootLocale，測試核對兩邊一樣）的 key
+ * 沒有語系段，跟 2026-12-03 上線時一樣，既有的存檔照舊讀得到；其他語系多一段語系代碼：cs-lottery-tool-en-draw。
+ */
+export const ROOT_KEY_LOCALE = 'zh-tw'
+
+/**
+ * key 裡的語系段：根語系是空字串，其他語系是「<代碼>-」
+ * @param {string} locale
+ */
+export const localeSegment = (locale) => (locale === ROOT_KEY_LOCALE ? '' : `${locale}-`)
+
+/**
+ * 自動保存的 key：根語系 cs-lottery-tool-<頁>，其他語系 cs-lottery-tool-<語系>-<頁>
+ * @param {string} name 頁：draw、wheel、teams、seats、comments
+ * @param {string} locale
+ */
+export const persistKeyFor = (name, locale) => `${PERSIST_PREFIX}${localeSegment(locale)}${name}`
+
+/**
  * 存進 localStorage 的字串
  * @param {number} version
  * @param {unknown} data 純 JSON

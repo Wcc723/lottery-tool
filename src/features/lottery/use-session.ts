@@ -271,7 +271,7 @@ function sampleText(t: T): SampleText {
 interface Internal { session: Session; start: () => void }
 const stores = new WeakMap<App, Internal>()
 
-function createSession(t: T, page: SessionPage): Internal {
+function createSession(t: T, page: SessionPage, locale: string): Internal {
   const scope = effectScope(true)
   return scope.run(() => {
     const sample = sampleText(t)
@@ -350,6 +350,7 @@ function createSession(t: T, page: SessionPage): Internal {
     }
 
     const persist = usePersist(page, {
+      locale,
       version: SESSION_VERSION,
       lifecycle: 'manual',
       save: snapshot,
@@ -368,7 +369,7 @@ function createSession(t: T, page: SessionPage): Internal {
       emit('loaded', { event: eventRef.value })
       return true
     }
-    const saves = markRaw(useSaves(page, { version: SESSION_VERSION, save: snapshot, load: applySnapshot }))
+    const saves = markRaw(useSaves(page, { locale, version: SESSION_VERSION, save: snapshot, load: applySnapshot }))
     function clearSaved() {
       const ok = persist.clear()
       emit('cleared', {})
@@ -566,7 +567,7 @@ export function useSession(): Session {
   let internal = stores.get(app)
   if (!internal) {
     const i18n = useI18n()
-    internal = createSession(i18n.t, i18n.page === 'comments' ? 'comments' : 'draw')
+    internal = createSession(i18n.t, i18n.page === 'comments' ? 'comments' : 'draw', i18n.locale)
     stores.set(app, internal)
   }
   const { start } = internal
