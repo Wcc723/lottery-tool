@@ -26,6 +26,9 @@ const HostConsole = defineAsyncComponent(() => import('../features/host/HostCons
 const ProjectorStage = defineAsyncComponent(() => import('../features/projector/ProjectorStage.vue'))
 
 const i18n = useI18n()
+// 「尾牙、春酒多獎項怎麼抽？」那段連到部落格的尾牙抽獎文章（站長 2026-12-06，只有繁中：字串 sections.party.blog 只寫在 zh-tw，
+// tool.config.mjs 的 perLocaleKeys 限定語系，en 沒有這個 key 就不出這段）。日期段來自部落格的檔名，文章上線日改了這裡要一起改，上線後不能再改
+const WEIYA_POST = 'https://www.casper.tw/life/2026/12/06/weiya-lottery-ideas/'
 const { mode } = useModeHash(i18n.locale, i18n.entry.nav)
 const session = useSession()
 watch(mode, (m) => { session.mode = m as HomeMode }, { immediate: true })
@@ -43,7 +46,11 @@ watch(mode, (m) => { session.mode = m as HomeMode }, { immediate: true })
   <ProjectorStage v-if="session.ui.projector !== 'closed'" />
   <DemoAnimation />
   <div class="cs-prose">
-    <Sections />
+    <Sections>
+      <template v-if="i18n.has('sections.party.blog')" #party>
+        <p><a :href="WEIYA_POST">{{ i18n.t('sections.party.blog') }}</a></p>
+      </template>
+    </Sections>
   </div>
   <MoreTools />
 </template>

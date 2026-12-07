@@ -58,6 +58,8 @@ export default {
     { file: 'tool', prefix: 'modes', keys: (code) => ['label', ...modeIds(code, pagesIn(code))] },
     { file: 'tool', prefix: 'cards', keys: (code) => pagesIn(code) },
     ...homeOnlyModes,
+    // 首頁「尾牙、春酒多獎項怎麼抽？」那段連到部落格的尾牙抽獎文章（只有繁中，站長 2026-12-06）：en 不寫這個字，HomePage 用 has() 判斷
+    { file: 'home', prefix: 'sections.party.blog', locales: ['zh-tw'] },
   ],
   // 全站工具清單的卡片（tool-card.json）：設計稿的工具卡是轉著獎品轉盤的小幽靈 s-spot3。
   // keywords：2026-12-03 Neon 定案（docs/research/2026-12-01-lottery-tool/copy/r1203-naming/final.json 的 tool:card.keywords，
