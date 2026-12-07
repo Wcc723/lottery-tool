@@ -35,9 +35,9 @@
       },
       "list.h2": {
         "by": "casper",
-        "at": "2026-12-03",
+        "at": "2026-12-07",
         "s": null,
-        "c": "da8d83da23e7"
+        "c": "ecd23edbbe62"
       },
       "list.label": {
         "by": "casper",
@@ -173,9 +173,9 @@
       },
       "list.clearConfirm.title": {
         "by": "casper",
-        "at": "2026-12-03",
+        "at": "2026-12-07",
         "s": null,
-        "c": "9c7682c18879"
+        "c": "4e97c78a5ffe"
       },
       "list.clearConfirm.message": {
         "by": "casper",
@@ -197,9 +197,9 @@
       },
       "list.import.replaceTitle": {
         "by": "casper",
-        "at": "2026-12-03",
+        "at": "2026-12-07",
         "s": null,
-        "c": "ffb11e3b7f06"
+        "c": "bf6f5de71c27"
       },
       "list.import.replaceMessage": {
         "by": "casper",
@@ -329,9 +329,9 @@
       },
       "prizes.h2": {
         "by": "casper",
-        "at": "2026-12-03",
+        "at": "2026-12-07",
         "s": null,
-        "c": "762866f387db"
+        "c": "12c79c505175"
       },
       "prizes.hint": {
         "by": "casper",
@@ -2841,6 +2841,12 @@
         "s": null,
         "c": "7806ab76d04a"
       },
+      "numbers.h2": {
+        "by": "casper",
+        "at": "2026-12-07",
+        "s": null,
+        "c": "8ca3738527a8"
+      },
       "sections.party.blog": {
         "by": "casper",
         "at": "2026-12-07",
@@ -2859,7 +2865,7 @@
   "h1": "抽獎大師：免費線上抽獎工具",
   "lead": "免登入的線上抽獎工具，支援名單抽獎、號碼 1 到 N 與 IG、FB、Threads（脆）留言抽獎，預設不重複得獎，也能設定多個獎項，得獎者不在場就重抽。",
   "list": {
-    "h2": "誰來抽",
+    "h2": "抽獎名單",
     "label": "一行一位，或從 Excel 複製表格貼上（可含部門欄）",
     "labelShort": "名單，一行一位",
     "empty": "先貼上名單，或改用號碼 1 到 N",
@@ -2889,13 +2895,13 @@
     "paste": "貼上",
     "pasteFallback": "長按名單輸入框，再選「貼上」。",
     "clearConfirm": {
-      "title": "清空名單？",
+      "title": "清空抽獎名單？",
       "message": "名單裡的 {n} 人會全部刪除。",
       "confirm": "清空"
     },
     "import": {
       "noNames": "「{name}」裡沒有讀到名單，請確認檔案內容後再試。",
-      "replaceTitle": "用「{name}」取代目前的名單？",
+      "replaceTitle": "用「{name}」取代抽獎名單？",
       "replaceMessage": "目前名單的 {from} 人會換成檔案裡的 {to} 人。",
       "replace": "取代",
       "done": "已匯入「{name}」：{n} 人"
@@ -2907,6 +2913,7 @@
     }
   },
   "numbers": {
+    "h2": "號碼範圍",
     "lead": "上課抽座號、活動抽號碼牌，不用打名單。",
     "from": "從",
     "to": "到",
@@ -2926,7 +2933,7 @@
     }
   },
   "prizes": {
-    "h2": "抽什麼",
+    "h2": "獎項",
     "hint": "由小獎排到大獎，開獎照這個順序",
     "hintComments": "共 {n} 項、{total} 名，照這個順序抽",
     "phoneHead": "由小獎排到大獎，點名稱可編輯",

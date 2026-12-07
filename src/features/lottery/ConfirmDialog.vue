@@ -62,8 +62,9 @@ defineExpose({ ask })
     background: var(--cs-bg); color: var(--cs-text); box-shadow: 0 12px 32px rgb(3 22 51 / .18);
   }
   .lt-confirm::backdrop { background: rgb(3 22 51 / .45); }
-  .lt-confirm__title { font-size: 20px; line-height: 1.4; }
-  .lt-confirm__text { margin-block-start: 8px; color: var(--cs-text-2); font-size: 16px; line-height: var(--cs-lang-lh-body); }
+  /* 標題與內文會帶檔名、獎項名稱這類使用者給的字，沒有空格的長字串也要能斷行（站長 2026-12-07 第四輪「這次順手修」，做法同 .lt-saves__name） */
+  .lt-confirm__title { font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+  .lt-confirm__text { margin-block-start: 8px; color: var(--cs-text-2); font-size: 16px; line-height: var(--cs-lang-lh-body); overflow-wrap: anywhere; }
   .lt-confirm__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-block-start: 20px; padding-block-end: var(--cs-shadow-depth); }
   .lt-confirm__danger { --face: var(--cs-red-btn-face); --edge: var(--cs-red-btn-edge); --on: var(--cs-red-btn-text); --hover: var(--cs-red-btn-hover); }
 }

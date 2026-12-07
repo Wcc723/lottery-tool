@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * 「誰來抽」的名單（Main、Mobile 設計稿）：貼上的輸入框、人數、欄位說明與「調整欄位」、同名提醒、匯入檔案（TextDropZone）、
+ * 「抽獎名單」那欄的名單（Main、Mobile 設計稿）：貼上的輸入框、人數、欄位說明與「調整欄位」、同名提醒、匯入檔案（TextDropZone）、
  * 清空與載入範例，手機多一個「貼上」鈕。名單文字直接寫進 session.setup.listText，解析結果看 session.parsed。
  * 匯入或拖進檔案時如果在號碼模式，換回名單模式（改 location.hash，跟點分頁一樣）
  */

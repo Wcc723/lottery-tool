@@ -35,8 +35,8 @@
       },
       "list.h2": {
         "by": "casper",
-        "at": "2026-12-03",
-        "s": "da8d83da23e7",
+        "at": "2026-12-07",
+        "s": "ecd23edbbe62",
         "c": "df7832f887d5"
       },
       "list.label": {
@@ -173,8 +173,8 @@
       },
       "list.clearConfirm.title": {
         "by": "casper",
-        "at": "2026-12-03",
-        "s": "9c7682c18879",
+        "at": "2026-12-07",
+        "s": "4e97c78a5ffe",
         "c": "53697d74536f"
       },
       "list.clearConfirm.message": {
@@ -197,8 +197,8 @@
       },
       "list.import.replaceTitle": {
         "by": "casper",
-        "at": "2026-12-03",
-        "s": "ffb11e3b7f06",
+        "at": "2026-12-07",
+        "s": "bf6f5de71c27",
         "c": "59dcddbe8e7a"
       },
       "list.import.replaceMessage": {
@@ -329,8 +329,8 @@
       },
       "prizes.h2": {
         "by": "casper",
-        "at": "2026-12-03",
-        "s": "762866f387db",
+        "at": "2026-12-07",
+        "s": "12c79c505175",
         "c": "47b454d0a8c9"
       },
       "prizes.hint": {
@@ -2840,6 +2840,12 @@
         "at": "2026-12-03",
         "s": "09c40108f908",
         "c": "c4b213247cbd"
+      },
+      "numbers.h2": {
+        "by": "casper",
+        "at": "2026-12-07",
+        "s": "8ca3738527a8",
+        "c": "99fea8118610"
       }
     },
     "rebases": [],
@@ -2931,6 +2937,7 @@
     }
   },
   "numbers": {
+    "h2": "Number range",
     "lead": "Set a range to draw numbers without an entry list.",
     "from": "From",
     "to": "To",

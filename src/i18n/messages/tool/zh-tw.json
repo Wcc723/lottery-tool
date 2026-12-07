@@ -161,9 +161,9 @@
       },
       "saves.title": {
         "by": "casper",
-        "at": "2026-12-03",
+        "at": "2026-12-07",
         "s": null,
-        "c": "7a6ed8808560"
+        "c": "80279e7696d8"
       },
       "saves.close": {
         "by": "casper",
@@ -392,7 +392,7 @@
   },
   "saves": {
     "open": "儲存",
-    "title": "儲存",
+    "title": "儲存與載入",
     "close": "關閉",
     "name": "名稱",
     "add": "存成新的一份",

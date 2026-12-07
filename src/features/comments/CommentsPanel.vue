@@ -10,7 +10,7 @@
  *   <CommentsPanel split />      只有左欄（輸入、規則、抽獎名單）；整理結果 <CommentsResult />、公告 <CommentsAnnouncement />
  *                                放右欄獎項下面，<CommentsDisclaimer /> 放工具卡最後（開始抽獎下面），照設計稿的桌機版。
  *                                split 時「要錄影…開投影模式」那句由 LotteryHome 放在動作列旁（字是 comments.pool.recordHint）
- * 「留言規則」是 h3（那欄的 h2「誰來抽」底下）。SSR 就畫出來（範例留言與整理結果），保存的規則在掛載後才套用。
+ * 「留言規則」是 h3（那欄的 h2「抽獎名單」底下）。SSR 就畫出來（範例留言與整理結果），保存的規則在掛載後才套用。
  */
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import { useI18n } from '../../i18n'

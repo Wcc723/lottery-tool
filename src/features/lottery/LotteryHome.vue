@@ -5,7 +5,7 @@
  * Main、Mobile、MobileReady 設計稿；原型 views/main.js。
  *
  * 版面：
- *   桌機（640px 以上）：左「1 誰來抽」（名單、號碼，或留言抽獎的 slot）、右「2 抽什麼」，下面是選項列、動作列、得獎名單
+ *   桌機（640px 以上）：左「1 抽獎名單」（名單、號碼，或留言抽獎的 slot）、右「2 獎項」，下面是選項列、動作列、得獎名單
  *   手機：上面是「名單、獎項、結果」分頁（CSS 依 data-phone-tab 藏其他面板），最後是開獎列（PhoneBar，不固定在視窗底部）
  *   主持台開著（session.ui.hostOpen）：設定與結果收起來，放 host slot（主持控制台，手機也有自己的大按鈕，開獎列不出現）
  *   留言抽獎：comments slot 放在左欄；桌機（split）時 commentsSide 放獎項下面、commentsEnd 放動作列後面
@@ -81,7 +81,8 @@ const prizeHint = computed(() => (mode.value === 'comments' && session.setup.pri
   : t('prizes.hint')))
 /** 留言抽獎的那句（要錄影就開投影模式）與左欄標題是留言抽獎頁自己的字（messages/comments），只在留言模式用 */
 const actHint = computed(() => t(mode.value === 'comments' ? 'comments.pool.recordHint' : 'draw.hint'))
-const sourceH2 = computed(() => t(mode.value === 'comments' ? 'comments.h2' : 'list.h2'))
+/** 左欄標題：名單模式「抽獎名單」、號碼模式「號碼範圍」（站長 2026-12-07 把「誰來抽」改成「抽獎名單」後，號碼模式不能再共用，下面寫的是不用打名單） */
+const sourceH2 = computed(() => t(mode.value === 'comments' ? 'comments.h2' : mode.value === 'numbers' ? 'numbers.h2' : 'list.h2'))
 /** 留言抽獎在桌機分兩欄（輸入與規則在左、整理結果與公告在獎項下面、聲明在最後），手機疊成一欄 */
 const split = computed(() => !isPhone.value)
 
