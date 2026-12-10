@@ -1,17 +1,19 @@
-// 轉盤的純邏輯（原型 views/wheel.js 第 11 到 545 行移植）：扇區角度、結果先決定再轉、庫存與紀錄、預設清單、貼上清單、
-// 保存的驗證、扇區上的字怎麼排。沒有 DOM，src/features/wheel/wheel.test.mjs。範例狀態在 sample.mjs。
+// 轉盤的純邏輯（原型 views/wheel.js 第 11 到 545 行移植）：扇區角度、結果先決定再轉、庫存與紀錄、貼上清單、
+// 保存的驗證、扇區上的字怎麼排。沒有 DOM，src/features/wheel/wheel.test.mjs。
 //
 // 跟原型不同的地方：
-//   - 顯示用的字一律不在這裡：預設清單的項目名稱由呼叫端傳（applyPreset 的 name），摘要、剩幾份、扇區的說明回傳結構化的資料，
+//   - 顯示用的字一律不在這裡：摘要、剩幾份、扇區的說明回傳結構化的資料，
 //     畫面用 messages/wheel 的字組（itemsStats、logStats、resultMeta、describeWheel、chancePct）。CSV 的表頭也由呼叫端給
-//   - 狀態不存清單名稱的字（原型的 listName）：存 preset 與 numbersN，顯示時才換成「吃什麼」「數字 1 到 40」
+//   - 站長 2026-12-10「不要預設範例，也不需要預設清單」：一打開是空的轉盤（emptyState），原型的範例與預設清單
+//     （吃什麼、真心話大冒險、數字 1 到 N、是非）都拿掉。12-10 以前存的 preset、numbersN、sample 欄位，sanitizeState 不讀
+//   - 貼上清單只讀名稱，一律權重 1、不限份數（站長同日「項目可以直接貼上 CSV（單一權重）」）：權重、庫存點項目再改
 //   - 保存的版本號由 composables/use-persist.ts 的外層 { v, savedAt, data } 管，sanitizeState 只驗 data
 //
 // 結果一律先決定：startSpin 用 lib/rng.mjs 的 pickWeighted 選好項目、算好停下的角度，畫面只負責把轉盤轉到那裡（finishSpin 才記錄）。
 // 權重直接是扇區大小：權重 2 的扇區是權重 1 的兩倍寬，機率也是兩倍。庫存 null 是不限；轉到扣 1 份，0 份就離開轉盤。
 //
 // 用法（use-wheel.ts）：
-//   const state = reactive(sampleState('stall', name))
+//   const state = reactive(emptyState())
 //   const secs = computed(() => sectors(wheelEntries(state)))
 //   const plan = startSpin(state)        // null：轉盤上沒有項目
 //   …動畫從 plan.from 轉到 plan.to，花 plan.duration 毫秒…
@@ -22,8 +24,6 @@ import { PALETTE_ORDER, isToneKey } from '../../lib/palette.mjs'
 import { fmtDateTime } from '../../lib/format.mjs'
 
 /** @typedef {import('../../lib/palette.mjs').ToneKey} ToneKey */
-/** @typedef {'food' | 'truth' | 'numbers' | 'yesno'} PresetKey */
-/** @typedef {'stall' | 'food'} SampleKind */
 
 /**
  * @typedef {object} WheelItem 轉盤上的一個項目
@@ -43,7 +43,6 @@ import { fmtDateTime } from '../../lib/format.mjs'
  * @property {string} name 轉到當下的名稱（之後改名不影響紀錄）
  * @property {ToneKey} color
  * @property {number | null} left 轉完剩幾份；null 是不限
- * @property {boolean} [sample] 範例的紀錄
  */
 
 /**
@@ -53,8 +52,6 @@ import { fmtDateTime } from '../../lib/format.mjs'
  * @property {ToneKey} color
  * @property {number | null} left
  * @property {string} at ISO 時間
- * @property {PresetKey | null} preset 轉的時候用的預設清單（結果卡在不限份數時顯示清單名稱）
- * @property {number | null} n 預設是數字 1 到 N 時的 N
  */
 
 /** @typedef {{ autoRemove: boolean }} WheelOptions */
@@ -63,9 +60,6 @@ import { fmtDateTime } from '../../lib/format.mjs'
  * @typedef {object} WheelState 整個轉盤的狀態（也是存進 localStorage 的 data）
  * @property {number} seq 編號用到哪裡
  * @property {WheelItem[]} items
- * @property {PresetKey | null} preset 目前的項目是哪一組預設（按鈕的 aria-pressed）；自己貼的清單是 null
- * @property {number} numbersN 數字 1 到 N 上次的 N
- * @property {SampleKind | null} sample 範例（畫面標「範例」，可以清空）
  * @property {LogEntry[]} log 舊的在前
  * @property {LastResult | null} last
  * @property {number} rot 轉盤停著的角度（順時針，0 到 360）
@@ -100,9 +94,6 @@ export const MAX_ITEMS = 1000
 export const MAX_WEIGHT = 999
 export const MAX_STOCK = 9999
 export const MAX_NAME = 60
-/** 數字 1 到 N 的 N：最小、預設 */
-export const NUMBERS_MIN = 2
-export const NUMBERS_DEFAULT = 40
 /** 讀回來的紀錄最多幾筆（保留最新的） */
 export const MAX_LOG = 100000
 /** 扇區半徑，在 380 × 394 的 viewBox 裡（圓心 190, 200） */
@@ -110,27 +101,6 @@ export const WHEEL_R = 172
 /** 轉一次大約幾毫秒（另外加 0 到 700 的亂數） */
 export const SPIN_MS = 4400
 
-/**
- * 預設清單。項目名稱是文案，在 messages/wheel 的 presets.<key>.items.<項目 key>；這裡只有 key、顏色、權重。
- * 數字 1 到 N 沒有項目，名稱就是數字
- * @type {Record<PresetKey, { items?: readonly (readonly [string, ToneKey, number?])[] }>}
- */
-export const PRESETS = {
-  food: {
-    items: [['beefNoodles', 'green'], ['dumplings', 'orange'], ['bento', 'indigo'], ['ramen', 'teal'], ['curry', 'red'], ['friedRice', 'yellow'],
-      ['potstickers', 'purple'], ['sushi', 'cyan'], ['hotpot', 'pink'], ['pasta', 'orange'], ['malatang', 'indigo'], ['braisedPork', 'yellow']],
-  },
-  truth: {
-    items: [['truth', 'indigo', 3], ['dare', 'orange', 3], ['switch', 'green', 1], ['skip', 'cyan', 1], ['again', 'pink', 1]],
-  },
-  numbers: {},
-  yesno: { items: [['yes', 'green'], ['no', 'red']] },
-}
-/** @type {readonly PresetKey[]} */
-export const PRESET_ORDER = ['food', 'truth', 'numbers', 'yesno']
-
-/** @param {unknown} key @returns {key is PresetKey} */
-export const isPresetKey = (key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(PRESETS, key)
 
 const CJK_RE = /[⺀-⿿　-〿぀-ヿ㄀-ㄯ㐀-䶿一-鿿가-힯豈-﫿！-｠]/
 
@@ -352,53 +322,15 @@ export function nextColor(items) {
 /** 空的轉盤 @returns {WheelState} */
 export function emptyState() {
   return {
-    seq: 0, items: [], preset: null, numbersN: NUMBERS_DEFAULT, sample: null,
-    log: [], last: null, rot: 0, ghostId: null,
+    seq: 0, items: [], log: [], last: null, rot: 0, ghostId: null,
     options: { autoRemove: false },
   }
-}
-
-/** 離開範例（畫面不再標「範例」） @param {WheelState} state */
-export function leaveSample(state) {
-  state.sample = null
 }
 
 /** 第一個扇區轉到指針下 @param {WheelState} state */
 export function centerFirst(state) {
   const secs = sectors(wheelEntries(state))
   state.rot = secs.length ? mod360(-secs[0].mid) : 0
-}
-
-/** 自己的清單（換預設之前要先問）：有項目、不是範例、不是預設 @param {WheelState} state */
-export const isCustomList = (state) => state.items.length > 0 && !state.sample && !state.preset
-
-/**
- * 換成預設清單。轉出紀錄留著
- * @param {WheelState} state
- * @param {string} key food、truth、numbers、yesno
- * @param {{ name?: (itemKey: string) => string, n?: unknown }} [opts] name：項目 key → 顯示的名稱（訊息檔）；n：數字 1 到 N 的 N
- * @returns {boolean} 不認得的 key 回 false
- */
-export function applyPreset(state, key, opts = {}) {
-  if (!isPresetKey(key)) return false
-  /** @type {WheelItem[]} */
-  const items = []
-  if (key === 'numbers') {
-    const n = clampInt(opts.n, NUMBERS_MIN, MAX_ITEMS, NUMBERS_DEFAULT)
-    const colors = colorCycle(n)
-    for (let i = 0; i < n; i++) items.push(makeItem(state, String(i + 1), colors[i], 1, null))
-    state.numbersN = n
-  } else {
-    const name = opts.name ?? ((/** @type {string} */ k) => k)
-    for (const [itemKey, color, weight] of PRESETS[key].items ?? []) items.push(makeItem(state, name(itemKey), color, weight ?? 1, null))
-  }
-  state.items = items
-  state.preset = key
-  leaveSample(state)
-  state.last = null
-  state.ghostId = null
-  centerFirst(state)
-  return true
 }
 
 /**
@@ -416,10 +348,7 @@ export function applyResult(state, itemId, at) {
   /** @type {LogEntry} */
   const entry = { id: nextId(state, 'l'), at: iso, itemId: it.id, name: nameOf(it), color: it.color, left: it.stock == null ? null : it.stock }
   state.log.push(entry)
-  state.last = {
-    itemId: it.id, name: entry.name, color: it.color, left: entry.left, at: iso,
-    preset: state.preset, n: state.preset === 'numbers' ? state.numbersN : null,
-  }
+  state.last = { itemId: it.id, name: entry.name, color: it.color, left: entry.left, at: iso }
   if (state.options && state.options.autoRemove) it.out = true
   state.ghostId = isActive(it) ? null : it.id
   return entry
@@ -507,14 +436,13 @@ export function logStats(log) {
 }
 
 /**
- * 結果卡右邊的小字：有庫存寫剩幾份，不限份數時寫預設清單的名稱，都沒有寫「不限」
+ * 結果卡右邊的小字：有庫存寫剩幾份，不限份數寫「不限」
  * @param {LastResult | null | undefined} last
- * @returns {{ kind: 'left', n: number } | { kind: 'preset', preset: PresetKey, n: number | null } | { kind: 'unlimited' } | null}
+ * @returns {{ kind: 'left', n: number } | { kind: 'unlimited' } | null}
  */
 export function resultMeta(last) {
   if (!last) return null
   if (last.left != null) return { kind: 'left', n: last.left }
-  if (last.preset) return { kind: 'preset', preset: last.preset, n: last.n }
   return { kind: 'unlimited' }
 }
 
@@ -532,50 +460,53 @@ export function csvRows(log, strings) {
 }
 
 /**
- * 貼上的清單 → [{ name, weight, stock }]。一行一個，或用 , ， 、 ; 隔開；Excel 複製的欄位也可以。
- * 可以多兩欄：名稱、權重、庫存（「帆布袋, 2, 5」）。表頭字（權重、庫存、weight、stock…）是判斷規則，不是文案
+ * 貼上的表頭（判斷規則，不是文案）：CSV 或 Excel 的第一列有一格剛好是名稱類的字，或每一格都是表頭字，才當表頭。
+ * 不用 lib/names.mjs 的自動表頭：它在一行一個、頓號隔開時也會猜，「手機」「一年級」「業務部門」這種獎品或選項放第一個會被當成表頭吃掉
+ */
+const NAME_HEADER_RE = /^(姓名|名字|名稱|項目|品項|獎品|獎項|選項|暱稱|帳號|name|names|item|items|prize|prizes|option|options)$/i
+const OTHER_HEADER_RE = /^(權重|比重|機率|庫存|份數|數量|座號|編號|序號|號碼|部門|單位|班級|組別|備註|weight|stock|qty|quantity|count|no\.?|id|#)$/i
+/** @param {string} c */
+const isNumCell = (c) => /^[+-]?\d+(?:\.\d+)?$/.test(c)
+
+/**
+ * 貼上的清單 → [{ name, weight: 1, stock: null }]（站長 2026-12-10「項目可以直接貼上 CSV（單一權重）」：只讀名稱，一律權重 1、不限份數，
+ * 權重、庫存點項目再改；以前的「名稱, 權重, 庫存」寫法不再讀數字）。怎麼切交給 lib/names.mjs（header: false），這裡決定哪些格是項目：
+ *   - 一行一個、一行用 , ， 、 ; 隔開、多行裡用頓號或全形逗號隔開：每一格都是項目（多行時少數幾行有半形逗號，也照逗號切）
+ *   - CSV（多數行有半形逗號）、Excel 複製的欄位（Tab）：第一列像表頭就拿掉，讀名稱那一欄（表頭是「姓名」「名稱」這類的那一欄，沒有就第一欄）。
+ *     沒有表頭時，只有一欄是字、其他欄都是數字（「帆布袋, 2, 5」這種舊寫法、座號）就讀那一欄；
+ *     CSV 有兩欄以上是字（「牛肉麵, 水餃」打好幾行）就每一格都是項目；Excel 的欄位一律讀第一欄
  * @param {unknown} text
  * @returns {{ name: string, weight: number, stock: number | null }[]}
  */
 export function parseBulk(text) {
-  const r = parseNames(text, { header: 'auto' })
+  const r = parseNames(text, { header: false })
   if (!r.count) return []
-  // 一行「帆布袋, 2, 5」會被讀成三個項目的清單：其實是一個項目加權重與庫存
-  if (r.mode === 'list' && (r.rows.length === 2 || r.rows.length === 3)) {
-    const first = String(r.rows[0][0] || '').trim()
-    const nums = r.rows.slice(1).map((x) => String(x[0] || '').trim())
-    if (first && Number.isNaN(toInt(first)) && nums.every((x) => x !== '' && !Number.isNaN(toInt(x)))) {
-      return [{
-        name: first.slice(0, MAX_NAME),
-        weight: clampInt(nums[0], 1, MAX_WEIGHT, 1),
-        stock: nums.length > 1 ? clampInt(nums[1], 0, MAX_STOCK, null) : null,
-      }]
+  /** @type {string[][]} */
+  let rows = r.rows.map((row) => row.map((c) => String(c == null ? '' : c).trim()))
+  /** @type {string[]} */
+  let cells = []
+  if (r.mode === 'csv' || r.mode === 'tsv') {
+    let col = 0
+    const head = rows[0].filter((c) => c !== '')
+    const nameAt = rows[0].findIndex((c) => NAME_HEADER_RE.test(c))
+    if (nameAt >= 0 || (head.length > 0 && head.every((c) => NAME_HEADER_RE.test(c) || OTHER_HEADER_RE.test(c)))) {
+      rows = rows.slice(1)
+      col = Math.max(0, nameAt)
+      cells = rows.map((row) => row[col] ?? '')
+    } else {
+      const width = Math.max(...rows.map((row) => row.length))
+      const textCols = Array.from({ length: width }, (_, i) => i).filter((i) => rows.some((row) => (row[i] ?? '') !== '' && !isNumCell(row[i] ?? '')))
+      if (textCols.length >= 2 && r.mode === 'csv') cells = rows.flat()
+      else cells = rows.map((row) => row[textCols.length === 1 ? textCols[0] : 0] ?? '')
     }
-  }
-  const multi = r.mode === 'csv' || r.mode === 'tsv'
-  let wCol = -1
-  let sCol = -1
-  if (multi) {
-    if (r.header) {
-      r.header.forEach((hd, i) => {
-        const h = String(hd || '').trim()
-        if (wCol < 0 && /權重|比重|weight/i.test(h)) wCol = i
-        if (sCol < 0 && /庫存|份數|數量|stock|qty/i.test(h)) sCol = i
-      })
-    } else if (r.nameCol === 0) {
-      wCol = 1
-      sCol = 2
-    }
+  } else {
+    for (const row of rows) for (const c of row) cells.push(...(r.mode === 'lines' ? c.split(',') : [c]))
   }
   /** @type {{ name: string, weight: number, stock: number | null }[]} */
   const out = []
-  for (const row of r.rows) {
-    const name = String(row[r.nameCol] || '').trim().slice(0, MAX_NAME)
-    if (!name) continue
-    const weight = wCol >= 0 ? clampInt(row[wCol], 1, MAX_WEIGHT, 1) : 1
-    const sRaw = sCol >= 0 ? String(row[sCol] == null ? '' : row[sCol]).trim() : ''
-    const stock = sRaw !== '' && !Number.isNaN(toInt(sRaw)) ? clampInt(sRaw, 0, MAX_STOCK, null) : null
-    out.push({ name, weight, stock })
+  for (const c of cells) {
+    const name = c.trim().slice(0, MAX_NAME)
+    if (name) out.push({ name, weight: 1, stock: null })
   }
   return out
 }
@@ -659,8 +590,6 @@ export function pasteItems(state, rows, opts = {}) {
   if ((keep ? state.items.length : 0) + rows.length > MAX_ITEMS) return { ok: false, reason: 'tooMany', count: rows.length }
   if (!keep) {
     state.items = []
-    state.preset = null
-    leaveSample(state)
     state.last = null
   }
   for (const r of rows) state.items.push(makeItem(state, r.name, nextColor(state.items), r.weight, r.stock))
@@ -672,17 +601,9 @@ export function pasteItems(state, rows, opts = {}) {
 /** 清空項目（轉出紀錄留著） @param {WheelState} state */
 export function clearItems(state) {
   state.items = []
-  state.preset = null
-  leaveSample(state)
   state.last = null
   state.ghostId = null
   state.rot = 0
-}
-
-/** 清空範例：回到空的轉盤，選項留著 @param {WheelState} state */
-export function clearSample(state) {
-  const options = { ...state.options }
-  Object.assign(state, emptyState(), { options })
 }
 
 /** 把一個拿掉的項目放回轉盤 @param {WheelState} state @param {string} id */
@@ -709,8 +630,7 @@ export function restoreAll(state) {
  */
 export function toSaved(state) {
   return JSON.parse(JSON.stringify({
-    seq: state.seq, items: state.items, preset: state.preset, numbersN: state.numbersN, sample: state.sample,
-    log: state.log, last: state.last, rot: state.rot, ghostId: state.ghostId, options: state.options,
+    seq: state.seq, items: state.items, log: state.log, last: state.last, rot: state.rot, ghostId: state.ghostId, options: state.options,
   }))
 }
 
@@ -754,7 +674,6 @@ export function sanitizeState(raw) {
       name: String(e.name == null ? '' : e.name).slice(0, MAX_NAME),
       color: isToneKey(e.color) ? e.color : 'blue',
       left: e.left == null ? null : clampInt(e.left, 0, MAX_STOCK, null),
-      ...(e.sample ? { sample: true } : {}),
     })
   }
   const last = r.last
@@ -765,20 +684,31 @@ export function sanitizeState(raw) {
       color: isToneKey(last.color) ? last.color : 'blue',
       left: last.left == null ? null : clampInt(last.left, 0, MAX_STOCK, null),
       at: new Date(last.at).toISOString(),
-      preset: isPresetKey(last.preset) ? last.preset : null,
-      n: last.n == null ? null : clampInt(last.n, NUMBERS_MIN, MAX_ITEMS, null),
     }
   }
-  s.preset = isPresetKey(r.preset) ? r.preset : null
-  s.numbersN = clampInt(r.numbersN, NUMBERS_MIN, MAX_ITEMS, NUMBERS_DEFAULT)
-  s.sample = r.sample === 'stall' || r.sample === 'food' ? r.sample : null
+  // 12-10 以前的 preset、numbersN、sample（預設清單與範例，已拿掉）不讀；項目本身已經存在 items 裡
   s.rot = mod360(Number.isFinite(Number(r.rot)) ? Number(r.rot) : 0)
   s.ghostId = typeof r.ghostId === 'string' && seen[r.ghostId] ? r.ghostId : null
   const o = r.options && typeof r.options === 'object' ? r.options : {}
   // 舊的 boothHold、adv（2026-12-03 前的開關）不讀
   s.options = { autoRemove: !!o.autoRemove }
   s.seq = Math.max(clampInt(r.seq, 0, 1e9, 0), maxSeq)
+  // 12-10 以前轉過範例的人，存檔裡還是範例（sample 有值，項目名稱跟範例一樣）：站長「不要預設範例」，項目拿掉，紀錄與選項留著。
+  // 改過名稱的（自己的攤位）照舊讀回來
+  const demo = r.sample === 'stall' || r.sample === 'food' ? LEGACY_DEMO[r.sample] : null
+  if (demo && s.items.length && s.items.every((it) => demo.includes(it.name.trim()))) {
+    s.items = []
+    s.last = null
+    s.ghostId = null
+    s.rot = 0
+  }
   return s
+}
+
+/** 12-10 以前的範例（桌機攤位、手機吃什麼）的項目名稱：只用來認出舊存檔裡沒動過的範例，不是文案 */
+const LEGACY_DEMO = {
+  stall: ['杯子', '帆布袋', '貼紙', '再轉一次', '謝謝參加'],
+  food: ['牛肉麵', '水餃', '便當', '拉麵', '咖哩飯', '炒飯', '鍋貼', '壽司', '火鍋', '義大利麵', '麻辣燙', '滷肉飯'],
 }
 
 /* ---------- 扇區上的字（純幾何） ---------- */

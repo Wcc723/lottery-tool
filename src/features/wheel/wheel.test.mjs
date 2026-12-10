@@ -5,29 +5,34 @@ import assert from 'node:assert/strict'
 import * as W from './wheel.mjs'
 import { resetSource, seeded, setSource } from '../../lib/rng.mjs'
 import { csvStringify } from '../../lib/csv.mjs'
-import { sampleState } from './sample.mjs'
 
 afterEach(() => resetSource())
 
 const near = (a, b, eps = 1e-6) => Math.abs(a - b) < eps
 /** @returns {import('./wheel.mjs').WheelItem} */
 const it = (name, weight, stock = null, extra = {}) => ({ id: `x-${name}`, name, weight, stock, color: 'green', out: false, ...extra })
-const STALL = { cup: '杯子', toteBag: '帆布袋', sticker: '貼紙', again: '再轉一次', thanks: '謝謝參加' }
-const FOOD = {
-  beefNoodles: '牛肉麵', dumplings: '水餃', bento: '便當', ramen: '拉麵', curry: '咖哩飯', friedRice: '炒飯',
-  potstickers: '鍋貼', sushi: '壽司', hotpot: '火鍋', pasta: '義大利麵', malatang: '麻辣燙', braisedPork: '滷肉飯',
-}
-const TRUTH = { truth: '真心話', dare: '大冒險', switch: '換人回答', skip: '跳過一次', again: '再轉一次' }
-// 範例本身不帶紀錄（站長 2026-12-03 移除範例得獎名單），測紀錄、對帳的地方自己補 7 筆：[時, 分, 秒, 第幾個項目, 轉完剩幾份]
+// 測試用的攤位轉盤（設計稿 Wheel.dc.html 的 5 個獎品：名稱、顏色、權重、庫存）。畫面一打開是空的（站長 2026-12-10 拿掉範例），
+// 這份只在測試裡用；指針停在帆布袋，跟設計稿一樣
+/** @type {[string, import('../../lib/palette.mjs').ToneKey, number, number | null][]} */
+const STALL_ITEMS = [['杯子', 'indigo', 1, 3], ['帆布袋', 'orange', 2, 4], ['貼紙', 'green', 5, 17], ['再轉一次', 'pink', 2, null], ['謝謝參加', 'cyan', 4, null]]
+// 紀錄 7 筆：[時, 分, 秒, 第幾個項目, 轉完剩幾份]
 const STALL_LOG = [[14, 28, 30, 2, 19], [14, 29, 2, 4, null], [14, 29, 47, 2, 18], [14, 30, 21, 3, null], [14, 30, 55, 4, null], [14, 31, 40, 2, 17], [14, 32, 8, 1, 4]]
 const stall = (now = new Date(2027, 0, 15, 15, 0, 0)) => {
-  const s = sampleState('stall', (k) => STALL[k])
+  const s = W.emptyState()
+  s.items = STALL_ITEMS.map(([name, color, weight, stock]) => W.makeItem(s, name, color, weight, stock))
+  s.rot = W.mod360(-W.sectors(W.wheelEntries(s))[1].mid)
   for (const [h, m, sec, index, left] of STALL_LOG) {
     const d = new Date(now.getTime())
     d.setHours(h, m, sec, 0)
     const x = s.items[index]
     s.log.push({ id: W.nextId(s, 'l'), at: d.toISOString(), itemId: x.id, name: x.name, color: x.color, left })
   }
+  return s
+}
+/** 貼上 1 到 n（第一個轉到指針下） */
+const numbers = (n) => {
+  const s = W.emptyState()
+  W.pasteItems(s, W.parseBulk(Array.from({ length: n }, (_, i) => String(i + 1)).join('\n')))
   return s
 }
 const ZH_CSV = { header: ['第幾轉', '時間', '結果', '剩幾份'], unlimited: '不限' }
@@ -98,7 +103,7 @@ test('startSpin 結果先定、指針會停在那一格；finishSpin 才記錄',
 
 test('拿掉再轉：先把上一次的結果拿掉再決定', () => {
   const s = W.emptyState()
-  W.applyPreset(s, 'yesno', { name: (k) => ({ yes: '是', no: '否' })[k] })
+  W.pasteItems(s, W.parseBulk('是\n否'))
   setSource(seeded(11))
   const p1 = W.startSpin(s)
   W.finishSpin(s, p1, new Date())
@@ -137,17 +142,15 @@ test('applyResult 扣庫存、記一筆、送完的扇區留到下次轉之前',
 })
 
 test('超過 100 個扇區：不寫字，指針下方顯示指到哪一個', () => {
-  const s = W.emptyState()
-  W.applyPreset(s, 'numbers', { n: 120 })
+  const s = numbers(120)
   assert.equal(s.items.length, 120)
-  assert.equal(s.numbersN, 120)
   const secs = W.sectors(W.wheelEntries(s))
-  assert.equal(W.readingAt(secs, s.rot), '1', '換預設之後第一個在指針下')
+  assert.equal(W.readingAt(secs, s.rot), '1', '貼上之後第一個在指針下')
   const t = W.targetRotation(0, secs[86], { u: 0.5 })
   assert.equal(W.readingAt(secs, t.rot), '87')
   assert.deepEqual(W.describeWheel(secs, t.rot), { kind: 'many', count: 120, at: '87' })
   assert.equal(W.LABEL_LIMIT, 100)
-  assert.deepEqual(W.resultMeta({ itemId: 'x', name: '87', color: 'green', left: null, at: '', preset: 'numbers', n: 120 }), { kind: 'preset', preset: 'numbers', n: 120 })
+  assert.deepEqual(W.resultMeta({ itemId: 'x', name: '87', color: 'green', left: null, at: '' }), { kind: 'unlimited' })
 })
 
 test('扇區上的字：設計稿的直排、數字正著寫、長字沿半徑、太窄不寫', () => {
@@ -178,8 +181,7 @@ test('報讀器的說明：從指針那格起順時針列出', () => {
   const secs = W.sectors(W.wheelEntries(s))
   assert.deepEqual(W.describeWheel(secs, s.rot), { kind: 'list', count: 5, names: ['帆布袋', '貼紙', '再轉一次', '謝謝參加', '杯子'], more: false, at: '帆布袋' })
   assert.deepEqual(W.describeWheel([], 0), { kind: 'empty' })
-  const n40 = W.emptyState()
-  W.applyPreset(n40, 'numbers', { n: 40 })
+  const n40 = numbers(40)
   const d = W.describeWheel(W.sectors(W.wheelEntries(n40)), n40.rot)
   assert.equal(d.kind === 'list' && d.names.length, 30)
   assert.equal(d.kind === 'list' && d.more, true)
@@ -191,27 +193,6 @@ test('機會的百分比與寫法', () => {
   assert.deepEqual(s.items.map((x) => W.chancePct(pct[x.id])), [7, 14, 36, 14, 29].map((n) => ({ kind: 'pct', n })))
   assert.deepEqual(W.chancePct(0), { kind: 'zero' })
   assert.deepEqual(W.chancePct(0.4), { kind: 'tiny' })
-})
-
-test('預設清單：名稱由呼叫端給，數字 1 到 N 有上限，id 不重複', () => {
-  const s = W.emptyState()
-  assert.equal(W.applyPreset(s, 'yesno', { name: (k) => ({ yes: '是', no: '否' })[k] }), true)
-  assert.deepEqual(s.items.map((x) => x.name), ['是', '否'])
-  assert.equal(s.preset, 'yesno')
-  W.applyPreset(s, 'truth', { name: (k) => TRUTH[k] })
-  assert.deepEqual(s.items.map((x) => [x.name, x.weight]), [['真心話', 3], ['大冒險', 3], ['換人回答', 1], ['跳過一次', 1], ['再轉一次', 1]])
-  W.applyPreset(s, 'food', { name: (k) => FOOD[k] })
-  assert.equal(s.items.length, 12)
-  assert.deepEqual(s.items.slice(0, 4).map((x) => x.name), ['牛肉麵', '水餃', '便當', '拉麵'])
-  W.applyPreset(s, 'numbers', { n: 5000 })
-  assert.equal(s.items.length, W.MAX_ITEMS, '最多 1000 個')
-  W.applyPreset(s, 'numbers', { n: 'x' })
-  assert.equal(s.items.length, W.NUMBERS_DEFAULT)
-  assert.equal(W.applyPreset(s, 'nope'), false)
-  assert.equal(W.applyPreset(s, 'toString'), false)
-  assert.equal(new Set(s.items.map((x) => x.id)).size, s.items.length, 'id 不重複')
-  // 每一組預設的每個顏色都在色票裡
-  for (const key of W.PRESET_ORDER) for (const [, color] of W.PRESETS[key].items ?? []) assert.ok(['green', 'cyan', 'indigo', 'orange', 'pink', 'purple', 'red', 'yellow', 'teal'].includes(color), `${key} ${color}`)
 })
 
 test('顏色照 v4 的順序，相鄰不同色、最後一個不跟第一個同色', () => {
@@ -226,17 +207,37 @@ test('顏色照 v4 的順序，相鄰不同色、最後一個不跟第一個同�
   assert.equal(W.nextColor([]), 'green')
 })
 
-test('貼上清單：一行一個、頓號、名稱權重庫存三欄', () => {
-  assert.deepEqual(W.parseBulk('牛肉麵\n水餃\r\n\n便當').map((x) => x.name), ['牛肉麵', '水餃', '便當'])
-  assert.deepEqual(W.parseBulk('吃飯、睡覺、打東東').map((x) => x.name), ['吃飯', '睡覺', '打東東'])
-  assert.deepEqual(W.parseBulk('帆布袋, 2, 5\n貼紙, 5, 20\n謝謝參加, 4'),
-    [{ name: '帆布袋', weight: 2, stock: 5 }, { name: '貼紙', weight: 5, stock: 20 }, { name: '謝謝參加', weight: 4, stock: null }])
-  assert.deepEqual(W.parseBulk('名稱,權重,庫存\n杯子,1,3'), [{ name: '杯子', weight: 1, stock: 3 }])
-  assert.deepEqual(W.parseBulk('姓名,部門\n用戶 A,部門 1'), [{ name: '用戶 A', weight: 1, stock: null }], '名單的其他欄不當權重')
-  assert.deepEqual(W.parseBulk('限量杯, 1, 1'), [{ name: '限量杯', weight: 1, stock: 1 }], '一行加數字是一個項目')
-  assert.deepEqual(W.parseBulk('1, 2, 3').map((x) => x.name), ['1', '2', '3'], '一串數字還是清單')
-  assert.deepEqual(W.parseBulk('杯子\t2\t9999999'), [{ name: '杯子', weight: 2, stock: W.MAX_STOCK }], 'Excel 複製的欄位，庫存有上限')
+test('貼上清單：一行一個、頓號、Excel 與 CSV 只讀名稱，一律權重 1、不限份數（站長 2026-12-10「單一權重」）', () => {
+  const one = (name) => ({ name, weight: 1, stock: null })
+  assert.deepEqual(W.parseBulk('牛肉麵\n水餃\r\n\n便當'), ['牛肉麵', '水餃', '便當'].map(one))
+  assert.deepEqual(W.parseBulk('吃飯、睡覺、打東東'), ['吃飯', '睡覺', '打東東'].map(one))
+  assert.deepEqual(W.parseBulk('帆布袋, 2, 5\n貼紙, 5, 20\n謝謝參加, 4'), ['帆布袋', '貼紙', '謝謝參加'].map(one), 'CSV 的數字欄不當權重、庫存')
+  assert.deepEqual(W.parseBulk('名稱,權重,庫存\n杯子,1,3'), [one('杯子')], '表頭認得出來，不當項目')
+  assert.deepEqual(W.parseBulk('座號,姓名\n1,用戶 A\n2,用戶 B'), ['用戶 A', '用戶 B'].map(one), '有「姓名」表頭就讀那一欄')
+  assert.deepEqual(W.parseBulk('杯子\t2\t9999999\n貼紙\t5\t3'), ['杯子', '貼紙'].map(one), 'Excel 複製的欄位只讀第一欄')
+  assert.deepEqual(W.parseBulk('帆布袋, 2, 5'), ['帆布袋', '2', '5'].map(one), '一行用逗號隔開就是三個項目')
+  assert.deepEqual(W.parseBulk('1, 2, 3').map((x) => x.name), ['1', '2', '3'])
+  assert.equal(W.parseBulk('x'.repeat(W.MAX_NAME + 5))[0].name.length, W.MAX_NAME)
   assert.deepEqual(W.parseBulk('   '), [])
+})
+
+test('貼上清單：像表頭的字也是項目（手機、一年級、業務部門），逗號打好幾行每一格都是項目', () => {
+  const names = (t) => W.parseBulk(t).map((x) => x.name)
+  assert.deepEqual(names('手機\n耳機\n行動電源'), ['手機', '耳機', '行動電源'], '頭獎是手機，不能被當成表頭吃掉')
+  assert.deepEqual(names('手機、耳機、行動電源'), ['手機', '耳機', '行動電源'])
+  assert.deepEqual(names('手機'), ['手機'])
+  assert.deepEqual(names('一年級\n二年級\n三年級'), ['一年級', '二年級', '三年級'])
+  assert.deepEqual(names('業務部門\n研發部門'), ['業務部門', '研發部門'])
+  assert.deepEqual(names('A公司,B公司,C公司'), ['A公司', 'B公司', 'C公司'])
+  assert.deepEqual(names('牛肉麵, 水餃\n拉麵, 咖哩飯'), ['牛肉麵', '水餃', '拉麵', '咖哩飯'], 'CSV 兩欄都是字：每一格都是項目')
+  assert.deepEqual(names('杯子,帆布袋\n貼紙\n謝謝參加'), ['杯子', '帆布袋', '貼紙', '謝謝參加'], '少數幾行有半形逗號也切')
+  assert.deepEqual(names('王小明，李大華\n陳小美'), ['王小明', '李大華', '陳小美'])
+  assert.deepEqual(names('Name,Team\nUser A,Red\nUser B,Blue'), ['User A', 'User B'], '英文表頭')
+  assert.deepEqual(names('座號\t姓名\n1\t用戶 A'), ['用戶 A'], 'Excel 的表頭')
+  assert.deepEqual(names('1,用戶 A\n2,用戶 B'), ['用戶 A', '用戶 B'], '沒有表頭：一欄字、一欄數字，讀字那一欄')
+  assert.deepEqual(names('用戶 A\t業務部\n用戶 B\t研發部'), ['用戶 A', '用戶 B'], 'Excel 的欄位一律讀第一欄')
+  assert.deepEqual(names('1\n2\n3'), ['1', '2', '3'])
+  assert.deepEqual(names('權重,庫存\n2,5'), ['2'], '整列都是表頭字也當表頭')
 })
 
 test('編輯項目的欄位檢查：名稱不能空，權重空白算 1，庫存空白是不限', () => {
@@ -263,13 +264,10 @@ test('改項目：新增、修改、刪除、貼上（取代或加在後面）�
   assert.equal(W.saveItem(s, 'nope', { name: 'x', color: 'green', weight: 1, stock: null }), null)
   assert.equal(W.removeItem(s, added.id)?.id, added.id)
   assert.equal(W.removeItem(s, 'nope'), null)
-  // 自己的清單才要先問
-  assert.equal(W.isCustomList(s), false)
-  const r1 = W.pasteItems(s, W.parseBulk('限量杯, 1, 1'))
+  const r1 = W.pasteItems(s, W.parseBulk('限量杯'))
   assert.deepEqual(r1, { ok: true, added: 1 })
-  assert.equal(s.sample, null, '貼上的清單取代範例')
   assert.equal(s.log.length, 7, '紀錄留著')
-  assert.equal(W.isCustomList(s), true)
+  assert.equal(s.last, null, '取代之後沒有「這次轉到」')
   W.pasteItems(s, W.parseBulk('A\nB'), { append: true })
   assert.deepEqual(s.items.map((x) => x.name), ['限量杯', 'A', 'B'])
   assert.deepEqual(W.pasteItems(s, []), { ok: false, reason: 'empty', count: 0 })
@@ -284,15 +282,22 @@ test('改項目：新增、修改、刪除、貼上（取代或加在後面）�
   W.clearItems(s)
   assert.equal(s.items.length, 0)
   assert.equal(s.log.length, 7, '清空項目不清紀錄')
-  W.clearSample(s)
-  assert.equal(s.log.length, 0)
   assert.equal(W.canSpin(s), false)
+  // 空的轉盤貼上（項目欄的大輸入框）：加在後面也一樣，第一個在指針下
+  const e = W.emptyState()
+  assert.deepEqual(W.pasteItems(e, W.parseBulk('A\nB\nC'), { append: true }), { ok: true, added: 3 })
+  assert.equal(W.readingAt(W.sectors(W.wheelEntries(e)), e.rot), 'A')
+  assert.equal(new Set(e.items.map((x) => x.id)).size, 3, 'id 不重複')
+  assert.deepEqual(W.pasteItems(W.emptyState(), many.concat(many.slice(0, 1))), { ok: false, reason: 'tooMany', count: W.MAX_ITEMS + 1 })
+  assert.deepEqual(W.pasteItems(W.emptyState(), many), { ok: true, added: W.MAX_ITEMS }, '剛好 1000 個可以')
 })
 
-test('攤位的範例換成預設：清單換掉、不再是範例', () => {
-  const s = stall()
-  W.applyPreset(s, 'food', { name: (k) => FOOD[k] })
-  assert.equal(s.sample, null)
+test('一打開是空的轉盤（站長 2026-12-10 拿掉範例與預設清單）', () => {
+  const s = W.emptyState()
+  assert.deepEqual(Object.keys(s).sort(), ['ghostId', 'items', 'last', 'log', 'options', 'rot', 'seq'])
+  assert.equal(W.canSpin(s), false)
+  assert.deepEqual(W.describeWheel(W.sectors(W.wheelEntries(s)), s.rot), { kind: 'empty' })
+  assert.deepEqual(W.toSaved(s), s, '存的欄位跟狀態一樣')
 })
 
 test('對帳的 CSV：表頭由呼叫端給，不限寫字，名稱的公式開頭會被擋', () => {
@@ -315,7 +320,7 @@ test('讀回來的資料逐欄驗', () => {
     items: [{ id: 'i9', name: '杯子', weight: -3, stock: '4', color: 'nope' }, { id: 'i9', name: 7, weight: 5000, stock: null, color: 'cyan', out: 1 }, null],
     log: [{ id: 'l12', at: 'not a date', name: 'x' }, { id: 'l13', at: '2027-01-15T06:32:08.000Z', itemId: 'i9', name: '杯子', left: 3, color: 'red' }],
     last: { itemId: 'i9', name: '杯子', color: 'x', left: 3, at: '2027-01-15T06:32:08.000Z', preset: 'nope', n: 9 },
-    rot: 'x', options: { autoRemove: 1, boothHold: false, adv: true }, preset: 'food', numbersN: 1, sample: 'other', ghostId: 'zz',
+    rot: 'x', options: { autoRemove: 1, boothHold: false, adv: true }, preset: 'food', numbersN: 1, sample: 'stall', ghostId: 'zz',
   })
   assert.ok(s)
   assert.equal(s.items.length, 2)
@@ -329,14 +334,26 @@ test('讀回來的資料逐欄驗', () => {
   assert.equal(s.log.length, 1)
   assert.equal(s.log[0].color, 'red')
   assert.equal(s.last?.color, 'blue')
-  assert.equal(s.last?.preset, null)
   assert.equal(s.rot, 0)
-  assert.equal(s.preset, 'food')
-  assert.equal(s.numbersN, W.NUMBERS_MIN)
-  assert.equal(s.sample, null)
+  assert.deepEqual(Object.keys(s.last ?? {}).sort(), ['at', 'color', 'itemId', 'left', 'name'], '12-10 以前 last 裡的 preset、n 不讀')
+  assert.deepEqual(Object.keys(s).sort(), ['ghostId', 'items', 'last', 'log', 'options', 'rot', 'seq'], '12-10 以前的 preset、numbersN、sample 不讀')
   assert.equal(s.ghostId, null, '不存在的項目不當灰色扇區')
   assert.deepEqual(s.options, { autoRemove: true }, '舊的 boothHold、adv 不讀')
   assert.ok(s.seq >= 100000, '新 id 不會跟存過的撞')
+  // 12-10 以前沒動過的範例（項目名稱跟範例一樣）：項目拿掉，紀錄與選項留著；改過名稱的照舊讀回來
+  const at = '2027-01-15T06:32:08.000Z'
+  const oldStall = W.sanitizeState({
+    sample: 'stall', items: STALL_ITEMS.map(([name, color, weight, stock], i) => ({ id: `i${i + 1}`, name, color, weight, stock })),
+    log: [{ id: 'l6', at, itemId: 'i2', name: '帆布袋', color: 'orange', left: 3 }], last: { itemId: 'i2', name: '帆布袋', color: 'orange', left: 3, at },
+    rot: 40, ghostId: 'i2', options: { autoRemove: true }, seq: 6,
+  })
+  assert.deepEqual([oldStall?.items.length, oldStall?.last, oldStall?.ghostId, oldStall?.rot, oldStall?.log.length, oldStall?.options.autoRemove], [0, null, null, 0, 1, true])
+  const oldFood = W.sanitizeState({ sample: 'food', preset: 'food', items: [{ id: 'i1', name: '牛肉麵' }, { id: 'i2', name: '水餃' }], log: [] })
+  assert.equal(oldFood?.items.length, 0)
+  const mine = W.sanitizeState({ sample: 'stall', items: [{ id: 'i1', name: '杯子' }, { id: 'i2', name: '馬克杯' }], log: [] })
+  assert.deepEqual(mine?.items.map((x) => x.name), ['杯子', '馬克杯'], '改過名稱的是自己的攤位')
+  const chosen = W.sanitizeState({ preset: 'food', items: [{ id: 'i1', name: '牛肉麵' }], log: [] })
+  assert.equal(chosen?.items.length, 1, '自己選的預設清單（不是範例）照舊讀回來')
   // 存了再讀回來一樣
   const round = stall()
   assert.deepEqual(W.sanitizeState(JSON.parse(JSON.stringify(W.toSaved(round)))), W.toSaved(round))

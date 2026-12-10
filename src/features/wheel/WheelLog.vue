@@ -25,7 +25,6 @@ const rows = computed(() => {
   for (let i = log.length - 1; i >= 0 && out.length < LOG_SHOW; i--) out.push({ e: log[i], latest: i === log.length - 1 })
   return out
 })
-const hasSample = computed(() => w.state.log.some((e) => e.sample))
 </script>
 
 <template>
@@ -44,7 +43,6 @@ const hasSample = computed(() => w.state.log.some((e) => e.sample))
     </div>
     <p class="lt-wheel-log__sum">
       <span class="lt-wheel-head__count" data-wheel-log-summary>{{ w.logSummary.value }}</span>
-      <span v-if="hasSample" class="lt-wheel-badge">{{ t('log.sampleBadge') }}</span>
     </p>
     <div v-if="w.state.log.length" class="lt-wheel-log__wrap">
       <table class="lt-wheel-log__table" :aria-labelledby="h">

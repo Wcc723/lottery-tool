@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /**
  * 轉盤頁的對話框，一個 <dialog>（showModal，蓋得住錨定廣告、外面 inert）換不同內容：
- *   confirm(opts)  換預設、清空項目、清除紀錄、離開攤位模式；回 Promise<boolean>
- *   numbers()      數字 1 到 N：輸入 N，換成這組數字
- *   paste()        貼上清單（也可以匯入 CSV、TXT 檔）：取代目前的項目或加在後面
+ *   confirm(opts)  清空項目、清除紀錄、離開攤位模式；回 Promise<boolean>
+ *   paste()        貼上清單（也可以匯入 CSV、TXT 檔）：取代目前的項目或加在後面；一律權重 1（wheel.mjs 的 parseBulk）
+ * 「數字 1 到 N」與換預設的對話框，站長 2026-12-10 拿掉預設清單時一起拿掉了。
  * 編輯一個項目的對話框是另一個（WheelItemDialog.vue）。
  * Esc、取消都是 false；收尾只掛在 close。內容只在開著時畫（SSR 只有一個空的 <dialog>）。
  * 攤位模式開著時也從這裡問「離開攤位模式？」：後開的 modal 疊在最上層
@@ -11,11 +11,11 @@
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useI18n } from '../../i18n'
 import { useWheel } from './use-wheel'
-import { MAX_ITEMS, NUMBERS_DEFAULT, NUMBERS_MIN, clampInt, isCustomList, parseBulk } from './wheel.mjs'
+import { MAX_ITEMS, parseBulk } from './wheel.mjs'
 import TextDropZone from '../../components/TextDropZone.vue'
 import WheelIcon from './WheelIcon.vue'
 
-type Kind = 'confirm' | 'numbers' | 'paste'
+type Kind = 'confirm' | 'paste'
 export interface ConfirmOptions { title: string; body: string; confirm: string; danger?: boolean; focusCancel?: boolean }
 
 const { t } = useI18n()
@@ -28,7 +28,6 @@ const errorId = `${uid}-error`
 
 const kind = ref<Kind | null>(null)
 const opts = ref<ConfirmOptions | null>(null)
-const nText = ref<string | number>('')
 const pasteText = ref('')
 const pasteMode = ref<'replace' | 'append'>('replace')
 const error = ref('')
@@ -37,11 +36,9 @@ let result = false
 
 const title = computed(() => {
   if (kind.value === 'confirm') return opts.value?.title ?? ''
-  if (kind.value === 'numbers') return t('dialogs.numbers.title')
   if (kind.value === 'paste') return t('dialogs.paste.title')
   return ''
 })
-const custom = computed(() => isCustomList(w.state))
 
 async function show(k: Kind): Promise<boolean> {
   // 已經有一個開著（或還沒收到 close）：這次當作取消，不蓋掉正在問的事
@@ -68,29 +65,13 @@ function confirm(o: ConfirmOptions) {
   opts.value = o
   return show('confirm')
 }
-function numbers() {
-  nText.value = String(w.state.preset === 'numbers' ? w.state.numbersN : NUMBERS_DEFAULT)
-  return show('numbers')
-}
 function paste() {
   pasteText.value = ''
   pasteMode.value = 'replace'
   return show('paste')
 }
 
-async function submit() {
-  if (kind.value === 'numbers') {
-    const n = clampInt(nText.value, -Infinity, Infinity, NaN)
-    if (!(n >= NUMBERS_MIN && n <= MAX_ITEMS)) {
-      error.value = t('dialogs.numbers.error', { min: NUMBERS_MIN, max: MAX_ITEMS })
-      await nextTick()
-      document.getElementById(fieldId)?.focus()
-      return
-    }
-    w.applyPreset('numbers', n)
-    done(true)
-    return
-  }
+function submit() {
   if (kind.value === 'paste') {
     const rows = parseBulk(pasteText.value)
     const r = w.paste(rows, pasteMode.value === 'append')
@@ -109,7 +90,7 @@ function onFile(text: string) {
   error.value = ''
 }
 
-defineExpose({ confirm, numbers, paste })
+defineExpose({ confirm, paste })
 </script>
 
 <template>
@@ -118,27 +99,6 @@ defineExpose({ confirm, numbers, paste })
       <h2 :id="titleId" class="lt-wheel-modal__title">{{ title }}</h2>
 
       <p v-if="kind === 'confirm'" class="lt-wheel-modal__text">{{ opts?.body }}</p>
-
-      <template v-else-if="kind === 'numbers'">
-        <div class="lt-field">
-          <label class="lt-label" :for="fieldId">{{ t('dialogs.numbers.label') }}</label>
-          <input
-            :id="fieldId"
-            v-model="nText"
-            class="lt-input lt-wheel-modal__num"
-            type="number"
-            :min="NUMBERS_MIN"
-            :max="MAX_ITEMS"
-            step="1"
-            inputmode="numeric"
-            autofocus
-            :aria-invalid="error ? 'true' : undefined"
-            :aria-describedby="error ? errorId : undefined"
-          >
-          <span class="lt-wheel-modal__hint">{{ t('dialogs.numbers.hint', { max: MAX_ITEMS }) }}</span>
-        </div>
-        <p v-if="custom" class="lt-note lt-note--warn lt-wheel-modal__warn"><WheelIcon name="warning" :size="16" /><span>{{ t('dialogs.numbers.warn', { n: w.state.items.length }) }}</span></p>
-      </template>
 
       <template v-else-if="kind === 'paste'">
         <div class="lt-field">
@@ -190,7 +150,7 @@ defineExpose({ confirm, numbers, paste })
           data-wheel-dialog-ok
         >
           <WheelIcon v-if="kind === 'paste'" name="plus" :size="16" />
-          {{ kind === 'confirm' ? opts?.confirm : kind === 'numbers' ? t('dialogs.numbers.confirm') : t('dialogs.paste.confirm') }}
+          {{ kind === 'confirm' ? opts?.confirm : t('dialogs.paste.confirm') }}
         </button>
       </div>
     </form>
@@ -210,9 +170,6 @@ defineExpose({ confirm, numbers, paste })
   .lt-wheel-modal__title { font-size: 20px; font-weight: 800; line-height: var(--cs-lang-lh-heading); }
   .lt-wheel-modal__text { line-height: var(--cs-lang-lh-body); }
   .lt-wheel-modal__hint { color: var(--cs-text-2); font-size: 14px; line-height: 1.6; }
-  .lt-wheel-modal__num { inline-size: 160px; font-family: var(--cs-font-mono); }
-  .lt-wheel-modal__warn { display: flex; gap: 8px; align-items: flex-start; }
-  .lt-wheel-modal__warn > svg { flex: none; margin-block-start: 3px; }
   .lt-wheel-modal__error { color: var(--cs-red-600); font-size: 15px; font-weight: 700; }
   .lt-wheel-modal__modes { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
   .lt-wheel-modal__choice {

@@ -5,15 +5,20 @@
  *   - 點一列打開 WheelItemDialog 改名稱、顏色、權重、庫存或刪除；「新增」也用同一個對話框；「貼上清單」一次加很多個
  *   - 拿掉的項目可以放回；「抽中自動移除」開關；清空項目要確認（貼上、清空的對話框在 WheelTool：emit）
  *   - 轉動中全部不能改（扇區不能在動畫底下變）
+ *   - 一個項目都沒有時（一打開、清空項目、清除進度之後）：站長 2026-12-10「如果是空的時候，新增按鈕再明顯一點」，
+ *     項目欄直接是一個大輸入框（貼上或打字，一律權重 1，use-wheel.ts 的 quickAdd）、「加入轉盤」與「一個一個新增」兩顆大按鈕，
+ *     下面可以拖放或選 CSV、TXT 檔（讀進輸入框，焦點回到輸入框）。標題列的「貼上清單」「新增」這時不出現。加進去之後焦點到轉盤中間的「轉」。
+ *     不用 <form>：SSR 就畫出來，hydration 前按到也不會送出整頁；Ctrl 或 ⌘ 加 Enter 也能加入。項目又變空時，上次打的字與錯誤不留
  * 對話框關掉後焦點回到那一列；刪掉了就到同一個位置的下一列，沒有了回「新增」
  */
-import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from '../../i18n'
 import { useWheel } from './use-wheel'
-import { weightOf } from './wheel.mjs'
+import { MAX_ITEMS, weightOf } from './wheel.mjs'
 import type { WheelItem } from './wheel.mjs'
 import { tone } from '../../lib/palette.mjs'
 import { MASCOT } from '../../components/brand.mjs'
+import TextDropZone from '../../components/TextDropZone.vue'
 import WheelIcon from './WheelIcon.vue'
 import WheelItemDialog from './WheelItemDialog.vue'
 import type { ItemDialogResult } from './WheelItemDialog.vue'
@@ -24,7 +29,9 @@ const w = useWheel()
 const root = ref<HTMLElement | null>(null)
 const dialog = useTemplateRef<InstanceType<typeof WheelItemDialog>>('dialog')
 const uid = useId()
-const ids = { h: `${uid}-h`, sw: `${uid}-sw` }
+const ids = { h: `${uid}-h`, sw: `${uid}-sw`, quick: `${uid}-quick`, quickHint: `${uid}-quick-hint`, quickErr: `${uid}-quick-err` }
+const quickText = ref('')
+const quickError = ref('')
 
 const shown = computed(() => w.state.items.filter((it) => !it.out))
 const removed = computed(() => w.state.items.filter((it) => it.out))
@@ -52,6 +59,38 @@ async function onDone(r: ItemDialogResult) {
   ;(row ?? addButton())?.focus()
 }
 
+/** 大輸入框登記給 use-wheel（沒有項目時按「轉」，焦點跳過來） */
+function setQuickField(el: unknown) {
+  w.quickField.value = el instanceof HTMLElement ? el : null
+}
+/** 「加入轉盤」：照貼上清單的規則加進來，焦點到轉盤中間的「轉」 */
+async function submitQuick() {
+  const r = w.quickAdd(quickText.value)
+  if (!r.ok) {
+    if (r.reason === 'busy') return
+    quickError.value = r.reason === 'tooMany' ? t('dialogs.paste.tooMany', { max: MAX_ITEMS, n: r.count }) : t('dialogs.paste.empty')
+    w.quickField.value?.focus()
+    return
+  }
+  quickText.value = ''
+  quickError.value = ''
+  await nextTick()
+  root.value?.closest('.lt-wheel')?.querySelector<HTMLElement>('.lt-wheel__main [data-wheel-spin]')?.focus()
+}
+async function onQuickFile(text: string) {
+  quickText.value = text
+  quickError.value = ''
+  await nextTick()
+  w.quickField.value?.focus()
+}
+// 加進去之後（不管從哪裡加的）大輸入框收起來：上次打的字與錯誤清掉，下次空了再出現時是乾淨的
+watch(() => w.state.items.length, (n) => {
+  if (n) {
+    quickText.value = ''
+    quickError.value = ''
+  }
+})
+
 async function restore(id: string) {
   w.restore(id)
   await nextTick()
@@ -69,7 +108,7 @@ async function restoreAll() {
     <div class="lt-wheel-head">
       <h2 :id="ids.h" class="lt-wheel-head__title">{{ t('items.h2') }}</h2>
       <span class="lt-wheel-head__count" data-wheel-count>{{ w.itemsSummary.value }}</span>
-      <div class="lt-wheel-head__actions">
+      <div v-if="w.state.items.length" class="lt-wheel-head__actions">
         <button type="button" class="lt-wheel-textbtn" :disabled="busy" data-wheel-paste @click="emit('paste')">
           <WheelIcon name="clipboard" :size="16" />{{ t('items.paste') }}
         </button>
@@ -78,12 +117,6 @@ async function restoreAll() {
         </button>
       </div>
     </div>
-
-    <p v-if="w.state.sample" class="lt-wheel-items__sample" data-wheel-sample>
-      <span class="lt-wheel-badge">{{ t('items.sampleBadge') }}</span>
-      <span>{{ w.state.sample === 'food' ? t('items.sampleFood') : t('items.sampleStall') }}</span>
-      <button type="button" class="lt-wheel-linkbtn" :disabled="busy" data-wheel-clear-sample @click="w.clearSample()">{{ t('items.clearSample') }}</button>
-    </p>
 
     <ul v-if="shown.length" class="lt-wheel-items__list" :aria-labelledby="ids.h">
       <li v-for="it in shown" :key="it.id">
@@ -107,10 +140,41 @@ async function restoreAll() {
       </li>
     </ul>
 
-    <div v-if="!w.state.items.length" class="lt-wheel-items__empty" data-wheel-empty>
-      <img :src="MASCOT.think.src" alt="" width="72" height="72" loading="lazy">
-      <p class="lt-wheel-items__empty-title">{{ t('items.emptyTitle') }}</p>
-      <p class="lt-wheel-items__empty-body">{{ t('items.emptyBody') }}</p>
+    <div v-if="!w.state.items.length" class="lt-wheel-quick" data-wheel-empty>
+      <div class="lt-wheel-quick__head">
+        <img :src="MASCOT.think.src" alt="" width="56" height="56">
+        <p class="lt-wheel-quick__title">{{ t('items.emptyTitle') }}</p>
+      </div>
+      <div class="lt-field">
+        <label class="lt-label" :for="ids.quick">{{ t('items.quick.label') }}</label>
+        <textarea
+          :id="ids.quick"
+          :ref="setQuickField"
+          v-model="quickText"
+          class="lt-textarea lt-wheel-quick__input"
+          rows="6"
+          spellcheck="false"
+          :placeholder="t('items.quick.placeholder')"
+          :disabled="busy"
+          :aria-invalid="quickError ? 'true' : undefined"
+          :aria-describedby="quickError ? `${ids.quickHint} ${ids.quickErr}` : ids.quickHint"
+          data-wheel-quick
+          @input="quickError = ''"
+          @keydown.enter.ctrl.prevent="submitQuick"
+          @keydown.enter.meta.prevent="submitQuick"
+        />
+        <span :id="ids.quickHint" class="lt-wheel-quick__hint">{{ t('items.quick.hint') }}</span>
+      </div>
+      <p v-if="quickError" :id="ids.quickErr" class="lt-wheel-quick__error" role="alert">{{ quickError }}</p>
+      <div class="lt-wheel-quick__actions">
+        <button type="button" class="b3d lt-wheel-quick__btn" :disabled="busy" data-wheel-quick-submit @click="submitQuick">
+          <WheelIcon name="check" :size="18" />{{ t('items.quick.submit') }}
+        </button>
+        <button type="button" class="b3d-lite lt-wheel-quick__btn" aria-haspopup="dialog" :disabled="busy" data-wheel-add @click="openItem(null)">
+          <WheelIcon name="plus" :size="18" />{{ t('items.quick.addOne') }}
+        </button>
+      </div>
+      <TextDropZone compact @text="onQuickFile" />
     </div>
 
     <div v-if="removed.length" class="lt-wheel-items__removed" data-wheel-removed>
@@ -172,7 +236,6 @@ async function restoreAll() {
 @layer cs.components {
   .lt-wheel-items { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; }
   .lt-wheel-items .lt-wheel-items__add { gap: 6px; }
-  .lt-wheel-items__sample { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; color: var(--cs-text-2); font-size: 14px; line-height: 1.6; }
 
   /* 精簡列表：每列一個按鈕，太多時在框裡捲 */
   .lt-wheel-items__list {
@@ -202,10 +265,19 @@ async function restoreAll() {
   .lt-wheel-items__edit { flex: none; color: var(--cs-mute); }
   .lt-wheel-items__row:hover .lt-wheel-items__edit, .lt-wheel-items__row:focus-visible .lt-wheel-items__edit { color: var(--cs-link); }
 
-  .lt-wheel-items__empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 16px; border: var(--cs-size-border) dashed var(--cs-line-2); border-radius: var(--cs-radius-tile); text-align: center; }
-  .lt-wheel-items__empty img { inline-size: 72px; block-size: 72px; object-fit: contain; }
-  .lt-wheel-items__empty-title { font-weight: 700; }
-  .lt-wheel-items__empty-body { color: var(--cs-text-2); font-size: 14px; }
+  /* 空的時候：大輸入框與兩顆大按鈕（站長 2026-12-10） */
+  .lt-wheel-quick {
+    display: flex; flex-direction: column; gap: 12px; padding: 16px;
+    border: var(--cs-size-border) solid var(--cs-blue-200); border-radius: var(--cs-radius-tile); background: var(--cs-soft);
+  }
+  .lt-wheel-quick__head { display: flex; align-items: center; gap: 10px; }
+  .lt-wheel-quick__head img { flex: none; inline-size: 56px; block-size: 56px; object-fit: contain; }
+  .lt-wheel-quick__title { font-size: 18px; font-weight: 800; line-height: 1.4; }
+  .lt-wheel-quick__input { background: var(--cs-bg); }
+  .lt-wheel-quick__hint { color: var(--cs-text-2); font-size: 14px; line-height: 1.6; }
+  .lt-wheel-quick__error { color: var(--cs-red-600); font-size: 15px; font-weight: 700; }
+  .lt-wheel-quick__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-block-end: var(--cs-shadow-depth); }
+  .lt-wheel-quick .lt-wheel-quick__btn { flex: 1 1 auto; gap: 8px; }
 
   .lt-wheel-items__removed { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: var(--cs-size-border) dashed var(--cs-line-2); border-radius: var(--cs-radius-tile); }
   .lt-wheel-items__removed-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

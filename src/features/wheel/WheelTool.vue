@@ -2,19 +2,20 @@
 /**
  * 轉盤（/lottery-tool/wheel/）。站長 2026-12-03 改成兩欄：
  *   - 左欄：轉盤、這次結果、轉出紀錄（WheelLog）；右欄：項目（WheelItems，點一列彈出對話框改）。手機（767px 以下）上下排：轉盤、項目、紀錄
- *   - 工具列：全螢幕、攤位模式（手機不顯示）、換成預設（吃什麼、真心話大冒險、數字 1 到 N、是非）
+ *   - 工具列：全螢幕、攤位模式（手機不顯示）、音效開關（use-wheel-sound.ts）。預設清單（吃什麼、真心話大冒險、數字 1 到 N、是非）
+ *     站長 2026-12-10「不要預設範例，也不需要預設清單」拿掉了
  *   - 最下面一排是 SaveBar：「儲存」（自己命名、存多份）與「清除進度」（一直顯示，跟首頁、分組、座位一樣）。進度一律自動保存（use-wheel.ts）
  *   - 全螢幕與攤位模式都用 components/StageDialog.vue（top layer 蓋得住錨定廣告），按的時候順便要求元素全螢幕（iPhone 沒有，照樣蓋滿視窗）。
  *     全螢幕：Esc 或「離開全螢幕」就回來。攤位模式：收起設定，只留轉盤與大按鈕；離開鈕要按住 2 秒，
  *     Esc 與報讀器、語音控制的點擊（detail 0，按不住）改問「離開攤位模式？」，焦點在「取消」
  *   - 空白鍵在全螢幕與攤位模式裡轉（打字、按在按鈕上時不理，lib/keys.mjs）
- *   - SSR 畫桌機的範例；手機與存過的資料都在掛載後才換（use-wheel.ts）。兩欄或上下排只看 CSS，SSR 與 hydration 畫的一樣
+ *   - SSR 畫空的轉盤；存過的資料在掛載後才換（use-wheel.ts）。兩欄或上下排只看 CSS，SSR 與 hydration 畫的一樣
+ *   - 一個項目都沒有時（is-empty）：上下排的寬度（767px 以下）項目欄的大輸入框排到轉盤上面，手機一打開就看得到（站長 2026-12-10
+ *     「空的時候新增按鈕再明顯一點」）；全螢幕與攤位模式鈕先不能按（沒有東西可以轉）
  */
-import { nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch } from 'vue'
+import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from '../../i18n'
 import { provideWheel } from './use-wheel'
-import { PRESET_ORDER, isCustomList } from './wheel.mjs'
-import type { PresetKey } from './wheel.mjs'
 import { fmtTime } from '../../lib/format.mjs'
 import { MASCOT } from '../../components/brand.mjs'
 import { useHotkeys } from '../../composables/use-hotkeys'
@@ -32,7 +33,6 @@ const HINT_MS = 4000
 
 const { t } = useI18n()
 const w = provideWheel()
-const presetsId = `${useId()}-presets`
 
 const dialogs = useTemplateRef<InstanceType<typeof WheelDialogs>>('dialogs')
 const stage = useTemplateRef<InstanceType<typeof StageDialog>>('stage')
@@ -46,20 +46,6 @@ let holdTimer: ReturnType<typeof setTimeout> | undefined
 let hintTimer: ReturnType<typeof setTimeout> | undefined
 let holdDone = false
 let opener: HTMLElement | null = null
-
-/* ---------- 換成預設 ---------- */
-
-async function onPreset(key: PresetKey) {
-  if (w.spinning.value) return
-  if (key === 'numbers') { await dialogs.value?.numbers(); return }
-  if (!isCustomList(w.state)) { w.applyPreset(key); return }
-  const ok = await dialogs.value?.confirm({
-    title: t('dialogs.preset.title', { name: w.presetLabel(key) }),
-    body: t('dialogs.preset.body', { n: w.state.items.length }),
-    confirm: t('dialogs.preset.confirm'),
-  })
-  if (ok) w.applyPreset(key)
-}
 
 /* ---------- 項目與紀錄要確認的事 ---------- */
 
@@ -177,33 +163,25 @@ onBeforeUnmount(() => {
   <div class="lt-wheel">
     <div class="lt-wheel__toolbar">
       <div class="lt-wheel__modes">
-        <button type="button" class="b3d-lite lt-btn-sm" data-wheel-fullscreen @click="openStage('present')">
+        <button type="button" class="b3d-lite lt-btn-sm" :disabled="!w.state.items.length" data-wheel-fullscreen @click="openStage('present')">
           <WheelIcon name="fullscreen" :size="16" />{{ t('toolbar.fullscreen') }}
         </button>
-        <button type="button" class="b3d-lite lt-btn-sm" data-wheel-booth @click="openStage('booth')">
+        <button type="button" class="b3d-lite lt-btn-sm" :disabled="!w.state.items.length" data-wheel-booth @click="openStage('booth')">
           <WheelIcon name="phone" :size="16" />{{ t('toolbar.booth') }}
         </button>
       </div>
-      <div class="lt-wheel__presets">
-        <span :id="presetsId" class="lt-wheel__presets-label">{{ t('toolbar.presets') }}</span>
-        <div class="lt-wheel__preset-list" role="group" :aria-labelledby="presetsId">
-          <button
-            v-for="key in PRESET_ORDER"
-            :key="key"
-            type="button"
-            class="lt-wheel__preset"
-            :aria-pressed="w.state.preset === key ? 'true' : 'false'"
-            :disabled="w.spinning.value"
-            :data-preset="key"
-            @click="onPreset(key)"
-          >
-            {{ t(`presets.${key}.label`) }}
-          </button>
-        </div>
-      </div>
+      <button
+        type="button"
+        class="b3d-lite lt-btn-sm lt-wheel__sound"
+        :aria-pressed="w.sound.enabled.value ? 'true' : 'false'"
+        data-wheel-sound
+        @click="w.sound.toggle()"
+      >
+        <WheelIcon :name="w.sound.enabled.value ? 'volume' : 'volume-off'" :size="16" />{{ t('toolbar.sound') }}
+      </button>
     </div>
 
-    <div class="lt-wheel__cols">
+    <div :class="['lt-wheel__cols', !w.state.items.length && 'is-empty']">
       <div class="lt-wheel__main">
         <WheelStage :still="stageKind !== null" />
         <div :class="['lt-wheel__result', w.spinning.value && 'is-spinning']" data-wheel-result>
@@ -304,17 +282,9 @@ onBeforeUnmount(() => {
   .lt-wheel__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-inline-size: 0; }
   .lt-wheel__modes { display: flex; flex-wrap: wrap; gap: 8px; }
   .lt-wheel .lt-wheel__modes > button { gap: 6px; }
-  .lt-wheel__presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-inline-size: 0; margin-inline-start: auto; }
-  .lt-wheel__presets-label { color: var(--cs-text-2); font-size: 14px; font-weight: 700; }
-  .lt-wheel__preset-list { display: flex; flex-wrap: wrap; gap: 8px; min-inline-size: 0; }
-  .lt-wheel__preset {
-    block-size: var(--cs-size-tap); padding: 0 16px; border: var(--cs-size-border) solid var(--cs-line-2); border-radius: var(--cs-radius-pill);
-    background: var(--cs-bg); color: var(--cs-text); font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer;
-  }
-  .lt-wheel__preset:hover { border-color: var(--cs-blue-200); color: var(--cs-blue-800); }
-  .lt-wheel__preset[aria-pressed="true"] { border-color: var(--cs-primary); background: var(--cs-soft); color: var(--cs-blue-800); font-weight: 800; }
-  .lt-wheel__preset:disabled { background: var(--cs-section); color: var(--cs-mute); cursor: not-allowed; }
-  .lt-wheel__preset:focus-visible { outline: var(--cs-size-focus-ring) solid var(--cs-primary); outline-offset: var(--cs-size-focus-offset); }
+  /* 音效開關：關著時字變淡（aria-pressed 是 false，圖示換成喇叭加叉） */
+  .lt-wheel .lt-wheel__sound { gap: 6px; margin-inline-start: auto; }
+  .lt-wheel .lt-wheel__sound[aria-pressed="false"] { color: var(--cs-text-2); }
 
   /* 兩欄：左邊轉盤與紀錄、右邊項目（項目跨兩列，紀錄緊接在轉盤下面）；767px 以下上下排 */
   .lt-wheel__cols {
@@ -353,7 +323,6 @@ onBeforeUnmount(() => {
   .lt-wheel-head__count { color: var(--cs-text-2); font-size: 14px; }
   .lt-wheel-head__actions { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
   .lt-wheel-head .lt-wheel-head__push { margin-inline-start: auto; gap: 6px; }
-  .lt-wheel-badge { padding: 1px 8px; border-radius: var(--cs-radius-pill); background: var(--cs-yellow-100); color: var(--cs-yellow-800); font-size: 13px; font-weight: 700; }
   .lt-wheel-textbtn {
     display: inline-flex; align-items: center; gap: 4px; block-size: var(--cs-size-tap); padding: 0 8px;
     border: 0; border-radius: var(--cs-radius-sm); background: transparent; color: var(--cs-link); font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer;
@@ -377,17 +346,12 @@ onBeforeUnmount(() => {
 
   @media (max-width: 767px) {
     .lt-wheel__cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "main" "items" "log"; gap: 24px; }
+    .lt-wheel__cols.is-empty { grid-template-areas: "items" "main" "log"; }
   }
-  /* 手機：預設清單左右滑，攤位模式與全螢幕鈕不出現 */
+  /* 手機：攤位模式與全螢幕鈕不出現，音效鈕留著 */
   @media (max-width: 639px) {
     .lt-wheel { gap: 12px; }
     .lt-wheel__modes, .lt-wheel__fair { display: none; }
-    .lt-wheel__presets { inline-size: 100%; margin-inline-start: 0; }
-    .lt-wheel__presets-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .lt-wheel__preset-list { flex-wrap: nowrap; gap: 6px; inline-size: 100%; overflow-x: auto; scrollbar-width: none; }
-    .lt-wheel__preset-list::-webkit-scrollbar { display: none; }
-    .lt-wheel__preset { flex: none; padding: 0 12px; font-size: 14px; }
-    .lt-wheel__preset:focus-visible { outline-offset: -3px; }
     .lt-wheel__main { gap: 10px; }
     .lt-wheel__result { max-inline-size: none; gap: 10px; padding: 8px; }
     .lt-wheel__result-mascot { inline-size: 48px; block-size: 48px; }

@@ -1,18 +1,22 @@
 /**
  * 轉盤頁的狀態（WheelTool 一個實例一份，用 provide／inject 給子元件；不放模組層級，vite-ssg 每條路由重建 app）。
  *
- *   - state：wheel.mjs 的 WheelState（reactive）。SSR 與 hydration 一律是桌機的攤位範例；掛載後才還原 localStorage，
- *     沒存過而且是手機寬度（639px 以下）才換成「吃什麼」的範例，兩邊畫出來的 HTML 一樣，hydration 不會對不上
+ *   - state：wheel.mjs 的 WheelState（reactive）。一打開是空的轉盤（站長 2026-12-10「不要預設範例，也不需要預設清單」），
+ *     SSR 與 hydration 都畫空的；掛載後才還原 localStorage
  *   - 保存（站長 2026-12-03「預設就會保存進度，然後可以點擊清除進度」）：composables/use-persist.ts 自動存，key cs-lottery-tool-wheel；
- *     跟一開始的範例一樣時不寫。「清除進度」（SaveBar）刪掉存檔、轉盤回到一開始的範例（桌機攤位、手機吃什麼）。
+ *     跟一開始一樣（空的）時不寫。「清除進度」（SaveBar）刪掉存檔、轉盤回到空的。
  *     「儲存」是使用者自己命名的多份（composables/use-saves.ts，key cs-lottery-tool-wheel-saves），兩邊用同一組 save、load。
  *     存整份 state（項目、庫存、紀錄、選項）；版本 1，讀回來的每個欄位由 wheel.mjs 的 sanitizeState 驗
  *   - 轉動：結果先由 startSpin 決定，再用 requestAnimationFrame 轉到停的角度；系統設定減少動態效果時不轉，直接公布。
  *     curRot 是畫面上現在的角度（每一格都變），state.rot 只在停下時寫
  *   - 字一律從 messages/wheel 來；給報讀器的用 composables/use-announce.ts，畫面上的提示放 notice（各區自己顯示）
  *   - 轉到一半離開頁面（換頁、關分頁）照樣記下結果
+ *   - 音效（use-wheel-sound.ts，站長 2026-12-10）：按「轉」時 unlock，每一格動畫看指針下的扇區換了就喀一聲，停下時一聲；
+ *     轉到一半離開頁面（finishNow）不出聲
+ *   - 項目欄空的時候的大輸入框（WheelItems）：quickAdd 照「貼上清單」的規則加進來（一律權重 1）；它把輸入框登記在 quickField，
+ *     轉盤上沒有任何項目時按「轉」，焦點跳過去
  */
-import { computed, inject, onBeforeUnmount, onMounted, provide, reactive, ref, type InjectionKey } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, provide, reactive, ref, watch, type InjectionKey } from 'vue'
 import { useI18n } from '../../i18n'
 import { usePersist } from '../../composables/use-persist'
 import { useSaves } from '../../composables/use-saves'
@@ -22,11 +26,9 @@ import { csvFilename, csvStringify } from '../../lib/csv.mjs'
 import { downloadCsv } from '../../core/download'
 import { track } from '../../core/track.mjs'
 import * as W from './wheel.mjs'
-import type { LabelLayout, LastResult, PresetKey, Sector, SpinPlan, WheelItem, WheelState } from './wheel.mjs'
-import { sampleState } from './sample.mjs'
+import type { LabelLayout, LastResult, Sector, SpinPlan, WheelItem, WheelState } from './wheel.mjs'
+import { useWheelSound } from './use-wheel-sound'
 
-/** 手機版面（跟 lottery.css 的斷點一樣） */
-export const PHONE_QUERY = '(max-width: 639px)'
 /** 提示留在畫面上多久 */
 const NOTICE_MS = 4200
 
@@ -34,27 +36,26 @@ export interface Notice { text: string; kind: 'info' | 'warn'; id: number }
 
 const KEY: InjectionKey<WheelStore> = Symbol('lt-wheel')
 
-export function isPhoneWidth(): boolean {
-  try { return typeof window !== 'undefined' && !!window.matchMedia?.(PHONE_QUERY).matches } catch { return false }
-}
-
 function createWheelStore() {
   const i18n = useI18n()
   const { t } = i18n
-  const stallName = (k: string) => t(`sample.stall.${k}`)
-  const presetName = (preset: string) => (k: string) => t(`presets.${preset}.items.${k}`)
 
-  const state = reactive<WheelState>(sampleState('stall', stallName))
+  const state = reactive<WheelState>(W.emptyState())
   /** 畫面上現在的角度（轉動中每一格都變） */
   const curRot = ref(state.rot)
   const spinning = ref(false)
   const notice = ref<Notice | null>(null)
+  /** 項目欄空的時候的大輸入框（WheelItems 登記）：沒有項目時按「轉」，焦點跳過去 */
+  const quickField = ref<HTMLElement | null>(null)
+  const sound = useWheelSound(i18n.locale)
 
   let plan: SpinPlan | null = null
   let raf = 0
   let t0 = 0
   let noticeTimer: ReturnType<typeof setTimeout> | undefined
   let noticeSeq = 0
+  /** 轉動中指針下的扇區（換了就喀一聲） */
+  let tickIdx = -1
 
   /* ---------- 衍生 ---------- */
 
@@ -74,14 +75,11 @@ function createWheelStore() {
   const stockLeft = computed(() => stats.value.left)
   /** 有項目的權重不是 1：清單上才顯示每個的機率 */
   const weighted = computed(() => state.items.some((it) => !it.out && W.weightOf(it) !== 1))
-  /** 畫面上有使用者自己的東西（載入一份存檔前要先問）：不是沒動過的範例，也不是空的 */
-  const hasData = computed(() => !state.sample && (state.items.length > 0 || state.log.length > 0))
+  /** 畫面上有使用者自己的東西（載入一份存檔前要先問）：不是空的 */
+  const hasData = computed(() => state.items.length > 0 || state.log.length > 0)
 
   /* ---------- 字 ---------- */
 
-  function presetLabel(key: PresetKey, n?: number | null): string {
-    return key === 'numbers' ? t('presets.numbers.name', { n: n ?? state.numbersN }) : t(`presets.${key}.label`)
-  }
   /** 項目的名稱；空白的用「第 N 個項目」（aria-label） */
   function displayName(it: WheelItem): string {
     const name = W.nameOf(it)
@@ -106,7 +104,6 @@ function createWheelStore() {
     const m = W.resultMeta(last)
     if (!m) return ''
     if (m.kind === 'left') return t('result.left', { n: m.n })
-    if (m.kind === 'preset') return presetLabel(m.preset, m.n)
     return t('result.unlimited')
   }
   function pctText(id: string): string {
@@ -143,8 +140,6 @@ function createWheelStore() {
     plan = null
     spinning.value = false
   }
-  /** 一開始的範例：桌機攤位、手機吃什麼（SSR 與 hydration 一律是攤位，手機掛載後才換） */
-  const startState = (): WheelState => (isPhoneWidth() ? sampleState('food', presetName('food')) : sampleState('stall', stallName))
   const save = () => W.toSaved(state)
   function load(data: unknown): boolean {
     const s = W.sanitizeState(data)
@@ -154,12 +149,12 @@ function createWheelStore() {
     curRot.value = s.rot
     return true
   }
-  /** 清除進度之後：回到一開始的範例 */
+  /** 清除進度之後：回到空的轉盤 */
   function reset() {
     dropSpin()
     clearTimeout(noticeTimer)
     notice.value = null
-    Object.assign(state, startState())
+    Object.assign(state, W.emptyState())
     curRot.value = state.rot
   }
 
@@ -187,11 +182,23 @@ function createWheelStore() {
     announce(entry.left != null ? t('live.resultLeft', { name: entry.name, n: entry.left }) : t('live.result', { name: entry.name }))
   }
 
+  /** 指針下的扇區編號（喀聲用） */
+  const indexAt = (rot: number) => W.sectorIndexAt(secs.value, W.angleUnderPointer(rot))
+
   function step(now: number) {
     if (!plan) return
     const k = (now - t0) / plan.duration
     curRot.value = plan.from + (plan.to - plan.from) * W.easeOut(k)
-    if (k >= 1) { finishNow(); return }
+    if (k >= 1) {
+      finishNow()
+      sound.end()
+      return
+    }
+    const idx = indexAt(curRot.value)
+    if (idx !== tickIdx) {
+      tickIdx = idx
+      sound.tick(now)
+    }
     raf = requestAnimationFrame(step)
   }
 
@@ -209,16 +216,25 @@ function createWheelStore() {
     if (spinning.value) return
     if (opts.removeLast && !W.canSpinAgain(state)) return
     const p = W.startSpin(state, opts)
-    if (!p) { tell(noItemsText(), 'warn'); return }
+    if (!p) {
+      tell(noItemsText(), 'warn')
+      // 一個項目都沒有：焦點跳到項目欄的大輸入框（攤位模式、全螢幕開著時外面是 inert，focus 不會動）
+      if (!state.items.length) quickField.value?.focus()
+      return
+    }
+    // 按「轉」是使用者手勢：這時才建 AudioContext（iOS Safari 要這樣才有聲音）
+    sound.unlock()
     // 真的開始轉才送（正在轉、沒有項目、全部送完都在上面擋掉）；轉盤鈕、攤位模式、空白鍵、「拿掉再轉」都經過這裡，一次只送一筆
     track('lottery_spin')
     if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
       reveal(p)
+      sound.end()
       return
     }
     plan = p
     spinning.value = true
     curRot.value = p.from
+    tickIdx = indexAt(p.from)
     t0 = performance.now()
     raf = requestAnimationFrame(step)
   }
@@ -252,12 +268,6 @@ function createWheelStore() {
     if (busy()) return
     state.options[name] = !state.options[name]
   }
-  function applyPreset(key: PresetKey, n?: number) {
-    if (busy()) return
-    W.applyPreset(state, key, { name: presetName(key), n })
-    curRot.value = state.rot
-    announce(t('live.preset', { name: presetLabel(key), n: state.items.length }))
-  }
   function paste(rows: ReturnType<typeof W.parseBulk>, append: boolean) {
     if (busy()) return { ok: false as const, reason: 'busy' as const, count: 0 }
     const r = W.pasteItems(state, rows, { append })
@@ -267,17 +277,15 @@ function createWheelStore() {
     }
     return r
   }
+  /** 項目欄空的時候的大輸入框：照「貼上清單」的規則（一律權重 1），空的轉盤直接加進來 */
+  function quickAdd(text: string) {
+    return paste(W.parseBulk(text), true)
+  }
   function clearItems() {
     if (busy()) return
     W.clearItems(state)
     curRot.value = state.rot
     announce(t('live.itemsCleared'))
-  }
-  function clearSample() {
-    if (busy()) return
-    W.clearSample(state)
-    curRot.value = state.rot
-    announce(t('live.sampleCleared'))
   }
   function restore(id: string) {
     if (busy()) return
@@ -311,13 +319,10 @@ function createWheelStore() {
     persist.saveNow()
   }
   // usePersist 的 onMounted 先註冊：這裡跑的時候已經讀過存檔
+  // 轉盤上有項目了才抓音檔（空的轉盤不抓）；usePersist 的 onMounted 先跑，這裡看得到還原後的項目
+  watch(hasItems, (v) => { if (v) sound.prepare() })
   onMounted(() => {
-    if (!persist.restored.value && isPhoneWidth()) {
-      Object.assign(state, sampleState('food', presetName('food')))
-      curRot.value = state.rot
-      // 換成手機的範例也算「一開始」：只看範例的人不留下存檔
-      persist.markPristine()
-    }
+    if (hasItems.value) sound.prepare()
     window.addEventListener('pagehide', onPageHide)
   })
   onBeforeUnmount(() => {
@@ -330,12 +335,12 @@ function createWheelStore() {
   })
 
   return {
-    state, curRot, spinning, notice,
+    state, curRot, spinning, notice, quickField, sound,
     secs, many, layouts, showReading, reading, chances, stats, logStats, hasItems, canSpin, canAgain, stockLeft, weighted, hasData,
     itemsSummary, logSummary, ariaLabel,
-    presetLabel, displayName, leftText, resultMetaText, pctText,
+    displayName, leftText, resultMetaText, pctText,
     persist, saves, tell,
-    spin, newItemColor, saveItem, removeItem, toggle, applyPreset, paste, clearItems, clearSample,
+    spin, newItemColor, saveItem, removeItem, toggle, paste, quickAdd, clearItems,
     restore, restoreAll, clearLog, exportCsv,
   }
 }
