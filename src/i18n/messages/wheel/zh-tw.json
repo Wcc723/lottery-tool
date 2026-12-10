@@ -229,7 +229,7 @@
         "by": "casper",
         "at": "2026-12-10",
         "s": null,
-        "c": "ad37b07f3c87"
+        "c": "2363868b63c5"
       },
       "items.removed.title": {
         "by": "casper",
@@ -956,7 +956,7 @@
     "soldOut": "送完",
     "pct": "{n}%",
     "pctTiny": "<1%",
-    "emptyTitle": "把項目貼進來，就能按「轉」",
+    "emptyTitle": "先加幾個項目，就可以按「轉」了",
     "quick": {
       "label": "貼上或輸入項目",
       "placeholder": "一行一個，例如：\n杯子\n帆布袋\n貼紙\n謝謝參加",

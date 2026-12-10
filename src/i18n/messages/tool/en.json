@@ -326,6 +326,18 @@
         "at": "2026-12-03",
         "s": "6cc193e8c517",
         "c": "368f3c3e7462"
+      },
+      "modes.wheel": {
+        "by": "casper",
+        "at": "2026-12-10",
+        "s": "3607cc504227",
+        "c": "806619312dd3"
+      },
+      "cards.wheel": {
+        "by": "casper",
+        "at": "2026-12-10",
+        "s": "59103a2312be",
+        "c": "9aa0b2c7d045"
       }
     },
     "rebases": [],
@@ -339,6 +351,7 @@
     "label": "Random Draw modes",
     "list": "Name Draw",
     "numbers": "Number Draw",
+    "wheel": "Wheel Spinner",
     "teams": "Random Groups",
     "seats": "Seating Chart"
   },
@@ -398,6 +411,7 @@
   },
   "cards": {
     "home": "Draw winners from a name list or number range with prizes.",
+    "wheel": "Spin a wheel with weights, prize counts, and booth mode.",
     "teams": "Split a class list into random groups with optional rules.",
     "seats": "Arrange a class into rows, pin seats, shuffle, and print."
   },

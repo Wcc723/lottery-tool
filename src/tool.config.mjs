@@ -16,8 +16,9 @@ import { TOOL_BRAND } from './components/brand.mjs'
 const pages = [
   { id: 'home', path: '', component: './pages/HomePage.vue', type: 'tool', schema: 'WebApplication',
     locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
+  // 轉盤 2026-12-10 加開 en（站長「英文版也需要轉盤，整個文字都由 Neon 撰寫」，workspace copy/r1210-wheel/）
   { id: 'wheel', path: 'wheel/', component: './pages/WheelPage.vue', type: 'tool', schema: 'WebPage',
-    locales: ['zh-tw'], siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
+    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
   { id: 'teams', path: 'teams/', component: './pages/TeamsPage.vue', type: 'tool', schema: 'WebPage',
     locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
   { id: 'seats', path: 'seats/', component: './pages/SeatsPage.vue', type: 'tool', schema: 'WebPage',
