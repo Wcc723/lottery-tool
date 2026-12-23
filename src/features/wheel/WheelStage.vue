@@ -2,17 +2,17 @@
 /**
  * 轉盤本身（設計稿的 380 × 394 幾何，等比例縮放）：外框與 3D 底邊、會轉的扇區、指針、中間的「轉」鈕。
  * 扇區太窄或超過 100 個時，指針下方顯示指到哪一個（reading，報讀器不念，轉盤的 aria-label 已經說了）。
- * 頁面上一個，攤位模式與全螢幕的 StageDialog 裡再一個，都讀同一份 use-wheel 的狀態。
+ * 頁面上一個，攤位模式與全螢幕的 StageDialog 裡再一個，都讀同一份狀態（stage-store.ts：轉盤頁是 use-wheel，是非轉盤頁是 use-yesno）。
  * 「轉」鈕用 aria-disabled（不是 disabled）：轉動中焦點不會掉；按了沒有項目時顯示提示
  */
 import { computed } from 'vue'
 import { useI18n } from '../../i18n'
-import { useWheel } from './use-wheel'
+import { useWheelStage } from './stage-store'
 import WheelSectors from './WheelSectors.vue'
 
 const props = withDefaults(defineProps<{ big?: boolean; still?: boolean }>(), { big: false, still: false })
 const { t } = useI18n()
-const w = useWheel()
+const w = useWheelStage()
 // 另一個轉盤（攤位模式）開著時，這個不跟著每一格重畫
 const rot = computed(() => (props.still ? w.state.rot : w.curRot.value))
 const transform = computed(() => `translate(190 200) rotate(${Math.round(rot.value * 1000) / 1000})`)

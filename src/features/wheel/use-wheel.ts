@@ -28,6 +28,7 @@ import { track } from '../../core/track.mjs'
 import * as W from './wheel.mjs'
 import type { LabelLayout, LastResult, Sector, SpinPlan, WheelItem, WheelState } from './wheel.mjs'
 import { useWheelSound } from './use-wheel-sound'
+import { provideWheelStage } from './stage-store'
 
 /** 提示留在畫面上多久 */
 const NOTICE_MS = 4200
@@ -351,6 +352,7 @@ export type WheelStore = ReturnType<typeof createWheelStore>
 export function provideWheel(): WheelStore {
   const store = createWheelStore()
   provide(KEY, store)
+  provideWheelStage(store)
   return store
 }
 

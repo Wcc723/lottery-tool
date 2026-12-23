@@ -3,6 +3,7 @@
 // 切換、網址不變，轉盤、分組是真的連結；還沒上線的抽法不顯示；en 頁同一排是 Name picker、Numbers 1 to N、Groups、Seating chart
 // （en 首頁加開號碼模式是同日的決定；名單分頁原本叫 Lucky draw，2026-12-02 照 Neon 的決定改名，workspace 的 copy/title/final.json）。
 // 排座位（站長同日「也做繁中換座位」）排在分組後面：同樣是老師用的班級名單工具，en 那一排也是 Groups 接 Seating chart。
+// 是非轉盤（2026-12-23，workspace 待確認 Q17「兩種轉盤照做」）接在轉盤後面：同一個轉盤，只有是與否。
 // 留言抽獎原本是首頁的 #comments，站長 2026-12-03「這個也用獨立路由」改成子頁 /lottery-tool/comments/（只有 zh-tw），位置照舊在最後；
 // 舊網址 /lottery-tool/#comments 由首頁掛載後換到新網址（MOVED_HASHES、movedHashTarget，use-mode-hash.ts）。
 // 純函式，src/features/modes/modes.test.mjs；tool.config.mjs 的 perLocaleKeys 也從這裡算 messages/tool 的 modes.* 要有哪些 key。
@@ -12,6 +13,7 @@ export const MODES = [
   { id: 'list', page: 'home', hash: 'list' },
   { id: 'numbers', page: 'home', hash: 'numbers' },
   { id: 'wheel', page: 'wheel', hash: null },
+  { id: 'yesno', page: 'yesno', hash: null },
   { id: 'teams', page: 'teams', hash: null },
   { id: 'seats', page: 'seats', hash: null },
   { id: 'comments', page: 'comments', hash: null },

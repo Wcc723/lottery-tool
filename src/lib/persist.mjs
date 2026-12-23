@@ -21,7 +21,7 @@ export const localeSegment = (locale) => (locale === ROOT_KEY_LOCALE ? '' : `${l
 
 /**
  * 自動保存的 key：根語系 cs-lottery-tool-<頁>，其他語系 cs-lottery-tool-<語系>-<頁>
- * @param {string} name 頁：draw、wheel、teams、seats、comments
+ * @param {string} name 頁：draw、wheel、yesno、teams、seats、comments
  * @param {string} locale
  */
 export const persistKeyFor = (name, locale) => `${PERSIST_PREFIX}${localeSegment(locale)}${name}`

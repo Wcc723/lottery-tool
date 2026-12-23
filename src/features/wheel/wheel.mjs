@@ -725,9 +725,9 @@ function charW(c) {
   return 0.56
 }
 /** @param {string[]} chars @param {number} f */
-const textWidth = (chars, f) => chars.reduce((w, c) => w + charW(c), 0) * f
+export const textWidth = (chars, f) => chars.reduce((w, c) => w + charW(c), 0) * f
 /** 半徑 r、張角 sweep 的弦長 @param {number} r @param {number} sweep */
-const chordAt = (r, sweep) => 2 * r * Math.sin(Math.min(sweep, 180) * Math.PI / 360)
+export const chordAt = (r, sweep) => 2 * r * Math.sin(Math.min(sweep, 180) * Math.PI / 360)
 /** @param {string[]} chars @param {number} f @param {number} maxW */
 function fitChars(chars, f, maxW) {
   if (textWidth(chars, f) <= maxW) return { text: chars.join(''), width: textWidth(chars, f), truncated: false }

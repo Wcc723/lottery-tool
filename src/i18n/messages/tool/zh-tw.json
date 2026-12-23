@@ -350,6 +350,26 @@
         "at": "2026-12-03",
         "s": null,
         "c": "6cc193e8c517"
+      },
+      "modes.yesno": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "aaa503b7e7ce",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "cards.yesno": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "3403f85faa7f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],
@@ -364,6 +384,7 @@
     "list": "名單抽獎",
     "numbers": "號碼 1 到 N",
     "wheel": "轉盤",
+    "yesno": "要不要",
     "teams": "分組",
     "seats": "排座位",
     "comments": "留言抽獎"
@@ -424,6 +445,7 @@
   "cards": {
     "home": "上課抽座號，或尾牙照獎項順序開獎",
     "wheel": "活動抽獎或攤位轉獎品，可設權重與庫存",
+    "yesno": "猶豫不決時轉一下，也能玩三戰兩勝",
     "teams": "分幾組或每組幾人，可以指定誰不同組",
     "seats": "全班隨機換座位，固定幾個人，印出座位表",
     "comments": "IG、FB、Threads 留言，篩選後再抽"

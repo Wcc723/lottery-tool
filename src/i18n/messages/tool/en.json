@@ -338,6 +338,26 @@
         "at": "2026-12-10",
         "s": "59103a2312be",
         "c": "9aa0b2c7d045"
+      },
+      "modes.yesno": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": "aaa503b7e7ce",
+        "c": "b8ebfca86451",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "cards.yesno": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": "3403f85faa7f",
+        "c": "4a7c7c310c77",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],
@@ -352,6 +372,7 @@
     "list": "Name Draw",
     "numbers": "Number Draw",
     "wheel": "Wheel Spinner",
+    "yesno": "Yes or No",
     "teams": "Random Groups",
     "seats": "Seating Chart"
   },
@@ -412,6 +433,7 @@
   "cards": {
     "home": "Draw winners from a name list or number range with prizes.",
     "wheel": "Spin a wheel with weights, prize counts, and booth mode.",
+    "yesno": "Spin for a random yes or no, add Maybe, or play Best of 3.",
     "teams": "Split a class list into random groups with optional rules.",
     "seats": "Arrange a class into rows, pin seats, shuffle, and print."
   },

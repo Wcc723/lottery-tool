@@ -200,6 +200,17 @@ test('toolBrand（brand.mjs 的 TOOL_BRAND）：null 時跟全站一樣；有值
   assert.deepEqual(validateConfig(fixtureConfig({ toolBrand: brand })), [])
 })
 
+test('ads: false 的頁每個語系都不載廣告，還是可收錄；其他頁照舊；不是布林要報錯', () => {
+  const pages = fixtureConfig().pages.map((pg) => (pg.id === 'home' ? { ...pg, ads: false } : pg))
+  const { plan: p } = liveSite({ cfg: { pages } })
+  assert.deepEqual(p.errors, [])
+  const home = p.entries.filter((e) => e.page === 'home')
+  assert.ok(home.length > 1 && home.every((e) => !e.loadAds))
+  assert.ok(home.some((e) => e.indexable))
+  assert.ok(p.entries.some((e) => e.page !== 'home' && e.loadAds))
+  assert.ok(validateConfig(fixtureConfig({ pages: pages.map((pg) => ({ ...pg, ads: 'no' })) })).some((x) => x.includes('ads 要是 true 或 false')))
+})
+
 test('validateConfig：siteNameInTitle 要是布林；false 時 brandInTitle 不能是 true', () => {
   const withHome = (over) => fixtureConfig({ pages: fixtureConfig().pages.map((pg) => (pg.id === 'home' ? { ...pg, ...over } : pg)) })
   assert.deepEqual(validateConfig(withHome({ siteNameInTitle: false, brandInTitle: false })), [])

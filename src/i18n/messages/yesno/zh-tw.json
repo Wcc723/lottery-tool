@@ -1,0 +1,467 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": "2026-12-23",
+    "review": {
+      "meta.title": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "4975fd6e2c5c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "meta.description": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "b815d6085204",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "meta.ogImageAlt": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "0798c47695c4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "nav": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "43762e0098eb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "h1": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "43762e0098eb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "lead": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "0df4ae398dc9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sound": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "9af52ce58a62",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "answers.yes": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "cca287dba2f0",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "answers.no": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "2c0bd24a4814",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "answers.maybe": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "28452abb3d4e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "stage.spin": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "0a9ea6c5ae2e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "stage.spinLabel": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "e43bc87dbfe0",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "stage.aria": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "afd5117f3392",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "stage.separator": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "b722d5c1fbf2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "mode.legend": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "33133734a309",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "mode.two": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "a859e4fee061",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "mode.maybe": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "032517848cb5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "mode.best": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "48b89cbb2611",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "result.label": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "f35d4e86ebe3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "result.none": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "433ea7acb815",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "result.spinning": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "7051b3a1e792",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "result.round": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "cfcd65360c1a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "result.win": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "5665ba197144",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "tally.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "92c6af277f90",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "tally.recent": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "034ac13c231f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "tally.empty": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "e86336ee8c6f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "tally.reset": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "36a07bdebc3b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "live.result": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "7399b31772e3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "live.win": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "1418d5ace41d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "live.reset": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "f3a5ebfdbd18",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.fair.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "b47c076504da",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.fair.body.0": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "256b0d176ee3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.best.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "d7b234e5e686",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.best.body.0": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "70d5be2a6f74",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.custom.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "4add4f0b0860",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.custom.body.0": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "987d37a1b62a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.custom.link": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "b342e53f2894",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "result.spin": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "32b0c441fa72",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "stage.ariaAt": {
+        "by": "ai-cross",
+        "at": "2026-12-23",
+        "s": null,
+        "c": "32d6a3f11001",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      }
+    },
+    "rebases": [],
+    "factualKeys": []
+  },
+  "meta": {
+    "title": "Yes or No 轉盤：線上隨機決定要不要",
+    "description": "拿不定主意時，打開網頁就能隨機轉出「要」或「不要」。也能加入「再想想」或改玩三戰兩勝模式，免費免登入、不用下載，手機和電腦都能用，次數與最近 10 次結果都只保存在你的瀏覽器裡。",
+    "ogImageAlt": "灰藍色的小幽靈抱著藍色工具箱，旁邊浮著尺、鉛筆和計算機"
+  },
+  "nav": "要不要轉盤",
+  "h1": "要不要轉盤",
+  "lead": "心裡想好問題，直接按轉盤中間的「轉」。完全免費，不用登入也不用下載。",
+  "sound": "音效",
+  "answers": {
+    "yes": "要",
+    "no": "不要",
+    "maybe": "再想想"
+  },
+  "stage": {
+    "spin": "轉",
+    "spinLabel": "轉動要不要轉盤",
+    "aria": "轉盤共有 {n} 格，答案為 {names}",
+    "ariaAt": "轉盤共有 {n} 格，答案為 {names}，指針目前停在 {at}",
+    "separator": "、"
+  },
+  "mode": {
+    "legend": "選擇模式",
+    "two": "要／不要",
+    "maybe": "加入「再想想」",
+    "best": "三戰兩勝"
+  },
+  "result": {
+    "label": "結果",
+    "spin": "本次結果",
+    "none": "還沒開始轉",
+    "spinning": "轉動中…",
+    "round": "再按「轉」進行第 {n} 次",
+    "win": "「{answer}」以 {a} 比 {b} 勝出"
+  },
+  "tally": {
+    "h2": "次數統計",
+    "recent": "最近 10 次結果",
+    "empty": "目前還沒有結果",
+    "reset": "歸零"
+  },
+  "live": {
+    "result": "結果是「{name}」",
+    "win": "三戰兩勝結束，「{answer}」以 {a} 比 {b} 勝出",
+    "reset": "次數已歸零，最近紀錄也已清除"
+  },
+  "sections": {
+    "fair": {
+      "h2": "這個轉盤公平嗎？",
+      "body": [
+        "每次按下「轉」，系統會先用瀏覽器的密碼學亂數抽出答案，再讓轉盤停在對應的格子。「要／不要」模式共有 8 個等寬格子，「要」和「不要」各占 4 格，機率各是 50%；加入「再想想」後共有 9 格，三種答案各占 3 格，機率各為三分之一。次數統計和最近 10 次結果都只留在你的瀏覽器裡，不會上傳。"
+      ]
+    },
+    "best": {
+      "h2": "三戰兩勝模式怎麼玩？",
+      "body": [
+        "想多轉幾次再分勝負，可以切換到三戰兩勝模式，不過最後得到「要」或「不要」的機率仍各是 50%。這個模式只保留「要」和「不要」，每按一次中間的「轉」算一次，哪個答案先出現兩次就獲勝，每回合最多轉 3 次。分出勝負後再按「轉」，就會開始新的回合。"
+      ]
+    },
+    "custom": {
+      "h2": "可以輸入問題或改成自己的選項嗎？",
+      "body": [
+        "這一頁已經固定好「要」、「不要」和「再想想」，不能輸入題目或修改選項，打開就能直接轉。如果想自訂選項名稱或數量，可以改用本站的「轉盤抽籤」。"
+      ],
+      "link": "前往轉盤抽籤"
+    }
+  }
+}
