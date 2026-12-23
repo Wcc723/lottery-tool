@@ -71,9 +71,10 @@
 
 - `src/i18n/messages/<page>/<code>.json`，整支工具共用的字串放 `messages/tool/<code>.json`；`$meta` 記審稿紀錄，不會打包上線（J3）。
 - 狀態逐 key 從雜湊算：`ok`、`outdated`（原文改了）、`unreviewed`。`factualKeys` 底下的 key 變 outdated 時，要重審、正本審稿人 rebase，或寫有期限的 `i18nWaivers`（最多 30 天）。
-- **agent 不自己蓋章。** 蓋章等於宣告審稿人逐字看過，只在審稿人當次明確指示時代為執行，`--by` 寫審稿人自己的 id：
+- **站長的章 agent 不自己蓋。** `--by casper` 只在站長當次明確指示時代為執行。AI 交叉審過的稿用 AI 的章 `--by ai-cross`（workspace 決策 0027），`--ai` 寫起稿與審稿的兩家，要不同公司（`claude`、`codex`、`gemini`）。隱私權、條款、授權頁擋下來，站長蓋過而且字沒改的 key 不動，AI 也不能 rebase（改蓋那個語系）。AI 的章不算母語審過，頁面不會出現「譯文經母語人士審閱」：
 
   ```bash
+  npm run i18n:stamp -- --page about --locale ja --by ai-cross --ai gemini,codex [--keys a,b] [--updated]
   npm run i18n:stamp -- --page about --locale ja --by <id> [--keys a,b] [--updated]
   npm run i18n:stamp -- --rebase --page about --key sections.how.body.0 --by <正本審稿人> --reason "錯字"
   ```

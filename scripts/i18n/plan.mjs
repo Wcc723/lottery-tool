@@ -20,6 +20,7 @@ import { formatDate, withNote } from '../../src/shared/shell/i18n/format.mjs'
 import { OG_DEFAULT_IMAGE } from '../../src/components/brand.mjs'
 import { shellKeyStates, worstState } from '../../src/shared/shell/i18n/review.mjs'
 import {
+  AI_REVIEWER, aiStampProblem, isAiReviewer,
   MAX_WAIVER_DAYS, addDays, factualGate as sharedFactualGate, fileKeyStates, isFactual, isWaived, registryProblems, reviewerConflicts,
   siteNameProblem, todayUtc,
 } from '../../src/shared/shell/i18n/messages.mjs'
@@ -177,11 +178,9 @@ export function validateConfig(config, { registry = null } = {}) {
       if (typeof r?.native !== 'boolean') err(`reviewers.${code}.${r?.id}：native 要是 true 或 false`)
     }
   }
-  if (registry) {
-    errors.push(...registryProblems(registry).map((m) => `${REVIEWERS_FILE}：${m}`))
-    const lists = Object.fromEntries(Object.entries(reviewers).filter(([, list]) => Array.isArray(list)))
-    errors.push(...reviewerConflicts(lists, registry, 'tool.config.mjs 的 reviewers'))
-  }
+  if (registry) errors.push(...registryProblems(registry).map((m) => `${REVIEWERS_FILE}：${m}`))
+  const lists = Object.fromEntries(Object.entries(reviewers).filter(([, list]) => Array.isArray(list)))
+  errors.push(...reviewerConflicts(lists, registry, 'tool.config.mjs 的 reviewers'))
   for (const [i, w] of (config.i18nWaivers ?? []).entries()) {
     if (!w || !ids.has(w.page) && w.page !== TOOL_FILE) err(`i18nWaivers[${i}]：page 要是 pages 的 id 或 tool`)
     if (!known(w?.locale)) err(`i18nWaivers[${i}]：locale 不認得`)
@@ -432,7 +431,7 @@ export function waived(config, pageId, code, key, today) {
 /** C.12：不是正本，而且這頁與 tool 檔所有審稿紀錄的 by 都是 native: true 的審稿人（至少要有一筆紀錄） */
 export function showReviewedNote(config, code, files) {
   if (code === config.sourceLocale) return false
-  const natives = new Set((config.reviewers?.[code] ?? []).filter((r) => r.native).map((r) => r.id))
+  const natives = new Set((config.reviewers?.[code] ?? []).filter((r) => r.native && !isAiReviewer(r.id)).map((r) => r.id))
   const bys = files.flatMap((f) => Object.values(f?.$meta?.review ?? {}).map((r) => r?.by))
   return bys.length > 0 && bys.every((by) => natives.has(by))
 }
@@ -860,7 +859,7 @@ export function reviewGate({ config, single, entries, states, shellStates, files
       const natives = new Set((config.reviewers?.[e.locale] ?? []).filter((r) => r.native).map((r) => r.id))
       for (const id of [e.page, TOOL_FILE]) {
         for (const [key, r] of Object.entries(files(id, e.locale)?.$meta?.review ?? {})) {
-          if (!natives.has(r?.by)) fail(out, `live：${e.locale} 要母語審稿人，${id} 的 ${key} 是 ${r?.by} 蓋的章`)
+          if (!natives.has(r?.by) && !(r?.by === AI_REVIEWER && !aiStampProblem(r, id))) fail(out, `live：${e.locale} 要母語審稿人，${id} 的 ${key} 是 ${r?.by} 蓋的章`)
         }
       }
     }

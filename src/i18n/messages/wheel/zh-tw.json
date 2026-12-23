@@ -4,16 +4,24 @@
     "firstReviewedAt": "2026-12-03",
     "review": {
       "meta.title": {
-        "by": "codex",
+        "by": "ai-cross",
         "at": "2026-12-23",
         "s": null,
-        "c": "d8cba9654c8b"
+        "c": "d8cba9654c8b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       },
       "meta.description": {
-        "by": "codex",
+        "by": "ai-cross",
         "at": "2026-12-23",
         "s": null,
-        "c": "f55792a44b6d"
+        "c": "f55792a44b6d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       },
       "meta.ogImageAlt": {
         "by": "casper",

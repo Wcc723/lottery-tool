@@ -47,10 +47,10 @@ export default {
   xDefaultLocale: 'en',
   locales: ['en', 'zh-tw'],
   previewLocales: [],
+  // ai-cross：AI 交叉審的章（workspace 決策 0027），紀錄的 ai 欄寫起稿與審稿的兩家；隱私權、條款、授權頁不能蓋
   reviewers: {
-    // codex：AI 交叉審過的字用審稿 AI 自己的 id 蓋章，不寫 casper（站長 2026-12-23 改的工作台原則 now-stamp-needs-word），native 一律 false
-    'zh-tw': [{ id: 'casper', native: true }, { id: 'codex', native: false }],
-    en: [{ id: 'casper', native: false }],
+    'zh-tw': [{ id: 'casper', native: true }, { id: 'ai-cross', native: false }],
+    en: [{ id: 'casper', native: false }, { id: 'ai-cross', native: false }],
   },
   i18nWaivers: [],
   retired: [],

@@ -1,6 +1,8 @@
-// 審稿蓋章與 rebase（多語版型規格 I.4）。蓋章等於宣告「審稿人逐字看過」：agent 不自己蓋章，
-// 只在審稿人當次明確指示時代為執行，--by 寫審稿人自己的 id。
+// 審稿蓋章與 rebase（多語版型規格 I.4）。蓋章等於宣告「逐字看過」。AI 交叉審過的用 --by ai-cross（workspace 決策 0027），
+// --ai 寫起稿與審稿的兩家；隱私權、條款、授權頁擋下來，站長蓋過而且字沒改的 key 不動，也不能 rebase。
+// 站長的 id 只在站長當次明確指示時代為執行。
 //
+//   npm run i18n:stamp -- --page about --locale ja --by ai-cross --ai gemini,codex [其他參數同下]
 //   npm run i18n:stamp -- --page about --locale ja --by <id> [--keys a,b] [--updated]
 //   npm run i18n:stamp -- --rebase --page about --key sections.how.body.0 --by casper --reason "錯字"
 //
@@ -10,7 +12,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { LOCALE } from '../../src/shared/shell/i18n/locales.mjs'
 import {
-  STAMP_REMINDER, rebaseFiles as sharedRebaseFiles, reviewerProblem as sharedReviewerProblem, stampFile as sharedStampFile,
+  AI_REVIEWER, STAMP_REMINDER, humanStampedKeys, rebaseFiles as sharedRebaseFiles, reviewerProblem as sharedReviewerProblem, stampFile as sharedStampFile,
 } from '../../src/shared/shell/i18n/messages.mjs'
 import { ROOT, TOOL_FILE, fileKeyStates, makeReadJson, messagesFile, todayUtc } from './plan.mjs'
 
@@ -29,9 +31,9 @@ export function reviewerProblem(config, code, by) {
  * 蓋章：對指定（或全部）key 寫入目前的 c、s、by、at；所有 key 都 ok、還沒有 firstReviewedAt 時寫入它；--updated 時寫 updatedAt。
  * 回新的檔案物件（不改原物件）。
  */
-export function stampFile(file, source, { code, config, by, at, keys = null, updated = false }) {
+export function stampFile(file, source, { code, config, id, by, ai = null, at, keys = null, updated = false }) {
   return sharedStampFile(file, source, {
-    code, by, at, keys, updated, reviewers: config.reviewers, sourceLocale: config.sourceLocale, label: REVIEWERS_LABEL,
+    code, id, by, ai, at, keys, updated, reviewers: config.reviewers, sourceLocale: config.sourceLocale, label: REVIEWERS_LABEL,
   })
 }
 
@@ -48,7 +50,7 @@ export function rebaseFiles(files, source, { key, by, at, reason, config }) {
 
 /** 參數解析 */
 export function parseStampArgs(argv) {
-  const o = { rebase: false, page: null, locale: null, by: null, keys: null, key: null, reason: null, updated: false, at: null }
+  const o = { rebase: false, page: null, locale: null, by: null, ai: null, keys: null, key: null, reason: null, updated: false, at: null }
   const rest = [...argv]
   while (rest.length) {
     const a = rest.shift()
@@ -61,6 +63,7 @@ export function parseStampArgs(argv) {
     else if (a === '--page') o.page = val()
     else if (a === '--locale') o.locale = val()
     else if (a === '--by') o.by = val()
+    else if (a === '--ai') o.ai = val().split(',').map((s) => s.trim()).filter(Boolean)
     else if (a === '--keys') o.keys = val().split(',').map((s) => s.trim()).filter(Boolean)
     else if (a === '--key') o.key = val()
     else if (a === '--reason') o.reason = val()
@@ -70,6 +73,7 @@ export function parseStampArgs(argv) {
   }
   if (!o.page || !o.by) throw new Error('要給 --page 與 --by')
   if (o.rebase && !o.key) throw new Error('--rebase 要給 --key')
+  if (o.rebase && o.ai) throw new Error('--ai 只給蓋章用，AI 不能 rebase')
   if (!o.rebase && !o.locale) throw new Error('蓋章要給 --locale')
   if (o.at && !/^\d{4}-\d{2}-\d{2}$/.test(o.at)) throw new Error('--at 要是 YYYY-MM-DD')
   return o
@@ -95,9 +99,11 @@ export async function main(argv = process.argv.slice(2), { root = ROOT, log = co
   }
   const rel = messagesFile(o.page, o.locale)
   const file = JSON.parse(readFileSync(join(root, rel), 'utf8'))
-  const next = stampFile(file, source, { code: o.locale, config, by: o.by, at, keys: o.keys, updated: o.updated })
+  const next = stampFile(file, source, { code: o.locale, config, id: o.page, by: o.by, ai: o.ai, at, keys: o.keys, updated: o.updated })
   writeFileSync(join(root, rel), json(next))
   const states = fileKeyStates(next, source, o.locale, config.sourceLocale)
+  const kept = o.by === AI_REVIEWER ? humanStampedKeys(file, source, { code: o.locale, keys: o.keys, sourceLocale: config.sourceLocale }) : []
+  if (kept.length) log(`站長蓋過而且字沒改的 ${kept.length} 個 key 不動`)
   const left = Object.entries(states).filter(([, s]) => s !== 'ok').map(([k]) => k)
   log(`蓋章 ${rel}（by ${o.by}，${o.keys ? `${o.keys.length} 個 key` : '全部 key'}）${left.length ? `；還沒 ok 的 key：${left.join('、')}` : '；全部 ok'}`)
   return 0
