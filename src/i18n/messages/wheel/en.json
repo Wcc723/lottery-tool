@@ -6,13 +6,13 @@
       "meta.title": {
         "by": "casper",
         "at": "2026-12-10",
-        "s": "592b009ef4a9",
+        "s": "d8cba9654c8b",
         "c": "92f66fbc7ab4"
       },
       "meta.description": {
         "by": "casper",
         "at": "2026-12-10",
-        "s": "7053abc3ae85",
+        "s": "f55792a44b6d",
         "c": "b5c833db282e"
       },
       "meta.ogImageAlt": {
@@ -904,7 +904,20 @@
         "c": "194161590553"
       }
     },
-    "rebases": [],
+    "rebases": [
+      {
+        "key": "meta.title",
+        "by": "codex",
+        "at": "2026-12-23",
+        "reason": "繁中搜尋標題與說明改寫，英文版另外寫、功能事實沒變"
+      },
+      {
+        "key": "meta.description",
+        "by": "codex",
+        "at": "2026-12-23",
+        "reason": "繁中搜尋標題與說明改寫，英文版另外寫、功能事實沒變"
+      }
+    ],
     "factualKeys": []
   },
   "meta": {

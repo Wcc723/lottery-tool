@@ -48,7 +48,8 @@ export default {
   locales: ['en', 'zh-tw'],
   previewLocales: [],
   reviewers: {
-    'zh-tw': [{ id: 'casper', native: true }],
+    // codex：AI 交叉審過的字用審稿 AI 自己的 id 蓋章，不寫 casper（站長 2026-12-23 改的工作台原則 now-stamp-needs-word），native 一律 false
+    'zh-tw': [{ id: 'casper', native: true }, { id: 'codex', native: false }],
     en: [{ id: 'casper', native: false }],
   },
   i18nWaivers: [],
