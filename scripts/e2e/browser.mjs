@@ -26,7 +26,11 @@ export async function openBrowser({ dist = join(ROOT, 'dist'), env = process.env
   if (!existsSync(dist)) throw new Error(`找不到 ${dist}，先 npm run build 或 npm run build:preview`)
   const bin = findChrome(env)
   if (!bin) throw new Error('找不到 Chrome：設定 CHROME_PATH')
-  const server = createServer((req, res) => {
+  // 測試可以自己接走某些網址（browser.intercept）：fn(路徑) 回 { status, headers, body } 就用它，回 null 照常給檔案
+  let intercept = null
+  const server = createServer(async (req, res) => {
+    const own = await intercept?.(req.url ?? '/', req)
+    if (own) { res.writeHead(own.status, own.headers); res.end(own.body); return }
     const r = resolveStatic(dist, req.url ?? '/')
     if (r.status === 307) { res.writeHead(307, { location: r.location }); res.end(); return }
     if (!r.file) { res.writeHead(404); res.end('not found'); return }
@@ -163,6 +167,7 @@ export async function openBrowser({ dist = join(ROOT, 'dist'), env = process.env
 
   return {
     base, downloadDir, newPage,
+    intercept(fn) { intercept = fn },
     /**
      * 等 downloadDir 出現下載完成的檔，回檔名陣列。name 指定就等那一個檔。
      * 不算：.crdownload、Chrome 先放的 0 位元組占位檔、Chrome 自己產生的 downloads.html。

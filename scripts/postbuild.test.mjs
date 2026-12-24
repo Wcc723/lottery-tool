@@ -32,6 +32,7 @@ test('sitemapXml：只列 indexable，loc 等於 canonical，沒有 xhtml:link�
 
 test('headersFile：規則都帶 /<slug>，沒有 Referrer-Policy、X-Robots-Tag、Content-Language', () => {
   const h = headersFile(SLUG)
+  assert.ok(!h.includes('/assets/'), '程式檔不給長快取：_headers 不分狀態碼，404 也會被記一年')
   for (const line of h.split('\n').filter((l) => l && !l.startsWith(' '))) assert.ok(line.startsWith(`/${SLUG}/`))
   assert.ok(!/Referrer-Policy|X-Robots-Tag|Content-Language/i.test(h))
 })

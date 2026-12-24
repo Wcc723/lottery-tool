@@ -40,13 +40,14 @@ export function sitemapXml(plan) {
 
 /**
  * _headers：只有資產根目錄那一份有效，規則路徑一律帶 /<slug>。
+ * /assets/* 不給長快取，用 Cloudflare 的預設（max-age=0, must-revalidate，沒變就回 304）：這份規則只看路徑、不看狀態碼，
+ * 長快取連 404 也會套到。剛部署完的半分鐘，新網頁到了、程式檔還回 404，瀏覽器會把壞的記一年（2026-12-24 實際發生）。
+ * 字型的檔名固定、很少新增，留著一年快取，免得每一頁都先閃一下備用字。
  * 不設 Referrer-Policy 的 no-referrer、same-origin（AdSense 同意訊息要跨來源送 referrer），
  * 不送 X-Robots-Tag（robots 只由 stage 決定、寫在 HTML），不送 Content-Language 與帶 hreflang 的 Link（M.1 第 12 題）。
  */
 export function headersFile(slug) {
   return [
-    `/${slug}/assets/*`,
-    '  Cache-Control: public, max-age=31536000, immutable',
     `/${slug}/fonts/*`,
     '  Cache-Control: public, max-age=31536000, immutable',
     `/${slug}/*`,
