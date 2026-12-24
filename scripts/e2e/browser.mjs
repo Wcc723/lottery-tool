@@ -34,7 +34,8 @@ export async function openBrowser({ dist = join(ROOT, 'dist'), env = process.env
     res.end(readFileSync(r.file))
   })
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
-  const base = `http://127.0.0.1:${server.address().port}`
+  // E2E_BASE=https://www.casper.tw 對線上跑（上線後十分鐘內的檢查）；GA 與廣告照 BLOCKED 擋掉
+  const base = process.env.E2E_BASE || `http://127.0.0.1:${server.address().port}`
   const profile = mkdtempSync(join(tmpdir(), 'cs-e2e-'))
   const downloadDir = mkdtempSync(join(tmpdir(), 'cs-e2e-dl-'))
   const chrome = launchChrome(bin, profile)

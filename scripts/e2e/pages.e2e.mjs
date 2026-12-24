@@ -31,6 +31,8 @@ export default async ({ browser, assert, log }) => {
   await p.click('.lt-modes__tab[data-mode="comments"]')
   await p.waitFor(() => document.querySelector('.lt-modes__tab[aria-current]')?.dataset.mode === 'comments')
   await p.goto('/lottery-tool/#wheel')
+  // #wheel 不是首頁的模式，停在名單抽獎（分頁列的標示在掛載後才畫，線上比較慢，要等）
+  await p.waitFor(() => !!document.querySelector('.lt-modes__tab[aria-current]'))
   assert.equal(await current(), 'list', '#wheel 不是首頁的模式')
   await p.goto('/lottery-tool/en/#numbers')
   await p.waitFor(() => document.querySelector('.lt-modes__tab[aria-current]')?.dataset.mode === 'numbers')

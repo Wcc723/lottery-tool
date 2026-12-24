@@ -226,6 +226,25 @@ export default async ({ browser, assert, log }) => {
   log('一次抽 60 位：捲動區的空白鍵不抽、存不進去有提醒')
   await g.close()
 
+  // ── 頁面開好之後斷網：照樣開獎、投影（主持台與投影包在頁面裡，不是按了才下載） ──
+  const off = await browser.newPage({ width: 1280, height: 900, reducedMotion: true, isolated: true })
+  for (const path of ['/lottery-tool/', '/lottery-tool/comments/']) {
+    await off.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
+    await off.goto(path)
+    await off.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
+    await startHost(off, '開始抽獎', { scope: '.lt-card' })
+    await off.key(' ')
+    await off.waitFor('.lt-host__name')
+    await off.click('#lt-host-h')
+    await off.key('p')
+    await off.waitFor('dialog.lt-stage[open] .lt-pj')
+    await off.key(' ')
+    await off.waitFor('.lt-pj.is-reveal .lt-pj__name')
+    await off.key('Escape')
+  }
+  log('斷網也能開獎、投影（首頁、留言抽獎）')
+  await off.close()
+
   // ── en 首頁 ─────────────────────────────────────────────────────────
   const e = await browser.newPage({ width: 1280, height: 900, reducedMotion: true })
   await fresh(e, '/lottery-tool/en/')
