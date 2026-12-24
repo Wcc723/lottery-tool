@@ -22,6 +22,7 @@ import { useHotkeys } from '../../composables/use-hotkeys'
 import { announce } from '../../composables/use-announce'
 import { prefersReducedMotion, useReducedMotion } from '../../composables/use-reduced-motion'
 import { useSession, useSessionEvent, type ChangedPayload } from '../lottery/use-session'
+import { useHomeUi } from '../lottery/home-ui'
 import {
   HOST_ROLL, canGoNext, lastBatch, poolKind, primaryState, progressInfo, reelStrip, rollPlan, shortNotice, skippedSlots, unitOf,
 } from './reel.mjs'
@@ -32,6 +33,7 @@ import HostOrder from './HostOrder.vue'
 import BonusDialog from './BonusDialog.vue'
 
 const session = useSession()
+const ui = useHomeUi()
 const tx = useHostText()
 const { t } = tx
 const reduced = useReducedMotion()
@@ -197,12 +199,16 @@ function onSelect(prizeId: string) {
   showNotice(t('host.notice.selected', { prize: tx.prize(prize) }))
   nextTick(() => drawBtn.value?.focus())
 }
-function doUndo() {
+async function doUndo() {
   if (busy.value || !session.event) return
   if (!session.canUndo) { showNotice(t('host.notice.nothingToUndo')); return }
+  const ask = session.undoConfirm()
+  if (ask && !(await ui.confirm(ask))) return
   openAbsentId.value = null
   const undone = session.undo()
   if (undone) showNotice(session.undoText(undone))
+  // 都抽完之後撤銷：大按鈕這時才畫出來
+  if (byPointer) setTimeout(focusDraw)
 }
 function toggleProjector() {
   // 揭曉中也能開投影：主持台直接停在結果（結果早就決定了），投影接著顯示
@@ -252,7 +258,7 @@ function onAnyClick(e: MouseEvent) {
   byPointer = e.detail > 0
   if (!byPointer) return
   focusDraw()
-  setTimeout(focusDraw) // 都抽完之後撤銷：按鈕的動作做完、畫面更新之後，大按鈕才畫出來
+  setTimeout(focusDraw) // 都抽完之後插入加碼獎這類：動作做完、畫面更新之後，大按鈕才畫出來
 }
 /** 加碼獎視窗關掉：都抽完時打開的，大按鈕這時才有 */
 function onBonusClosed() { if (byPointer) focusDraw() }

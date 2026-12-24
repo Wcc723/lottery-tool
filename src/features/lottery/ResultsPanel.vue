@@ -74,7 +74,9 @@ const copyText = () => session.resultText()
 function onCsv() {
   session.exportCsv()
 }
-function onUndo() {
+async function onUndo() {
+  const ask = session.undoConfirm()
+  if (ask && !(await ui.confirm(ask))) return
   const info = session.undo()
   if (info) ui.notify(session.undoText(info))
 }

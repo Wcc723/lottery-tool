@@ -99,6 +99,7 @@ import { csvFilename, csvStringify } from '../../lib/csv.mjs'
 import { downloadCsv } from '../../core/download'
 import { trackDraw } from '../../core/track.mjs'
 import { usePersist } from '../../composables/use-persist'
+import type { ConfirmOptions } from './home-ui'
 import { useSaves, type Saves } from '../../composables/use-saves'
 import {
   SESSION_VERSION, defaults, drawCount as perPressOf, eventConfig, fromSaved, newPrize as makePrize, parseList, peopleFor, poolInfo,
@@ -212,6 +213,8 @@ export interface Session {
 
   prizeName(prize: Prize | null | undefined): string
   undoText(info: UndoInfo | null | undefined): string
+  /** 撤銷前要問的話（標題、內容、按鈕）；不用問是 null */
+  undoConfirm(): ConfirmOptions | null
   resultText(event?: DrawEvent | null): string
   csvRows(event?: DrawEvent | null): (string | number)[][]
   exportCsv(event?: DrawEvent | null): boolean
@@ -488,6 +491,15 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
         default: return t('session.undo.other')
       }
     }
+    /**
+     * 撤銷之前要不要先問：會拿掉得獎者的（抽出、不在場重抽）要，撤了沒有重做可救；只換獎項、插入加碼獎的不問。
+     * 主持台、投影、得獎名單的撤銷（按鈕與 Z 鍵）都先看這個（2026-12-24：不能一個鍵就改掉得獎名單）
+     */
+    function undoConfirm(): ConfirmOptions | null {
+      const info = undoPreview.value
+      if (info?.type !== 'draw' && info?.type !== 'absent') return null
+      return { title: t('host.actions.undo'), message: undoText(info), confirm: t('host.actions.undo'), danger: true }
+    }
     const resultText = (ev: DrawEvent | null = eventRef.value) => (ev ? draw.resultText(ev, strings) : '')
     const csvRows = (ev: DrawEvent | null = eventRef.value) => (ev ? draw.exportRows(ev, strings) : [])
     function exportCsv(ev: DrawEvent | null = eventRef.value) {
@@ -542,6 +554,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       attachExtra: (x: SessionExtra) => { extra.value = markRaw(x) },
       prizeName,
       undoText,
+      undoConfirm,
       resultText,
       csvRows,
       exportCsv,

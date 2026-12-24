@@ -25,6 +25,7 @@ import { useHotkeys } from '../../composables/use-hotkeys'
 import { announce } from '../../composables/use-announce'
 import { prefersReducedMotion, useReducedMotion } from '../../composables/use-reduced-motion'
 import { useSession, useSessionEvent, type ChangedPayload } from '../lottery/use-session'
+import type { ConfirmOptions } from '../lottery/home-ui'
 import { eventConfig } from '../lottery/session.mjs'
 import { lastBatch, reelStrip, rollPlan, unitOf } from '../host/reel.mjs'
 import { useHostText } from '../host/use-host-text'
@@ -40,6 +41,8 @@ const props = defineProps<{
   toggleFullscreen: () => void | Promise<void>
   fullscreen: boolean
   canFullscreen: boolean
+  /** 確認框（ProjectorStage 放的，要在這個畫面外面：開著時這裡的快捷鍵不理） */
+  confirm: (o: ConfirmOptions) => Promise<boolean>
 }>()
 
 const session = useSession()
@@ -284,9 +287,11 @@ function onNext() {
   session.nextPrize()
   if (left) showMsg(t('projector.msg.nextLeft', { prize: name, n: left }))
 }
-function onUndo() {
+async function onUndo() {
   if (roll.value || !session.event || !session.ui.hostOpen) return
   if (!session.canUndo) { showMsg(t('projector.msg.nothingToUndo')); return }
+  const ask = session.undoConfirm()
+  if (ask && !(await props.confirm(ask))) return
   session.undo()
 }
 

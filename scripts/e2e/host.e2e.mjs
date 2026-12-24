@@ -61,6 +61,7 @@ export default async ({ browser, assert, log }) => {
   assert.equal(await winCount(p), 1, '焦點在主持台外，Z 不撤銷')
   await p.click('#lt-host-h')
   await p.key('z')
+  await p.click('.lt-confirm[open] .lt-confirm__danger')
   await p.waitFor(() => document.querySelectorAll('.lt-host__winlist .lt-host__win').length === 0)
   assert.match(await noticeText(p), /撤銷/)
   log('Z 只在主持台裡、撤銷有提示')

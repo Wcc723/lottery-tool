@@ -13,11 +13,15 @@ import { nextTick, onMounted, useTemplateRef, watch } from 'vue'
 import StageDialog from '../../components/StageDialog.vue'
 import { useI18n } from '../../i18n'
 import { useSession } from '../lottery/use-session'
+import ConfirmDialog from '../lottery/ConfirmDialog.vue'
+import type { ConfirmOptions } from '../lottery/home-ui'
 import ProjectorScreen from './ProjectorScreen.vue'
 
 const session = useSession()
 const { t } = useI18n()
 const stage = useTemplateRef<InstanceType<typeof StageDialog>>('stage')
+const confirmDlg = useTemplateRef<InstanceType<typeof ConfirmDialog>>('confirmDlg')
+const confirm = (o: ConfirmOptions) => confirmDlg.value?.ask(o) ?? Promise.resolve(false)
 let opener: HTMLElement | null = null
 
 function sync() {
@@ -59,7 +63,9 @@ function onClose() {
         :toggle-fullscreen="toggleFullscreen"
         :fullscreen="fullscreen"
         :can-fullscreen="canFullscreen"
+        :confirm="confirm"
       />
+      <ConfirmDialog ref="confirmDlg" />
     </template>
   </StageDialog>
 </template>

@@ -115,6 +115,9 @@ export default async ({ browser, assert, log }) => {
   // 重新整理之後還能撤銷：最後一個獎的 999 位收回去
   await p.click('#lt-host-h')
   await p.key('z')
+  await p.waitFor('.lt-confirm[open]')
+  assert.match(await p.evaluate(() => document.querySelector('.lt-confirm[open]').textContent), /等 999 筆/)
+  await p.click('.lt-confirm[open] .lt-confirm__danger')
   await p.waitFor(() => document.querySelectorAll('.lt-host__winlist .lt-host__win').length === 0)
   await waitSaved(p, 3996)
   assert.deepEqual((await saved(p)).records, all.records.slice(0, 3996), '撤銷後回到前四個獎，其他得獎者不變')
