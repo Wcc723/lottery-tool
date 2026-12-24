@@ -1,0 +1,727 @@
+{
+  "$meta": {
+    "updatedAt": null,
+    "firstReviewedAt": null,
+    "review": {}
+  },
+  "meta": {
+    "title": "くじ引き・抽選ツール｜無料で名前・数字をランダム抽選",
+    "description": "忘年会や二次会、授業の指名に使える無料・登録不要のくじ引きツールです。Excelの貼り付けや番号指定で重複なし抽選ができ、賞ごとの進行、欠席者の再抽選、大画面表示、CSV出力に対応。名簿はサーバーに送信されません。",
+    "ogImageAlt": "青い工具箱を抱えたブルーグレーの小さなオバケと、まわりに浮かぶ定規、鉛筆、電卓"
+  },
+  "h1": "無料のくじ引き・抽選ツール",
+  "lead": "名簿の貼り付けや番号の範囲指定で、重複なし抽選ができます。賞ごとの順番抽選や欠席者の再抽選、大画面表示にも対応しており、登録不要ですぐ使えます。",
+  "list": {
+    "h2": "参加者名簿",
+    "label": "1行に1人入力、またはExcelの表を貼り付け（部署列なども可）",
+    "labelShort": "名簿（1行に1人）",
+    "empty": "名簿を貼り付けるか、「数字抽選」に切り替えて使えます",
+    "emptyHint": "Excelの表を貼り付けたり、CSVファイルをインポートしたりできます",
+    "sampleBadge": "サンプル",
+    "count": "{n}人",
+    "colNote": {
+      "header": "1行目の「{name}」は見出しとして扱い、名簿に含めません",
+      "columns": "{n}列を検出。「{name}」を抽選し、大画面表示では名前のみ表示します",
+      "columnsShow": "{n}列を検出。「{name}」を抽選し、大画面表示では「{show}」も一緒に表示します"
+    },
+    "columns": {
+      "toggle": "列の設定",
+      "nameCol": "抽選する列",
+      "showCol": "大画面表示で一緒に表示",
+      "showNone": "なし（名前のみ）",
+      "header": "1行目を見出しにする"
+    },
+    "dup": {
+      "withShow": "同姓同名が{n}組あります（{names}）。当選時は「{show}」も一緒に表示します。",
+      "noShow": "同姓同名が{n}組あります（{names}）。見分けられるよう、部署や番号の列を足しておくと安心です。",
+      "separator": "、",
+      "more": "ほか"
+    },
+    "clear": "クリア",
+    "loadSample": "サンプルを読み込む",
+    "paste": "貼り付け",
+    "pasteFallback": "名簿の入力欄を長押しして、「貼り付け」を選びます。",
+    "clearConfirm": {
+      "title": "名簿をクリアしますか？",
+      "message": "名簿の{n}人分をすべて削除します。",
+      "confirm": "クリア"
+    },
+    "import": {
+      "noNames": "ファイルの中身を確認して、もう一度インポートしてください。「{name}」に名簿が見つかりませんでした。",
+      "replaceTitle": "「{name}」で名簿を置き換えますか？",
+      "replaceMessage": "現在の名簿（{from}人）を、ファイルの{to}人に置き換えます。",
+      "replace": "置き換える",
+      "done": "「{name}」をインポートしました（{n}人）"
+    },
+    "live": {
+      "cleared": "名簿をクリアしました",
+      "sampleLoaded": "サンプル名簿（{n}人）を読み込みました",
+      "pasted": "名簿を貼り付けました。現在{n}人です"
+    }
+  },
+  "numbers": {
+    "h2": "番号の範囲",
+    "lead": "授業の出席番号やイベントの整理番号など、名簿を作らずに番号だけで抽選できます。",
+    "from": "開始",
+    "to": "終了",
+    "count": "{n}個の番号",
+    "skip": "除外する番号（任意・カンマ区切り）",
+    "skipPlaceholder": "例：7, 20-25",
+    "skipHint": "欠席や欠番を除外したいときに入力します。連番は「20-25」のように指定できます。",
+    "skipped": "{n}個を除外します（{list}）。",
+    "outside": "範囲外の{n}個は無視されます。",
+    "listSeparator": "、",
+    "listMore": "{list}…",
+    "errors": {
+      "missing": "「開始」と「終了」の両方に番号を入力してください。",
+      "order": "「終了」は「開始」以上の番号にしてください。",
+      "tooMany": "番号は{max}個以下になるよう範囲を狭めてください。",
+      "allSkipped": "除外する番号を減らすか、範囲を広げてください。すべての番号が除外されています。"
+    }
+  },
+  "prizes": {
+    "h2": "賞の設定",
+    "hint": "小さな賞から順に並べます。上から順に抽選されます",
+    "hintComments": "賞{n}件・計{total}名、上から順に抽選します",
+    "phoneHead": "小さな賞から順に並べます（タップで編集）",
+    "quotaHead": "当選人数",
+    "listLabel": "賞リスト（上から順に抽選）",
+    "namePlaceholder": "賞名",
+    "nameLabel": "{n}番目の賞名",
+    "editLabel": "{n}番目の賞「{name}」を編集",
+    "dragLabel": "「{name}」をドラッグで並び替え（上下キーでも移動可）",
+    "quotaLabel": "「{name}」の当選人数",
+    "quotaDec": "「{name}」の当選人数を減らす",
+    "quotaInc": "「{name}」の当選人数を増やす",
+    "quotaUnit": "名",
+    "moveUp": "「{name}」を前へ移動",
+    "moveDown": "「{name}」を後ろへ移動",
+    "deleteLabel": "「{name}」を削除",
+    "add": "賞を追加",
+    "none": {
+      "title": "賞は未設定",
+      "text": "賞を設定しなければ、そのままくじ引きとして使えます。忘年会などで順番に抽選したいときは、小さな賞から追加します。"
+    },
+    "pick": {
+      "label": {
+        "person": "1回に引く人数",
+        "number": "1回に引く数"
+      },
+      "dec": {
+        "person": "1回に引く人数を1人減らす",
+        "number": "1回に引く数を1個減らす"
+      },
+      "inc": {
+        "person": "1回に引く人数を1人増やす",
+        "number": "1回に引く数を1個増やす"
+      },
+      "value": {
+        "person": "{n}人",
+        "number": "{n}個"
+      }
+    },
+    "loadSample": "忘年会のサンプルを読み込む（5件）",
+    "summary": {
+      "none": {
+        "person": "賞は未設定のため、1回につき{n}人抽選します。",
+        "number": "賞は未設定のため、1回につき{n}個抽選します。"
+      },
+      "repeat": {
+        "person": "賞{n}件・計{total}名（名簿{pool}人）。同じ人が重複当選する設定です。",
+        "number": "賞{n}件・計{total}名（番号{pool}個）。同じ番号が重複して出る設定です。"
+      },
+      "left": {
+        "person": "賞{n}件・計{total}名（名簿{pool}人）。すべて引き終えると{left}人残ります。",
+        "number": "賞{n}件・計{total}名（番号{pool}個）。すべて引き終えると{left}個残ります。"
+      },
+      "over": {
+        "person": "賞{n}件・計{total}名に対し、名簿{pool}人で{over}人不足しています。後ろの賞が埋まりません。",
+        "number": "賞{n}件・計{total}名に対し、番号{pool}個で{over}個不足しています。後ろの賞が埋まりません。"
+      },
+      "tip": "賞を設定せずに、そのままくじ引きもできます。"
+    },
+    "sampleNote": "忘年会向けのサンプルが入っています。このまま編集して使えます。",
+    "clearSample": "サンプルをクリア",
+    "commentsSample": {
+      "winners": "当選者",
+      "backup": "補欠"
+    },
+    "deleteConfirm": {
+      "title": "「{name}」を削除しますか？",
+      "message": "この賞と当選人数{n}名分を削除します。",
+      "confirm": "削除"
+    },
+    "live": {
+      "added": "「{name}」を一番下に追加しました",
+      "deleted": "「{name}」を削除しました",
+      "moved": "「{name}」を{n}番目に移動しました",
+      "sampleLoaded": "サンプルの賞を読み込みました",
+      "sampleCleared": "サンプルの賞をクリアし、賞なしの抽選に切り替えました"
+    },
+    "sheet": {
+      "title": "賞の編集",
+      "position": "{n}番目／全{total}件",
+      "name": "賞名",
+      "color": "色",
+      "order": "抽選順",
+      "up": "前へ",
+      "down": "後ろへ",
+      "delete": "この賞を削除",
+      "done": "完了"
+    },
+    "colors": {
+      "green": "緑",
+      "cyan": "水色",
+      "indigo": "藍色",
+      "orange": "オレンジ",
+      "pink": "ピンク",
+      "purple": "紫",
+      "red": "赤",
+      "yellow": "黄色",
+      "teal": "青緑"
+    }
+  },
+  "draw": {
+    "start": "抽選開始",
+    "continue": "抽選を再開",
+    "projector": "大画面表示",
+    "hint": "抽選中はSpaceキーで次を引けます。大画面表示では画面いっぱいに映し、Escキーで抽選画面に戻ります。",
+    "restored": "この端末に保存されていた前回の進行を読み込みました。",
+    "stale": "新しい設定を反映するには、この抽選を終えて新しく開始します。進行中の抽選には影響しません。",
+    "restart": {
+      "title": "新しく抽選を始めますか？",
+      "message": "前回の当選者（{n}名）はクリアされます。残す場合は先に「コピー」か「CSV出力」で控えてください。",
+      "confirm": "新しく開始"
+    },
+    "confirm": {
+      "cancel": "キャンセル"
+    },
+    "errors": {
+      "listEmpty": "名簿を貼り付けるか、インポートすると開始できます。",
+      "numbersEmpty": "番号の範囲や除外番号を見直してください。対象の番号がありません。",
+      "commentsEmpty": "コメントを貼り付けるか、条件を見直すと開始できます。",
+      "quota": "各賞の当選人数は1名以上が必要です。"
+    },
+    "tabs": {
+      "label": "抽選設定",
+      "list": "名簿",
+      "numbers": "番号",
+      "comments": "コメント",
+      "prizes": "賞",
+      "results": "結果"
+    },
+    "options": {
+      "more": "詳細設定",
+      "hintNoRepeat": "重複なし",
+      "hintRepeat": "重複あり",
+      "title": "イベント名",
+      "titleHint": "大画面表示に反映",
+      "titlePlaceholder": "例：忘年会の景品抽選",
+      "noRepeat": "重複当選なし",
+      "batch": "1回の抽選数",
+      "batchOne": {
+        "person": "1人",
+        "number": "1個"
+      },
+      "batchAll": "この賞の当選人数すべて"
+    },
+    "storage": {
+      "failed": "ブラウザに保存できない状態です（シークレットモードや容量不足など）。このまま抽選は使えますが、再読み込みすると進行が消えます。"
+    },
+    "bar": {
+      "label": "抽選操作",
+      "allDone": "すべて抽選完了",
+      "allDoneQuick": "抽選完了",
+      "doneSub": "全{prizes}賞・計{n}名当選",
+      "doneSubQuick": "計{n}名当選",
+      "quick": {
+        "person": "賞なし：{n}人引く",
+        "number": "賞なし：{n}個引く"
+      },
+      "wonSoFar": "{n}名抽選済み",
+      "prizeLive": "{prize}（{won}/{quota}名）",
+      "prizePlan": "{prize}（{quota}名）",
+      "current": "全{n}賞中{i}番目",
+      "full": "この賞は抽選完了",
+      "short": {
+        "list": "名簿の残りが足りません",
+        "numbers": "残りの番号が足りません",
+        "comments": "残りのコメントが足りません"
+      },
+      "used": {
+        "list": "名簿はすべて抽選済みです",
+        "numbers": "番号はすべて抽選済みです",
+        "comments": "コメントはすべて抽選済みです"
+      },
+      "left": {
+        "person": "残り{n}人",
+        "number": "残り番号{n}個"
+      },
+      "pool": {
+        "person": "名簿{n}人",
+        "number": "番号{n}個"
+      },
+      "start": "抽選開始",
+      "continue": "抽選を再開",
+      "drawOne": "次を引く",
+      "drawBatch": "{n}名引く",
+      "drawQuick": {
+        "person": "{n}人引く",
+        "number": "{n}個引く"
+      },
+      "next": "次の賞へ",
+      "end": "終了して結果へ"
+    },
+    "demo": {
+      "h2": "3ステップで抽選",
+      "steps": [
+        "名簿を貼り付けるか、「数字抽選」に切り替えます。",
+        "賞と当選人数を入力し、下位の賞から順に並べます。",
+        "「抽選開始」を押すと名前が流れて止まり、当選者が表示されます。"
+      ],
+      "pause": "デモを一時停止",
+      "play": "デモを再生",
+      "reduced": "端末の「動きを減らす」設定がオンのため、デモはアニメーションなしで結果を表示します。",
+      "prize": "{prize}（{n}/{total}名目）",
+      "pop": "{name}（{group}）"
+    }
+  },
+  "results": {
+    "h2": "当選者一覧",
+    "meta": {
+      "none": "未抽選",
+      "count": "{n}名抽選済み",
+      "quota": "{n}/{total}名抽選済み"
+    },
+    "undo": "元に戻す",
+    "clear": "当選者をクリア",
+    "clearConfirm": {
+      "title": "当選者をクリアしますか？",
+      "message": "この抽選の当選者と欠席の記録がすべてクリアされ、元に戻せません。残す場合は先に「コピー」か「CSV出力」で控えてください。",
+      "confirm": "クリア"
+    },
+    "status": {
+      "implicit": "{n}名抽選済み",
+      "full": "{n}/{quota}名・完了",
+      "current": "{n}/{quota}名・抽選中",
+      "short": "{n}/{quota}名・未完了"
+    },
+    "absent": "欠席",
+    "redraw": "再抽選",
+    "bonus": "追加賞",
+    "chipTitle": "{n}名目・{time}",
+    "more": "ほか{n}名を表示",
+    "less": "折りたたむ",
+    "empty": {
+      "title": "当選者はまだいません",
+      "text": "当選者は賞ごとに抽選時刻つきで一覧表示され、コピーやCSV出力ができます。欠席による再抽選の記録も残ります。"
+    },
+    "first": "最初に抽選",
+    "planQuota": "0/{n}名",
+    "why": "1名目を引くと、コピーやCSV出力が使えるようになります。当選者は賞ごとに抽選時刻つきで並び、欠席による再抽選も記録されます。",
+    "live": {
+      "cleared": "当選者をクリアしました。"
+    }
+  },
+  "host": {
+    "label": "抽選画面",
+    "status": "抽選中",
+    "local": {
+      "person": "名簿{n}名・ブラウザ内のみで処理",
+      "number": "番号{n}個・ブラウザ内のみで処理",
+      "account": "アカウント{n}件・ブラウザ内のみで処理"
+    },
+    "projector": "大画面表示",
+    "end": "終了して結果へ",
+    "progress": {
+      "prize": "賞{index}/{count}",
+      "prizeWon": "{prize}：{won}/{quota}名",
+      "quickWon": "{n}名抽選済み",
+      "left": {
+        "person": "残り{n}名",
+        "number": "残り番号{n}個"
+      },
+      "done": "全{n}賞完了",
+      "total": "合計{n}名"
+    },
+    "short": {
+      "empty": {
+        "person": "名簿の候補をすべて引き終わりました。「終了して結果へ」から結果画面に進めます。",
+        "number": "番号をすべて引き終わりました。「終了して結果へ」から結果画面に進めます。",
+        "account": "アカウントをすべて引き終わりました。「終了して結果へ」から結果画面に進めます。"
+      },
+      "next": {
+        "person": "名簿に候補が残っていません。「{prize}」はあと{n}名分あります。「次の賞へ」または「終了して結果へ」に進めます。",
+        "number": "番号が残っていません。「{prize}」はあと{n}枠あります。「次の賞へ」または「終了して結果へ」に進めます。",
+        "account": "アカウントが残っていません。「{prize}」はあと{n}枠あります。「次の賞へ」または「終了して結果へ」に進めます。"
+      },
+      "finish": {
+        "person": "名簿に候補が残っていません。「{prize}」はあと{n}名分あります。「終了して結果へ」から結果画面に進めます。",
+        "number": "番号が残っていません。「{prize}」はあと{n}枠あります。「終了して結果へ」から結果画面に進めます。",
+        "account": "アカウントが残っていません。「{prize}」はあと{n}枠あります。「終了して結果へ」から結果画面に進めます。"
+      }
+    },
+    "card": {
+      "kicker": "抽選中の賞・{n}番目",
+      "quickKicker": {
+        "person": "賞なし・1回{n}名",
+        "number": "賞なし・1回{n}個"
+      },
+      "bonus": "追加賞",
+      "count": "{won}/{quota}",
+      "unit": "名",
+      "unitOpen": {
+        "person": "名",
+        "number": "個"
+      },
+      "left": {
+        "person": "残り{n}名",
+        "number": "残り{n}個"
+      },
+      "need": {
+        "person": "あと{n}名",
+        "number": "あと{n}個"
+      },
+      "per": {
+        "person": "1回{n}名",
+        "number": "1回{n}個"
+      },
+      "full": "抽選済み",
+      "fullNext": "「{prize}」の{n}名がすべて決まりました。次は「{next}」です。「次の賞へ」またはSpaceキーで進めます。",
+      "fullLast": "「{prize}」の{n}名がすべて決まりました。これで最後の賞です。「終了して結果へ」またはSpaceキーで結果画面に進めます。"
+    },
+    "reveal": {
+      "ready": "準備完了",
+      "again": "次の抽選",
+      "idleHint": {
+        "person": "「次を引く」またはSpaceキーで開始します。",
+        "number": "「次の番号を引く」またはSpaceキーで開始します。"
+      },
+      "rolling": "抽選中",
+      "rollingMany": {
+        "person": "{n}名まとめて抽選中",
+        "number": "{n}個まとめて抽選中"
+      },
+      "direct": "結果を直接表示",
+      "slot": {
+        "person": "{n}名目",
+        "number": "{n}個目"
+      },
+      "many": {
+        "person": "{n}名決定",
+        "number": "{n}個決定"
+      },
+      "replaced": "再抽選"
+    },
+    "draw": {
+      "person": "次を引く",
+      "number": "次の番号を引く"
+    },
+    "drawMany": {
+      "person": "{n}名まとめて引く",
+      "number": "{n}個まとめて引く"
+    },
+    "nextTo": "次の賞：{prize}",
+    "empty": {
+      "person": "全員抽選済み",
+      "number": "全番号抽選済み",
+      "account": "全件抽選済み"
+    },
+    "actions": {
+      "next": "次の賞へ",
+      "bonus": "追加賞を入れる",
+      "undo": "元に戻す"
+    },
+    "keys": {
+      "space": "Space",
+      "enter": "Enter",
+      "esc": "Esc",
+      "n": "N",
+      "z": "Z",
+      "p": "P",
+      "hint": "ショートカット：{space}または{enter}で次を引く、{n}で次の賞へ、{z}で元に戻す、{p}で大画面表示、大画面中は{esc}で閉じる"
+    },
+    "stepper": {
+      "label": "1回の抽選数",
+      "less": {
+        "person": "1名減らす",
+        "number": "1個減らす"
+      },
+      "more": {
+        "person": "1名増やす",
+        "number": "1個増やす"
+      },
+      "unit": {
+        "person": "名",
+        "number": "個"
+      }
+    },
+    "winners": {
+      "titleQuick": "抽選済み",
+      "absent": "欠席",
+      "redrawn": "再抽選",
+      "note": {
+        "putBackReplaced": "名簿に戻し、再抽選済み",
+        "putBackAlone": "名簿に戻し、残りの候補なし",
+        "keptOutReplaced": "戻さず、再抽選済み",
+        "keptOutAlone": "戻さず、残りの候補なし"
+      },
+      "absentBtn": "欠席・再抽選",
+      "absentBtnLabel": "「{name}」を欠席にして再抽選",
+      "menuTitle": "「{name}」を欠席にして代わりを再抽選します。",
+      "putBack": "名簿に戻す",
+      "putBackHint": "後の賞でまた当たる可能性があります。",
+      "keepOut": "戻さない",
+      "keepOutHint": "今回の抽選ではもう当たりません。",
+      "redraw": "再抽選する",
+      "cancel": "キャンセル"
+    },
+    "order": {
+      "h": "抽選順",
+      "hint": "賞を選ぶとその場ですぐ引けます。引き終わると元の順番に戻ります。",
+      "won": "{n}名",
+      "wonOf": "{won}/{quota}名",
+      "fullState": "、抽選済み",
+      "bonus": "追加賞",
+      "total": "抽選済み：{won}/{quota}名",
+      "totalOpen": "抽選済み：{n}名"
+    },
+    "finished": {
+      "title": "全{n}賞の抽選完了",
+      "titleQuick": "抽選完了",
+      "body": "合計{n}名が当選しました。「結果を見る」から当選者のコピーや、欠席記録を含めたCSV出力ができます。",
+      "results": "結果を見る",
+      "copy": "当選者をコピー"
+    },
+    "bonus": {
+      "title": "追加賞を入れる",
+      "name": "賞の名前",
+      "quota": "当選人数",
+      "unit": "名",
+      "less": "当選人数を減らす",
+      "more": "当選人数を増やす",
+      "where": "「{prize}」のすぐ後ろに入ります。引き終わると続けてこの賞になります。",
+      "whereEnd": "ほかの賞がすべて終わっているため、最後に入ってそのまま引けます。",
+      "cancel": "キャンセル",
+      "add": "追加する",
+      "errors": {
+        "quota": "当選人数は1〜999の整数で入力してください。"
+      }
+    },
+    "notice": {
+      "nextLeft": "「{prize}」はあと{n}名分残っています。「抽選順」からいつでも戻れます。",
+      "nothingToUndo": "元に戻せる操作がありません。",
+      "bonusAdded": "追加賞「{prize}」（{n}名）を入れました。",
+      "selected": "「{prize}」に切り替えました。"
+    },
+    "live": {
+      "one": {
+        "person": "{prize}、{slot}名目は{who}",
+        "number": "{prize}、{slot}個目は{who}"
+      },
+      "quick": "抽選結果：{who}",
+      "many": {
+        "person": "{prize}、{n}名決定：{who}",
+        "number": "{prize}、{n}個決定：{who}"
+      },
+      "quickMany": {
+        "person": "{n}名決定：{who}",
+        "number": "{n}個決定：{who}"
+      },
+      "replacement": "「{absent}」が欠席のため再抽選：{who}",
+      "extra": "{name}（{extra}）",
+      "sep": "、",
+      "short": {
+        "person": "名簿の候補が残っていません。",
+        "number": "残りの番号がありません。",
+        "account": "残りのアカウントがありません。"
+      },
+      "shortRedraw": {
+        "person": "名簿の候補がなく、再抽選できません。",
+        "number": "残りの番号がなく、再抽選できません。",
+        "account": "残りのアカウントがなく、再抽選できません。"
+      }
+    }
+  },
+  "projector": {
+    "open": "大画面表示",
+    "label": "大画面表示",
+    "url": "casper.tw/lottery-tool/ja",
+    "progress": {
+      "prize": "全{count}賞のうち{index}つ目",
+      "prizeWon": "{prize}（{won}/{quota}名）",
+      "quickWon": "{n}名抽選済み",
+      "done": "全{n}賞の抽選が完了しました"
+    },
+    "reveal": {
+      "label": "当選発表",
+      "congrats": "おめでとうございます",
+      "congratsReplaced": "再抽選・おめでとうございます",
+      "rolling": "抽選中",
+      "rollingReplaced": "再抽選中",
+      "rollingMany": {
+        "person": "{n}名を抽選中",
+        "number": "番号を{n}個抽選中"
+      },
+      "congratsMany": {
+        "person": "{n}名のみなさま、おめでとうございます",
+        "number": "こちらの{n}個の番号が当選しました"
+      },
+      "moreCells": {
+        "person": "ほか{n}名",
+        "number": "ほか{n}個"
+      }
+    },
+    "slots": {
+      "title": "{prize}の当選者",
+      "titleCount": "{prize}の当選者（{won}/{quota}名）",
+      "titleQuick": "抽選済み（{n}名）",
+      "wait": "抽選待ち",
+      "pending": "抽選中",
+      "empty": "まだ結果はありません"
+    },
+    "waiting": {
+      "ready": "まもなく抽選",
+      "again": "引き続き抽選",
+      "quota": "（{n}名）",
+      "quotaLeft": "（残り{n}名）",
+      "quotaOpen": "（上限なし）",
+      "left": {
+        "person": "対象は残り{n}名",
+        "number": "番号は残り{n}個"
+      },
+      "preview": "Spaceキーで開始します。結果は抽選画面にも反映されます。"
+    },
+    "done": {
+      "kicker": "抽選終了",
+      "h": "当選者のみなさま、おめでとうございます",
+      "summary": "全{count}賞・計{n}名",
+      "summaryQuick": "計{n}名を抽選しました"
+    },
+    "order": {
+      "h": "賞の順番",
+      "bonus": "追加賞",
+      "status": {
+        "doneFull": "{n}名・完了",
+        "donePartial": "{won}/{quota}名抽選済み",
+        "doneOpen": "{n}名抽選済み",
+        "currentFresh": "{n}名・待機中",
+        "currentFreshOpen": "上限なし・待機中",
+        "currentGoing": "{won}/{quota}名・抽選中",
+        "currentGoingOpen": "{n}名・抽選中",
+        "upcoming": "{n}名",
+        "upcomingOpen": "上限なし"
+      }
+    },
+    "keys": {
+      "space": "Space",
+      "esc": "Esc",
+      "start": "抽選開始",
+      "draw": {
+        "person": "次を引く",
+        "number": "次の番号を引く"
+      },
+      "next": "次の賞へ",
+      "finish": "抽選を終了",
+      "exit": "閉じる",
+      "close": "大画面表示を終了",
+      "fullscreen": "全画面表示",
+      "fullscreenExit": "全画面表示を終了",
+      "order": "賞を切り替え"
+    },
+    "msg": {
+      "empty": {
+        "list": "大画面表示を終了して名簿を入力すると抽選できます。",
+        "numbers": "大画面表示を終了して番号の範囲を正しく設定すると抽選できます。",
+        "comments": "大画面表示を終了して対象のコメントを貼り付けると抽選できます。"
+      },
+      "nextLeft": "Zキーで戻れます。{prize}はあと{n}名残っています。",
+      "nothingToUndo": "元に戻せる操作はありません。",
+      "selected": "「{prize}」に切り替えました。"
+    }
+  },
+  "session": {
+    "column": "{n}列目",
+    "sample": {
+      "title": "イベント抽選会",
+      "nameHeader": "氏名",
+      "groupHeader": "部署",
+      "prizes": {
+        "participation": "参加賞",
+        "third": "3等",
+        "second": "2等",
+        "first": "1等",
+        "special": "特賞"
+      }
+    },
+    "prize": {
+      "untitled": "名称未設定の賞",
+      "quick": "くじ引き",
+      "bonus": "追加賞",
+      "new": "新しい賞"
+    },
+    "csv": {
+      "prize": "賞",
+      "slot": "順番",
+      "name": "氏名",
+      "number": "番号",
+      "account": "アカウント",
+      "time": "時刻",
+      "status": "状態",
+      "note": "備考",
+      "won": "当選",
+      "absent": "欠席",
+      "absentReplaced": "欠席のため再抽選（「{name}」が当選）",
+      "absentAlone": "欠席（再抽選の対象なし）",
+      "putBack": "名簿に戻す",
+      "notPutBack": "名簿に戻さない",
+      "noteJoin": "{note}／{more}",
+      "replaces": "「{name}」欠席による再抽選"
+    },
+    "text": {
+      "title": "【{title}】当選者一覧",
+      "line": "{prize}：{list}",
+      "quick": "抽選結果",
+      "extra": "{name}（{extra}）",
+      "separator": "、"
+    },
+    "undo": {
+      "draw": "元に戻す：{prize}「{name}」の抽選",
+      "drawMany": "元に戻す：{prize}「{name}」など{n}件の抽選",
+      "quick": "元に戻す：「{name}」の抽選",
+      "quickMany": "元に戻す：「{name}」など{n}件の抽選",
+      "absent": "元に戻す：「{name}」の欠席再抽選",
+      "bonus": "元に戻す：追加賞「{prize}」の挿入",
+      "next": "元に戻す：次の賞へ移動（「{prize}」に戻る）",
+      "select": "元に戻す：賞の切り替え（「{prize}」に戻る）",
+      "selectDone": "元に戻す：賞の切り替え",
+      "other": "直前の操作を元に戻す"
+    }
+  },
+  "sections": {
+    "privacy": {
+      "h2": "名簿はサーバーに送信されますか？",
+      "body": [
+        "名簿や賞の設定、抽選結果はブラウザ内だけで処理され、サーバーには送信されません。進行状況はこの端末に自動保存されるため、閉じても続きから再開でき、「進行をリセット」で初期化できます。最大20件まで名前を付けて「保存」しておき、あとから読み込めます。"
+      ]
+    },
+    "fair": {
+      "h2": "抽選の仕組みは公平ですか？",
+      "body": [
+        "ブラウザ内蔵の暗号論的乱数を使って抽選するため、同じ条件の候補はどれも同じ確率で選ばれます。ボタンを押した時点で先に当選者が決まり、名前のスクロール演出は結果を見せるだけです。OSで動きを減らす設定がオンのときは演出を省いて結果を表示します。"
+      ]
+    },
+    "party": {
+      "h2": "忘年会や二次会の景品抽選はどう進めますか？",
+      "body": [
+        "小さい賞から特賞まで順に登録し、上から順番に引いていきます。重複当選なしが初期設定のため、同じ人に2度当たりません。当選者が会場にいなければ「欠席・再抽選」で名簿に戻すか外すかを選んで引き直せ、途中の追加賞や大画面表示、CSV出力にも対応しています。"
+      ]
+    },
+    "class": {
+      "h2": "名簿なしで出席番号や整理券番号だけ引けますか？",
+      "body": [
+        "上部の「数字抽選」タブに切り替え、開始番号と終了番号を入れるだけで引けます。最大100,000個まで対応しており、欠席の出席番号や未配布の整理券番号は「7, 23」や「20-25」のように除外できます。賞を設定しなければそのまま順番決めや指名に使えます。"
+      ]
+    }
+  }
+}

@@ -184,6 +184,8 @@ export default async ({ browser, assert, log }) => {
   const file = join(mkdtempSync(join(tmpdir(), 'lt-ja-')), 'keihin.csv')
   writeFileSync(file, Buffer.from('8fdc95692c8ddd8cc90d0a8e4d2c330d0a967b2c350d0a', 'hex'))
   await q.setFiles('[data-wheel-empty] .lt-drop input[type=file]', [file])
+  await q.waitFor((s) => document.querySelector(s)?.value.includes('皿'), { args: [QUICK] }) // 先填進大輸入框，看過再加
+  await q.click('[data-wheel-quick-submit]')
   await rows(q, 2)
   assert.deepEqual(await texts(q, NAMES), ['皿', '本'])
   clean(q, '電腦')

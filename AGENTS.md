@@ -14,7 +14,8 @@
 - 範例資料一看就是假的（站長 2026-12-02）：繁中「用戶 A、用戶 B」，en「User A」「Student A」，留言帳號 `@user_a`。細節在 build-plan.md。
 - 文案：草稿來自原型，之後由 Neon 各語系分開重寫、站長蓋章。title、description、H1、分頁標籤與工具名是 Neon 定的，照抄、不再改；正本在 workspace 的 `docs/research/2026-12-01-lottery-tool/copy/`：繁中是 `title/final.json`（12-02），座位頁與兩個分頁名由 `r1203-naming/final.json` 取代，留言抽獎頁看 `r1203b-polish/`。英文 4 個訊息檔全部由 Neon 依美國 SERP 從頭寫（站長 2026-12-03「不要使用翻譯的方式」，工具名 Random Draw），正本 `r1203-en/final.json`；英文改字也交給 Neon，不從繁中翻。最新的一份是 `r1203c-projector/changes.json`（2026-12-03 第三輪，站長問「投影好像不是重點，這個量很高嗎？」後選「用 A」，投影不再當賣點）：繁中主頁 title「免費線上抽獎工具：隨機抽籤不重複、名單不上雲端｜抽獎大師」、分組 title「隨機分組工具｜線上分組抽籤、指定分開與同組」（站長核可），連同繁中主頁 description，主頁、分組、留言抽獎的導語，英文主頁 description 與導語、分組 description 共 9 條，以這份的 `after` 為準，取代前面幾份的同一個 key；不要改回有投影的舊 title。
 - **title 不接站名**：`tool.config.mjs` 的頁面選項 `siteNameInTitle: false`（這支工具加的，範本沒有）讓那一頁每個語系都不接「｜卡斯伯工具」或 ` | Casper's Sidekick`，title 就是 `meta.title` 原樣；5 頁都設了（站長 2026-12-02「卡斯伯工具可以省略」）。設 false 時 `brandInTitle` 也要是 false（`validateConfig` 擋）。規則只有一份：`scripts/i18n/plan.mjs` 的 `titleHasSiteName()`，plan 算 title 與 audit J12（`scripts/audit/head-checks.mjs`）都用它。`src/shared/` 的 `titleWithBrand` 沒改。
-- **新頁先不放廣告**：頁面選項 `ads: false`（這支工具加的，範本沒有）讓那一頁每個語系都不載 AdSense loader，收錄照舊。是非轉盤 `yes-or-no-wheel/`（2026-12-23）設了，有 10 次 Google 點擊再拿掉。
+- **新頁先不放廣告**：頁面選項 `ads: false`（這支工具加的，範本沒有）讓那一頁每個語系都不載 AdSense loader，收錄照舊。是非轉盤 `yes-or-no-wheel/`（2026-12-23）設了，有 10 次 Google 點擊再拿掉。 只有某個新語系先不放時用 `adsOff: ['ja']`，同一頁的其他語系照舊。
+- **日文只有兩頁**（2026-12-24）：首頁 `/ja/`（名前抽選、数字抽選）與轉盤 `/ja/wheel/`，分組、座位、是非轉盤、留言抽獎沒有日文，語言選單連回日文首頁。日文名單的判斷在 `src/lib/list-locale.mjs`：「氏名、部署、景品、在庫」這些表頭與 Shift_JIS 的 CSV 只在日文頁認，其他語系不傳，結果不變。文案由 Neon 用日文起稿、Codex 審，用語表在 workspace 的 `docs/projects/lottery-tool/ja-2026-12-24/`。
 - **是非轉盤**跟轉盤共用 `WheelStage.vue`（`stage-store.ts` 的 provide／inject），純邏輯在 `src/features/wheel/yesno.mjs`；改 `WheelStage` 要兩頁的 e2e（`wheel`、`yesno`）都跑。
 - `npm test` 與 prebuild 的 `node --test` 帶 `--test-concurrency=1`：範本的 audit 測試很吃記憶體（`links-checks.test.mjs` 單檔約 1.7 GB），平行跑會到 7 GB 以上。站長同時在用這台電腦，重的指令一次跑一個、不開背景。
 
@@ -23,7 +24,7 @@
 | `src/pages/` | `HomePage`（抽獎，名單與號碼兩個同頁模式）、`CommentsPage`（留言抽獎，只有 zh-tw，用首頁同一套抽獎）、`WheelPage`、`TeamsPage`、`SeatsPage`：`PageHero`、`ToolCard`（抽法分頁列加工具本體）、`Sections`、`MoreTools` |
 | `src/features/<功能>/` | 那個功能的元件、composable（`use-*.ts`）與純邏輯（`.mjs` 加同名 `.test.mjs`），功能之間不互相 import；共用的放 `src/lib/` |
 | `src/lib/` | 跨功能的純邏輯（亂數、名單解析、抽獎引擎、CSV，從原型移植）；`sample.mjs` 是範例資料的編號（用戶 A、用戶 B…） |
-| `src/core/` | 共用的瀏覽器程式：複製（`clipboard.ts`）、下載與 CSV（`download.ts`，加 BOM）、讀名單檔（`text-file.mjs`：UTF-16、UTF-8、Big5）、GA4 事件（`track.mjs`：`lottery_spin`、`teams_split`、`lottery_export_csv`、`lottery_draw`，事件清單在 workspace 的 `docs/architecture/analytics-events.md`） |
+| `src/core/` | 共用的瀏覽器程式：複製（`clipboard.ts`）、下載與 CSV（`download.ts`，加 BOM）、讀名單檔（`text-file.mjs`：UTF-16、UTF-8，不是的話用 Big5，日文頁用 Shift_JIS）、GA4 事件（`track.mjs`：`lottery_spin`、`teams_split`、`lottery_export_csv`、`lottery_draw`，事件清單在 workspace 的 `docs/architecture/analytics-events.md`） |
 | `src/components/` | 共用元件：`PageHero`、`ToolCard`、`ModeTabs`、`MoreTools`、`SegControl`、`CopyButton`、`TextDropZone`、`StageDialog`（投影與攤位模式的全畫面 `<dialog>`），加範本的頁框 |
 | `src/styles/lottery.css` | 共用的工具卡、分頁列、面板、欄位、單選片、拖放區；各功能自己的樣式寫在 `.vue` 的 `@layer cs.components` |
 | `messages/tool/<code>.json` | 每頁都載入的字：`modes`（抽法分頁）、`common`、`file`（匯入與錯誤）、`storage`、`saves`（自動保存與命名存檔）、`sample`（範例名字的樣式）、`cards.<頁>` |
