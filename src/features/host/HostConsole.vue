@@ -235,6 +235,28 @@ function onAbsent(p: { id: string; putBack: boolean }) {
 }
 function exportCsv() { session.exportCsv() }
 
+/**
+ * 滑鼠或觸控按過主持台的任何一顆鈕，焦點都還給大按鈕：不然接著按空白鍵不是抽，是再撤銷一位、再跳過一個獎、再打開投影
+ * （2026-12-24 體驗巡檢）。用鍵盤 Tab 上去按的（detail 是 0）焦點留在鈕上。掛在 capture：投影、加碼獎的視窗打開前焦點就要在大按鈕，
+ * 關掉時才會還給它。得獎名單裡的不在場選單、加碼獎視窗裡的鈕不管
+ */
+let byPointer = false
+function focusDraw() {
+  const b = drawBtn.value
+  if (b && !b.disabled && document.activeElement !== b && !document.querySelector('dialog:modal')) b.focus({ preventScroll: true })
+}
+function onAnyClick(e: MouseEvent) {
+  const b = (e.target as Element | null)?.closest('button')
+  if (!b || b === drawBtn.value || b.closest('.lt-host__winlist')) return
+  if (b.closest('dialog')) { byPointer ||= e.detail > 0; return }
+  byPointer = e.detail > 0
+  if (!byPointer) return
+  focusDraw()
+  void nextTick(focusDraw) // 都抽完之後撤銷：大按鈕這時才畫出來
+}
+/** 加碼獎視窗關掉：都抽完時打開的，大按鈕這時才有 */
+function onBonusClosed() { if (byPointer) focusDraw() }
+
 // ── 事件 ──────────────────────────────────────────────────────────────
 useSessionEvent('changed', (p: ChangedPayload) => {
   if (!session.ui.hostOpen) return
@@ -289,6 +311,7 @@ useHotkeys({
     :class="{ 'is-rolling': busy }"
     tabindex="-1"
     aria-labelledby="lt-host-h"
+    @click.capture="onAnyClick"
   >
     <!-- 標題列：開獎中、活動名稱、名單只在這台裝置 -->
     <div class="lt-host__top">
@@ -503,7 +526,7 @@ useHotkeys({
       />
     </div>
 
-    <BonusDialog ref="bonus" :after="bonusAfter" :placeholder="session.strings.bonusPrize" @submit="onBonus" />
+    <BonusDialog ref="bonus" :after="bonusAfter" :placeholder="session.strings.bonusPrize" @submit="onBonus" @closed="onBonusClosed" />
   </section>
 </template>
 

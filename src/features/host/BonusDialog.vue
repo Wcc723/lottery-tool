@@ -15,7 +15,7 @@ const props = defineProps<{
   /** 名稱空白時的預設（session.strings.bonusPrize） */
   placeholder: string
 }>()
-const emit = defineEmits<{ submit: [payload: { name: string; quota: number }] }>()
+const emit = defineEmits<{ submit: [payload: { name: string; quota: number }]; closed: [] }>()
 const { t } = useHostText()
 
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
@@ -41,6 +41,7 @@ function onClose() {
   const el = opener
   opener = null
   if (el && el.isConnected) el.focus({ preventScroll: true })
+  emit('closed')
 }
 function bump(d: number) { quota.value = String(bumpQuota(quota.value, d)) }
 function submit() {

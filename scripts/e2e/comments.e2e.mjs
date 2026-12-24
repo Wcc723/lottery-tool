@@ -131,7 +131,7 @@ export default async ({ browser, assert, log }) => {
   assert.deepEqual(p.problems(), [])
   log('打字、確認框')
 
-  // ── 6b. 關鍵字該留的時候要留：留言裡有「聖誕快樂」（聖誕活動），或使用者自己設過 ──
+  // ── 6b. 範例的關鍵字：換成自己的留言就拿掉，不管留言裡有沒有這幾個字；使用者自己設過的照舊 ──
   const pasteAs = (t) => p.evaluate((s, x) => {
     const el = document.querySelector(s)
     el.value = x
@@ -149,8 +149,19 @@ export default async ({ browser, assert, log }) => {
   await pasteAs('')
   await p.waitFor(SEL('empty'))
   await pasteAs('最相關\n用戶 A\n聖誕快樂 +1\n4天\n讚\n回覆\n用戶 B\n路過\n3天\n讚\n回覆')
-  await waitText('eligible', /^1$/)
-  assert.equal(await value('keywords'), '聖誕快樂', '有人留這幾個字，關鍵字留著')
+  await waitText('eligible', /^2$/)
+  assert.equal(await value('keywords'), '', '只有一個人寫到，其他人不會被刷掉')
+  // 以前的存檔（2026-12-24 以前）沒記關鍵字是不是範例的：貼上自己的留言也不會變成 0 人
+  await reopen()
+  await p.waitFor((k) => /keywordsAuto/.test(localStorage.getItem(k) ?? ''), { args: [KEY] })
+  const old = await p.evaluate((k) => localStorage.getItem(k).replace(/,?"keywordsAuto":(true|false)/, ''), KEY)
+  await p.goto('/lottery-tool/wheel/')
+  await p.evaluate((k, v) => { localStorage.setItem(k, v); return true }, KEY, old)
+  await open()
+  await p.waitFor((s) => document.querySelector(s)?.value === 'fb', { args: [`${SEL('platform')} input:checked`] })
+  await pasteAs(fbPaste)
+  await waitText('eligible', /^3$/)
+  assert.equal(await value('keywords'), '')
   await reopen()
   await pasteAs('')
   await p.waitFor(SEL('empty'))

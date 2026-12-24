@@ -125,6 +125,10 @@ function onPageBtn(e: MouseEvent) {
   turnPage(1)
   if (e.detail > 0) screenEl.value?.focus({ preventScroll: true })
 }
+function onFullscreenBtn(e: MouseEvent) {
+  void props.toggleFullscreen()
+  if (e.detail > 0) screenEl.value?.focus({ preventScroll: true })
+}
 function turnPage(delta: number) {
   if (!paged.value) return
   pageAuto.value = false
@@ -539,7 +543,7 @@ onBeforeUnmount(() => {
         <button v-if="kind === 'reveal' && pickable" type="button" class="lt-pj__key" :aria-disabled="roll ? 'true' : undefined" @click="showOrder">
           <HostIcon name="list" :size="18" /><span>{{ t('projector.keys.order') }}</span>
         </button>
-        <button v-if="canFullscreen" type="button" class="lt-pj__key" @click="toggleFullscreen()">
+        <button v-if="canFullscreen" type="button" class="lt-pj__key" @click="onFullscreenBtn">
           <HostIcon name="fullscreen" :size="18" /><span>{{ fullscreen ? t('projector.keys.fullscreenExit') : t('projector.keys.fullscreen') }}</span>
         </button>
         <button type="button" class="lt-pj__key" aria-keyshortcuts="Escape" @click="close()">

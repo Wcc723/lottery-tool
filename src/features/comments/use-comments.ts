@@ -179,12 +179,11 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     const hasText = computed(() => parsedText.value.trim() !== '')
     const analysis = shallowRef<Analysis>(analyze(parsedText.value, state.platform))
     /**
-     * 換成使用者自己的留言之後，範例預填的關鍵字如果一則留言都沒對到，就拿掉：留著會把所有人刷掉。
-     * 有人留這幾個字（可能真的是聖誕活動）、或使用者自己設過關鍵字，都照舊留著
+     * 換成使用者自己的留言之後，範例預填的關鍵字就拿掉，不看留言裡有沒有這幾個字：留著會把沒寫到的人都刷掉，
+     * 店家自己回一句「聖誕快樂」時名單甚至只剩店家（2026-12-24 體驗巡檢）。使用者自己設過的關鍵字照舊
      */
     const dropSampleKeyword = () => {
-      const { records } = analysis.value
-      if (state.isSample || !state.keywordsAuto || !records.length || records.some((r) => r.text.includes(SAMPLE_KEYWORD))) return
+      if (state.isSample || !state.keywordsAuto || !analysis.value.records.length) return
       state.keywords = ''
       state.keywordsAuto = false
     }
@@ -327,7 +326,8 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       const s = fromSettings(data)
       if (!s) return
       const platformChanged = s.platform != null && s.platform !== state.platform
-      Object.assign(state, s, { keywordsAuto: s.keywordsAuto === true })
+      // 2026-12-24 以前的存檔沒記關鍵字是不是範例的：剛好是範例那幾個字就當成範例的，換成自己的留言時才會拿掉
+      Object.assign(state, s, { keywordsAuto: s.keywordsAuto ?? s.keywords === SAMPLE_KEYWORD })
       if (state.isSample) {
         if (platformChanged) {
           const smp = sampleOf(state.platform)

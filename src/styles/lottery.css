@@ -166,6 +166,9 @@
     margin: 0; padding: 0; border: 0; background: var(--cs-bg); color: var(--cs-text); overflow: auto;
   }
   .lt-stage::backdrop { background: var(--cs-bg); }
+  /* 元素全螢幕要求的是這一層（不能對 dialog 要求），底色與捲動跟外層一樣 */
+  .lt-stage__box { block-size: 100%; background: inherit; color: inherit; }
+  .lt-stage__box:fullscreen { overflow: auto; }
   .lt-stage--dark { background: var(--cs-blue-900); color: #fff; }
   .lt-stage--dark::backdrop { background: var(--cs-blue-900); }
 

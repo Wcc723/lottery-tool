@@ -126,10 +126,12 @@ test('預覽名單的搜尋：不分大小寫與全形半形，開頭的 @ 可�
 
 test('保存的設定：只有規則；讀回來的每個欄位各自驗，不合的不收', () => {
   const s = toSettings({ platform: 'fb', each: true, keywords: '+1', keywordMode: 'all', exclude: '範例小舖', minTags: 2, open: false, masked: true })
-  assert.deepEqual(Object.keys(s).sort(), ['each', 'exclude', 'keywordMode', 'keywords', 'masked', 'minTags', 'open', 'platform'])
+  assert.deepEqual(Object.keys(s).sort(), ['each', 'exclude', 'keywordMode', 'keywords', 'keywordsAuto', 'masked', 'minTags', 'open', 'platform'])
   assert.deepEqual(fromSettings(JSON.parse(JSON.stringify(s))), s)
   const auto = toSettings({ ...s, keywords: '聖誕快樂', keywordsAuto: true })
   assert.equal(fromSettings(JSON.parse(JSON.stringify(auto)))?.keywordsAuto, true, '範例預填的關鍵字存檔後還認得')
+  assert.equal(fromSettings(JSON.parse(JSON.stringify(toSettings({ ...s, keywords: '聖誕快樂' }))))?.keywordsAuto, false, '自己打一樣的字，存檔後也認得是自己打的')
+  assert.equal('keywordsAuto' in (fromSettings({ keywords: '聖誕快樂' }) ?? {}), false, '以前的存檔沒有這個欄位')
   assert.equal(fromSettings(null), null)
   assert.equal(fromSettings([]), null)
   assert.deepEqual(fromSettings({ platform: 'tiktok', each: 'yes', keywords: 'x'.repeat(SETTINGS_LIMITS.keywords + 1), keywordMode: 'some', minTags: 50, open: 1, masked: false }), {
