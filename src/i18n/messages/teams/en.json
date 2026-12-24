@@ -1,6 +1,6 @@
 {
   "$meta": {
-    "updatedAt": null,
+    "updatedAt": "2026-12-24",
     "firstReviewedAt": "2026-12-03",
     "review": {
       "meta.title": {
@@ -1006,10 +1006,14 @@
         "c": "5430c3b87eb5"
       },
       "sections.rules.body.0": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-24",
         "s": "993d0288c1ca",
-        "c": "c7792768ebea"
+        "c": "78aa80b2a54e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       },
       "sections.present.h2": {
         "by": "casper",
@@ -1309,7 +1313,7 @@
     "rules": {
       "h2": "How to make groups with rules",
       "body": [
-        "Add optional rules to keep certain students apart, keep partners together, or balance groups by one spreadsheet column such as homeroom. Every rule you set is always met. If a rule cannot be satisfied with your group count, the tool names the conflict, explains why, and offers a one-click fix."
+        "Add optional rules to keep certain students apart, keep partners together, or balance groups by one spreadsheet column such as homeroom. If a rule can’t be met, the tool turns it off, tells you which one and why, and still makes the groups. When the number or size of your groups is the cause, it may also offer a one-click fix."
       ]
     },
     "present": {

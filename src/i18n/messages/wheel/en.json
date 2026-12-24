@@ -882,10 +882,14 @@
         "c": "3babbb635786"
       },
       "sections.many.body.0": {
-        "by": "casper",
-        "at": "2026-12-10",
-        "s": "5710179b7a49",
-        "c": "660ad5048f97"
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "de5b5abf233b",
+        "c": "35e19f43b3c4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       },
       "sections.weight.h2": {
         "by": "casper",
@@ -1222,7 +1226,7 @@
     "many": {
       "h2": "How many entries can I add to the wheel?",
       "body": [
-        "You can add up to 1,000 entries. Type them one per line or separated by commas, paste cells from a spreadsheet, or import a CSV, TSV, or TXT file. Once a wheel passes 100 entries, the slices are too narrow for text, so a label on the wheel just under the pointer shows the current entry instead."
+        "You can add up to 1,000 entries. Type them one per line or separated by commas, paste cells from a spreadsheet, or import a CSV, TSV, or TXT file. When an entry’s text doesn’t fit its slice, a label on the wheel just under the pointer shows the current entry."
       ]
     },
     "weight": {

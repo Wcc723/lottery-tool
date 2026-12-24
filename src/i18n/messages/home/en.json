@@ -1,6 +1,6 @@
 {
   "$meta": {
-    "updatedAt": null,
+    "updatedAt": "2026-12-24",
     "firstReviewedAt": "2026-12-03",
     "review": {
       "meta.title": {
@@ -1282,10 +1282,14 @@
         "c": "faa1e16fcd02"
       },
       "results.empty.text": {
-        "by": "casper",
-        "at": "2026-12-03",
-        "s": "9dc8bb524b56",
-        "c": "c9e99becaac0"
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1e606b36125b",
+        "c": "62a800a7a142",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       },
       "results.first": {
         "by": "casper",
@@ -1300,10 +1304,14 @@
         "c": "65ce5e84a0e4"
       },
       "results.why": {
-        "by": "casper",
-        "at": "2026-12-03",
-        "s": "48ad32ed286c",
-        "c": "0e72c0504e69"
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a94d71e0e02c",
+        "c": "99ae625a79a2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       },
       "results.live.cleared": {
         "by": "casper",
@@ -3296,11 +3304,11 @@
     "less": "Show less",
     "empty": {
       "title": "No winners yet",
-      "text": "Winners appear here by prize with draw times, including redraws when someone is not present. You can copy the results as text or export a CSV."
+      "text": "Winners appear here by prize, including redraws when someone is not present. You can copy the results as text or export a CSV with full draw times."
     },
     "first": "First up",
     "planQuota": "0 of {n}",
-    "why": "“Copy text” and “Export CSV” are available once you draw winners. Results appear here by prize with draw times and any redraws.",
+    "why": "“Copy text” and “Export CSV” are available once you draw winners. Results appear here by prize with any redraws. Full draw times are in the CSV.",
     "live": {
       "cleared": "All winners have been cleared."
     }

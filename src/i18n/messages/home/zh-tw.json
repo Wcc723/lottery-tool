@@ -1,6 +1,6 @@
 {
   "$meta": {
-    "updatedAt": null,
+    "updatedAt": "2026-12-24",
     "firstReviewedAt": "2026-12-03",
     "review": {
       "meta.title": {
@@ -1282,10 +1282,14 @@
         "c": "8b07ff04a965"
       },
       "results.empty.text": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-24",
         "s": null,
-        "c": "9dc8bb524b56"
+        "c": "1e606b36125b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       },
       "results.first": {
         "by": "casper",
@@ -1300,10 +1304,14 @@
         "c": "808eb7c2e4e1"
       },
       "results.why": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-24",
         "s": null,
-        "c": "48ad32ed286c"
+        "c": "a94d71e0e02c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       },
       "results.live.cleared": {
         "by": "casper",
@@ -3167,11 +3175,11 @@
     "less": "收合",
     "empty": {
       "title": "還沒有得獎者",
-      "text": "得獎者會照獎項列在這裡，附上抽出時間，可以複製或匯出 CSV。不在場重抽也會記下來。"
+      "text": "得獎者會照獎項列在這裡，可以複製或匯出 CSV，完整抽出時間會記在 CSV 裡。不在場重抽也會記下來。"
     },
     "first": "先開",
     "planQuota": "0／{n} 名",
-    "why": "抽出第一位後就能複製或匯出 CSV。得獎者會照獎項列在這裡，附上抽出時間，不在場重抽也會記下來。",
+    "why": "抽出第一位後就能複製或匯出 CSV，CSV 裡會附上完整抽出時間。得獎者會照獎項列在這裡，不在場重抽也會記下來。",
     "live": {
       "cleared": "已清除得獎名單"
     }
