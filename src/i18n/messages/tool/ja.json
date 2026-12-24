@@ -1,11 +1,533 @@
 {
   "$meta": {
     "updatedAt": null,
-    "firstReviewedAt": null,
-    "review": {}
+    "firstReviewedAt": "2026-12-24",
+    "review": {
+      "name": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ae4baaabb384",
+        "c": "9b4a196349ad",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "summary": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ebb3bf97c23d",
+        "c": "2da59ec980ea",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "backHome": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a17bed88688a",
+        "c": "9befa146524d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "needsJs": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5585a5539050",
+        "c": "9f92df86ee4a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "modes.label": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2e7515a20b03",
+        "c": "146fe69428a3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "modes.list": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ff8acc9323d1",
+        "c": "de5c8ce5c126",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "modes.numbers": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "34177176b8a5",
+        "c": "d4d879a53dd5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "modes.wheel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3607cc504227",
+        "c": "35bc82500561",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "common.copy": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "76404a7e7909",
+        "c": "ee33d8dd2b20",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "common.copied": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "16abe50c7237",
+        "c": "4c3f1a6b779d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "common.copyFailed": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2de288a5b443",
+        "c": "8e06083acd38",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "common.csv": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "31c91dec3940",
+        "c": "ac416f1070d8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "common.print": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1e729ba04950",
+        "c": "7e5ae39c991e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "common.more": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2742e987fbbf",
+        "c": "629b7fa89dcc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "file.choose": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "425954eafa01",
+        "c": "8a90f3e4f0b7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "file.hint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "990e404de62e",
+        "c": "f297e398a383",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "file.private": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "68d260378b53",
+        "c": "324ccb4a5ce3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "file.errors.excel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "94393323d3ed",
+        "c": "39ce7328e132",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "file.errors.type": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "68476035e914",
+        "c": "04da823e63c7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "file.errors.empty": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4063e7bea2b3",
+        "c": "cba0d0c7add1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "file.errors.tooBig": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "80f8a81f720e",
+        "c": "359e1467820e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "storage.blocked": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ca64cad9bb90",
+        "c": "cae2b8aabd4f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.open": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7a6ed8808560",
+        "c": "e55d2d5fac4f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "80279e7696d8",
+        "c": "d532a00bcedc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.close": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "689e2ed29cd7",
+        "c": "c35645255e31",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.name": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8785d2d7e932",
+        "c": "c570310b29e1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.add": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d360f75d42fe",
+        "c": "40445682894f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.full": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "578b47b2785e",
+        "c": "4c31be2c978e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.count": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3d6b73bf3378",
+        "c": "fb4b0d437b7e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.load": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "05fc3402f111",
+        "c": "de0e09805bcb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.rename": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "73358ddd2c0f",
+        "c": "5e2358a12ea8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.remove": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0a6fe6b8fd4c",
+        "c": "126895d94d27",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.done": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "81704560759a",
+        "c": "70745735628e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.cancel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4fa6cdbf1307",
+        "c": "928a54f145b5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.loadAsk": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "9e4305163361",
+        "c": "08bb6037b881",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.removeAsk": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3ba3e3f8c096",
+        "c": "8ab15fff9d8a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.saved": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "631250a7d481",
+        "c": "0d3dbe9d7bee",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.loaded": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "29125c55c7c8",
+        "c": "c30803042da8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.renamed": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0171be75a516",
+        "c": "15e3bea9417f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.removed": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "16e0ee495dc5",
+        "c": "1b9bbf481c0d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.failed": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8b416d41889a",
+        "c": "30e4d4048adf",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.invalid": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a79fe1ea65b0",
+        "c": "5f630c8e504f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.clear": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "59c9b8d9f5ac",
+        "c": "5b5849f462fd",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.clearTitle": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0a8ab42e0e80",
+        "c": "a6f6660b5ed2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.clearText": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "43785a08ff42",
+        "c": "d8596fc4cdda",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.clearConfirm": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bf4fe3c6119d",
+        "c": "3f54e3b6b122",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "saves.cleared": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "64196630b814",
+        "c": "9faceabd4645",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "cards.home": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "19854db46f31",
+        "c": "dffe14b85fd8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "cards.wheel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "59103a2312be",
+        "c": "9d5283da227f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sample.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b8d2a030e426",
+        "c": "c4153b525a8c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sample.student": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b8d2a030e426",
+        "c": "c4153b525a8c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sample.group": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6cc193e8c517",
+        "c": "4aceabd9f00d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      }
+    },
+    "rebases": []
   },
   "name": "抽選ボード",
-  "summary": "登録不要・無料のくじ引き、名前・数字抽選、Webルーレット",
+  "summary": "くじ引き・Webルーレット",
   "backHome": "抽選ボードに戻る",
   "needsJs": "抽選ボードはJavaScriptを有効にすると使えます。",
   "modes": {
@@ -34,7 +556,7 @@
     }
   },
   "storage": {
-    "blocked": "ブラウザの保存機能が無効のため、ページを閉じると内容が消えます。抽選自体はそのまま使えます。"
+    "blocked": "ブラウザに保存できないため、ページを再読み込みしたり閉じたりすると内容が消えます。抽選自体はそのまま使えます。"
   },
   "saves": {
     "open": "保存",
@@ -61,14 +583,14 @@
     "removed": "「{name}」を削除しました",
     "failed": "不要な保存データをいくつか削除してからもう一度お試しください。空き容量が不足している可能性があります。",
     "invalid": "このデータは読み込めません。一覧から削除できます。",
-    "clear": "進行をリセット",
-    "clearTitle": "進行をリセットしますか？",
-    "clearText": "この端末に自動保存された進行状況を消し、最初の状態に戻します。名前を付けて保存したデータは残ります。",
-    "clearConfirm": "リセット",
-    "cleared": "進行をリセットしました"
+    "clear": "内容を初期化",
+    "clearTitle": "内容を初期化しますか？",
+    "clearText": "この端末に自動保存されたデータ（入力内容・設定・結果）を消し、最初の状態に戻します。名前を付けて保存したデータは残ります。",
+    "clearConfirm": "初期化する",
+    "cleared": "内容を初期化しました"
   },
   "cards": {
-    "home": "出席番号の指名や、賞ごとの順番抽選・欠席者の再抽選に対応",
+    "home": "出席番号での指名や、賞ごとの順番抽選・不在時の再抽選に対応",
     "wheel": "重みによる確率調整や景品の在庫管理、店頭モードに対応"
   },
   "sample": {

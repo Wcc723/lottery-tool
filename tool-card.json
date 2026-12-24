@@ -28,6 +28,11 @@
       "url": "https://www.casper.tw/lottery-tool/",
       "name": "抽獎大師",
       "summary": "免費線上抽籤、抽獎與分組"
+    },
+    "ja": {
+      "url": "https://www.casper.tw/lottery-tool/ja/",
+      "name": "抽選ボード",
+      "summary": "くじ引き・Webルーレット"
     }
   }
 }

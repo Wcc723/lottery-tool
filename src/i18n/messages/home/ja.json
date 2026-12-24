@@ -1,28 +1,4770 @@
 {
   "$meta": {
     "updatedAt": null,
-    "firstReviewedAt": null,
-    "review": {}
+    "firstReviewedAt": "2026-12-24",
+    "review": {
+      "meta.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e7ccad713106",
+        "c": "7e615e4e79f2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "meta.description": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3b0ddf6f14bf",
+        "c": "be9b0f58ddaf",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "meta.ogImageAlt": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0798c47695c4",
+        "c": "3249acaaa7b5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "h1": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "71c01e16b41b",
+        "c": "1d531e6164f2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "lead": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1b4e633fb9eb",
+        "c": "27c7898aa373",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ecd23edbbe62",
+        "c": "8edaf25b21d0",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.label": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fba0d948417b",
+        "c": "71e1b94df6ad",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.labelShort": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "435ebce464d5",
+        "c": "cd5a9e607a32",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.empty": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6e78256cb29d",
+        "c": "94322038ecb8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.emptyHint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "73c602b9f315",
+        "c": "2b339c049dcf",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.sampleBadge": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a7483c308d62",
+        "c": "ee700a5461fa",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.count": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8931fa5bf6c4",
+        "c": "7e227424e781",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.colNote.header": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e7617b62d236",
+        "c": "0c79af8dd983",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.colNote.columns": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5d9a22f442e2",
+        "c": "7b162c0fee40",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.colNote.columnsShow": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2cc80e65b7db",
+        "c": "20ab6defd6d6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.columns.toggle": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6e548c129b64",
+        "c": "4a0ca133f3a5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.columns.nameCol": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "758948987200",
+        "c": "f675a305d61f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.columns.showCol": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d031303ee784",
+        "c": "0ec4dd6af8ad",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.columns.showNone": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8ac1e7261c7d",
+        "c": "3cf92ee1f868",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.columns.header": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7f1ba65f4f0e",
+        "c": "b94df3dccf70",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.dup.withShow": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b5fc8dbaf11c",
+        "c": "ec303fed06b9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.dup.noShow": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8ce4f09baf14",
+        "c": "a4a17e26a100",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.dup.separator": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b722d5c1fbf2",
+        "c": "b722d5c1fbf2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.dup.more": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7958d81f7863",
+        "c": "87d67513ec71",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.clear": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "88d314736e26",
+        "c": "8aa349419bac",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.loadSample": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1a01c0b18645",
+        "c": "426293f7b81e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.paste": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "201551632980",
+        "c": "53bedf80182b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.pasteFallback": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8b74c62058bf",
+        "c": "a70a04a57460",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.clearConfirm.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4e97c78a5ffe",
+        "c": "87fd131eabd6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.clearConfirm.message": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d42d8fbd02be",
+        "c": "96f4d6bebc1d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.clearConfirm.confirm": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "88d314736e26",
+        "c": "8aa349419bac",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.import.noNames": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3b6b14fc6f40",
+        "c": "57f249e50782",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.import.replaceTitle": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bf6f5de71c27",
+        "c": "0169dd3bc562",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.import.replaceMessage": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ac8565455a25",
+        "c": "3ad854732df2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.import.replace": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fb23bb281a03",
+        "c": "a0b58a0152e4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.import.done": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d35af504f82b",
+        "c": "2cf56ecd3bb7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.live.cleared": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c3831b5dc065",
+        "c": "d172f9cdde56",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.live.sampleLoaded": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5bb97921e2ee",
+        "c": "497321fcd692",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.live.pasted": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "eb3267ed8d5d",
+        "c": "e9c92fe7c4bf",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8ca3738527a8",
+        "c": "e2141a2886d9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.lead": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fb9f096dc03a",
+        "c": "3b37a47157a2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.from": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1db6d22771e7",
+        "c": "4ccdc163f6b5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.to": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5e3ce9e34fd1",
+        "c": "f5af4091c55d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.count": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "296bf6d456b9",
+        "c": "b327b024daa5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.skip": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1fd295360edd",
+        "c": "efdbca3bef66",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.skipPlaceholder": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "482a18826bc2",
+        "c": "d1d98d73e55b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.skipHint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "24a3042f684d",
+        "c": "a4204b74bc6a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.skipped": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "242f8a0bac9a",
+        "c": "508304ee8430",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.outside": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8889f82bfef5",
+        "c": "d0a37f8d246c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.listSeparator": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b722d5c1fbf2",
+        "c": "b722d5c1fbf2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.listMore": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0cb3da897dba",
+        "c": "0cb3da897dba",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.errors.missing": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "63462c02416e",
+        "c": "e76f903aa648",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.errors.order": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0f99f073f225",
+        "c": "9cf85f2ffcfb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.errors.tooMany": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c655ad738a4f",
+        "c": "72ef9ebee357",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "numbers.errors.allSkipped": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4ecff4fb3c39",
+        "c": "9d644b091631",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "12c79c505175",
+        "c": "47ca7f0c13c5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.hint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "9347a22e1344",
+        "c": "8de56e510b11",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.hintComments": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "36508dd6a93c",
+        "c": "7958986c45d2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.phoneHead": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ba3fa0bf1c70",
+        "c": "5309fa6dda7d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.quotaHead": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e3ea4dde3229",
+        "c": "f850f51cdf99",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.listLabel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5d727084d24d",
+        "c": "5e8d5ea644e2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.namePlaceholder": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "87cfb79271ed",
+        "c": "0e4707e6983c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.nameLabel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f5337db206e3",
+        "c": "04c84663614a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.editLabel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "075a05d94560",
+        "c": "71c59b4b485f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.dragLabel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c87a146f8c11",
+        "c": "61abed4baef9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.quotaLabel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d2826fd086c4",
+        "c": "ef23a1a09d3b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.quotaDec": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5b00f4b192f0",
+        "c": "deca57ef9e6c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.quotaInc": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bfd0c62f08eb",
+        "c": "995dd8cd12fc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.quotaUnit": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "24facd6746d1",
+        "c": "24facd6746d1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.moveUp": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0527e3d16607",
+        "c": "907a5786b36f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.moveDown": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "84e0cde04bf4",
+        "c": "79515a9ee151",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.deleteLabel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e25c62003010",
+        "c": "c751f3354599",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.add": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4a640c1fa536",
+        "c": "94661c935861",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.none.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5ff3c9cd9e23",
+        "c": "ee1e427eaccc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.none.text": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e42ddae924c1",
+        "c": "ab9a9da861e0",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.pick.label.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3cb498400cfe",
+        "c": "2d69ae413abd",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.pick.label.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e5e5ea4909ee",
+        "c": "34316f330bb4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.pick.dec.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2ded997520c2",
+        "c": "dd3707b32f7a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.pick.dec.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6927a1b6a769",
+        "c": "e2a1cc88dca5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.pick.inc.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c8e9f1e0f203",
+        "c": "4c22327a6273",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.pick.inc.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5921efe25d6d",
+        "c": "395997394080",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.pick.value.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8931fa5bf6c4",
+        "c": "7e227424e781",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.pick.value.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "99573a84ad09",
+        "c": "65646218df76",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.loadSample": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "20d18f261de8",
+        "c": "17b89c7e32d1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.none.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "31331a643825",
+        "c": "e78e64821731",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.none.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "803a7617899f",
+        "c": "4f2759a1aa8c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.repeat.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "801b3a581318",
+        "c": "765a2457a595",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.repeat.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3a504a9eb927",
+        "c": "e1cf6fad0e53",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.left.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a63895fe9d03",
+        "c": "c464deebe67c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.left.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5a07166b6c2f",
+        "c": "923c005db2bf",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.over.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bc4951e7f28a",
+        "c": "4ffd088e795c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.over.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "668ac13a6916",
+        "c": "2937543261b2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.summary.tip": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6f5ee9cf9cdb",
+        "c": "a59f1a584893",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sampleNote": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c357387e5ac6",
+        "c": "d071bf5fadc6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.clearSample": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "705472c9246a",
+        "c": "a7db996a4a22",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.commentsSample.winners": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4a802b4f6bc1",
+        "c": "d95a07a74ee0",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.commentsSample.backup": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8deffc2a1b8a",
+        "c": "b6a0a7ae6f23",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.deleteConfirm.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3ba3e3f8c096",
+        "c": "8ab15fff9d8a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.deleteConfirm.message": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7b61bbddeaf6",
+        "c": "60963c224387",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.deleteConfirm.confirm": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0a6fe6b8fd4c",
+        "c": "126895d94d27",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.live.added": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d2b8f49aaaed",
+        "c": "a323fdfeaed1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.live.deleted": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "16e0ee495dc5",
+        "c": "1b9bbf481c0d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.live.moved": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "07a6747fe831",
+        "c": "a13b31fbcf5a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.live.sampleLoaded": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5f2b1575777c",
+        "c": "89430fab4e32",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.live.sampleCleared": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "44d60b26468b",
+        "c": "a2900b1094c4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "afc441ca4a03",
+        "c": "56646d279c73",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.position": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1b9a71b4dfda",
+        "c": "5c31b8f5a474",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.name": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8785d2d7e932",
+        "c": "0e4707e6983c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.color": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "567aa578d3d9",
+        "c": "51b72e2f6370",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.order": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a0160b59f079",
+        "c": "ea24dbb0e9e8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.up": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e714c00855ba",
+        "c": "22ac720c2629",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.down": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "160451289ec3",
+        "c": "da49c407f609",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.delete": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "9fd40cda2163",
+        "c": "f15e6333066a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.sheet.done": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5a73ae60f30b",
+        "c": "9d0518dbe7e7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.green": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "22e19e39aa58",
+        "c": "1356fd99325a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.cyan": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "17378f5aee2e",
+        "c": "4fa982594078",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.indigo": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "aa9b2115c423",
+        "c": "9b6296a31358",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.orange": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e09db65a4ecf",
+        "c": "cb3c9a587cbf",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.pink": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d17ea63825d6",
+        "c": "876fbb2ee575",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.purple": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "088cadca96e6",
+        "c": "9d0619d5bd41",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.red": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "961d16c8c706",
+        "c": "4707d8e4e366",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.yellow": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2aeb5e41a59c",
+        "c": "333c3a2f4050",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "prizes.colors.teal": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3d7f55ada576",
+        "c": "b75f24cd151c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.start": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "575ede513824",
+        "c": "e5eec852a1a4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.continue": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d3fd33bc46bf",
+        "c": "de35d43f38f5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.projector": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "180e2e3d1495",
+        "c": "faa8012c8186",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.hint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b9c24295b020",
+        "c": "788abea645ee",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.restored": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "17732865b2cb",
+        "c": "8b3093bd0e64",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.stale": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4beeecf8e7ec",
+        "c": "6ae23c74806c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.restart.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8d2083c3ecc4",
+        "c": "9c0c7ac9d6fe",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.restart.message": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e05595d87730",
+        "c": "81a636424609",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.restart.confirm": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "26ee8a4d3897",
+        "c": "156e52a35452",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.confirm.cancel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4fa6cdbf1307",
+        "c": "928a54f145b5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.errors.listEmpty": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ae0e4e9db859",
+        "c": "e62b8b38a56b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.errors.numbersEmpty": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f94e03caa1a7",
+        "c": "085131906219",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.errors.commentsEmpty": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d6c1ad983b1d",
+        "c": "b54c79a1282b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.errors.quota": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7a4e37ab2072",
+        "c": "8fa7e469aab5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.tabs.label": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2dd70da26641",
+        "c": "10100c3dc207",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.tabs.list": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2af24c61edb1",
+        "c": "31c907183416",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.tabs.numbers": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "30642ab928bf",
+        "c": "43781d55871d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.tabs.comments": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "dc10c2ec64e9",
+        "c": "b0293ec4b2c6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.tabs.prizes": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "12c79c505175",
+        "c": "2a2e5cbf3565",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.tabs.results": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f35d4e86ebe3",
+        "c": "f35d4e86ebe3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.more": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "813699c62ae0",
+        "c": "d471b70e2d57",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.hintNoRepeat": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "63560065f3ea",
+        "c": "9e674a656776",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.hintRepeat": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "13131a52de8a",
+        "c": "03b44c9a4599",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f87d9c7ece1d",
+        "c": "c9918304ae3e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.titleHint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "99d85ebbe9ab",
+        "c": "14ec5fdea690",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.titlePlaceholder": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5b74774f7c61",
+        "c": "fd32480bb08f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.noRepeat": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "de19753626c5",
+        "c": "229563a342c7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.batch": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6bdfc4dc566c",
+        "c": "08fc00afd945",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.batchOne.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "42bce0fc30e2",
+        "c": "0f45708fba90",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.batchOne.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4a723ee21b94",
+        "c": "d31af23d1c7f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.options.batchAll": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3238d1df162b",
+        "c": "1adf90e164a9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.storage.failed": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "176a95e44f5a",
+        "c": "5e5f151553c2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.label": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4f72d8f053e2",
+        "c": "0a1bfb2b1bdd",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.allDone": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0bba8ef8a177",
+        "c": "dca8ab221ace",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.allDoneQuick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0bba8ef8a177",
+        "c": "c0991a2bfbcc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.doneSub": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ec94c7971f2c",
+        "c": "701c41599b6a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.doneSubQuick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6d09cd64eb8c",
+        "c": "e703213bba8a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.quick.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "64d16c727c91",
+        "c": "e10b89742a9a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.quick.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "334894f51269",
+        "c": "0c183140b61a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.wonSoFar": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a53fc61051e6",
+        "c": "0b1f24afbd6a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.prizeLive": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fc3023afd160",
+        "c": "7e039d104066",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.prizePlan": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "dc5ff0462ecb",
+        "c": "84e9d53188fa",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.current": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "83c245fe547b",
+        "c": "e66e6c83ee59",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.full": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "929d0795d61c",
+        "c": "e54d7117ac4c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.short.list": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5412aa148070",
+        "c": "c2ef03d0d20a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.short.numbers": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c52d0999eb40",
+        "c": "942a02c7ddb7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.short.comments": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0b4c8af3253c",
+        "c": "b53203ba8e62",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.used.list": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "58a456721c72",
+        "c": "00b1e1f674b3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.used.numbers": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3e8bbf2891f1",
+        "c": "7b44b4372854",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.used.comments": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "cf471d5d23a0",
+        "c": "e7e9b11b2139",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.left.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d38b222f51fe",
+        "c": "839b5e0ef533",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.left.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "37d77552d006",
+        "c": "5f69095f4dc6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.pool.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f532ab6bf2ab",
+        "c": "8c2e3a10f2e6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.pool.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "9aeee07ac6e7",
+        "c": "211ade53c17b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.start": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "575ede513824",
+        "c": "e5eec852a1a4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.continue": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d3fd33bc46bf",
+        "c": "de35d43f38f5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.drawOne": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "cde7314331de",
+        "c": "d1344d25f149",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.drawBatch": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "edcaa4cd77cc",
+        "c": "adefb1826c6b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.drawQuick.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "84c2d84f62e7",
+        "c": "6e8dc06f797f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.drawQuick.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "eb6072ecd1ed",
+        "c": "90cfa251ab97",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.next": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "26c6c18718d7",
+        "c": "320a8c340468",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.bar.end": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b9ac5acb6052",
+        "c": "a6e7cc891d4d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fd8f79b38555",
+        "c": "bb20dac5c27d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.steps.0": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3a54fd108b4b",
+        "c": "7ef63fb8b586",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.steps.1": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5d0f73475d1a",
+        "c": "c58fac184902",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.steps.2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2c3a74a5e6a8",
+        "c": "5024b4e0dc90",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.pause": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5817600d1b53",
+        "c": "4714b414b9c7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.play": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c16ae8639a4a",
+        "c": "5bbad70cc45e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.reduced": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a36d5cd93fc2",
+        "c": "0800195718bb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.prize": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6071087ef743",
+        "c": "798a373d4e12",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "draw.demo.pop": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d5456336b35a",
+        "c": "acb04756b0f9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4357d9f8d503",
+        "c": "cb127cf578d2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.meta.none": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "eefcc976607c",
+        "c": "73a807dc20a5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.meta.count": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a53fc61051e6",
+        "c": "0b1f24afbd6a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.meta.quota": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a5dc4fbe5219",
+        "c": "6554ddc35f25",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.undo": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c50e3d95c02a",
+        "c": "2854ae3f10fe",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.clear": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fafa67b289c4",
+        "c": "a330e0113b61",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.clearConfirm.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "59789157fabf",
+        "c": "2d259cd00233",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.clearConfirm.message": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bd58dec55f73",
+        "c": "dcc6f23f3682",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.clearConfirm.confirm": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bf4fe3c6119d",
+        "c": "8aa349419bac",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.status.implicit": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a53fc61051e6",
+        "c": "0b1f24afbd6a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.status.full": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1df0b4c7274b",
+        "c": "8903aeae37ba",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.status.current": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bb715210a4dc",
+        "c": "0ed431caf683",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.status.short": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "57d5b32bf259",
+        "c": "c934aa547a4d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.absent": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "da4b6414af66",
+        "c": "d8b0cd2ed208",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.redraw": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "02fec593945f",
+        "c": "e3ea29de8f18",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.bonus": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "08cfb349bd45",
+        "c": "791ec2c1749a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.chipTitle": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a5de3ae8ecc1",
+        "c": "2e180dcc17a5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.more": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "50f980bbeab0",
+        "c": "87a859f3093c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.less": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e7a332eab73c",
+        "c": "21a62e52b420",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.empty.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8b07ff04a965",
+        "c": "4aa1f2db798e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.empty.text": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "9dc8bb524b56",
+        "c": "7c8b16cb5851",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.first": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "92acb449a222",
+        "c": "5acd7ef200d3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.planQuota": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "808eb7c2e4e1",
+        "c": "36d6f5c22dd3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.why": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "48ad32ed286c",
+        "c": "a9578f6d38e6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "results.live.cleared": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a9ff3241c792",
+        "c": "34a2e6162cb9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.label": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5b3405c30c56",
+        "c": "0be6cc21ad37",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.status": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "351de51dd63c",
+        "c": "1abf21ac0cea",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.local.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0b68d659a874",
+        "c": "4696683ad6b0",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.local.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f2851c846efe",
+        "c": "6238fe39904b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.local.account": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d94988454060",
+        "c": "c99eb90ecb1b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.projector": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "180e2e3d1495",
+        "c": "faa8012c8186",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.end": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b9ac5acb6052",
+        "c": "a6e7cc891d4d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.progress.prize": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "aeecd4549caf",
+        "c": "839a972881dd",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.progress.prizeWon": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fc3023afd160",
+        "c": "9a18f6749d9a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.progress.quickWon": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a53fc61051e6",
+        "c": "0b1f24afbd6a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.progress.left.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d38b222f51fe",
+        "c": "839b5e0ef533",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.progress.left.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "37d77552d006",
+        "c": "5f69095f4dc6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.progress.done": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "12ee4460c1c1",
+        "c": "b831fb849ce4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.progress.total": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6d09cd64eb8c",
+        "c": "d455b46aafc8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.empty.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c3c4e1e7a75d",
+        "c": "011092947b7a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.empty.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "82a1c329a674",
+        "c": "aa7eb5217b42",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.empty.account": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "40fffbd5ef1d",
+        "c": "e5ad34c0159f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.next.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5a6d52867cc9",
+        "c": "013292c9d534",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.next.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8daf2684e39a",
+        "c": "2d5b64af8665",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.next.account": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1225a19c96c2",
+        "c": "71b4f765a7aa",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.finish.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e3d771fbafef",
+        "c": "aa7dd76d4797",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.finish.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f058f0a7035f",
+        "c": "269ad6acfdae",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.short.finish.account": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6b2fd81526c7",
+        "c": "cb66f95cd605",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.kicker": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a1937a5365a7",
+        "c": "95947f97f3c7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.quickKicker.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1db4575897c0",
+        "c": "7c409bef7b09",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.quickKicker.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0cf20cdebdfb",
+        "c": "0f13266360a5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.bonus": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bf9060ea72a4",
+        "c": "791ec2c1749a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.count": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "69e527e19816",
+        "c": "29f5aa3f0000",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.unit": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "24facd6746d1",
+        "c": "24facd6746d1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.unitOpen.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "24facd6746d1",
+        "c": "24facd6746d1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.unitOpen.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3be4c7406d21",
+        "c": "3be4c7406d21",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.left.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d38b222f51fe",
+        "c": "839b5e0ef533",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.left.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "eeb23e0c8068",
+        "c": "52ea60f77eb4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.need.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0da5a3d4bb59",
+        "c": "a1b43b1d3dd1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.need.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "463312dba3d5",
+        "c": "bd4c1d483970",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.per.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b524583b4e8a",
+        "c": "3c3c6dc75174",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.per.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5ffb8b872779",
+        "c": "ef1826bf8d2d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.full": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "cd03ce200d3e",
+        "c": "ad6caaa9e32b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.fullNext": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "658e01f6a47a",
+        "c": "0a285b85e696",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.card.fullLast": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "be89b1b17395",
+        "c": "ca465c2e30d5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.ready": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a181b71336e9",
+        "c": "30804856a32b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.again": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a111a49733b4",
+        "c": "abce2032edb8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.idleHint.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4421a3be4e36",
+        "c": "3650a34f2ee5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.idleHint.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "38df53f11d5e",
+        "c": "19fda988a1c9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.rolling": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ea300ba72750",
+        "c": "1abf21ac0cea",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.rollingMany.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fde17b3ee9ce",
+        "c": "d1b36280f3c5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.rollingMany.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5887594f3bd3",
+        "c": "8318f987e064",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.direct": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8cd9037033c7",
+        "c": "17e7b1957fe4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.slot.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6f1fe7537e11",
+        "c": "e954e894fa3a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.slot.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "028d2b98559c",
+        "c": "2f0f3e340198",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.many.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "24052db6f7e7",
+        "c": "918c1ac53da4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.many.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "724f22fb71dc",
+        "c": "1effa416ff5f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.reveal.replaced": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8ef2be9b0779",
+        "c": "e3ea29de8f18",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.draw.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "cde7314331de",
+        "c": "d1344d25f149",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.draw.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "dc068ff76171",
+        "c": "036a95da5b0b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.drawMany.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fde17b3ee9ce",
+        "c": "4024b728bb1a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.drawMany.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e0c8a38e4317",
+        "c": "66a5803ee29c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.nextTo": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "09aacd90c53a",
+        "c": "6f11c66d9604",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.empty.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "094be7c97b9b",
+        "c": "ca015123e5b6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.empty.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "908fd4a2cf1a",
+        "c": "c3da24983abc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.empty.account": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "08c077f1c179",
+        "c": "97cf3b20d737",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.actions.next": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "26c6c18718d7",
+        "c": "320a8c340468",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.actions.bonus": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b90096905aa1",
+        "c": "a601fe943fa6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.actions.undo": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c50e3d95c02a",
+        "c": "2854ae3f10fe",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.keys.space": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d64f10608226",
+        "c": "82dd231086d8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.keys.enter": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ed9140d42148",
+        "c": "ed9140d42148",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.keys.esc": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "31b20928b851",
+        "c": "31b20928b851",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.keys.n": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f9dfd61493ca",
+        "c": "f9dfd61493ca",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.keys.z": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "468bcc9e8c2c",
+        "c": "468bcc9e8c2c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.keys.p": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e25572d3e5a4",
+        "c": "e25572d3e5a4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.keys.hint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "29c14749b209",
+        "c": "73b8cba7737c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.stepper.label": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c5256e463b92",
+        "c": "08fc00afd945",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.stepper.less.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2ded997520c2",
+        "c": "d9c47fe61a8f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.stepper.less.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6927a1b6a769",
+        "c": "62930edefb39",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.stepper.more.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c8e9f1e0f203",
+        "c": "da54bdac23d6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.stepper.more.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5921efe25d6d",
+        "c": "19ebc8019b4d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.stepper.unit.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "485336b42db5",
+        "c": "24facd6746d1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.stepper.unit.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3be4c7406d21",
+        "c": "3be4c7406d21",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.titleQuick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c7663229561b",
+        "c": "ad6caaa9e32b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.absent": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "da4b6414af66",
+        "c": "d8b0cd2ed208",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.redrawn": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "02fec593945f",
+        "c": "e3ea29de8f18",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.note.putBackReplaced": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "adcca9430385",
+        "c": "b8490e14fb80",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.note.putBackAlone": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ee249d57e508",
+        "c": "6a442e22b78c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.note.keptOutReplaced": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b320e67a1b6b",
+        "c": "07a8d4d43d2d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.note.keptOutAlone": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "da54ce23d48e",
+        "c": "6199b26e17c9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.absentBtn": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "586982efb045",
+        "c": "052bbf58b3fa",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.absentBtnLabel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f1798592cb0e",
+        "c": "d0154eb935b7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.menuTitle": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fca5c36459fe",
+        "c": "9793db120352",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.putBack": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "adb5dc855595",
+        "c": "8414af53b2bb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.putBackHint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "32f5797ed82d",
+        "c": "35c777cbd223",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.keepOut": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3ef892718e00",
+        "c": "41ad5d56d3b6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.keepOutHint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b8a7bf2218e1",
+        "c": "832acd4982db",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.redraw": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d64b0b14e982",
+        "c": "14d0a20a0e7d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.winners.cancel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4fa6cdbf1307",
+        "c": "928a54f145b5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.order.h": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a0160b59f079",
+        "c": "ea24dbb0e9e8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.order.hint": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "55a513940a5b",
+        "c": "1f698b8e441f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.order.won": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "27eb31e668a0",
+        "c": "5db68777514f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.order.wonOf": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6cfb7271a14e",
+        "c": "f624ec907e0c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.order.fullState": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "9f1232c74622",
+        "c": "97c67ca1bc17",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.order.bonus": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "08cfb349bd45",
+        "c": "791ec2c1749a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.order.total": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "579c92bb05c2",
+        "c": "f5b56db5f9a9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.order.totalOpen": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a53fc61051e6",
+        "c": "dedad7b5132e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.finished.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "12ee4460c1c1",
+        "c": "d6d85981d799",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.finished.titleQuick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0bba8ef8a177",
+        "c": "c0991a2bfbcc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.finished.body": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "87c005e6c027",
+        "c": "1895a7151745",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.finished.results": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e5f29eb50558",
+        "c": "71e812d3de53",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.finished.copy": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e9192b3f82dd",
+        "c": "e7f24d52a753",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b90096905aa1",
+        "c": "a601fe943fa6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.name": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8785d2d7e932",
+        "c": "adc3aa9df5e9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.quota": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e3ea4dde3229",
+        "c": "f850f51cdf99",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.unit": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "24facd6746d1",
+        "c": "24facd6746d1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.less": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "45fb0f9fdcac",
+        "c": "2012e05095be",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.more": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8c09d37e9205",
+        "c": "de257eb9550c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.where": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "631dfe7724d8",
+        "c": "0bdb991da1f5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.whereEnd": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7d8a89aa0a24",
+        "c": "e39ec1c473f1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.cancel": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4fa6cdbf1307",
+        "c": "928a54f145b5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.add": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "dc43774794c6",
+        "c": "c8bda6384d1c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.bonus.errors.quota": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "03ed128d5d8f",
+        "c": "425af49676ab",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.notice.nextLeft": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ff5758be825f",
+        "c": "77b0482d4299",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.notice.nothingToUndo": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a81bcf80f0d6",
+        "c": "07ec1420698b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.notice.bonusAdded": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "874565af519b",
+        "c": "38449d370795",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.notice.selected": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "63c7fa1c6fac",
+        "c": "879ab3b5883c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.one.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d9bd27b0357a",
+        "c": "04be8483f449",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.one.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6a5f91c7d1b9",
+        "c": "1502e6cf854e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.quick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f948dc7fd926",
+        "c": "09c14ca9eee8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.many.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a7b6b3393d69",
+        "c": "cef629c778c5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.many.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "38278c210d0b",
+        "c": "020ef58d2811",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.quickMany.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d7329d96cc72",
+        "c": "4110eee948dc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.quickMany.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ac8441945374",
+        "c": "6604dd5a5763",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.replacement": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "889c9bc45407",
+        "c": "9e2d5cac7ed1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.extra": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2f3811428cfa",
+        "c": "2f3811428cfa",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.sep": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b722d5c1fbf2",
+        "c": "b722d5c1fbf2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.short.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5412aa148070",
+        "c": "3e51abc53058",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.short.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c52d0999eb40",
+        "c": "a9985f603d21",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.short.account": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0b4c8af3253c",
+        "c": "aec323b8e036",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.shortRedraw.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2e91a8ecf66d",
+        "c": "a992ac88b542",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.shortRedraw.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ec92f97a450d",
+        "c": "1f633b9f2212",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "host.live.shortRedraw.account": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "851476497b39",
+        "c": "32027cab6cbc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.open": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "180e2e3d1495",
+        "c": "faa8012c8186",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.label": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "df4286d988c2",
+        "c": "faa8012c8186",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.url": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f8e5c236e989",
+        "c": "4da9aa9f2b48",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.progress.prize": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "aeecd4549caf",
+        "c": "98b709b1db48",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.progress.prizeWon": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a092811cab52",
+        "c": "7e039d104066",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.progress.quickWon": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a53fc61051e6",
+        "c": "0b1f24afbd6a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.progress.done": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "12ee4460c1c1",
+        "c": "f50ade98efe9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.label": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1cfe7df0c6a0",
+        "c": "3e4be56e42ca",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.congrats": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6c81351ea9cd",
+        "c": "18b91f1fca8f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.congratsReplaced": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "154d1a69ffa2",
+        "c": "18b91f1fca8f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.rolling": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ea300ba72750",
+        "c": "1abf21ac0cea",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.rollingReplaced": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0a326639533e",
+        "c": "d3221016426c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.rollingMany.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "fde17b3ee9ce",
+        "c": "96a9f8c9ea7d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.rollingMany.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5887594f3bd3",
+        "c": "7ab3ae299cdc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.congratsMany.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bcba4b4b92de",
+        "c": "820c966831f4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.congratsMany.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "39918e32c551",
+        "c": "e94b747fce4f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.moreCells.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "71f7a1bd0bbf",
+        "c": "ba6f78a71b8d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.reveal.moreCells.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e884e6f47887",
+        "c": "fed18c1aab1f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.slots.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e3a96a5ea9e3",
+        "c": "4d93e4e97eaa",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.slots.titleCount": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7acbd06a061a",
+        "c": "4d319d5d1a8a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.slots.titleQuick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "419561cce9b1",
+        "c": "cfb4f6658b90",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.slots.wait": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6eafde336a8e",
+        "c": "675526cfac77",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.slots.pending": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ea300ba72750",
+        "c": "1abf21ac0cea",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.slots.empty": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "845a51227246",
+        "c": "ed1bd253e9f3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.waiting.ready": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a181b71336e9",
+        "c": "5a2e2e246573",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.waiting.again": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a111a49733b4",
+        "c": "1b6eccb80c10",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.waiting.quota": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "074506392077",
+        "c": "179f38dd5ad7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.waiting.quotaLeft": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5253158e073c",
+        "c": "e78678044c37",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.waiting.quotaOpen": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e294950aee5a",
+        "c": "9daf6e499586",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.waiting.left.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d38b222f51fe",
+        "c": "b0ee1f3667b9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.waiting.left.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "37d77552d006",
+        "c": "9b136eedb210",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.waiting.preview": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ac9155336c18",
+        "c": "45043ae7bde5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.done.kicker": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0bba8ef8a177",
+        "c": "cf32ceaa6af5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.done.h": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "115d5a75beae",
+        "c": "f456a32653d9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.done.summary": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4c0c8041c9ce",
+        "c": "4d171d211fbb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.done.summaryQuick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6d09cd64eb8c",
+        "c": "23dea4b335fa",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.h": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "919a1c9a8564",
+        "c": "df7f59a14a60",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.bonus": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "08cfb349bd45",
+        "c": "791ec2c1749a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.doneFull": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a0af7f26878e",
+        "c": "c50bf1c3f882",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.donePartial": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "282bb72e2eb7",
+        "c": "b4d2971a151a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.doneOpen": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ecf6e77ffaff",
+        "c": "0b1f24afbd6a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.currentFresh": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "03fb73917ee6",
+        "c": "ddf74a3f0c70",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.currentFreshOpen": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ddd2a20bc604",
+        "c": "50d23e7f91af",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.currentGoing": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f71cc46d1cd3",
+        "c": "ac83425dd068",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.currentGoingOpen": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0f3702cb51ea",
+        "c": "701de70fde78",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.upcoming": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "27eb31e668a0",
+        "c": "5db68777514f",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.order.status.upcomingOpen": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d4029e77d4e7",
+        "c": "ace2c79b027b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.space": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d64f10608226",
+        "c": "82dd231086d8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.esc": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "31b20928b851",
+        "c": "31b20928b851",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.start": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7941c18d926d",
+        "c": "e5eec852a1a4",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.draw.person": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "cde7314331de",
+        "c": "d1344d25f149",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.draw.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "dc068ff76171",
+        "c": "036a95da5b0b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.next": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "26c6c18718d7",
+        "c": "320a8c340468",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.finish": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f84f40eb65cc",
+        "c": "f7e5e2a74c51",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.exit": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "51a714a9cd73",
+        "c": "c35645255e31",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.close": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "e1489fce8571",
+        "c": "54f24532deaf",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.fullscreen": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "405d395dcf75",
+        "c": "6429c93473d6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.fullscreenExit": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "02ceb85777bb",
+        "c": "22cbb0b850dc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.keys.order": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "6199fba6e1a2",
+        "c": "77a67294bd7c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.msg.empty.list": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "c711f4b69633",
+        "c": "ee8eef88edd0",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.msg.empty.numbers": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "353d8cb33135",
+        "c": "e429d34b1e6e",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.msg.empty.comments": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5f3d453971bb",
+        "c": "ca26217a8b71",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.msg.nextLeft": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a4994794069c",
+        "c": "6eb8e26f5afd",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.msg.nothingToUndo": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a81bcf80f0d6",
+        "c": "03318337325d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "projector.msg.selected": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "63c7fa1c6fac",
+        "c": "879ab3b5883c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.column": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b6347105991c",
+        "c": "8a010ff0736b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.sample.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5cd7c5747f03",
+        "c": "55e3086b0e0c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.sample.nameHeader": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2017d0c142df",
+        "c": "a2d64e613b48",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.sample.groupHeader": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b7c61bcd74a3",
+        "c": "515376709592",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.sample.prizes.participation": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3ae3dd83978b",
+        "c": "bddc2eaa77ae",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.sample.prizes.third": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7fd462667835",
+        "c": "aeb2be6f74ea",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.sample.prizes.second": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7bf1b5ae74bf",
+        "c": "0c90aa28d578",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.sample.prizes.first": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "25961b7f9b80",
+        "c": "e2fd2e160331",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.sample.prizes.special": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5cc16160a84d",
+        "c": "6f478771b122",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.prize.untitled": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "a759895201ad",
+        "c": "2db311a948e8",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.prize.quick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "dec5885ef61c",
+        "c": "67f43fa7f98c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.prize.bonus": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bf9060ea72a4",
+        "c": "791ec2c1749a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.prize.new": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "d444de1f2cba",
+        "c": "bf42292e51bb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.prize": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "12c79c505175",
+        "c": "2a2e5cbf3565",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.slot": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ad842119da58",
+        "c": "1029012dff5d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.name": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2017d0c142df",
+        "c": "a2d64e613b48",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.number": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "30642ab928bf",
+        "c": "43781d55871d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.account": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "55437eded768",
+        "c": "206a19d1bb08",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.time": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8b298b31ccb1",
+        "c": "8544788912b5",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.status": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "0591b7c98063",
+        "c": "d71c4bafc5bb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.note": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "1da21b8d9051",
+        "c": "dec8d288d2a9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.won": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "609cd66c00c6",
+        "c": "bfadb6413573",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.absent": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "da4b6414af66",
+        "c": "d8b0cd2ed208",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.absentReplaced": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "784e8e1e8463",
+        "c": "19d5daf53135",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.absentAlone": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5800ce5621c3",
+        "c": "caaa0cce5d0c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.putBack": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "adb5dc855595",
+        "c": "8414af53b2bb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.notPutBack": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "3ef892718e00",
+        "c": "41ad5d56d3b6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.noteJoin": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "009dd406a082",
+        "c": "24afad04ce6d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.csv.replaces": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "967ffbe073ad",
+        "c": "7f2f0dfe7589",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.text.title": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "68e81be8e34e",
+        "c": "9cdad512036b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.text.line": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "14fc9494c10b",
+        "c": "14fc9494c10b",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.text.quick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "cadf0f82032b",
+        "c": "86a6ff3b34f1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.text.extra": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2f3811428cfa",
+        "c": "2f3811428cfa",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.text.separator": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b722d5c1fbf2",
+        "c": "b722d5c1fbf2",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.draw": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "db6412c0f48c",
+        "c": "78b1ca1bd0bd",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.drawMany": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "4fa8416c67e2",
+        "c": "f726e90fd2fd",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.quick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "f69f33f5cb20",
+        "c": "c169356c3651",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.quickMany": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "59fd82a92f2f",
+        "c": "af889247edbe",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.absent": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7c5f3ee66245",
+        "c": "bafe725cdfce",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.bonus": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7edece596bc6",
+        "c": "ff944e57121c",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.next": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "9f218c707988",
+        "c": "40065108ce69",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.select": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "ebb6ca3f72d1",
+        "c": "a565d232b36a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.selectDone": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "859aba72ff54",
+        "c": "e577a252c599",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "session.undo.other": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "51f997455891",
+        "c": "4fb0076d6bdb",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.privacy.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "2d199858af7f",
+        "c": "1784b614e1e1",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.privacy.body.0": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "09c40108f908",
+        "c": "fbd795c24ad3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.fair.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "5c9758609021",
+        "c": "2484868cd176",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.fair.body.0": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "68eea38498da",
+        "c": "08aa1dedf946",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.party.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "bc21883c1f1f",
+        "c": "701252cd2ab9",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.party.body.0": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "b2dd36de006c",
+        "c": "e413c2f54683",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.class.h2": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "8008823ca49d",
+        "c": "84b2d3bf2e5a",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "sections.class.body.0": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": "7806ab76d04a",
+        "c": "d4ecf6697c86",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      }
+    },
+    "rebases": []
   },
   "meta": {
     "title": "くじ引き・抽選ツール｜無料で名前・数字をランダム抽選",
-    "description": "忘年会や二次会、授業の指名に使える無料・登録不要のくじ引きツールです。Excelの貼り付けや番号指定で重複なし抽選ができ、賞ごとの進行、欠席者の再抽選、大画面表示、CSV出力に対応。名簿はサーバーに送信されません。",
+    "description": "忘年会や二次会、授業の指名に使える無料・登録不要のくじ引きツールです。Excelからの貼り付けや番号指定で重複なし抽選ができ、賞ごとの進行、不在時の再抽選、大画面表示、CSV出力に対応。名簿はサーバーに送信されません。",
     "ogImageAlt": "青い工具箱を抱えたブルーグレーの小さなオバケと、まわりに浮かぶ定規、鉛筆、電卓"
   },
   "h1": "無料のくじ引き・抽選ツール",
-  "lead": "名簿の貼り付けや番号の範囲指定で、重複なし抽選ができます。賞ごとの順番抽選や欠席者の再抽選、大画面表示にも対応しており、登録不要ですぐ使えます。",
+  "lead": "名簿や番号の範囲から、重複なし抽選ができます。賞ごとの順番抽選や不在時の再抽選、大画面表示にも対応しており、登録不要ですぐ使えます。",
   "list": {
     "h2": "参加者名簿",
-    "label": "1行に1人入力、またはExcelの表を貼り付け（部署列なども可）",
+    "label": "1行に1人入力、またはExcelの表を貼り付け（部署などの列も可）",
     "labelShort": "名簿（1行に1人）",
-    "empty": "名簿を貼り付けるか、「数字抽選」に切り替えて使えます",
+    "empty": "名簿を入力・貼り付けするか、「数字抽選」に切り替えて始めます",
     "emptyHint": "Excelの表を貼り付けたり、CSVファイルをインポートしたりできます",
     "sampleBadge": "サンプル",
     "count": "{n}人",
     "colNote": {
       "header": "1行目の「{name}」は見出しとして扱い、名簿に含めません",
-      "columns": "{n}列を検出。「{name}」を抽選し、大画面表示では名前のみ表示します",
-      "columnsShow": "{n}列を検出。「{name}」を抽選し、大画面表示では「{show}」も一緒に表示します"
+      "columns": "{n}列を検出。「{name}」の列から抽選し、大画面表示では名前のみ表示します",
+      "columnsShow": "{n}列を検出。「{name}」の列から抽選し、大画面表示では「{show}」も一緒に表示します"
     },
     "columns": {
       "toggle": "列の設定",
@@ -49,7 +4791,7 @@
     "import": {
       "noNames": "ファイルの中身を確認して、もう一度インポートしてください。「{name}」に名簿が見つかりませんでした。",
       "replaceTitle": "「{name}」で名簿を置き換えますか？",
-      "replaceMessage": "現在の名簿（{from}人）を、ファイルの{to}人に置き換えます。",
+      "replaceMessage": "現在の名簿（{from}人）を、ファイルの名簿（{to}人）に置き換えます。",
       "replace": "置き換える",
       "done": "「{name}」をインポートしました（{n}人）"
     },
@@ -62,28 +4804,28 @@
   "numbers": {
     "h2": "番号の範囲",
     "lead": "授業の出席番号やイベントの整理番号など、名簿を作らずに番号だけで抽選できます。",
-    "from": "開始",
-    "to": "終了",
+    "from": "開始番号",
+    "to": "終了番号",
     "count": "{n}個の番号",
     "skip": "除外する番号（任意・カンマ区切り）",
     "skipPlaceholder": "例：7, 20-25",
-    "skipHint": "欠席や欠番を除外したいときに入力します。連番は「20-25」のように指定できます。",
+    "skipHint": "欠席者の番号や欠番を除外したいときに入力します。連番は「20-25」のように指定できます。",
     "skipped": "{n}個を除外します（{list}）。",
     "outside": "範囲外の{n}個は無視されます。",
     "listSeparator": "、",
     "listMore": "{list}…",
     "errors": {
-      "missing": "「開始」と「終了」の両方に番号を入力してください。",
-      "order": "「終了」は「開始」以上の番号にしてください。",
+      "missing": "「開始番号」と「終了番号」の両方を入力してください。",
+      "order": "「終了番号」は「開始番号」以上にしてください。",
       "tooMany": "番号は{max}個以下になるよう範囲を狭めてください。",
       "allSkipped": "除外する番号を減らすか、範囲を広げてください。すべての番号が除外されています。"
     }
   },
   "prizes": {
     "h2": "賞の設定",
-    "hint": "小さな賞から順に並べます。上から順に抽選されます",
+    "hint": "下位の賞から順に並べます。上から順に抽選されます",
     "hintComments": "賞{n}件・計{total}名、上から順に抽選します",
-    "phoneHead": "小さな賞から順に並べます（タップで編集）",
+    "phoneHead": "下位の賞から並べる（タップで編集）",
     "quotaHead": "当選人数",
     "listLabel": "賞リスト（上から順に抽選）",
     "namePlaceholder": "賞名",
@@ -100,7 +4842,7 @@
     "add": "賞を追加",
     "none": {
       "title": "賞は未設定",
-      "text": "賞を設定しなければ、そのままくじ引きとして使えます。忘年会などで順番に抽選したいときは、小さな賞から追加します。"
+      "text": "賞を設定しなければ、そのままくじ引きとして使えます。忘年会などで順番に抽選したいときは、下位の賞から追加します。"
     },
     "pick": {
       "label": {
@@ -135,8 +4877,8 @@
         "number": "賞{n}件・計{total}名（番号{pool}個）。すべて引き終えると{left}個残ります。"
       },
       "over": {
-        "person": "賞{n}件・計{total}名に対し、名簿{pool}人で{over}人不足しています。後ろの賞が埋まりません。",
-        "number": "賞{n}件・計{total}名に対し、番号{pool}個で{over}個不足しています。後ろの賞が埋まりません。"
+        "person": "賞{n}件・計{total}名に対し、名簿{pool}人で{over}人不足しています。後ろの賞は当選枠が埋まりません。",
+        "number": "賞{n}件・計{total}名に対し、番号{pool}個で{over}個不足しています。後ろの賞は当選枠が埋まりません。"
       },
       "tip": "賞を設定せずに、そのままくじ引きもできます。"
     },
@@ -148,7 +4890,7 @@
     },
     "deleteConfirm": {
       "title": "「{name}」を削除しますか？",
-      "message": "この賞と当選人数{n}名分を削除します。",
+      "message": "この賞（当選人数{n}名）を削除します。",
       "confirm": "削除"
     },
     "live": {
@@ -172,7 +4914,7 @@
     "colors": {
       "green": "緑",
       "cyan": "水色",
-      "indigo": "藍色",
+      "indigo": "青紫",
       "orange": "オレンジ",
       "pink": "ピンク",
       "purple": "紫",
@@ -223,7 +4965,7 @@
         "person": "1人",
         "number": "1個"
       },
-      "batchAll": "この賞の当選人数すべて"
+      "batchAll": "この賞の残り枠すべて"
     },
     "storage": {
       "failed": "ブラウザに保存できない状態です（シークレットモードや容量不足など）。このまま抽選は使えますが、再読み込みすると進行が消えます。"
@@ -249,7 +4991,7 @@
         "comments": "残りのコメントが足りません"
       },
       "used": {
-        "list": "名簿はすべて抽選済みです",
+        "list": "名簿の全員が抽選済みです",
         "numbers": "番号はすべて抽選済みです",
         "comments": "コメントはすべて抽選済みです"
       },
@@ -277,12 +5019,12 @@
       "steps": [
         "名簿を貼り付けるか、「数字抽選」に切り替えます。",
         "賞と当選人数を入力し、下位の賞から順に並べます。",
-        "「抽選開始」を押すと名前が流れて止まり、当選者が表示されます。"
+        "「抽選開始」で抽選画面に進み、抽選ボタンを押すと名前や番号が流れ、止まったところで結果が表示されます。"
       ],
       "pause": "デモを一時停止",
       "play": "デモを再生",
       "reduced": "端末の「動きを減らす」設定がオンのため、デモはアニメーションなしで結果を表示します。",
-      "prize": "{prize}（{n}/{total}名目）",
+      "prize": "{prize}（{total}名中{n}名目）",
       "pop": "{name}（{group}）"
     }
   },
@@ -294,10 +5036,10 @@
       "quota": "{n}/{total}名抽選済み"
     },
     "undo": "元に戻す",
-    "clear": "当選者をクリア",
+    "clear": "結果をクリア",
     "clearConfirm": {
-      "title": "当選者をクリアしますか？",
-      "message": "この抽選の当選者と欠席の記録がすべてクリアされ、元に戻せません。残す場合は先に「コピー」か「CSV出力」で控えてください。",
+      "title": "結果をクリアしますか？",
+      "message": "この抽選の当選や不在・再抽選の記録がすべて消え、元に戻せません。残す場合は先に「コピー」か「CSV出力」で控えてください。",
       "confirm": "クリア"
     },
     "status": {
@@ -306,7 +5048,7 @@
       "current": "{n}/{quota}名・抽選中",
       "short": "{n}/{quota}名・未完了"
     },
-    "absent": "欠席",
+    "absent": "不在",
     "redraw": "再抽選",
     "bonus": "追加賞",
     "chipTitle": "{n}名目・{time}",
@@ -314,13 +5056,13 @@
     "less": "折りたたむ",
     "empty": {
       "title": "当選者はまだいません",
-      "text": "当選者は賞ごとに抽選時刻つきで一覧表示され、コピーやCSV出力ができます。欠席による再抽選の記録も残ります。"
+      "text": "当選者は賞ごとに抽選時刻つきで一覧表示され、コピーやCSV出力ができます。不在による再抽選の記録も残ります。"
     },
     "first": "最初に抽選",
     "planQuota": "0/{n}名",
-    "why": "1名目を引くと、コピーやCSV出力が使えるようになります。当選者は賞ごとに抽選時刻つきで並び、欠席による再抽選も記録されます。",
+    "why": "1名目を引くと、コピーやCSV出力が使えるようになります。当選者は賞ごとに抽選時刻つきで並び、不在による再抽選も記録されます。",
     "live": {
-      "cleared": "当選者をクリアしました。"
+      "cleared": "結果をクリアしました。"
     }
   },
   "host": {
@@ -338,7 +5080,7 @@
       "prizeWon": "{prize}：{won}/{quota}名",
       "quickWon": "{n}名抽選済み",
       "left": {
-        "person": "残り{n}名",
+        "person": "残り{n}人",
         "number": "残り番号{n}個"
       },
       "done": "全{n}賞完了",
@@ -351,12 +5093,12 @@
         "account": "アカウントをすべて引き終わりました。「終了して結果へ」から結果画面に進めます。"
       },
       "next": {
-        "person": "名簿に候補が残っていません。「{prize}」はあと{n}名分あります。「次の賞へ」または「終了して結果へ」に進めます。",
+        "person": "名簿に候補が残っていません。「{prize}」は当選枠があと{n}名分残っています。「次の賞へ」または「終了して結果へ」に進めます。",
         "number": "番号が残っていません。「{prize}」はあと{n}枠あります。「次の賞へ」または「終了して結果へ」に進めます。",
         "account": "アカウントが残っていません。「{prize}」はあと{n}枠あります。「次の賞へ」または「終了して結果へ」に進めます。"
       },
       "finish": {
-        "person": "名簿に候補が残っていません。「{prize}」はあと{n}名分あります。「終了して結果へ」から結果画面に進めます。",
+        "person": "名簿に候補が残っていません。「{prize}」は当選枠があと{n}名分残っています。「終了して結果へ」から結果画面に進めます。",
         "number": "番号が残っていません。「{prize}」はあと{n}枠あります。「終了して結果へ」から結果画面に進めます。",
         "account": "アカウントが残っていません。「{prize}」はあと{n}枠あります。「終了して結果へ」から結果画面に進めます。"
       }
@@ -375,7 +5117,7 @@
         "number": "個"
       },
       "left": {
-        "person": "残り{n}名",
+        "person": "残り{n}人",
         "number": "残り{n}個"
       },
       "need": {
@@ -402,7 +5144,7 @@
         "person": "{n}名まとめて抽選中",
         "number": "{n}個まとめて抽選中"
       },
-      "direct": "結果を直接表示",
+      "direct": "演出なしで表示中",
       "slot": {
         "person": "{n}名目",
         "number": "{n}個目"
@@ -458,20 +5200,20 @@
     },
     "winners": {
       "titleQuick": "抽選済み",
-      "absent": "欠席",
+      "absent": "不在",
       "redrawn": "再抽選",
       "note": {
-        "putBackReplaced": "名簿に戻し、再抽選済み",
-        "putBackAlone": "名簿に戻し、残りの候補なし",
-        "keptOutReplaced": "戻さず、再抽選済み",
-        "keptOutAlone": "戻さず、残りの候補なし"
+        "putBackReplaced": "候補に戻し、再抽選済み",
+        "putBackAlone": "候補に戻したが、代わりの候補なし",
+        "keptOutReplaced": "候補に戻さず、再抽選済み",
+        "keptOutAlone": "候補に戻さず、代わりの候補なし"
       },
-      "absentBtn": "欠席・再抽選",
-      "absentBtnLabel": "「{name}」を欠席にして再抽選",
-      "menuTitle": "「{name}」を欠席にして代わりを再抽選します。",
-      "putBack": "名簿に戻す",
-      "putBackHint": "後の賞でまた当たる可能性があります。",
-      "keepOut": "戻さない",
+      "absentBtn": "不在・再抽選",
+      "absentBtnLabel": "「{name}」の不在・再抽選メニューを開く",
+      "menuTitle": "「{name}」を不在として記録し、その分を再抽選",
+      "putBack": "候補に戻す",
+      "putBackHint": "このあとの抽選で再び当たる可能性があります。",
+      "keepOut": "候補に戻さない",
       "keepOutHint": "今回の抽選ではもう当たりません。",
       "redraw": "再抽選する",
       "cancel": "キャンセル"
@@ -489,7 +5231,7 @@
     "finished": {
       "title": "全{n}賞の抽選完了",
       "titleQuick": "抽選完了",
-      "body": "合計{n}名が当選しました。「結果を見る」から当選者のコピーや、欠席記録を含めたCSV出力ができます。",
+      "body": "合計{n}名が当選しました。「結果を見る」から当選者のコピーや、不在記録を含めたCSV出力ができます。",
       "results": "結果を見る",
       "copy": "当選者をコピー"
     },
@@ -528,7 +5270,7 @@
         "person": "{n}名決定：{who}",
         "number": "{n}個決定：{who}"
       },
-      "replacement": "「{absent}」が欠席のため再抽選：{who}",
+      "replacement": "「{absent}」が不在のため再抽選：{who}",
       "extra": "{name}（{extra}）",
       "sep": "、",
       "short": {
@@ -548,7 +5290,7 @@
     "label": "大画面表示",
     "url": "casper.tw/lottery-tool/ja",
     "progress": {
-      "prize": "全{count}賞のうち{index}つ目",
+      "prize": "全{count}賞中{index}番目",
       "prizeWon": "{prize}（{won}/{quota}名）",
       "quickWon": "{n}名抽選済み",
       "done": "全{n}賞の抽選が完了しました"
@@ -556,7 +5298,7 @@
     "reveal": {
       "label": "当選発表",
       "congrats": "おめでとうございます",
-      "congratsReplaced": "再抽選・おめでとうございます",
+      "congratsReplaced": "おめでとうございます",
       "rolling": "抽選中",
       "rollingReplaced": "再抽選中",
       "rollingMany": {
@@ -587,7 +5329,7 @@
       "quotaLeft": "（残り{n}名）",
       "quotaOpen": "（上限なし）",
       "left": {
-        "person": "対象は残り{n}名",
+        "person": "対象は残り{n}人",
         "number": "番号は残り{n}個"
       },
       "preview": "Spaceキーで開始します。結果は抽選画面にも反映されます。"
@@ -635,7 +5377,7 @@
         "numbers": "大画面表示を終了して番号の範囲を正しく設定すると抽選できます。",
         "comments": "大画面表示を終了して対象のコメントを貼り付けると抽選できます。"
       },
-      "nextLeft": "Zキーで戻れます。{prize}はあと{n}名残っています。",
+      "nextLeft": "Zキーで戻れます。「{prize}」の当選枠はあと{n}名分残っています。",
       "nothingToUndo": "元に戻せる操作はありません。",
       "selected": "「{prize}」に切り替えました。"
     }
@@ -647,7 +5389,7 @@
       "nameHeader": "氏名",
       "groupHeader": "部署",
       "prizes": {
-        "participation": "参加賞",
+        "participation": "4等",
         "third": "3等",
         "second": "2等",
         "first": "1等",
@@ -662,21 +5404,21 @@
     },
     "csv": {
       "prize": "賞",
-      "slot": "順番",
+      "slot": "当選順",
       "name": "氏名",
       "number": "番号",
       "account": "アカウント",
-      "time": "時刻",
+      "time": "日時",
       "status": "状態",
       "note": "備考",
       "won": "当選",
-      "absent": "欠席",
-      "absentReplaced": "欠席のため再抽選（「{name}」が当選）",
-      "absentAlone": "欠席（再抽選の対象なし）",
-      "putBack": "名簿に戻す",
-      "notPutBack": "名簿に戻さない",
+      "absent": "不在",
+      "absentReplaced": "不在のため再抽選（「{name}」が当選）",
+      "absentAlone": "不在（再抽選の候補なし）",
+      "putBack": "候補に戻す",
+      "notPutBack": "候補に戻さない",
       "noteJoin": "{note}／{more}",
-      "replaces": "「{name}」欠席による再抽選"
+      "replaces": "「{name}」の不在による再抽選"
     },
     "text": {
       "title": "【{title}】当選者一覧",
@@ -690,7 +5432,7 @@
       "drawMany": "元に戻す：{prize}「{name}」など{n}件の抽選",
       "quick": "元に戻す：「{name}」の抽選",
       "quickMany": "元に戻す：「{name}」など{n}件の抽選",
-      "absent": "元に戻す：「{name}」の欠席再抽選",
+      "absent": "元に戻す：「{name}」の不在による再抽選",
       "bonus": "元に戻す：追加賞「{prize}」の挿入",
       "next": "元に戻す：次の賞へ移動（「{prize}」に戻る）",
       "select": "元に戻す：賞の切り替え（「{prize}」に戻る）",
@@ -702,7 +5444,7 @@
     "privacy": {
       "h2": "名簿はサーバーに送信されますか？",
       "body": [
-        "名簿や賞の設定、抽選結果はブラウザ内だけで処理され、サーバーには送信されません。進行状況はこの端末に自動保存されるため、閉じても続きから再開でき、「進行をリセット」で初期化できます。最大20件まで名前を付けて「保存」しておき、あとから読み込めます。"
+        "名簿や賞の設定、抽選結果はブラウザ内だけで処理され、サーバーには送信されません。進行状況はこの端末に自動保存されるため、閉じても続きから再開でき、「内容を初期化」で最初の状態に戻せます。最大20件まで名前を付けて「保存」しておき、あとから読み込めます。"
       ]
     },
     "fair": {
@@ -714,13 +5456,13 @@
     "party": {
       "h2": "忘年会や二次会の景品抽選はどう進めますか？",
       "body": [
-        "小さい賞から特賞まで順に登録し、上から順番に引いていきます。重複当選なしが初期設定のため、同じ人に2度当たりません。当選者が会場にいなければ「欠席・再抽選」で名簿に戻すか外すかを選んで引き直せ、途中の追加賞や大画面表示、CSV出力にも対応しています。"
+        "下位の賞から特賞まで順に登録し、上から順番に引いていきます。重複当選なしが初期設定のため、同じ人に2度当たりません。当選者が会場にいなければ「不在・再抽選」で候補に戻すか戻さないかを選んで引き直せ、途中の追加賞や大画面表示、CSV出力にも対応しています。"
       ]
     },
     "class": {
-      "h2": "名簿なしで出席番号や整理券番号だけ引けますか？",
+      "h2": "名簿なしで出席番号や整理券番号から抽選できますか？",
       "body": [
-        "上部の「数字抽選」タブに切り替え、開始番号と終了番号を入れるだけで引けます。最大100,000個まで対応しており、欠席の出席番号や未配布の整理券番号は「7, 23」や「20-25」のように除外できます。賞を設定しなければそのまま順番決めや指名に使えます。"
+        "上部の「数字抽選」タブに切り替え、開始番号と終了番号を入れるだけで引けます。範囲内の番号は最大100,000個まで対応しており、欠席者の出席番号や未配布の整理券番号は「7, 23」や「20-25」のように除外できます。賞を設定しなければそのまま順番決めや指名に使えます。"
       ]
     }
   }
