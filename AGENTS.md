@@ -40,7 +40,7 @@
 | `npm test` | 單元測試（含 audit 每條檢查、J35 的 src 掃描），一次一個檔；只跑一個功能用 `node --test 'src/features/<功能>/*.test.mjs'`（要引號） |
 | `npm run i18n:check`、`npm run i18n:report` | 訊息檔檢查、「頁 × 語系」狀態表 |
 | `npm run i18n:stamp` | 審稿蓋章與 rebase（見下面「審稿」） |
-| `npm run check:e2e` | 本機用 headless Chrome（靜音、低優先權）實際操作每一頁（`scripts/e2e/*.e2e.mjs`）；先 build 或 build:preview。`node scripts/e2e.mjs <名稱>` 只跑一支，不同支可以同時跑（一次最多 5 支）。改到抽獎、主持台或投影，`biglist`、`projector-batch`、`host`、`lottery` 都要過。Workers Builds 沒有 Chrome，上線前人工跑 |
+| `npm run check:e2e` | 用這台電腦的 Chrome（靜音）和 Safari 核心把主要操作走一遍，約三到五分鐘；先 build 或 build:preview，上線前在本機跑（Workers Builds 沒有 Chrome）。改到抽獎、主持台或投影，`biglist`、`projector-batch`、`host`、`lottery` 都要過。加字只跑檔名或名稱有那個字的：`-- own` 是自己打名單、抽、複製、匯出、重新整理這些（手機 390、電腦 1280、Safari 核心，約一分鐘），`-- wheel` 是轉盤；`-- --repeat 10` 看穩不穩。要有系統的 Chrome 和版本對得上的 Playwright Safari 核心，缺的時候會印出要裝什麼，不裝就加 `-- --chrome`。加新測試照 `scripts/e2e.mjs` 檔頭的寫法，共用動作在 `scripts/e2e/lt.mjs`；還沒修好的錯先寫好測試放 `scripts/e2e/pending/`，平常不跑，用 `-- --pending` 跑，修好再移到上一層 |
 | `npm run check:layout` | 本機用 headless Chrome（靜音）量 375、768、1024px 的溢出、頁首折行、最小字級、韓文引號後的助詞斷行，並收 console：hydration mismatch、沒接住的例外、console 錯誤都算失敗；先 build。Workers Builds 沒有 Chrome，上線前人工跑 |
 
 部署只走 git：push `main` 觸發 Workers Builds。不跑 `wrangler deploy`。
