@@ -409,6 +409,8 @@ onBeforeUnmount(() => { if (liveTimer) clearTimeout(liveTimer) })
   .lt-cm__paste { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .lt-cm__hint { line-height: 1.6; }
   .lt-cm__text { min-block-size: 140px; font-family: var(--cs-font-mono); font-size: 14px; line-height: 1.6; }
+  /* 觸控裝置至少 16px：iPhone 的 Safari 點進比較小的輸入框會自動放大整個畫面 */
+  @media (pointer: coarse) { .lt-cm__text { font-size: 16px; } }
   .lt-cm__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
   .lt-cm__sample { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; color: var(--cs-text-2); font-size: 14px; }
   .lt-cm__badge {
