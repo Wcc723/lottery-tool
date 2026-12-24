@@ -3,7 +3,7 @@
 import { test, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import * as draw from './draw.mjs'
-import { resetSource, seeded, setSource } from './rng.mjs'
+import { int, resetSource, seeded, setSource, withSource } from './rng.mjs'
 import { parse } from './names.mjs'
 import { csvStringify } from './csv.mjs'
 import { sampleGroup, sampleNames } from './sample.mjs'
@@ -335,7 +335,7 @@ test('一萬人：抽得快、不重複、撤銷紀錄最多 100 步', () => {
   assert.equal(n, draw.UNDO_LIMIT, '撤銷紀錄最多 UNDO_LIMIT（100）步')
 })
 
-test('quick、sameNameWarnings、toJSON、isEvent', () => {
+test('quick、sameNameWarnings、pack、isEvent', () => {
   const list = parse(SAMPLE).people
   const a = draw.quick(list, 5, seeded(3))
   const b = draw.quick(list, 5, seeded(3))
@@ -346,8 +346,9 @@ test('quick、sameNameWarnings、toJSON、isEvent', () => {
   assert.deepEqual(warn.map((w) => [w.name, w.count]).sort(), [['用戶 C', 2], ['用戶 F', 2]])
   const ev = draw.create({ people: list, prizes: [{ name: 'A', quota: 2 }] })
   draw.drawNext(ev, 2)
-  const json = draw.toJSON(ev, { undoLimit: 0 })
+  const json = draw.pack(ev, { undoLimit: 0 })
   assert.equal(json.undoStack.length, 0)
+  assert.deepEqual(json.undo, [])
   assert.equal(draw.isEvent(json), true)
   assert.equal(draw.isEvent(JSON.parse(JSON.stringify(ev))), true)
   assert.equal(draw.isEvent({}), false)
@@ -495,4 +496,71 @@ test('舊的存檔沒有 closed、resumeId：目前之前的獎算換過了，�
   assert.equal(draw.undo(old)?.type, 'next', '舊的撤銷紀錄也能用')
   assert.deepEqual(old.closed, [])
   assert.equal(draw.current(old)?.id, 'a')
+})
+
+test('pack、unpack：任何順序的動作存檔再讀回來，每一步撤銷都跟沒存過一樣', () => {
+  for (let seed = 1; seed <= 40; seed++) {
+    withSource(seeded(seed), () => {
+      const ev = setup()
+      for (let i = 0; i < 30; i++) {
+        const k = int(10)
+        const won = ev.records.filter((r) => r.status === 'won')
+        if (k < 5) draw.drawNext(ev, 1 + int(3))
+        else if (k < 7 && won.length) draw.markAbsent(ev, won[int(won.length)].id, { putBack: int(2) === 1, redraw: int(3) > 0 })
+        else if (k === 7) draw.insertBonus(ev, { quota: 1 + int(2) })
+        else if (k === 8) draw.undo(ev)
+        else draw.nextPrize(ev)
+      }
+      const saved = JSON.parse(JSON.stringify(draw.pack(ev)))
+      assert.equal(draw.isEvent(saved), true)
+      assert.deepEqual(saved.undoStack, [], '更早的程式讀到也能用')
+      const back = draw.unpack(saved)
+      assert.deepEqual(back, JSON.parse(JSON.stringify(ev)), `seed ${seed}`)
+      while (draw.canUndo(ev)) {
+        assert.deepEqual(draw.undo(back), draw.undo(ev))
+        assert.deepEqual(state(back), state(ev))
+      }
+      assert.equal(draw.canUndo(back), false)
+    })
+  }
+})
+
+test('unpack：以前的存檔（undoStack 裡是整份紀錄）照用；undo 壞掉只丟撤銷，得獎名單留著', () => {
+  const ev = setup()
+  draw.drawNext(ev, 2)
+  draw.drawNext(ev, 1)
+  const old = JSON.parse(JSON.stringify(ev))
+  assert.deepEqual(draw.unpack(old), old)
+  assert.equal(draw.undo(draw.unpack(old))?.type, 'draw')
+  const saved = draw.pack(ev)
+  for (const undo of [[null], [{}], [{ ...saved.undo[0], count: 99 }], [{ ...saved.undo[0], changed: [[0, null]] }]]) {
+    const back = draw.unpack({ ...saved, undo })
+    assert.deepEqual(back.undoStack, [])
+    assert.equal(back.records.length, 3)
+  }
+})
+
+test('五千人名單、人人有獎：存檔小於 240 萬字元（Safari 的上限約 260 萬），以前的存法超過 600 萬', () => {
+  const people = Array.from({ length: 5000 }, (_, i) => ({ id: `r${i + 1}`, name: `用戶 ${i + 1}`, extra: { 部門: `部門 ${(i % 40) + 1}`, 員編: `E${String(i + 1).padStart(5, '0')}` } }))
+  const ev = draw.create({ people, prizes: Array.from({ length: 5 }, (_, i) => ({ name: `獎 ${i + 1}`, quota: 999 })) })
+  do { draw.drawNext(ev, 999) } while (draw.nextPrize(ev))
+  assert.equal(new Set(ev.records.map((r) => r.personId)).size, 4995)
+  assert.ok(JSON.stringify(ev).length > 6_000_000)
+  const chars = JSON.stringify(draw.pack(ev, { undoLimit: 20 })).length
+  assert.ok(chars < 2_300_000, `${chars}`)
+})
+
+test('pack／unpack：退回舊程式接著抽、再換回新程式，撤銷只退最後一步', () => {
+  setSource(seeded(11))
+  const ev = draw.create({ people: Array.from({ length: 9 }, (_, i) => ({ id: `r${i}`, name: `用戶 ${i}`, extra: {} })), mode: 'list', prizes: [{ id: 'a', name: '獎', quota: 9, color: 'cyan' }] })
+  draw.drawNext(ev, 1)
+  // 舊程式：讀進來（undoStack 是空的、undo 原樣留著）、再抽一位、整包存回去
+  const old = JSON.parse(JSON.stringify(draw.pack(ev)))
+  draw.drawNext(old, 1)
+  assert.equal(old.undoStack.length, 1)
+  const back = draw.unpack(JSON.parse(JSON.stringify(old)))
+  assert.equal(back.records.length, 2)
+  draw.undo(back)
+  assert.equal(back.records.length, 1, '只退掉最後那一位')
+  assert.equal(back.records[0].id, ev.records[0].id)
 })

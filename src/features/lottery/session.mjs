@@ -10,7 +10,7 @@
 // 範例資料一看就是假的（build-plan 第 9 節）：128 人，名字是 tool.sample.person（用戶 A…），部門 1 到 4，
 // 用戶 C、用戶 F 各兩個（示範同名提醒）；獎項是參加獎 20、三獎 5、二獎 3、頭獎 1、特別獎 1；活動名稱「年終抽獎」。字都從訊息檔來。
 import { MAX_RANGE, fromRange, parse, parseExclude, rangeCount, toInt } from '../../lib/names.mjs'
-import { isEvent, personKey, progress, toJSON } from '../../lib/draw.mjs'
+import { isEvent, pack, personKey, progress, unpack } from '../../lib/draw.mjs'
 import { csvStringify } from '../../lib/csv.mjs'
 import { isToneKey, nextTone } from '../../lib/palette.mjs'
 import { sampleGroup, sampleNames } from '../../lib/sample.mjs'
@@ -80,7 +80,7 @@ import { sampleGroup, sampleNames } from '../../lib/sample.mjs'
  * @property {boolean} valid false：號碼範圍不合法或超過 MAX_RANGE
  */
 
-/** @typedef {{ setup: SetupState, event: DrawEvent | null }} SavedSession localStorage 裡 data 的形狀（外面包 { v, savedAt }） */
+/** @typedef {{ setup: SetupState, event: DrawEvent | null }} SavedSession localStorage 裡 data 的形狀（外面包 { v, savedAt }）；event 是 lib/draw.mjs 的 pack 存的 */
 
 export const SESSION_VERSION = 1
 export const HOME_MODES = /** @type {const} */ (['list', 'numbers', 'comments'])
@@ -276,7 +276,7 @@ export function newPrize(prizes, cfg) {
 export function toSaved(setup, event) {
   return {
     setup: JSON.parse(JSON.stringify(setup)),
-    event: event ? toJSON(event, { undoLimit: SAVED_UNDO_LIMIT }) : null,
+    event: event ? pack(event, { undoLimit: SAVED_UNDO_LIMIT }) : null,
   }
 }
 
@@ -347,6 +347,6 @@ export function fromSaved(data, base) {
     if (typeof o.absentExcluded === 'boolean') setup.options.absentExcluded = o.absentExcluded
     if (o.batch === 'one' || o.batch === 'all') setup.options.batch = o.batch
   }
-  const event = isEvent(data.event) ? data.event : null
+  const event = isEvent(data.event) ? unpack(data.event) : null
   return { setup, event }
 }

@@ -802,17 +802,61 @@ export function resultText(ev, strings) {
 // ── 保存與還原 ───────────────────────────────────────────────────────
 
 /**
- * 可以 JSON.stringify 的副本，撤銷紀錄只留最近 undoLimit 步（存 localStorage 時用 20）
+ * 存檔裡的一步撤銷：跟 UndoSnapshot 一樣，只是不存整份 records。撤銷紀錄都是現在這場的「之前」，得獎紀錄只會往後加，
+ * 所以記「那時有幾筆」（count）加上跟現在不一樣的那幾筆（changed，例如後來標成不在場的）就能還原
+ * @typedef {Omit<UndoSnapshot, 'records'> & { count: number, changed: [number, DrawRecord][] }} SavedUndo
+ */
+/** 存檔裡的一場：undoStack 是空的，撤銷紀錄在 undo @typedef {DrawEvent & { undo?: SavedUndo[] }} SavedEvent */
+
+/** 同一筆而且沒被改過（extra 跟著 personId，不用比） @param {DrawRecord | undefined} a @param {DrawRecord} b */
+const sameRecord = (a, b) => !!a && a.id === b.id && a.personId === b.personId && a.name === b.name && a.prizeId === b.prizeId && a.at === b.at
+  && a.status === b.status && a.slot === b.slot && a.batch === b.batch && a.replaces === b.replaces && a.replacedBy === b.replacedBy
+  && a.putBack === b.putBack && a.absentAt === b.absentAt
+
+/**
+ * 可以 JSON.stringify 的副本，存 localStorage 用；撤銷紀錄只留最近 undoLimit 步。讀回來先 isEvent 再 unpack。
+ * 撤銷紀錄不重複存得獎名單（2026-12-24）：以前每一步都存整份，五千人名單抽到一千位時存檔就到 450 萬字元，
+ * 超過瀏覽器的上限（Chrome 約 520 萬、Safari 約 260 萬字元），重新整理會退回比較早的進度、抽過的人又抽得到。
+ * undoStack 留空陣列：更早的程式讀到新的存檔也能用，只是不能撤銷重新整理以前的步驟
  * @param {DrawEvent} ev
  * @param {{ undoLimit?: number }} [opts]
+ * @returns {SavedEvent}
+ */
+export function pack(ev, opts = {}) {
+  const limit = opts.undoLimit ?? UNDO_LIMIT
+  const steps = limit > 0 ? ev.undoStack.slice(-limit) : []
+  const undo = steps.map(({ records, ...step }) => {
+    /** @type {[number, DrawRecord][]} */
+    const changed = []
+    records.forEach((r, i) => { if (!sameRecord(ev.records[i], r)) changed.push([i, r]) })
+    return { ...step, count: records.length, changed }
+  })
+  return JSON.parse(JSON.stringify({ ...ev, undoStack: [], undo }))
+}
+
+/**
+ * pack 存的一場（先過 isEvent）→ 可以接著抽、可以撤銷的事件。2026-12-24 以前的存檔沒有 undo，undoStack 照用；
+ * undo 壞掉時只丟掉撤銷紀錄，得獎名單照樣留著
+ * @param {SavedEvent} saved
  * @returns {DrawEvent}
  */
-export function toJSON(ev, opts = {}) {
-  /** @type {DrawEvent} */
-  const copy = JSON.parse(JSON.stringify(ev))
-  const limit = opts.undoLimit ?? UNDO_LIMIT
-  if (copy.undoStack.length > limit) copy.undoStack = limit > 0 ? copy.undoStack.slice(copy.undoStack.length - limit) : []
-  return copy
+export function unpack(saved) {
+  const { undo, ...ev } = saved
+  // undoStack 有東西：更早的程式接著抽過（它會把看不懂的 undo 原樣留著），undo 已經過期，照 undoStack
+  if (!Array.isArray(undo) || ev.undoStack.length) return ev
+  const ints = /** @type {const} */ (['index', 'seq', 'batchSeq', 'bonusSeq', 'logLength', 'count'])
+  const ok = undo.every((s) => isObj(s) && ints.every((k) => Number.isInteger(s[k]) && s[k] >= 0) && Array.isArray(s.prizes) && Array.isArray(s.absentIds)
+    && Array.isArray(s.changed) && s.changed.every((c) => Array.isArray(c) && Number.isInteger(c[0]) && isObj(c[1]))
+    && s.count <= ev.records.length)
+  if (!ok) return { ...ev, undoStack: [] }
+  return {
+    ...ev,
+    undoStack: undo.map(({ count, changed, ...step }) => {
+      const records = ev.records.slice(0, count).map(copyObj)
+      for (const [i, r] of changed) if (i < count) records[i] = r
+      return { ...step, records }
+    }),
+  }
 }
 
 const isObj = (/** @type {unknown} */ x) => !!x && typeof x === 'object' && !Array.isArray(x)
