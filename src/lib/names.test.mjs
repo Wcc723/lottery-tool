@@ -1,7 +1,7 @@
 // node --test src/lib/names.test.mjs：名單解析與號碼範圍（原型 core.test.mjs 的 LD.names）。範例名字一律是假的（build-plan 第 9 節）
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { MAX_RANGE, fromRange, isHeaderCell, isNameHeader, parse, parseDelimited, parseExclude, rangeCount, toInt } from './names.mjs'
+import { MAX_RANGE, fromRange, isHeaderCell, isNameHeader, parse, parseDelimited, excludeIn, excludeSpans, rangeCount, toInt } from './names.mjs'
 import { sampleGroup, sampleNames } from './sample.mjs'
 
 /** 介面傳的欄名（訊息檔 session.column） */
@@ -183,15 +183,33 @@ test('fromRange 跳過號碼；rangeCount', () => {
   assert.equal(rangeCount(5, 1), -1)
   assert.equal(toInt('１２'), 12)
   assert.ok(Number.isNaN(toInt('1.5')))
+  // 2 的 53 次方起，加一還是同一個數，數號碼的迴圈會停不下來
+  for (const big of ['9007199254740992', 9007199254740992, '9'.repeat(30)]) assert.ok(Number.isNaN(toInt(big)))
+  assert.equal(fromRange('9007199254740990', '9007199254740991').length, 2)
 })
 
-test('parseExclude 很寬容', () => {
-  assert.deepEqual(parseExclude('3, 7, 10-12'), [3, 7, 10, 11, 12])
-  assert.deepEqual(parseExclude('３、７，10～12；15 到 16'), [3, 7, 10, 11, 12, 15, 16])
-  assert.deepEqual(parseExclude('10 - 12, abc, 7, 7'), [7, 10, 11, 12])
-  assert.deepEqual(parseExclude('12-10'), [10, 11, 12])
-  assert.deepEqual(parseExclude(''), [])
-  assert.deepEqual(parseExclude(null), [])
+test('excludeSpans 很寬容：重疊、相連的合在一起', () => {
+  const same = (/** @type {unknown} */ text, /** @type {number[][]} */ want) => assert.deepEqual(excludeSpans(text), want)
+  same('3, 7, 10-12', [[3, 3], [7, 7], [10, 12]])
+  same('３、７，10～12；15 到 16', [[3, 3], [7, 7], [10, 12], [15, 16]])
+  same('10 - 12, abc, 7, 7, 1.5, -3', [[7, 7], [10, 12]])
+  same('12-10', [[10, 12]])
+  same('5-9, 1-5, 10, 12-20, 13-14', [[1, 10], [12, 20]])
+  same('', [])
+  same(null, [])
+})
+
+test('excludeIn：範圍裡的一個不少，合計超過 10 萬個也一樣', () => {
+  assert.deepEqual(excludeIn('3, 7, 10-12, 99', 5, 11), { inside: [7, 10, 11], outside: 3 })
+  const r = excludeIn('1-155000', 150000, 160000)
+  assert.deepEqual([r.inside.length, r.inside[0], r.inside.at(-1), r.outside], [5001, 150000, 155000, 149999])
+  assert.deepEqual(excludeIn('100001-200000, 1-2', 1, 100).inside, [1, 2], '前面那段很大，後面的照算')
+  assert.deepEqual(excludeIn(`1-${'9'.repeat(400)}`, 7, 9).inside, [7, 8, 9], '再大的數字也算得完')
+  assert.deepEqual(excludeIn('9007199254740992', 9007199254740990, 9007199254740991), { inside: [], outside: 1 }, '太大的號碼不會算成別的號碼')
+  assert.equal(excludeIn('9007199254740992,9007199254740994', 1, 40).outside, 2)
+  const t0 = performance.now()
+  assert.deepEqual(excludeIn(`1${' '.repeat(200_000)}2`, 1, 40).inside, [1, 2])
+  assert.ok(performance.now() - t0 < 500, '很長的空白不會卡')
 })
 
 test('parseDelimited 回原始的列；引號沒關上回 null', () => {

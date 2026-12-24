@@ -9,7 +9,7 @@
 //
 // 範例資料一看就是假的（build-plan 第 9 節）：128 人，名字是 tool.sample.person（用戶 A…），部門 1 到 4，
 // 用戶 C、用戶 F 各兩個（示範同名提醒）；獎項是參加獎 20、三獎 5、二獎 3、頭獎 1、特別獎 1；活動名稱「年終抽獎」。字都從訊息檔來。
-import { MAX_RANGE, fromRange, parse, parseExclude, rangeCount, toInt } from '../../lib/names.mjs'
+import { MAX_RANGE, excludeIn, fromRange, parse, rangeCount, toInt } from '../../lib/names.mjs'
 import { isEvent, pack, personKey, progress, unpack } from '../../lib/draw.mjs'
 import { csvStringify } from '../../lib/csv.mjs'
 import { isToneKey, nextTone } from '../../lib/palette.mjs'
@@ -144,8 +144,12 @@ export function parseList(setup, defaultLabel) {
   return parse(setup.listText, { nameCol: o.nameCol, header: o.header ?? 'auto', defaultLabel })
 }
 
-/** @param {SetupState} setup */
-const excludeOf = (setup) => parseExclude(setup.range.excludeText)
+/** 範圍裡要跳過的號碼；範圍不對或太大回 []（那時本來就不能抽） @param {SetupState} setup */
+const excludeOf = (setup) => {
+  const from = toInt(setup.range.from)
+  const to = toInt(setup.range.to)
+  return to - from + 1 <= MAX_RANGE ? excludeIn(setup.range.excludeText, from, to).inside : []
+}
 
 /**
  * 這個模式要抽的名單：名單的解析結果、號碼 from 到 to（範圍不合法或太大回 []）、留言抽出來的帳號

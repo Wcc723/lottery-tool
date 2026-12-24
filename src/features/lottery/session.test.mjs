@@ -204,6 +204,14 @@ test('排除號碼超過 1 萬字元：重新整理讀得回來，可以抽的�
   assert.deepEqual([people.length, Math.min(...people)], [2500, 2501])
 })
 
+test('排除的區間合計超過 10 萬個：該跳過的一個都不在名單裡，畫面的個數一樣', () => {
+  const setup = { ...defaults(ZH), range: { from: 150000, to: 160000, excludeText: '1-155000' } }
+  const people = peopleFor('numbers', setup, { people: [] }, []).map((p) => Number(p.name))
+  assert.deepEqual([people.length, Math.min(...people), Math.max(...people)], [5000, 155001, 160000])
+  assert.equal(poolInfo('numbers', setup, { count: 0 }, []).count, 5000)
+  assert.equal(poolInfo('numbers', { ...setup, range: { ...setup.range, from: 1 } }, { count: 0 }, []).valid, false)
+})
+
 test('範例名單也能整份照原型流程抽：一場、撤銷、名字都不是真名', () => {
   const { setup, parsed } = fresh()
   const ev = withSource(seeded(9), () => {

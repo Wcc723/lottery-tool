@@ -9,7 +9,7 @@
 //     → { mode, rows, header, columns, nameCol, people: [{ id: 'r1', name, extra: { 部門: '部門 1' } }], skippedBlank, duplicates, count, joined, titles }
 //   fromRange(1, 40, [7, 23])   → [{ id: 'n1', name: '1', extra: {} }, …]；不合法回 []，超過 MAX_RANGE 丟 RangeError
 //   rangeCount(1, 40, [7, 23])  → 38（不合法回 -1）
-//   parseExclude('3、7，10～12') → [3, 7, 10, 11, 12]
+//   excludeSpans('3、7，10～12') → [[3, 3], [7, 7], [10, 12]]；excludeIn('3、7，10～12', 5, 11) → { inside: [7, 10, 11], outside: 2 }
 
 /**
  * @typedef {object} Person 名單上的一筆
@@ -718,35 +718,60 @@ export function parse(input, opts = {}) {
  * @returns {number}
  */
 export function toInt(v) {
-  if (typeof v === 'number') return Number.isFinite(v) ? Math.floor(v) : NaN
-  const s = normalizeDigits(v).trim()
-  if (!/^-?\d+$/.test(s)) return NaN
-  return parseInt(s, 10)
+  const s = typeof v === 'number' ? '' : normalizeDigits(v).trim()
+  const n = typeof v === 'number' ? Math.floor(v) : /^-?\d+$/.test(s) ? parseInt(s, 10) : NaN
+  // 超過 2 的 53 次方，加一還是同一個數：從 a 數到 b 的迴圈永遠停不下來，整頁卡死
+  return Number.isSafeInteger(n) ? n : NaN
 }
 
 /**
- * 「3, 7, 10-12」→ [3, 7, 10, 11, 12]，由小到大、不重複。收「、，；」、全形數字、~ ～ － 到 至；看不懂的片段略過
+ * 「3, 7, 10-12」→ [[3, 3], [7, 7], [10, 12]]：由小到大、重疊與相連的合在一起。收「、，；」、全形數字、~ ～ － 到 至；看不懂的片段略過。
+ * 只算到區間，不攤開：以前攤開時合計只算前 10 萬個，「1-155000」後面的不聲不響不算，該排除的還抽得到（2026-12-24）
  * @param {unknown} text
- * @returns {number[]}
+ * @returns {[number, number][]}
  */
-export function parseExclude(text) {
-  const s = normalizeDigits(text ?? '').replace(/\s*(?:-|－|–|~|～|到|至)\s*/g, '-')
-  /** @type {Set<number>} */
-  const set = new Set()
-  let budget = MAX_RANGE
+export function excludeSpans(text) {
+  // 先把連續空白併成一個：直接用 \s* 夾著找連接符號，貼到幾萬個空白時每打一個字都會卡
+  const s = normalizeDigits(text ?? '').replace(/\s+/g, ' ').replace(/ ?(?:-|－|–|~|～|到|至) ?/g, '-')
+  const num = (/** @type {string} */ v) => Math.min(parseInt(v, 10), Number.MAX_VALUE)
+  /** @type {[number, number][]} */
+  const all = []
   for (const p of s.split(/[,，、;；\s]+/)) {
-    if (!p) continue
-    const m = /^(\d+)-(\d+)$/.exec(p)
-    if (m) {
-      let a = parseInt(m[1], 10)
-      let b = parseInt(m[2], 10)
-      if (a > b) [a, b] = [b, a]
-      for (let n = a; n <= b && budget > 0; n++, budget--) set.add(n)
-      continue
-    }
-    if (/^\d+$/.test(p)) set.add(parseInt(p, 10))
+    const m = /^(\d+)(?:-(\d+))?$/.exec(p)
+    if (!m) continue
+    const a = num(m[1])
+    const b = m[2] === undefined ? a : num(m[2])
+    all.push(a <= b ? [a, b] : [b, a])
   }
-  return [...set].sort((x, y) => x - y)
+  all.sort((x, y) => x[0] - y[0])
+  /** @type {[number, number][]} */
+  const out = []
+  for (const [a, b] of all) {
+    const last = out.at(-1)
+    if (last && a <= last[1] + 1) last[1] = Math.max(last[1], b)
+    else out.push([a, b])
+  }
+  return out
+}
+
+/**
+ * 排除的號碼有哪些落在 from 到 to（含）、範圍外有幾個。from 到 to 最多 MAX_RANGE 個，呼叫端先檢查
+ * @param {unknown} text
+ * @param {number} from
+ * @param {number} to
+ * @returns {{ inside: number[], outside: number }}
+ */
+export function excludeIn(text, from, to) {
+  /** @type {number[]} */
+  const inside = []
+  let total = 0
+  for (const [a, b] of excludeSpans(text)) {
+    total += b - a + 1
+    const lo = Math.max(a, from)
+    const n = Math.min(b, to) - lo + 1
+    for (let i = 0; i < n; i++) inside.push(lo + i)
+  }
+  return { inside, outside: Math.min(total - inside.length, Number.MAX_SAFE_INTEGER) }
 }
 
 /**

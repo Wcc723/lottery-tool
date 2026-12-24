@@ -3,7 +3,7 @@
 // 桌機一打開時的範例得獎名單拿掉了（站長 2026-12-03「得獎名單的範例預設先移除」）：沒開獎前得獎名單是空的。
 // 這裡不放顯示用的字：回傳結構（種類加數字），元件照種類選 messages/home 的 key（list、numbers、prizes、draw、results）。
 // 不碰 Vue、DOM、localStorage；src/features/lottery/setup.test.mjs。
-import { MAX_RANGE, nameColOf, parseExclude, toInt } from '../../lib/names.mjs'
+import { MAX_RANGE, excludeIn, nameColOf, toInt } from '../../lib/names.mjs'
 import * as draw from '../../lib/draw.mjs'
 import { LIMITS } from './session.mjs'
 
@@ -155,16 +155,14 @@ export function rangeInfo(range) {
   const r = range ?? {}
   const from = toInt(r.from)
   const to = toInt(r.to)
-  const ex = parseExclude(r.excludeText ?? '')
   /** @type {RangeInfo} */
   const res = { from, to, count: 0, valid: false, error: null, skipped: [], outside: 0, max: MAX_RANGE }
   if (Number.isNaN(from) || Number.isNaN(to)) return { ...res, error: 'missing' }
   if (from > to) return { ...res, error: 'order' }
   if (to - from + 1 > MAX_RANGE) return { ...res, error: 'tooMany' }
-  for (const n of ex) {
-    if (n >= from && n <= to) res.skipped.push(n)
-    else res.outside += 1
-  }
+  const ex = excludeIn(r.excludeText, from, to)
+  res.skipped = ex.inside
+  res.outside = ex.outside
   res.count = to - from + 1 - res.skipped.length
   if (res.count <= 0) return { ...res, count: 0, error: 'allSkipped' }
   res.valid = true

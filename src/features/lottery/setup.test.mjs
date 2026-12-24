@@ -89,6 +89,8 @@ test('rangeInfo：正常、跳過、範圍外、各種錯誤', () => {
   assert.equal(all.error, 'allSkipped')
   assert.equal(all.count, 0)
   assert.equal(rangeInfo(null).error, 'missing')
+  const wide = rangeInfo({ from: 150000, to: 160000, excludeText: '1-155000' })
+  assert.deepEqual([wide.count, wide.skipped.length, wide.outside], [5000, 5001, 149999], '排除的區間合計超過 10 萬個也照算')
 })
 
 test('validate：號碼錯誤、空名單、留言、名額不對、沒獎項是 quick', () => {
