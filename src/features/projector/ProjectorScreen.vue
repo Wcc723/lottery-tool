@@ -625,7 +625,7 @@ onBeforeUnmount(() => {
   /* 滾動的名字（RevealReel） */
   .lt-reel.lt-pj__reel { --lt-reel-h: calc(286 * var(--u)); --lt-reel-max: calc(260 * var(--u)); --lt-reel-min: calc(24 * var(--u)); color: var(--pj-ink); }
   .lt-pj__reel .lt-reel__item { letter-spacing: .06em; }
-  .lt-pj__reel .lt-reel__strip.is-rolling { transition-timing-function: cubic-bezier(.1, .7, .14, 1); }
+  .lt-pj__reel .lt-reel__strip.is-rolling { animation-timing-function: cubic-bezier(.1, .7, .14, 1); }
   .lt-reel.lt-pj__reel--cell { --lt-reel-max: min(var(--pj-cell-max, calc(80 * var(--u))), 54cqb); --lt-reel-h: min(calc(var(--pj-cell-max, calc(80 * var(--u))) * 1.25), 90cqb); --lt-reel-min: calc(22 * var(--u)); }
 
   /* 一次好幾位 */
