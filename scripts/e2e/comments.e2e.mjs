@@ -154,9 +154,9 @@ export default async ({ browser, assert, log }) => {
   // 以前的存檔（2026-12-24 以前）沒記關鍵字是不是範例的：貼上自己的留言也不會變成 0 人
   await reopen()
   await p.waitFor((k) => /keywordsAuto/.test(localStorage.getItem(k) ?? ''), { args: [KEY] })
-  const old = await p.evaluate((k) => localStorage.getItem(k).replace(/,?"keywordsAuto":(true|false)/, ''), KEY)
+  const before = await p.evaluate((k) => localStorage.getItem(k).replace(/,?"keywordsAuto":(true|false)/, ''), KEY)
   await p.goto('/lottery-tool/wheel/')
-  await p.evaluate((k, v) => { localStorage.setItem(k, v); return true }, KEY, old)
+  await p.evaluate((k, v) => { localStorage.setItem(k, v); return true }, KEY, before)
   await open()
   await p.waitFor((s) => document.querySelector(s)?.value === 'fb', { args: [`${SEL('platform')} input:checked`] })
   await pasteAs(fbPaste)

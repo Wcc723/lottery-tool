@@ -82,8 +82,12 @@ export default async ({ browser, assert, log }) => {
   await p.waitFor(() => !document.querySelector('dialog.lt-stage[open]'))
   await p.waitFor('.lt-host'); await sleep(80)
   assert.match(await focused(p), /lt-host__draw/, '從首頁打開的投影關掉後，焦點在大按鈕')
-  for (let i = 0; i < 80 && !(await p.evaluate(() => !!document.querySelector('.lt-host__finished'))); i++) await p.key(' ')
-  await p.waitFor('.lt-host__finished')
+  // 在投影裡一路抽到「全部抽完」（主持台的最後一下是結束並看結果，不會停在這個畫面）
+  await p.key('p')
+  await p.waitFor('dialog.lt-stage[open] .lt-pj')
+  for (let i = 0; i < 80 && !(await p.evaluate(() => !!document.querySelector('.lt-host__finished'))); i++) { await p.key(' '); await sleep(20) }
+  await p.key('Escape')
+  await p.waitFor(() => !document.querySelector('dialog.lt-stage[open]') && !!document.querySelector('.lt-host__finished'))
   assert.ok(await mark(p, '.lt-host', '撤銷'))
   await p.click('[data-e2e]'); await sleep(80)
   assert.match(await focused(p), /lt-host__draw/, '都抽完再撤銷')

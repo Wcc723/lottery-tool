@@ -252,7 +252,7 @@ function onAnyClick(e: MouseEvent) {
   byPointer = e.detail > 0
   if (!byPointer) return
   focusDraw()
-  void nextTick(focusDraw) // 都抽完之後撤銷：大按鈕這時才畫出來
+  setTimeout(focusDraw) // 都抽完之後撤銷：按鈕的動作做完、畫面更新之後，大按鈕才畫出來
 }
 /** 加碼獎視窗關掉：都抽完時打開的，大按鈕這時才有 */
 function onBonusClosed() { if (byPointer) focusDraw() }
