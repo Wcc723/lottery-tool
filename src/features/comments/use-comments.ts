@@ -21,7 +21,7 @@
  *   掛載後（onMounted）才開始跟著變動交給 session、讀保存的設定，SSR 與 hydration 不碰 localStorage。
  *   CommentsPage 在自己的 setup 先呼叫 useComments()，工具卡裡的元件畫出來時名單已經交好了
  */
-import { computed, effectScope, getCurrentInstance, onMounted, reactive, ref, shallowRef, watch, type App, type ComputedRef } from 'vue'
+import { computed, effectScope, getCurrentInstance, nextTick, onMounted, reactive, ref, shallowRef, watch, type App, type ComputedRef } from 'vue'
 import { useI18n, type MessageValue } from '../../i18n'
 import { useSession, type Session } from '../lottery/use-session'
 import { analyze, suggest, isPlatform, type Analysis, type Platform } from './parse.mjs'
@@ -49,6 +49,8 @@ export interface CommentsState {
   total: string
   each: boolean
   keywords: string
+  /** 關鍵字是範例預填的，使用者沒動過那個輸入框（打一樣的字也算動過，CommentsPanel 的 @input） */
+  keywordsAuto: boolean
   keywordMode: 'any' | 'all'
   exclude: string
   minTags: number
@@ -160,7 +162,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       const first = sampleOf('ig')
       return {
         platform: 'ig', text: first.text, isSample: true, total: String(first.total ?? ''),
-        each: false, keywords: SAMPLE_KEYWORD, keywordMode: 'any', exclude: first.exclude, minTags: 0, open: true, masked: true,
+        each: false, keywords: SAMPLE_KEYWORD, keywordsAuto: true, keywordMode: 'any', exclude: first.exclude, minTags: 0, open: true, masked: true,
       }
     }
     const state = reactive<CommentsState>(initial())
@@ -176,7 +178,17 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     const platformName = computed(() => t(`comments.platform.${state.platform}`))
     const hasText = computed(() => parsedText.value.trim() !== '')
     const analysis = shallowRef<Analysis>(analyze(parsedText.value, state.platform))
-    watch([parsedText, () => state.platform], ([text, p]) => { analysis.value = analyze(text, p) })
+    /**
+     * 換成使用者自己的留言之後，範例預填的關鍵字如果一則留言都沒對到，就拿掉：留著會把所有人刷掉。
+     * 有人留這幾個字（可能真的是聖誕活動）、或使用者自己設過關鍵字，都照舊留著
+     */
+    const dropSampleKeyword = () => {
+      const { records } = analysis.value
+      if (state.isSample || !state.keywordsAuto || !records.length || records.some((r) => r.text.includes(SAMPLE_KEYWORD))) return
+      state.keywords = ''
+      state.keywordsAuto = false
+    }
+    watch([parsedText, () => state.platform], ([text, p]) => { analysis.value = analyze(text, p); dropSampleKeyword() })
     const suggestion = computed(() => (state.isSample || !hasText.value ? null : suggest(parsedText.value, state.platform)))
     const result = computed(() => applyRules(analysis.value.records, {
       platform: state.platform, each: state.each, keywords: state.keywords, keywordMode: state.keywordMode, exclude: state.exclude, minTags: state.minTags,
@@ -278,6 +290,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     }
     function loadSample() {
       state.isSample = true
+      if (!state.keywords.trim()) { state.keywords = SAMPLE_KEYWORD; state.keywordsAuto = true }
       applySample(state.platform)
       flush()
     }
@@ -314,7 +327,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       const s = fromSettings(data)
       if (!s) return
       const platformChanged = s.platform != null && s.platform !== state.platform
-      Object.assign(state, s)
+      Object.assign(state, s, { keywordsAuto: s.keywordsAuto === true })
       if (state.isSample) {
         if (platformChanged) {
           const smp = sampleOf(state.platform)
@@ -324,6 +337,9 @@ function createStore(session: Session, t: T, tm: TM): Internal {
         if (isSampleExclude(state.exclude, copy)) state.exclude = sampleOf(state.platform).exclude
       }
       flush()
+      // 載入的一份是範例的關鍵字、框裡是自己的留言：留言沒變時 analysis 不會重算，這裡補看一次。
+      // 等 nextTick：載入也可能換平台，要用新平台整理好的留言來看
+      void nextTick(dropSampleKeyword)
     }
 
     // ── 保存：規則設定跟這頁的抽獎設定放在同一份（session.attachExtra），自動保存、「儲存」、「清除進度」都由 session 處理 ──

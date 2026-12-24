@@ -310,6 +310,7 @@ export function filterAccounts(list, query) {
  * @property {Platform} platform
  * @property {boolean} each
  * @property {string} keywords
+ * @property {boolean} [keywordsAuto] 關鍵字是範例預填的、使用者沒改過（只有 true 才存）
  * @property {'any' | 'all'} keywordMode
  * @property {string} exclude
  * @property {number} minTags
@@ -328,6 +329,7 @@ export const SETTINGS_LIMITS = { keywords: 500, exclude: 20_000 }
 export const toSettings = (s) => ({
   platform: s.platform, each: !!s.each, keywords: String(s.keywords), keywordMode: s.keywordMode === 'all' ? 'all' : 'any',
   exclude: String(s.exclude), minTags: s.minTags, open: !!s.open, masked: !!s.masked,
+  ...(s.keywordsAuto ? { keywordsAuto: true } : {}),
 })
 
 /**
@@ -348,5 +350,6 @@ export function fromSettings(data) {
   if (typeof d.minTags === 'number' && Number.isFinite(d.minTags)) out.minTags = Math.max(0, Math.min(MAX_TAGS, Math.floor(d.minTags)))
   if (typeof d.open === 'boolean') out.open = d.open
   if (typeof d.masked === 'boolean') out.masked = d.masked
+  if (d.keywordsAuto === true) out.keywordsAuto = true
   return out
 }

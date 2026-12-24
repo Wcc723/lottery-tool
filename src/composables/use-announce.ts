@@ -26,7 +26,10 @@ function topModal(): HTMLDialogElement | null {
 
 function regionIn(host: HTMLElement, assertive: boolean): HTMLElement {
   const sel = assertive ? '[data-lt-live="assertive"]' : '[data-lt-live]:not([data-lt-live="assertive"])'
-  let el = host.querySelector<HTMLElement>(sel)
+  // body 只找直屬的那一個：頁面裡關著的 dialog 也有自己的播報區，送進去報讀器念不到
+  let el = host === document.body
+    ? [...host.children].find((x): x is HTMLElement => x instanceof HTMLElement && x.matches(sel))
+    : host.querySelector<HTMLElement>(sel)
   if (!el) {
     el = document.createElement('div')
     el.setAttribute('data-lt-live', assertive ? 'assertive' : 'polite')

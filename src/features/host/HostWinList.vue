@@ -36,8 +36,10 @@ function focusIn(sel: string) {
 }
 function toggle(r: DrawRecord) {
   if (props.busy) return
-  openId.value = openId.value === r.id ? null : r.id
-  if (openId.value) focusIn(`#${menuId(r)} input:checked`)
+  // 值由外層給：寫進 openId 之後同一輪讀到的還是舊值，要用自己算好的 next
+  const next = openId.value === r.id ? null : r.id
+  openId.value = next
+  if (next) focusIn(`#${menuId(r)} input:checked`)
   else focusIn(`[data-lt-absent="${r.id}"]`)
 }
 function cancel(id: string) {

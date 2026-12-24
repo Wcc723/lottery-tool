@@ -298,6 +298,7 @@ onBeforeUnmount(() => { if (liveTimer) clearTimeout(liveTimer) })
           spellcheck="false"
           :aria-describedby="kwHelpId"
           data-lt-comments="keywords"
+          @input="s.keywordsAuto = false"
         >
         <span :id="kwHelpId" class="lt-cm__rule-help">{{ t('comments.rules.keywords.help') }}</span>
         <SegControl
