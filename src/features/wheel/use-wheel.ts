@@ -25,6 +25,7 @@ import { prefersReducedMotion } from '../../composables/use-reduced-motion'
 import { csvFilename, csvStringify } from '../../lib/csv.mjs'
 import { downloadCsv } from '../../core/download'
 import { track } from '../../core/track.mjs'
+import { listLocale } from '../../lib/list-locale.mjs'
 import * as W from './wheel.mjs'
 import type { LabelLayout, LastResult, Sector, SpinPlan, WheelItem, WheelState } from './wheel.mjs'
 import { useWheelSound } from './use-wheel-sound'
@@ -280,7 +281,7 @@ function createWheelStore() {
   }
   /** 項目欄空的時候的大輸入框：照「貼上清單」的規則（一律權重 1），空的轉盤直接加進來 */
   function quickAdd(text: string) {
-    return paste(W.parseBulk(text), true)
+    return paste(W.parseBulk(text, listLocale(i18n.locale)), true)
   }
   function clearItems() {
     if (busy()) return

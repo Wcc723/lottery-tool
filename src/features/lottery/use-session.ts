@@ -95,6 +95,7 @@ import { useI18n } from '../../i18n'
 import * as draw from '../../lib/draw.mjs'
 import type { DrawEvent, DrawRecord, DrawStrings, Prize, Progress, UndoInfo } from '../../lib/draw.mjs'
 import type { ParseResult, Person } from '../../lib/names.mjs'
+import { listLocale } from '../../lib/list-locale.mjs'
 import { csvFilename, csvStringify } from '../../lib/csv.mjs'
 import { downloadCsv } from '../../core/download'
 import { trackDraw } from '../../core/track.mjs'
@@ -312,7 +313,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
     }
     const bump = () => { rev.value++; triggerRef(eventRef) }
 
-    const parsed = computed(() => parseList(setup, columnLabel))
+    const parsed = computed(() => parseList(setup, columnLabel, listLocale(locale)?.words))
     const people = computed(() => peopleFor(mode.value, setup, parsed.value, commentsPeople.value))
     const pool = computed(() => poolInfo(mode.value, setup, parsed.value, commentsPeople.value))
     const showLabel = computed(() => showLabelFor(mode.value, setup, parsed.value))

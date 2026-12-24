@@ -14,6 +14,7 @@ const pagesIn = (code) => config.pages.filter((p) => p.locales === '*' || p.loca
 test('順序：zh-tw 是名單抽獎、號碼 1 到 N、轉盤、分組、排座位、留言抽獎；en 是 Name Draw、Number Draw、Wheel Spinner、Random Groups、Seating Chart（轉盤 2026-12-10 加開 en；是非轉盤 2026-12-23 接在轉盤後面）', () => {
   assert.deepEqual(modeIds('zh-tw', pagesIn('zh-tw')), ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats', 'comments'])
   assert.deepEqual(modeIds('en', pagesIn('en')), ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats'])
+  assert.deepEqual(modeIds('ja', pagesIn('ja')), ['list', 'numbers', 'wheel'], '日文只有首頁與轉盤兩頁（2026-12-24）')
 })
 
 test('每個子頁抽法都對到 tool.config.mjs 的一頁，首頁模式都在 home', () => {
@@ -21,7 +22,8 @@ test('每個子頁抽法都對到 tool.config.mjs 的一頁，首頁模式都在
   for (const m of MODES) assert.ok(ids.includes(m.page), m.id)
   for (const m of MODES.filter((x) => x.hash)) assert.equal(m.page, 'home')
   assert.ok(homeModesOf('zh-tw').includes(DEFAULT_MODE))
-  assert.deepEqual(homeModesOf('ja'), [DEFAULT_MODE])
+  assert.deepEqual(homeModesOf('ja'), ['list', 'numbers'])
+  assert.deepEqual(homeModesOf('ko'), [DEFAULT_MODE], '沒登記的語系只有名單抽獎')
   // 留言抽獎是子頁（站長 2026-12-03「這個也用獨立路由」），只有 zh-tw
   assert.equal(MODES.find((m) => m.id === 'comments')?.hash, null)
   assert.deepEqual(config.pages.find((p) => p.id === 'comments')?.locales, ['zh-tw'])

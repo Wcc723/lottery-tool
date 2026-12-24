@@ -26,7 +26,7 @@ export const DEFAULT_MODE = 'list'
  * 各語系首頁開哪些同頁模式；沒列的語系只有名單抽獎。en 有 Name picker 與號碼 1 到 N（站長 2026-12-02 的決定，build-plan 第 16 節）。
  * tool.config.mjs 的 perLocaleKeys 從這裡算：開了號碼的語系 messages/home 要有 numbers.*、tool 要有 modes.numbers
  */
-export const HOME_MODES = { 'zh-tw': ['list', 'numbers'], en: ['list', 'numbers'] }
+export const HOME_MODES = { 'zh-tw': ['list', 'numbers'], en: ['list', 'numbers'], ja: ['list', 'numbers'] }
 export const homeModesOf = (code) => HOME_MODES[code] ?? [DEFAULT_MODE]
 
 /** 這個語系的抽法 id，照 MODES 的順序。pageIds 是這個語系有產生的頁（entry.nav 的 page），沒產生的子頁不列 */

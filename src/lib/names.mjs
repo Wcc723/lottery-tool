@@ -10,6 +10,8 @@
 //   fromRange(1, 40, [7, 23])   → [{ id: 'n1', name: '1', extra: {} }, …]；不合法回 []，超過 MAX_RANGE 丟 RangeError
 //   rangeCount(1, 40, [7, 23])  → 38（不合法回 -1）
 //   parseExclude('3、7，10～12') → [3, 7, 10, 11, 12]
+// 語系自己的表頭字（日文的「氏名」「部署」）由呼叫端用 words 傳進來（lib/list-locale.mjs），沒傳就是下面的字表。
+import { isHeaderWord, isNameWord } from './list-locale.mjs'
 
 /**
  * @typedef {object} Person 名單上的一筆
@@ -39,6 +41,7 @@
  * @property {'auto' | boolean} [header] 第一列是不是表頭，預設 'auto'
  * @property {(i: number) => string} [defaultLabel] 沒有表頭時第 i 欄（0 起算）的名稱；不給是 '#1'、'#2'（介面一律要傳訊息檔的字）
  * @property {boolean} [joinNames] 美式名冊：Last Name、First Name 兩欄，或每行都是「Smith, John」，合成一個名字「John Smith」
+ * @property {import('./list-locale.mjs').ListWords} [words] 這個語系的中日韓表頭字（lib/list-locale.mjs），取代 HEADER_CJK、NAME_CJK；拉丁字母的表頭照舊
  * @property {string} [nameLabel] joinNames 合併後那一欄的名稱（例如訊息檔的「Name」）；不給沿用 First Name 那一欄的表頭
  */
 
@@ -62,27 +65,34 @@ const cleanCell = (c) => String(c ?? '').replace(/[:：]\s*$/, '').trim()
 /** @param {string} s */
 const isCjk = (s) => /[㐀-鿿豈-﫿]/.test(s)
 
-/** 這格看起來像表頭（姓名、部門、Name、Grade…，中文也認「員工姓名」這種結尾） @param {unknown} cell */
-export function isHeaderCell(cell) {
+/**
+ * 這格看起來像表頭（姓名、部門、Name、Grade…，中文也認「員工姓名」這種結尾）
+ * @param {unknown} cell
+ * @param {import('./list-locale.mjs').ListWords} [words]
+ */
+export function isHeaderCell(cell, words) {
   const c = cleanCell(cell)
   if (!c) return false
+  if (words && isHeaderWord(c, words)) return true
   if (isCjk(c)) {
+    if (words) return false
     if (c.length > 8) return false
     return HEADER_CJK.some((w) => c === w || (c.length > w.length && c.slice(-w.length) === w))
   }
   return HEADER_LATIN.includes(c.toLowerCase().replace(/\s+/g, ' '))
 }
 
-/** 這格表頭是名字那一欄 @param {unknown} cell */
-export function isNameHeader(cell) {
+/** 這格表頭是名字那一欄 @param {unknown} cell @param {import('./list-locale.mjs').ListWords} [words] */
+export function isNameHeader(cell, words) {
   const c = cleanCell(cell)
   if (!c) return false
-  if (isCjk(c)) return NAME_CJK.some((w) => c === w || (c.length > w.length && c.length <= 8 && c.slice(-w.length) === w))
+  if (words && isNameWord(c, words)) return true
+  if (isCjk(c)) return !words && NAME_CJK.some((w) => c === w || (c.length > w.length && c.length <= 8 && c.slice(-w.length) === w))
   return NAME_LATIN.test(c.toLowerCase().replace(/\s+/g, ' '))
 }
 
-/** @param {string[]} row */
-const looksLikeHeader = (row) => !!row?.length && row.some(isHeaderCell)
+/** @param {string[]} row @param {import('./list-locale.mjs').ListWords} [words] */
+const looksLikeHeader = (row, words) => !!row?.length && row.some((c) => isHeaderCell(c, words))
 
 /**
  * RFC 4180 的解析，分隔字可以換。引號沒關上回 null
@@ -208,7 +218,7 @@ export function parse(input, opts = {}) {
       const quoted = line.includes('"') && !/[，、;；]/.test(line) ? delimited(line, ',', true) : null
       const tokens = quoted && quoted.length === 1 ? quoted[0] : line.split(/[,，、;；]/)
       const filled = tokens.filter((t) => t.trim() !== '')
-      if (headerOpt === true || (headerOpt !== false && filled.length > 1 && filled.every(isHeaderCell))) {
+      if (headerOpt === true || (headerOpt !== false && filled.length > 1 && filled.every((c) => isHeaderCell(c, opts.words)))) {
         mode = 'csv'
         rows = []
         forcedHeader = filled.map(cleanCell)
@@ -244,7 +254,7 @@ export function parse(input, opts = {}) {
 
   let header = forcedHeader
   if (!header && rows.length) {
-    const useHeader = headerOpt === true || (headerOpt === 'auto' && looksLikeHeader(rows[0]))
+    const useHeader = headerOpt === true || (headerOpt === 'auto' && looksLikeHeader(rows[0], opts.words))
     if (useHeader) header = /** @type {string[]} */ (rows.shift())
   }
 
@@ -271,7 +281,7 @@ export function parse(input, opts = {}) {
   if (typeof opts.nameCol === 'number' && opts.nameCol >= 0 && opts.nameCol < colCount) {
     nameCol = Math.floor(opts.nameCol)
   } else if (header) {
-    const hi = header.findIndex(isNameHeader)
+    const hi = header.findIndex((c) => isNameHeader(c, opts.words))
     if (hi >= 0) nameCol = hi
   }
 
@@ -312,12 +322,12 @@ export function toInt(v) {
 }
 
 /**
- * 「3, 7, 10-12」→ [3, 7, 10, 11, 12]，由小到大、不重複。收「、，；」、全形數字、~ ～ － 到 至；看不懂的片段略過
+ * 「3, 7, 10-12」→ [3, 7, 10, 11, 12]，由小到大、不重複。收「、，；」、全形數字、~ ～ 〜（日文輸入法打出來的是 U+301C）－ 到 至；看不懂的片段略過
  * @param {unknown} text
  * @returns {number[]}
  */
 export function parseExclude(text) {
-  const s = normalizeDigits(text ?? '').replace(/\s*(?:-|－|–|~|～|到|至)\s*/g, '-')
+  const s = normalizeDigits(text ?? '').replace(/\s*(?:-|－|–|~|～|〜|到|至)\s*/g, '-')
   /** @type {Set<number>} */
   const set = new Set()
   let budget = MAX_RANGE

@@ -476,9 +476,14 @@ const isNumCell = (c) => /^[+-]?\d+(?:\.\d+)?$/.test(c)
  *     沒有表頭時，只有一欄是字、其他欄都是數字（「帆布袋, 2, 5」這種舊寫法、座號）就讀那一欄；
  *     CSV 有兩欄以上是字（「牛肉麵, 水餃」打好幾行）就每一格都是項目；Excel 的欄位一律讀第一欄
  * @param {unknown} text
+ * @param {{ wheelNames: ReadonlySet<string>, wheelOthers: ReadonlySet<string> }} [words] 這個語系多認的表頭字（lib/list-locale.mjs）
  * @returns {{ name: string, weight: number, stock: number | null }[]}
  */
-export function parseBulk(text) {
+export function parseBulk(text, words) {
+  /** @param {string} c */
+  const isName = (c) => NAME_HEADER_RE.test(c) || !!words?.wheelNames.has(c)
+  /** @param {string} c */
+  const isOther = (c) => OTHER_HEADER_RE.test(c) || !!words?.wheelOthers.has(c)
   const r = parseNames(text, { header: false })
   if (!r.count) return []
   /** @type {string[][]} */
@@ -488,8 +493,8 @@ export function parseBulk(text) {
   if (r.mode === 'csv' || r.mode === 'tsv') {
     let col = 0
     const head = rows[0].filter((c) => c !== '')
-    const nameAt = rows[0].findIndex((c) => NAME_HEADER_RE.test(c))
-    if (nameAt >= 0 || (head.length > 0 && head.every((c) => NAME_HEADER_RE.test(c) || OTHER_HEADER_RE.test(c)))) {
+    const nameAt = rows[0].findIndex(isName)
+    if (nameAt >= 0 || (head.length > 0 && head.every((c) => isName(c) || isOther(c)))) {
       rows = rows.slice(1)
       col = Math.max(0, nameAt)
       cells = rows.map((row) => row[col] ?? '')

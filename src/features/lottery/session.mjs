@@ -137,11 +137,12 @@ export function defaults(s) {
  * 解析名單輸入框
  * @param {SetupState} setup
  * @param {(i: number) => string} defaultLabel 沒有表頭時第 i 欄的名稱（訊息檔 session.column）
+ * @param {import('../../lib/list-locale.mjs').ListWords} [words] 這個語系的表頭字（lib/list-locale.mjs）
  * @returns {ParseResult}
  */
-export function parseList(setup, defaultLabel) {
+export function parseList(setup, defaultLabel, words) {
   const o = setup.listOptions
-  return parse(setup.listText, { nameCol: o.nameCol, header: o.header ?? 'auto', defaultLabel })
+  return parse(setup.listText, { nameCol: o.nameCol, header: o.header ?? 'auto', defaultLabel, words })
 }
 
 /** @param {SetupState} setup */

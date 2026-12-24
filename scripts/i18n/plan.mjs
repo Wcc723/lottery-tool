@@ -157,6 +157,8 @@ export function validateConfig(config, { registry = null } = {}) {
     if (typeof p.component !== 'string' || !p.component.endsWith('.vue')) err(`${where}：component 要是 .vue 的路徑`)
     // ads（這支工具加的頁面選項）：不寫等於 true；false 時這一頁不載 Auto ads 的 loader（新頁先不放廣告，工作台原則 review-new-page）
     if (p.ads !== undefined && typeof p.ads !== 'boolean') err(`${where}：ads 要是 true 或 false`)
+    // adsOff（這支工具加的頁面選項）：只有這幾個語系的這一頁先不放廣告（新開的語系），其他語系照舊
+    if (p.adsOff !== undefined && (!Array.isArray(p.adsOff) || p.adsOff.some((c) => !known(c)))) err(`${where}：adsOff 要是登錄表裡的語系陣列`)
     // siteNameInTitle（這支工具加的頁面選項，titleHasSiteName）：不寫等於 true；false 時 brandInTitle 也要是 false，不然兩個設定互相矛盾
     if (p.siteNameInTitle !== undefined && typeof p.siteNameInTitle !== 'boolean') err(`${where}：siteNameInTitle 要是 true 或 false`)
     if (p.siteNameInTitle === false && p.brandInTitle) err(`${where}：siteNameInTitle 是 false（title 不接站名）時 brandInTitle 要是 false`)
@@ -713,7 +715,7 @@ export function buildPlan(config, {
         indexing: page.indexing,
         indexable,
         robots: indexable ? null : 'noindex',
-        loadAds: shouldLoadAds({ type: page.type, adsFalse: stage === 'preview' || !l.adsense || !reviewed || page.ads === false }),
+        loadAds: shouldLoadAds({ type: page.type, adsFalse: stage === 'preview' || !l.adsense || !reviewed || page.ads === false || !!page.adsOff?.includes(code) }),
         adType: page.type,
         schema: page.schema,
         htmlLang: l.htmlLang,

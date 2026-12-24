@@ -12,6 +12,8 @@ const PAGES = [
   ['/lottery-tool/en/yes-or-no-wheel/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats']],
   ['/lottery-tool/en/teams/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats']],
   ['/lottery-tool/en/seats/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats']],
+  ['/lottery-tool/ja/', ['list', 'numbers', 'wheel']],
+  ['/lottery-tool/ja/wheel/', ['list', 'numbers', 'wheel']],
 ]
 
 export default async ({ browser, assert, log }) => {

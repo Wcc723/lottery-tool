@@ -7,6 +7,7 @@
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useI18n } from '../../i18n'
 import { parse } from '../../lib/names.mjs'
+import { listLocale } from '../../lib/list-locale.mjs'
 import { announce } from '../../composables/use-announce'
 import TextDropZone from '../../components/TextDropZone.vue'
 import { MASCOT } from '../../components/brand.mjs'
@@ -15,7 +16,7 @@ import { useHomeUi } from './home-ui'
 import { canAdjustColumns, columnNote, sameName } from './setup.mjs'
 import HomeIcon from './HomeIcon.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const session = useSession()
 const ui = useHomeUi()
 const textarea = useTemplateRef<HTMLTextAreaElement>('textarea')
@@ -97,7 +98,7 @@ function onHeader(e: Event) {
 
 /** 匯入檔案（選檔或拖進來）：沒有名字就說；目前有自己的名單時先問要不要取代 */
 async function onImport(text: string, name: string) {
-  const next = parse(text, { defaultLabel: session.columnLabel })
+  const next = parse(text, { defaultLabel: session.columnLabel, words: listLocale(locale)?.words })
   if (!next.count) {
     ui.notify(t('list.import.noNames', { name }), 'warn')
     return

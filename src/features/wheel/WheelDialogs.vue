@@ -12,13 +12,14 @@ import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useI18n } from '../../i18n'
 import { useWheel } from './use-wheel'
 import { MAX_ITEMS, parseBulk } from './wheel.mjs'
+import { listLocale } from '../../lib/list-locale.mjs'
 import TextDropZone from '../../components/TextDropZone.vue'
 import WheelIcon from './WheelIcon.vue'
 
 type Kind = 'confirm' | 'paste'
 export interface ConfirmOptions { title: string; body: string; confirm: string; danger?: boolean; focusCancel?: boolean }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const w = useWheel()
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const uid = useId()
@@ -73,7 +74,7 @@ function paste() {
 
 function submit() {
   if (kind.value === 'paste') {
-    const rows = parseBulk(pasteText.value)
+    const rows = parseBulk(pasteText.value, listLocale(locale))
     const r = w.paste(rows, pasteMode.value === 'append')
     if (!r.ok) {
       error.value = r.reason === 'tooMany' ? t('dialogs.paste.tooMany', { max: MAX_ITEMS, n: r.count }) : t('dialogs.paste.empty')

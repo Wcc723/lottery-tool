@@ -211,6 +211,22 @@ test('ads: false 的頁每個語系都不載廣告，還是可收錄；其他頁
   assert.ok(validateConfig(fixtureConfig({ pages: pages.map((pg) => ({ ...pg, ads: 'no' })) })).some((x) => x.includes('ads 要是 true 或 false')))
 })
 
+test('adsOff：只有列出的語系在這一頁不載廣告，還是可收錄；其他語系與其他頁照舊；不是登錄表裡的語系要報錯', () => {
+  const base = liveSite({}).plan
+  const code = base.entries.find((e) => e.page === 'home' && e.loadAds && e.locale !== 'zh-tw')?.locale
+  assert.ok(code, 'fixture 要有一個 zh-tw 以外會載廣告的語系')
+  const pages = fixtureConfig().pages.map((pg) => (pg.id === 'home' ? { ...pg, adsOff: [code] } : pg))
+  const { plan: p } = liveSite({ cfg: { pages } })
+  assert.deepEqual(p.errors, [])
+  const key = (e) => `${e.page} ${e.locale}`
+  const off = p.entries.filter((e) => !e.loadAds && base.entries.find((b) => key(b) === key(e)).loadAds)
+  assert.deepEqual(off.map(key), [`home ${code}`])
+  assert.ok(off[0].indexable)
+  for (const bad of ['ja', [UNKNOWN_LOCALE], true]) {
+    assert.ok(validateConfig(fixtureConfig({ pages: pages.map((pg) => ({ ...pg, adsOff: bad })) })).some((x) => x.includes('adsOff 要是登錄表裡的語系陣列')), String(bad))
+  }
+})
+
 test('validateConfig：siteNameInTitle 要是布林；false 時 brandInTitle 不能是 true', () => {
   const withHome = (over) => fixtureConfig({ pages: fixtureConfig().pages.map((pg) => (pg.id === 'home' ? { ...pg, ...over } : pg)) })
   assert.deepEqual(validateConfig(withHome({ siteNameInTitle: false, brandInTitle: false })), [])

@@ -12,22 +12,25 @@ import { TOOL_BRAND } from './components/brand.mjs'
 // title 一律不接站名（站長 2026-12-02「卡斯伯工具可以省略」，Neon 定的 7 頁都不接）：siteNameInTitle: false 是這支工具加的頁面選項，
 // 那一頁每個語系都不接（範本的繁中會一律接「｜卡斯伯工具」），title 就是 meta.title 原樣；brandInTitle 跟著是 false。
 // 字串的正本是 workspace 的 docs/research/2026-12-01-lottery-tool/copy/title/final.json；規則在 scripts/i18n/plan.mjs 的 titleHasSiteName（audit J12 用同一個）。
+// 日文（站長 2026-12-24「都做」，2027-01-20 之後上線，看板卡 ezhUiuak）只開首頁與轉盤兩頁，其他頁明列語系。範圍、不做的、放棄條件在
+// workspace 的 docs/research/2026-12-24-next-tools/top3-casper.md 第 3 題；文案是 Neon 照日本的場面直接寫，不從繁中翻，
+// 紀錄在 docs/projects/lottery-tool/ja-2026-12-24/。adsOff：['ja'] 是新頁先不放廣告，有 10 次 Google 點擊再拿掉。
 // 頁首不放這支工具的頁（nav: false）：工具卡最上面的「抽法」分頁列負責切換，頁尾「這支工具」照樣列全部的頁。
 const pages = [
   { id: 'home', path: '', component: './pages/HomePage.vue', type: 'tool', schema: 'WebApplication',
-    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
+    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false, adsOff: ['ja'] },
   // 轉盤 2026-12-10 加開 en（站長「英文版也需要轉盤，整個文字都由 Neon 撰寫」，workspace copy/r1210-wheel/）
   { id: 'wheel', path: 'wheel/', component: './pages/WheelPage.vue', type: 'tool', schema: 'WebPage',
-    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
+    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false, adsOff: ['ja'] },
   // 是非轉盤 2026-12-23（待確認 Q17「兩種轉盤照做」、同意書 0027）：主力是美國的 yes or no wheel。放這裡不放工具箱，轉盤只養一份；
   // 每一頁都要有根語系的版本（J31），所以繁中（轉盤要不要）一起開。
   // ads: false：新頁先不放廣告，有 10 次 Google 點擊再拿掉這個設定（工作台原則 review-new-page）
   { id: 'yesno', path: 'yes-or-no-wheel/', component: './pages/YesNoPage.vue', type: 'tool', schema: 'WebPage',
-    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false, ads: false },
+    locales: ['en', 'zh-tw'], siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false, ads: false },
   { id: 'teams', path: 'teams/', component: './pages/TeamsPage.vue', type: 'tool', schema: 'WebPage',
-    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
+    locales: ['en', 'zh-tw'], siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
   { id: 'seats', path: 'seats/', component: './pages/SeatsPage.vue', type: 'tool', schema: 'WebPage',
-    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
+    locales: ['en', 'zh-tw'], siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
   { id: 'comments', path: 'comments/', component: './pages/CommentsPage.vue', type: 'tool', schema: 'WebPage',
     locales: ['zh-tw'], siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false,
     messagesFrom: { page: 'home', keys: ['prizes', 'draw', 'results', 'host', 'projector', 'session'] } },
@@ -50,12 +53,13 @@ export default {
   sourceLocale: 'zh-tw',
   rootLocale: 'zh-tw',
   xDefaultLocale: 'en',
-  locales: ['en', 'zh-tw'],
+  locales: ['en', 'zh-tw', 'ja'],
   previewLocales: [],
   // ai-cross：AI 交叉審的章（workspace 決策 0027），紀錄的 ai 欄寫起稿與審稿的兩家；隱私權、條款、授權頁不能蓋
   reviewers: {
     'zh-tw': [{ id: 'casper', native: true }, { id: 'ai-cross', native: false }],
     en: [{ id: 'casper', native: false }, { id: 'ai-cross', native: false }],
+    ja: [{ id: 'casper', native: false }, { id: 'ai-cross', native: false }],
   },
   i18nWaivers: [],
   retired: [],
@@ -67,6 +71,8 @@ export default {
     ...homeOnlyModes,
     // 首頁「尾牙、春酒多獎項怎麼抽？」那段連到部落格的尾牙抽獎文章（只有繁中，站長 2026-12-06）：en 不寫這個字，HomePage 用 has() 判斷
     { file: 'home', prefix: 'sections.party.blog', locales: ['zh-tw'] },
+    // 轉盤頁的「罰ゲーム・席決め・順番決め」只有日文有：日本人拿轉盤做的事跟繁中不一樣
+    { file: 'wheel', prefix: 'sections.scenes', keys: (code) => (code === 'ja' ? ['h2', 'body.0', 'body.1'] : []) },
   ],
   // 全站工具清單的卡片（tool-card.json）：設計稿的工具卡是轉著獎品轉盤的小幽靈 s-spot3。
   // keywords：2026-12-03 Neon 定案（docs/research/2026-12-01-lottery-tool/copy/r1203-naming/final.json 的 tool:card.keywords，
