@@ -134,26 +134,41 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     dropRun()
     undoLog.value = null
     Object.assign(state, s)
-    curRot.value = s.rot
+    rest()
     return true
   }
-  /** 最近一次存的內容，認得出另一個分頁寫回來的是不是自己剛存的 */
-  let mine: string | null = null
-  // 不看 state 自動存（watch 給固定值）：只有使用者在這個分頁動過才存，跟著另一個分頁換的不算，兩邊才不會互相蓋
-  const persist = usePersist<NumbersState>('numpick', {
+  /**
+   * 存檔。正在抽的時候連這次的結果一起存：結果按下去就決定了，先存才不會關掉分頁就不見，
+   * 另一個分頁也才知道這幾個號碼不能再抽。
+   * 掛載時 usePersist 量「一開始的樣子」的那次回 undefined：這頁有動過才存（watch 給固定值），
+   * 改回跟一開始一樣也照存，不然另一個分頁不知道紀錄清掉了
+   */
+  let ready = false
+  const persist = usePersist<NumbersState | undefined>('numpick', {
     locale: i18n.locale, version: VERSION, load: apply, watch: () => 0,
-    save: () => { const data = N.toSaved(state); mine = fingerprint(data); return data },
+    save: () => {
+      if (!ready) return undefined
+      const s = N.toSaved(state)
+      if (run.value) N.record(s, run.value.nums)
+      return s
+    },
   })
   /**
-   * 同一頁開了兩個分頁：另一個分頁存了就跟著換，兩邊才不會抽到同一個號碼、後存的蓋掉前一份。
-   * 換完馬上存一次同樣的內容，usePersist 才知道這裡有存檔（之後清空時要刪）；對方看到是自己的內容就不理。正在抽的時候不換，抽完存自己的
+   * 同一頁開了兩個分頁：另一個分頁存了，這邊就換成存檔現在的樣子，兩邊才不會抽到同一個號碼、後存的蓋掉前一份。
+   * 只讀不寫，兩邊才不會來回寫個沒完；讀現在的存檔、不看事件帶的值，因為事件會排隊，帶的可能已經舊了。正在抽就等抽完再換
    */
+  let stale = false
+  function sync() {
+    stale = false
+    let raw: string | null
+    try { raw = window.localStorage.getItem(persistKey('numpick', i18n.locale)) } catch { return }
+    const data = raw === null ? N.emptyState(i18n.locale) : decodeSaved(raw, VERSION)?.data
+    if (data && fingerprint(data) !== fingerprint(N.toSaved(state))) apply(data)
+  }
   function onStorage(e: StorageEvent) {
-    if (e.key !== persistKey('numpick', i18n.locale) || busy.value) return
-    const data = e.newValue === null ? N.emptyState(i18n.locale) : decodeSaved(e.newValue, VERSION)?.data
-    const got = data ? fingerprint(data) : null
-    if (!got || got === mine || got === fingerprint(N.toSaved(state))) return
-    if (apply(data)) persist.saveNow()
+    if (e.key !== null && e.key !== persistKey('numpick', i18n.locale)) return
+    if (busy.value) stale = true
+    else sync()
   }
 
   const list = (nums: readonly number[]) => nums.join(t('separator'))
@@ -182,10 +197,14 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
       root?.querySelector('[data-np-result]')?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
     })
   }
-  function done() {
+  /** 公布完：抽的時候另一個分頁也存過，存檔裡已經有兩邊的，換成那一份；沒有就存自己的（多了指針停的位置） */
+  function settle() {
     finish()
-    // 馬上存（不等 usePersist 的 400 毫秒）：另一個分頁才來得及知道
-    persist.saveNow()
+    if (stale) sync()
+    else persist.saveNow()
+  }
+  function done() {
+    settle()
     sound.end()
     showResult()
   }
@@ -249,15 +268,19 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     undoLog.value = null
     run.value = { nums, view: v, each: nums.length <= N.SPIN_EACH_MAX ? nums : nums.slice(0, 1), i: 0 }
     if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') { done(); return }
+    persist.saveNow()
     if (v === 'numbers') { startReels(nums); return }
     startSpin(performance.now())
     raf = requestAnimationFrame(stepWheel)
   }
 
   /* ---------- 設定：抽的時候都不理，號碼不能在動畫底下變 ---------- */
-  /** 轉盤上的號碼變了：指針指著的不是這次抽到的，就轉回兩格的交界 */
+  /** 轉盤上的號碼變了：指針指著的不是這次抽到的，就轉到這次停的那個號碼；它不在轉盤上（或還沒抽）就回到兩格的交界 */
   function rest() {
-    if (secs.value.length && pointed.value === null) state.rot = N.START_ROT
+    if (secs.value.length && pointed.value === null) {
+      const n = last.value[last.value.length <= N.SPIN_EACH_MAX ? last.value.length - 1 : 0]
+      state.rot = wheel.value.nums.includes(n) ? mod360(N.spinTo(wheel.value.nums, n, state.rot, 1).to) : N.START_ROT
+    }
     curRot.value = state.rot
   }
   function set(patch: Partial<Pick<NumbersState, 'view' | 'from' | 'to' | 'count' | 'excludeText' | 'keepOut'>>) {
@@ -285,11 +308,10 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   }
 
   function onPageHide() {
-    if (!run.value) return
-    finish()
-    persist.saveNow()
+    if (run.value) settle()
   }
   onMounted(() => {
+    ready = true
     sound.prepare()
     window.addEventListener('pagehide', onPageHide)
     window.addEventListener('storage', onStorage)

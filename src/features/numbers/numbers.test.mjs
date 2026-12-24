@@ -196,3 +196,13 @@ test('存檔：讀得回來；被改過的欄位用預設，不能用的整份�
   for (const bad of [null, 1, 'x', {}, { log: 'x' }]) assert.equal(N.sanitizeState(bad, 'en'), null)
   assert.deepEqual(N.sanitizeState({ log: [[1, 1, 2.5, 'x', 2], [], 'x', [1e12]], view: 'z', from: 3, to: 'x'.repeat(50), keepOut: 'no', rot: 'NaN' }, 'en'), { ...N.emptyState('en'), log: [[1, 2]] })
 })
+
+test('同一段貼一千次也只展開一次；改過的存檔，欄位顯示得了的才留', () => {
+  const t0 = performance.now()
+  assert.equal(range(1, 100000, Array(1000).fill('1-99999').join(',')).count, 1)
+  assert.ok(performance.now() - t0 < 500, '重疊的範圍沒有先接起來')
+  const s = N.sanitizeState({ log: [], from: '１', to: '1.5', count: ' 3 ' }, 'en')
+  assert.deepEqual([s.from, s.to, s.count], ['1', '', '3'])
+  const longest = Array.from({ length: 99999 }, (_, i) => String(-999999999 + i)).join(', ')
+  assert.ok(longest.length <= N.MAX_SKIP_TEXT, '最長的清單也放得下')
+})

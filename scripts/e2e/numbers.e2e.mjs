@@ -115,7 +115,7 @@ export default async ({ browser, assert, log }) => {
     // 轉盤：剩 9 個，一次抽 3 個，一個一個停
     await view(p, 'wheel')
     await p.waitFor('[data-wheel-svg]')
-    assert.equal(await aria(p), say('stage.aria', { n: 10 }), '號碼畫面抽到的那個留著變灰，指針沒指著它就不說停在哪')
+    assert.equal(await aria(p), say('stage.ariaAt', { n: 10, at: String(first) }), '號碼畫面抽到的那個留著變灰，切到轉盤指針就指著它')
     await fill(p, 'count', '3')
     await press(p)
     await p.waitFor(() => document.querySelectorAll('.lt-np__stage [data-np-num]').length === 1, { timeout: 8000 })
@@ -132,7 +132,8 @@ export default async ({ browser, assert, log }) => {
     // 抽到一半就離開：照樣記得
     await fill(p, 'count', '2')
     await press(p)
-    assert.deepEqual(await p.evaluate(() => [document.querySelector('[data-np-to]').readOnly, document.querySelectorAll('[data-np-drawn] li').length]), [true, 4], '離開前還在抽、還沒記')
+    // 還在抽（畫面上還是四筆）時結果就已經存好了，不是等動畫播完
+    assert.deepEqual(await p.evaluate((k) => [document.querySelector('[data-np-to]').readOnly, document.querySelectorAll('[data-np-drawn] li').length, JSON.parse(localStorage.getItem(k)).data.log.flat().length], KEY), [true, 4, 6], '離開前還在抽、已經存好')
     await p.goto(PATH)
     await p.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 6)
     assert.equal(await p.evaluate(() => document.querySelector('[data-np-count]').value), '2', '設定也還在')
@@ -260,11 +261,18 @@ export default async ({ browser, assert, log }) => {
     await fill(q, 'count', '1')
     await q.waitFor('[data-wheel-svg]')
     assert.equal(await lit(), 'wheel', '範圍改小自動換回轉盤')
+    await fill(q, 'to', '5000')
+    await view(q, 'numbers')
+    assert.equal(await has(q, '[data-np-note]'), false)
+    await fill(q, 'to', '300')
+    assert.equal(await lit(), 'numbers', '點了亮著的號碼，範圍改小也不換')
+    await view(q, 'wheel')
     const [w] = await draw(q, 1)
     assert.equal(await text(q, '.lt-np__stage [data-wheel-reading]'), String(w), '格子太窄時指針下寫號碼')
     await q.click('[data-np-reset]')
+    await fill(q, 'to', '400')
     await q.click('[data-np-undo]')
-    assert.equal(await text(q, '.lt-np__stage [data-wheel-reading]'), String(w), '復原之後指針還在同一個號碼')
+    assert.equal(await text(q, '.lt-np__stage [data-wheel-reading]'), String(w), '改過範圍再復原，指針還在同一個號碼')
     await sleep(600)
     const s = await saved(q)
     assert.equal(s.data.log.flat().length, 101)
@@ -304,25 +312,57 @@ export default async ({ browser, assert, log }) => {
       await q.waitFor(() => !document.querySelector('[data-np-fullscreen]'))
       await q.waitFor(() => document.activeElement?.matches('[data-np-full]'))
 
-      // 同一頁開兩個分頁：一邊抽了、放回了，另一邊跟著換，兩邊抽不到同一個號碼
+      // 同一頁開兩個分頁：一邊抽了、放回了，另一邊跟著換，兩邊抽不到同一個號碼，也不會來回寫個沒完
       const [a, c] = await Promise.all([browser.newPage({ ...size, reducedMotion: true }), browser.newPage({ ...size, reducedMotion: true })])
+      const flat = (x) => x.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{"data":{"log":[]}}').data.log.flat(), KEY)
       await a.goto(PATH)
       await a.evaluate((k) => localStorage.removeItem(k), KEY)
-      await Promise.all([a.goto(PATH), c.goto(PATH)])
-      const seenNums = []
+      await a.goto(PATH)
+      const seenNums = [...await draw(a, 1)]
+      // c 打開時讀到 a 抽的，自己還沒存過；a 全部放回之後，c 不能把舊的救回來
+      await c.goto(PATH)
+      await c.waitFor('[data-np-drawn]')
+      await a.click('[data-np-reset]')
+      await c.waitFor(() => !document.querySelector('[data-np-drawn]'))
+      assert.ok(await a.evaluate(() => !!document.querySelector('[data-np-undo]')), '另一個分頁跟著換之後，這邊還能復原')
+      seenNums.length = 0
       for (let k = 0; k < 6; k++) {
         const [me, other] = k % 2 ? [a, c] : [c, a]
         seenNums.push(...await draw(me, 1))
         await other.waitFor((n) => document.querySelectorAll('[data-np-drawn] li').length === n, { args: [k + 1] })
       }
       assert.equal(new Set(seenNums).size, 6, `兩個分頁抽到同一個：${seenNums}`)
-      await a.click('[data-np-reset]')
-      await c.waitFor(() => !document.querySelector('[data-np-drawn]'))
-      await sleep(900)
-      assert.deepEqual([await count(a), await count(c)], [0, 0])
-      assert.ok(await a.evaluate(() => !!document.querySelector('[data-np-undo]')), '另一個分頁跟著換之後，這邊還能復原')
+      assert.deepEqual(await flat(a), seenNums, '存檔是兩邊的加起來')
+      // 連按很快：事件排隊時也不會把舊的寫回去；停手之後存檔就不再動
+      for (const x of [a, c]) await x.evaluate((k) => { window.__sync = 0; addEventListener('storage', (ev) => { if (ev.key === k) window.__sync += 1 }) }, KEY)
+      await a.evaluate(() => { for (const s of ['[data-np-draw], [data-wheel-spin]', '[data-np-draw], [data-wheel-spin]']) document.querySelector('.lt-np__stage').querySelector(s).click() })
+      await sleep(700)
+      const n1 = await c.evaluate(() => window.__sync)
+      assert.equal(await a.evaluate(() => window.__sync), 0, '另一個分頁只讀不寫')
+      await sleep(400)
+      assert.equal(await c.evaluate(() => window.__sync), n1, '存檔停下來了')
+      assert.deepEqual([await count(a), await count(c)], [8, 8])
       assert.deepEqual([...a.problems(), ...c.problems()], [])
       await Promise.all([a.close(), c.close()])
+
+      // 動畫還在播時另一個分頁也抽：只剩兩個號碼，兩邊各拿一個
+      const [d, e] = await Promise.all([browser.newPage(size), browser.newPage(size)])
+      await d.goto(PATH)
+      await d.evaluate((k) => localStorage.removeItem(k), KEY)
+      await d.goto(PATH)
+      await view(d, 'numbers')
+      await fill(d, 'to', '2')
+      await sleep(600)
+      await e.goto(PATH)
+      await e.waitFor(() => document.querySelector('[data-np-to]').value === '2')
+      await press(d)
+      await sleep(300)
+      await press(e)
+      assert.ok(await d.evaluate(() => document.querySelector('[data-np-to]').readOnly), '兩邊同時在播')
+      for (const x of [d, e]) await x.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 2)
+      assert.deepEqual((await flat(d)).sort(), [1, 2], '兩邊各拿一個')
+      assert.deepEqual([...d.problems(), ...e.problems()], [])
+      await Promise.all([d.close(), e.close()])
     }
     const links = await q.evaluate(() => [...document.querySelectorAll('.cs-prose a')].map((a) => new URL(a.href).pathname + new URL(a.href).hash))
     assert.deepEqual(links, [`${base}#numbers`, `${base}wheel/`], '說明連到同語系的首頁號碼模式與轉盤頁')

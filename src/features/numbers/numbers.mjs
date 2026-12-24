@@ -44,8 +44,8 @@ export const BOARD_MAX = 60
 export const SPIN_EACH_MAX = 10
 /** 紀錄最多留幾個號碼（最新的）。要跟範圍的上限一樣大：丟掉舊的會讓抽過的又抽得到 */
 export const MAX_LOG = MAX_RANGE
-/** 跳過的欄位最多幾個字（輸入框也用這個上限，存得進去就讀得回來）：100,000 個號碼一個一個列也放得下 */
-export const MAX_SKIP_TEXT = 1000000
+/** 跳過的欄位最多幾個字（輸入框也用這個上限，存得進去就讀得回來）：100,000 個負九位數一個一個列（一個 12 個字）也放得下，不會被切掉一半 */
+export const MAX_SKIP_TEXT = 1500000
 /** 抽過的號碼在畫面上最多列幾個（最新的），複製拿得到全部 */
 export const SHOWN_MAX = 200
 /** 還沒轉時指針停在兩格的交界，不會看起來已經有答案 */
@@ -85,10 +85,9 @@ export function checkRange(s) {
   const { ranges, unread } = parseSkip(s.excludeText)
   if (Math.abs(r.from) > MAX_NUMBER || Math.abs(r.to) > MAX_NUMBER) return { ...r, unread, count: 0, valid: false, error: 'tooBig' }
   if (!r.valid) return { ...r, unread }
-  /** @type {Set<number>} */
-  const skip = new Set()
-  for (const [a, b] of ranges) for (let n = Math.max(a, r.from); n <= Math.min(b, r.to); n++) skip.add(n)
-  const skipped = [...skip].sort((a, b) => a - b)
+  /** @type {number[]} */
+  const skipped = []
+  for (const [a, b] of mergeRanges(ranges)) for (let n = Math.max(a, r.from); n <= Math.min(b, r.to); n++) skipped.push(n)
   const count = r.count - skipped.length
   if (!count) return { ...r, unread, skipped, count, valid: false, error: 'allSkipped' }
   return { ...r, unread, skipped, count }
@@ -147,8 +146,8 @@ function trimLog(log) {
 
 /* ---------- 跳過的號碼：點號碼牌改輸入框的字 ---------- */
 
-/** 範圍排好、接起來，寫成「3、7、20-25」，連續三個以上才合併 @param {readonly [number, number][]} ranges @param {string} sep */
-export function formatSkip(ranges, sep) {
+/** 排好、把重疊和相連的接起來（同一段貼很多次也只展開一次） @param {readonly [number, number][]} ranges */
+function mergeRanges(ranges) {
   /** @type {[number, number][]} */
   const merged = []
   for (const [a, b] of [...ranges].sort((x, y) => x[0] - y[0])) {
@@ -156,7 +155,12 @@ export function formatSkip(ranges, sep) {
     if (end && a <= end[1] + 1) end[1] = Math.max(end[1], b)
     else merged.push([a, b])
   }
-  return merged.flatMap(([a, b]) => (b - a >= 2 ? [`${a}-${b}`] : a === b ? [`${a}`] : [`${a}`, `${b}`])).join(sep)
+  return merged
+}
+
+/** 範圍排好、接起來，寫成「3、7、20-25」，連續三個以上才合併 @param {readonly [number, number][]} ranges @param {string} sep */
+export function formatSkip(ranges, sep) {
+  return mergeRanges(ranges).flatMap(([a, b]) => (b - a >= 2 ? [`${a}-${b}`] : a === b ? [`${a}`] : [`${a}`, `${b}`])).join(sep)
 }
 
 /**
@@ -279,9 +283,11 @@ export function sanitizeState(raw, code) {
   /** @param {unknown} v @param {string} dflt @param {number} max */
   const text = (v, dflt, max) => (typeof v === 'string' && v.length <= max ? v : dflt)
   if (VIEWS.includes(r.view)) s.view = r.view
-  s.from = text(r.from, s.from, 20)
-  s.to = text(r.to, s.to, 20)
-  s.count = text(r.count, s.count, 20)
+  /** 數字欄位顯示不了的（全形、文字）改成顯示得了的，畫面空白卻抽得下去會看不懂 @param {unknown} v @param {string} dflt */
+  const digits = (v, dflt) => { const n = toInt(text(v, dflt, 20)); return Number.isFinite(n) ? String(n) : '' }
+  s.from = digits(r.from, s.from)
+  s.to = digits(r.to, s.to)
+  s.count = digits(r.count, s.count)
   s.excludeText = text(r.excludeText, '', MAX_SKIP_TEXT)
   s.keepOut = typeof r.keepOut === 'boolean' ? r.keepOut : true
   for (const b of r.log.slice(-MAX_LOG)) {

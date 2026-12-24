@@ -29,6 +29,11 @@ function pickView(v: string | number) {
     for (const el of (seg.value?.$el as HTMLElement | undefined)?.querySelectorAll('input') ?? []) el.checked = el.value === w.view.value
   })
 }
+/** 轉盤放不下時亮著的是「號碼」，再點它不會有 change：當成選了號碼，之後範圍改小就不會自己換成轉盤 */
+function onSegClick(e: MouseEvent) {
+  const v = (e.target as HTMLInputElement).value
+  if (v === 'numbers' && w.state.view !== v && !w.busy.value) w.set({ view: v })
+}
 const views = computed(() => VIEWS.map((v) => ({ value: v, label: t(`view.${v}`), disabled: w.busy.value })))
 const text = (e: Event) => (e.target as HTMLInputElement).value
 const fromBad = computed(() => Number.isNaN(w.range.value.from))
@@ -97,9 +102,9 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
 </script>
 
 <template>
-  <div class="lt-np">
+  <div class="lt-np" @keydown="onHold">
     <div class="lt-np__bar">
-      <SegControl ref="seg" :model-value="w.view.value" :options="views" :legend="t('view.legend')" hide-legend @update:model-value="pickView" />
+      <SegControl ref="seg" :model-value="w.view.value" :options="views" :legend="t('view.legend')" hide-legend @update:model-value="pickView" @click="onSegClick" />
       <div class="lt-np__tools">
         <button type="button" class="b3d-lite lt-btn-sm lt-np__sound" :aria-pressed="w.sound.enabled.value ? 'true' : 'false'" data-np-sound @click="w.sound.toggle()">
           <WheelIcon :name="w.sound.enabled.value ? 'volume' : 'volume-off'" :size="16" />{{ t('sound') }}
@@ -147,7 +152,7 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
     </div>
 
     <div class="lt-np__main">
-      <div ref="stageEl" class="lt-np__stage" @keydown="onHold"><NumbersStage :w="w" :still="isFull" /></div>
+      <div ref="stageEl" class="lt-np__stage"><NumbersStage :w="w" :still="isFull" /></div>
 
       <div class="lt-np__side">
         <section class="lt-np__block" aria-labelledby="lt-np-drawn">
