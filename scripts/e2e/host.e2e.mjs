@@ -24,6 +24,13 @@ const winCount = (p) => p.evaluate(() => document.querySelectorAll('.lt-host__wi
 const noticeText = (p) => p.evaluate(() => document.querySelector('.lt-host__notice')?.textContent ?? '')
 const projectorOpen = (p) => p.evaluate(() => !!document.querySelector('dialog.lt-stage[open] .lt-pj'))
 
+/** 進度會自動保存：每一段都從範例開始，先到別頁把這台裝置的進度清掉再開 */
+const fresh = async (p, path) => {
+  await p.goto('/lottery-tool/wheel/')
+  await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('cs-lottery-tool-')) localStorage.removeItem(k); return true })
+  await p.goto(path)
+}
+
 async function startHost(p, startLabel, opts) {
   await pressButton(p, startLabel, opts)
   await p.waitFor('.lt-host')
@@ -33,7 +40,7 @@ async function startHost(p, startLabel, opts) {
 export default async ({ browser, assert, log }) => {
   // ── 減少動態效果：結果直接出來 ───────────────────────────────────────
   const p = await browser.newPage({ width: 1280, height: 900, reducedMotion: true })
-  await p.goto('/lottery-tool/')
+  await fresh(p, '/lottery-tool/')
   await startHost(p, '開始抽獎', { scope: '.lt-card' })
   assert.match(await p.evaluate(() => document.querySelector('.lt-host__summary')?.textContent ?? ''), /第 1 項／共 5 項/)
   assert.equal(await winCount(p), 0)
@@ -73,7 +80,7 @@ export default async ({ browser, assert, log }) => {
   await p.waitFor('[data-lt-absent]')
   await p.click('[data-lt-absent]')
   await p.waitFor('.lt-host__absent-menu')
-  assert.equal(await p.evaluate(() => document.activeElement?.type), 'radio', '打開選單焦點到選項')
+  await p.waitFor(() => document.activeElement?.type === 'radio')
   assert.ok(await p.evaluate(() => document.querySelectorAll('.lt-host__absent-menu input[type=radio]')[0].checked), '預設放回名單')
   await p.evaluate(() => { document.querySelectorAll('.lt-host__absent-menu input[type=radio]')[1].setAttribute('data-e2e-radio', '1') })
   await p.click('[data-e2e-radio]')
@@ -103,7 +110,7 @@ export default async ({ browser, assert, log }) => {
   await p.key('Enter')
   await p.waitFor(() => !document.querySelector('dialog.lt-host-dialog[open]'))
   assert.match(await noticeText(p), /已插入加碼獎「加碼獎」（2 名）/)
-  const bars = await p.evaluate(() => Array.from(document.querySelectorAll('.lt-host__bar-label')).map((el) => el.textContent))
+  const bars = await p.evaluate(() => Array.from(document.querySelectorAll('.lt-host__order-item .lt-host__order-name')).map((el) => el.textContent))
   assert.equal(bars.length, 6)
   assert.match(bars[2], /加碼/, '加碼獎排在目前獎項後面')
   log('插入加碼獎')
@@ -139,7 +146,7 @@ export default async ({ browser, assert, log }) => {
 
   // ── 有動畫：名字先滾動，停下來才出現，得獎者清單也等動畫停 ───────────
   const m = await browser.newPage({ width: 1280, height: 900 })
-  await m.goto('/lottery-tool/')
+  await fresh(m, '/lottery-tool/')
   await startHost(m, '開始抽獎', { scope: '.lt-card' })
   await m.key(' ')
   await m.waitFor('.lt-host__reveal .lt-reel')
@@ -171,7 +178,7 @@ export default async ({ browser, assert, log }) => {
 
   // ── 手機 375px 觸控：主持台自己的大按鈕、不橫向捲動 ────────────────
   const s = await browser.newPage({ width: 375, height: 740, mobile: true, scale: 2, reducedMotion: true })
-  await s.goto('/lottery-tool/')
+  await fresh(s, '/lottery-tool/')
   await startHost(s, '開始抽獎', { scope: '.lt-card', tap: true })
   await s.tap('.lt-host__draw')
   await s.waitFor('.lt-host__name')
@@ -188,10 +195,41 @@ export default async ({ browser, assert, log }) => {
   log('375px 觸控、直式投影')
   await s.close()
 
+  // ── 一次抽 30 位：焦點在得獎格子區時空白鍵是捲動、不是再抽；存不進去時主持台一直提醒 ──
+  const g = await browser.newPage({ width: 1280, height: 900, reducedMotion: true })
+  await fresh(g, '/lottery-tool/')
+  await g.evaluate(() => {
+    const set = (el, v, type) => { el.value = v; el.dispatchEvent(new Event(type, { bubbles: true })) }
+    set(document.querySelectorAll('.lt-prize__quota input, .lt-prize__qty input, .lt-prize input[type=number], .lt-prize input[inputmode=numeric]')[0], '60', 'input')
+    set(document.querySelector('.lt-opts__batch select'), 'all', 'change')
+    return true
+  })
+  await startHost(g, '開始抽獎', { scope: '.lt-card' })
+  await g.key(' ')
+  await g.waitFor(() => document.querySelectorAll('.lt-host__multi-cell').length > 30)
+  const drawn = await g.evaluate(() => document.querySelectorAll('.lt-host__multi-cell').length)
+  assert.equal(drawn, 60)
+  await g.evaluate(() => { document.querySelector('.lt-host__multi').focus(); return true })
+  await g.key(' ')
+  await sleep(200)
+  assert.equal(await g.evaluate(() => document.querySelectorAll('.lt-host__multi-cell').length), 60)
+  assert.match(await g.evaluate(() => document.querySelector('.lt-host__summary').textContent), /第 1 項／共 5 項/, '空白鍵沒有換獎或再抽')
+  assert.equal(await g.evaluate(() => document.querySelectorAll('.lt-host__notice.is-warn').length), 0)
+  await g.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError') }; return true })
+  await g.click('#lt-host-h')
+  await g.key('n')
+  await g.waitFor('.lt-host__notice.is-warn')
+  await g.key('p')
+  await g.waitFor('dialog.lt-stage[open] .lt-pj__warn')
+  await g.key('Escape')
+  assert.deepEqual(g.problems(), [])
+  log('一次抽 60 位：捲動區的空白鍵不抽、存不進去有提醒')
+  await g.close()
+
   // ── en 首頁 ─────────────────────────────────────────────────────────
   const e = await browser.newPage({ width: 1280, height: 900, reducedMotion: true })
-  await e.goto('/lottery-tool/en/')
-  await startHost(e, 'Start the draw', { scope: '.lt-card' })
+  await fresh(e, '/lottery-tool/en/')
+  await startHost(e, 'Start draw', { scope: '.lt-card' })
   assert.match(await e.evaluate(() => document.getElementById('lt-host-h').textContent), /Draw controls/)
   await e.key(' ')
   await e.waitFor('.lt-host__name')

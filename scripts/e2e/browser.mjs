@@ -50,8 +50,10 @@ export async function openBrowser({ dist = join(ROOT, 'dist'), env = process.env
   await client.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir, eventsEnabled: false })
   await client.send('Browser.grantPermissions', { origin: base, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] }).catch(() => {})
 
-  async function newPage({ width = 1280, height = 900, mobile = false, scale = 1, reducedMotion = false } = {}) {
-    const { targetId } = await client.send('Target.createTarget', { url: 'about:blank' })
+  /** isolated：自己一份儲存空間（像無痕視窗），好幾頁同時跑時才不會互相蓋掉自動保存的進度 */
+  async function newPage({ width = 1280, height = 900, mobile = false, scale = 1, reducedMotion = false, isolated = false } = {}) {
+    const context = isolated ? await client.send('Target.createBrowserContext', { disposeOnDetach: true }) : {}
+    const { targetId } = await client.send('Target.createTarget', { url: 'about:blank', ...context })
     const { sessionId } = await client.send('Target.attachToTarget', { targetId, flatten: true })
     const send = (m, p = {}) => client.send(m, p, sessionId)
     const logs = []
@@ -132,6 +134,13 @@ export async function openBrowser({ dist = join(ROOT, 'dist'), env = process.env
         await send('Input.dispatchKeyEvent', { type: 'keyUp', ...base2 })
       },
       type: (text) => send('Input.insertText', { text }),
+      /** 真的貼上（剪貼簿加 Cmd／Ctrl + V）：大量文字用 type() 會慢幾百倍，量不出使用者的感受 */
+      async paste(text) {
+        await evaluate((v) => navigator.clipboard.writeText(v), text)
+        const k = { key: 'v', code: 'KeyV', windowsVirtualKeyCode: 86, modifiers: process.platform === 'darwin' ? 4 : 2 }
+        await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', ...k, commands: ['paste'] })
+        await send('Input.dispatchKeyEvent', { type: 'keyUp', ...k })
+      },
       async setFiles(selector, files) {
         const { root } = await send('DOM.getDocument')
         const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector })
@@ -175,6 +184,7 @@ export async function openBrowser({ dist = join(ROOT, 'dist'), env = process.env
       const exited = new Promise((resolve) => { if (chrome.proc.exitCode !== null) resolve(); else chrome.proc.once('exit', resolve) })
       chrome.proc.kill()
       await Promise.race([exited, sleep(5000)])
+      if (chrome.proc.exitCode === null && chrome.proc.signalCode === null) killChrome()
       process.off('exit', killChrome)
       for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.off(s, onSignal)
       server.close()

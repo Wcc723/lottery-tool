@@ -27,4 +27,5 @@ for (const f of files) {
   }
 }
 if (!files.length) console.log('沒有符合的 e2e 檔')
-process.exitCode = failed ? 1 : 0
+// 明確結束：Chrome 的子程序偶爾還握著錯誤輸出的管線，只設 exitCode 的話 Node 會一直等
+process.exit(failed ? 1 : 0)

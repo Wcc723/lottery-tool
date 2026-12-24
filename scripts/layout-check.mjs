@@ -285,5 +285,5 @@ export async function main({ root = ROOT, env = process.env, log = console.log, 
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().then((code) => { process.exitCode = code }, (e) => { console.error(e.message); process.exitCode = 1 })
+  main().then((code) => process.exit(code), (e) => { console.error(e.message); process.exit(1) }) // 明確結束，理由同 e2e.mjs
 }

@@ -1,5 +1,5 @@
 // 分組頁的操作測試（原型 test/teams.test.mjs 的頁面測試改寫）：範例、開始分組、一鍵改好、分每組幾人、清空、名字當文字、
-// 複製與 CSV、只重分一組、投影（開、Esc 關、焦點回來）、新增與刪除條件、保存進度（勾、重新整理後還原、取消勾選刪 key）、
+// 複製與 CSV、只重分一組、投影（開、Esc 關、焦點回來）、新增與刪除條件、自動保存（重新整理後還原、清除進度）、
 // en 頁的範例、375px 觸控。每一段都檢查沒有 console 錯誤與 hydration 問題。
 // 先 npm run build:preview（en 頁只在 preview 產生）；本機 node scripts/e2e.mjs teams（headless Chrome，一次一個、低優先權）。
 import { readFileSync } from 'node:fs'
@@ -8,6 +8,7 @@ import { join } from 'node:path'
 const ZH = '/lottery-tool/teams/'
 const EN = '/lottery-tool/en/teams/'
 const KEY = 'cs-lottery-tool-teams'
+const EN_KEY = 'cs-lottery-tool-en-teams'
 
 export default async ({ browser, assert, log }) => {
   const p = await browser.newPage({ width: 1280, height: 900 })
@@ -21,12 +22,35 @@ export default async ({ browser, assert, log }) => {
     el.dispatchEvent(new Event('input', { bubbles: true }))
   }, value)
   const groupOf = (groups, name) => groups.findIndex((g) => g.includes(name))
-  const live = () => p.evaluate(() => Array.from(document.querySelectorAll('[data-lt-live]')).map((e) => e.textContent).join('|'))
-  const clearStorage = () => p.evaluate((k) => { try { localStorage.removeItem(k) } catch { /* 被擋 */ } return true }, KEY)
+  const live = async () => { // 播報先清空、30 ms 後才放字：等到有字
+    await p.waitFor(() => !!document.querySelector('body > [data-lt-live]')?.textContent)
+    return p.evaluate(() => document.querySelector('body > [data-lt-live]').textContent)
+  }
+  /** 進度會自動保存：要從範例開始的段落，先到別頁清掉再開 */
+  const fresh = async (path) => {
+    await p.goto('/lottery-tool/wheel/')
+    await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('cs-lottery-tool-')) localStorage.removeItem(k); return true })
+    await p.goto(path)
+  }
+  /** 範例預設沒有條件：把範例名單加上三種條件（不同組、平均分、同一組）存起來再打開，當成使用者上次留下的進度 */
+  const withRules = async (path, key, { prefix, column, together }) => {
+    await fresh(path)
+    const listText = await p.evaluate(() => document.getElementById('lt-teams-list').value)
+    const names = (s) => s.split('').map((c) => ({ name: prefix + c, nth: 0 }))
+    await p.goto('/lottery-tool/wheel/')
+    await p.evaluate((k, v) => { localStorage.setItem(k, JSON.stringify(v)); return true }, key, {
+      v: 1, savedAt: new Date().toISOString(),
+      data: {
+        listText, split: 'count', count: 6, size: 4, sample: null, result: null,
+        rules: [{ kind: 'apart', names: names('CGP') }, { kind: 'balance', column, col: 1 }, { kind: 'together', names: names(together) }],
+      },
+    })
+    await p.goto(path)
+    await p.waitFor(() => document.querySelectorAll('.lt-teams-rule').length === 3)
+  }
+  const zhRules = () => withRules(ZH, KEY, { prefix: '用戶 ', column: '班級', together: 'FMONL' })
 
   // ── 範例 ──────────────────────────────────────────────────────────────
-  await p.goto(ZH)
-  await clearStorage()
   await p.goto(ZH)
   assert.deepEqual(p.problems(), [], '載入沒有錯誤')
   const list = await p.evaluate(() => document.getElementById('lt-teams-list').value.split('\n'))
@@ -37,27 +61,28 @@ export default async ({ browser, assert, log }) => {
   assert.equal(await text('.lt-teams__found'), '偵測到 2 欄：姓名、班級')
   assert.equal(await text('#lt-teams-summary'), '24 人分成 6 組，每組剛好 4 人。')
   assert.equal(await text('.lt-teams__col--list .lt-teams__badge'), '範例')
+  assert.equal(await p.evaluate(() => document.querySelectorAll('.lt-teams-rule').length), 0, '範例沒有條件')
+  let groups = await cards()
+  assert.deepEqual(groups.map((g) => g.length), [4, 4, 4, 4, 4, 4])
+  assert.ok(groups.flat().every((n) => /^用戶 [A-Z]$/.test(n)), '只有假名字')
+  assert.equal(await p.evaluate(() => document.querySelector('.lt-teams-gcard__redo').getAttribute('aria-label')), '只重分第 1 組')
+  assert.ok(!/[—–]/.test(await text('.lt-teams')), '沒有破折號')
+  log('範例與範例結果')
+
+  // ── 三種條件、開始分組 ────────────────────────────────────────────────
+  await zhRules()
   assert.deepEqual(await p.evaluate(() => Array.from(document.querySelectorAll('.lt-teams-rule')).map((r) => r.dataset.kind)), ['apart', 'balance', 'together'])
   assert.equal(await p.evaluate(() => document.querySelectorAll('.lt-teams-rule.is-error').length), 1)
   assert.match(await text('.lt-teams-rule.is-error'), /未套用/)
   assert.match(await text('.lt-teams-rule.is-error .lt-teams-alert'), /5 個人放不進同一組。分 6 組時每組只有 4 人。改成分 5 組就放得下/)
   assert.equal(await text('.lt-teams-alert__fix'), '改成分 5 組')
-  let groups = await cards()
-  assert.deepEqual(groups.map((g) => g.length), [4, 4, 4, 4, 4, 4])
-  assert.ok(groups.flat().every((n) => /^用戶 [A-Z]$/.test(n)), '只有假名字')
-  assert.deepEqual(await texts('.lt-teams-results .lt-teams-gcard__foot'), Array(6).fill('甲班 2、乙班 2'))
-  assert.equal(await text('.lt-teams-results__applied'), '已套用：用戶 C、用戶 G、用戶 P分在不同組，每組甲班、乙班各 2 人。')
-  assert.equal(await p.evaluate(() => document.querySelector('.lt-teams-gcard__redo').getAttribute('aria-label')), '只重分第 1 組')
-  assert.ok(!/[—–]/.test(await text('.lt-teams')), '沒有破折號')
-  log('範例與範例結果')
-
-  // ── 開始分組 ──────────────────────────────────────────────────────────
   await p.click('.lt-teams__start')
   await p.waitFor(() => /分好了：6 組，共 24 人。/.test(Array.from(document.querySelectorAll('[data-lt-live]')).map((e) => e.textContent).join('')))
   groups = await cards()
   assert.equal(new Set(groups.flat()).size, 24)
   assert.equal(new Set(['用戶 C', '用戶 G', '用戶 P'].map((n) => groupOf(groups, n))).size, 3, '不同組成立')
   assert.deepEqual(await texts('.lt-teams-results .lt-teams-gcard__foot'), Array(6).fill('甲班 2、乙班 2'))
+  assert.equal(await text('.lt-teams-results__applied'), '已套用：用戶 C、用戶 G、用戶 P分在不同組，每組甲班、乙班各 2 人。')
   assert.equal(await text('.lt-teams-results__off'), '「同一組」那條未套用，原因寫在上面的條件裡。')
   log('開始分組')
 
@@ -93,12 +118,13 @@ export default async ({ browser, assert, log }) => {
   log('分每組幾人')
 
   // ── 清空、空狀態 ──────────────────────────────────────────────────────
+  await fresh(ZH)
   await p.click('.lt-teams__col--list .lt-teams__textbtn')
   assert.equal(await p.evaluate(() => document.getElementById('lt-teams-list').value), '')
   assert.equal(await p.evaluate(() => document.activeElement?.id), 'lt-teams-list')
   assert.equal(await text('.lt-teams__pill'), '0 人')
   assert.ok(await text('.lt-teams-results__empty'))
-  assert.equal(await p.evaluate(() => document.querySelectorAll('.lt-teams-rule').length), 0, '範例的條件跟著範例名單清掉')
+  assert.equal(await p.evaluate(() => document.querySelectorAll('.lt-teams-rule').length), 0)
   assert.ok(await text('.lt-teams__rules-empty'))
   await p.click('.lt-teams__start')
   assert.equal(await text('.lt-teams-results__error'), '先貼上名單。')
@@ -115,7 +141,9 @@ export default async ({ browser, assert, log }) => {
   log('名字當文字')
 
   // ── 複製、CSV、只重分一組 ─────────────────────────────────────────────
-  await p.goto(ZH)
+  await zhRules()
+  await p.click('.lt-teams__start')
+  await p.waitFor(() => document.querySelectorAll('.lt-teams-results .lt-teams-gcard').length === 6)
   await p.click('.lt-teams-results__actions button:first-child')
   const copied = await p.evaluate(() => navigator.clipboard.readText())
   assert.match(copied.split('\n')[0], /^分組結果（6 組，共 24 人）$/)
@@ -169,34 +197,34 @@ export default async ({ browser, assert, log }) => {
   assert.ok(await p.evaluate(() => document.activeElement?.classList.contains('lt-teams__add')), '刪掉後焦點在新增條件')
   log('新增、刪除條件')
 
-  // ── 保存進度 ──────────────────────────────────────────────────────────
+  // ── 自動保存：不用勾選就存、重新整理還原、「清除進度」先問再刪、回到範例 ──
   await setList('姓名,班級\n用戶 A,甲班\n用戶 B,乙班\n用戶 C,甲班\n用戶 D,乙班')
-  await p.click('.lt-teams__bottom .lt-check input')
-  assert.ok(await p.evaluate((k) => !!localStorage.getItem(k), KEY), '勾了就寫進去')
+  await p.waitFor((k) => (JSON.parse(localStorage.getItem(k) ?? 'null')?.data?.listText ?? '').split('\n').length === 5, { args: [KEY] })
   assert.ok(await p.evaluate(() => Object.keys(localStorage).every((k) => k.startsWith('cs-lottery-tool-') || k === 'casper-theme')), '只寫這支工具自己的 key')
   await p.goto(ZH)
   await p.waitFor(() => document.getElementById('lt-teams-list').value.split('\n').length === 5)
-  assert.equal(await p.evaluate(() => document.querySelector('.lt-teams__bottom .lt-check input').checked), true, '重新整理後還是勾著')
   assert.equal(await text('.lt-teams__pill'), '4 人')
-  await p.click('.lt-teams__bottom .lt-check input')
-  assert.equal(await p.evaluate((k) => localStorage.getItem(k), KEY), null, '取消勾選就刪掉')
-  await p.goto(ZH)
-  assert.equal(await text('.lt-teams__pill'), '24 人', '沒保存時回到範例')
+  await p.click('.lt-teams__save .lt-savebar__clear')
+  await p.waitFor('dialog[open] .lt-dialog__actions')
+  await p.evaluate(() => { document.querySelector('dialog[open] .lt-dialog__actions .b3d').click(); return true })
+  await p.waitFor((k) => localStorage.getItem(k) === null, { args: [KEY] })
+  assert.equal(await text('.lt-teams__pill'), '24 人', '清除後回到範例')
   assert.deepEqual(p.problems(), [], '繁中頁沒有錯誤')
-  log('保存進度')
+  log('自動保存、還原、清除進度')
 
   // ── en ────────────────────────────────────────────────────────────────
-  await p.goto(EN)
+  await fresh(EN)
   assert.equal(await text('.lt-teams__pill'), '25 students')
-  assert.equal(await text('.lt-teams__found'), 'Found 2 columns: Name, Homeroom')
-  assert.equal(await text('#lt-teams-summary'), '25 students in 6 groups: 5 groups of 4 and 1 group of 5.')
+  assert.equal(await text('.lt-teams__found'), '2 columns: Name, Homeroom')
+  assert.equal(await text('#lt-teams-summary'), '25 students split into 6 groups: 5 groups of 4 and 1 group of 5.')
   assert.equal(await text('.lt-teams__col--list .lt-teams__badge'), 'Sample')
-  assert.match(await text('.lt-teams-rule.is-error .lt-teams-alert'), /Can’t keep these 6 students together\. With 6 groups, the largest group has 5 students\./)
-  assert.equal(await text('.lt-teams-alert__fix'), 'Switch to 4 groups')
   groups = await cards()
   assert.deepEqual(groups.map((g) => g.length), [5, 4, 4, 4, 4, 4])
   assert.ok(groups.flat().every((n) => /^Student [A-Z]$/.test(n)))
-  assert.equal(await p.evaluate(() => document.querySelector('.lt-teams__steps').getAttribute('aria-label')), 'Group settings')
+  assert.equal(await p.evaluate(() => document.querySelector('.lt-teams__steps').getAttribute('aria-label')), 'Group setup')
+  await withRules(EN, EN_KEY, { prefix: 'Student ', column: 'Homeroom', together: 'FMONLK' })
+  assert.match(await text('.lt-teams-rule.is-error .lt-teams-alert'), /These 6 students won’t fit in one group\. With 6 groups, the largest group fits 5 students\./)
+  assert.equal(await text('.lt-teams-alert__fix'), 'Use 4 groups')
   assert.deepEqual(p.problems(), [], 'en 頁沒有錯誤')
   log('en 範例')
 
@@ -205,7 +233,7 @@ export default async ({ browser, assert, log }) => {
   await m.goto(ZH)
   assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), '沒有橫向捲動')
   const startW = await m.evaluate(() => document.querySelector('.lt-teams__start').getBoundingClientRect().width)
-  const colW = await m.evaluate(() => document.querySelector('.lt-teams__col--split').getBoundingClientRect().width)
+  const colW = await m.evaluate(() => document.querySelector('.lt-teams__col--method').getBoundingClientRect().width)
   assert.ok(Math.abs(startW - colW) < 2, '開始分組在手機上整排')
   await m.tap('.lt-teams__start')
   await m.waitFor(() => /分好了/.test(Array.from(document.querySelectorAll('[data-lt-live]')).map((e) => e.textContent).join('')))

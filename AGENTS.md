@@ -28,7 +28,7 @@
 | `src/styles/lottery.css` | 共用的工具卡、分頁列、面板、欄位、單選片、拖放區；各功能自己的樣式寫在 `.vue` 的 `@layer cs.components` |
 | `messages/tool/<code>.json` | 每頁都載入的字：`modes`（抽法分頁）、`common`、`file`（匯入與錯誤）、`storage`、`saves`（自動保存與命名存檔）、`sample`（範例名字的樣式）、`cards.<頁>` |
 | `messages/<頁>/<code>.json` | 各頁的字；每個功能一個最上層的命名空間（見 build-plan.md），留言抽獎頁的字在 `messages/comments/zh-tw.json`（首頁的抽獎字串經 `tool.config.mjs` 的 `messagesFrom` 帶進來），`numbers.*` 開了號碼模式的語系才有（`tool.config.mjs` 的 `perLocaleKeys`，從 `HOME_MODES` 算） |
-| `scripts/e2e/` | 操作測試，`npm run check:e2e`（本機 headless Chrome）；`pages.e2e.mjs` 測 12-02 的 7 頁與抽法分頁列（還沒加留言抽獎頁） |
+| `scripts/e2e/` | 操作測試，`npm run check:e2e`（本機 headless Chrome）；`pages.e2e.mjs` 測 12-02 的 7 頁與抽法分頁列；`biglist-*.e2e.mjs` 是 5,000 人名單的尾牙流程（電腦、投影、手機），`projector-batch.e2e.mjs` 量投影一次抽 2 到 200 位有沒有重疊 |
 
 ## 指令
 
@@ -40,7 +40,7 @@
 | `npm test` | 單元測試（含 audit 每條檢查、J35 的 src 掃描），一次一個檔；只跑一個功能用 `node --test 'src/features/<功能>/*.test.mjs'`（要引號） |
 | `npm run i18n:check`、`npm run i18n:report` | 訊息檔檢查、「頁 × 語系」狀態表 |
 | `npm run i18n:stamp` | 審稿蓋章與 rebase（見下面「審稿」） |
-| `npm run check:e2e` | 本機用 headless Chrome（靜音、低優先權）實際操作每一頁（`scripts/e2e/*.e2e.mjs`）；先 build 或 build:preview。`node scripts/e2e.mjs <名稱>` 只跑一支。Workers Builds 沒有 Chrome，上線前人工跑 |
+| `npm run check:e2e` | 本機用 headless Chrome（靜音、低優先權）實際操作每一頁（`scripts/e2e/*.e2e.mjs`）；先 build 或 build:preview。`node scripts/e2e.mjs <名稱>` 只跑一支，不同支可以同時跑（一次最多 5 支）。改到抽獎、主持台或投影，`biglist`、`projector-batch`、`host`、`lottery` 都要過。Workers Builds 沒有 Chrome，上線前人工跑 |
 | `npm run check:layout` | 本機用 headless Chrome（靜音）量 375、768、1024px 的溢出、頁首折行、最小字級、韓文引號後的助詞斷行，並收 console：hydration mismatch、沒接住的例外、console 錯誤都算失敗；先 build。Workers Builds 沒有 Chrome，上線前人工跑 |
 
 部署只走 git：push `main` 觸發 Workers Builds。不跑 `wrangler deploy`。

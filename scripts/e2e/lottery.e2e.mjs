@@ -1,5 +1,5 @@
 // 首頁（名單抽獎、號碼 1 到 N）的操作測試：範例名單與提醒、獎項的新增、刪除、鍵盤排序、開始前的檢查、號碼的錯誤、
-// 這台裝置保存進度（勾了寫、重新整理還原、取消勾選刪 key、只寫 cs-lottery-tool- 開頭的 key）、範例得獎名單的 CSV、
+// 這台裝置自動保存（重新整理還原、清除進度、只寫 cs-lottery-tool- 開頭的 key）、得獎名單的 CSV、
 // 手機的分頁、開獎列不固定在視窗底部、編輯獎項面板、減少動態效果、en 首頁的假名字。
 // 主持台與投影的流程在 host.e2e.mjs，貼上留言在 comments.e2e.mjs。
 // 先 npm run build 或 build:preview（en 首頁要 preview 才有）；本機 node scripts/e2e.mjs lottery（headless Chrome，一次一個、低優先權）。
@@ -16,6 +16,12 @@ const visible = (p, sel) => p.evaluate((s) => {
   const r = el.getBoundingClientRect()
   return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'
 }, sel)
+/** 進度會自動保存：要從範例開始的段落，先到別頁把這台裝置的進度清掉再開 */
+const fresh = async (p, path) => {
+  await p.goto('/lottery-tool/wheel/')
+  await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('cs-lottery-tool-')) localStorage.removeItem(k); return true })
+  await p.goto(path)
+}
 const confirmDialog = async (p) => {
   await p.waitFor('dialog.lt-confirm[open]')
   await p.click('dialog.lt-confirm[open] .lt-confirm__actions .b3d')
@@ -31,19 +37,9 @@ export default async ({ browser, assert, log }) => {
   assert.ok(await text(p, '.lt-list__colnote'), '偵測到 2 欄')
   assert.match(await text(p, '.lt-list__dup'), /用戶 C/, '同名提醒（用戶 C、用戶 F）')
   assert.ok(!(await p.evaluate(() => document.body.innerText.includes('王小明'))), '畫面上沒有真實感的名字')
-  await p.waitFor('.lt-res .lt-badge--yellow')
-  assert.equal(await count(p, '.lt-res__tile'), 2, '桌機打開時是範例得獎名單（參加獎、三獎）')
+  assert.equal(await count(p, '.lt-res__tile'), 0, '還沒抽，沒有得獎名單')
   assert.deepEqual(p.problems(), [], '載入沒有 console 錯誤與 hydration 問題')
-  log('範例名單與範例得獎名單')
-
-  // 範例得獎名單的 CSV：檔名 lottery-tool-draw-sample-<時間>.csv，有 BOM
-  await p.click('.lt-res__btns button:nth-of-type(2)')
-  const [csvName] = await browser.downloaded({ count: 1 })
-  assert.match(csvName, /^lottery-tool-draw-sample-\d{8}-\d{4}\.csv$/)
-  const csv = readFileSync(join(browser.downloadDir, csvName), 'utf8')
-  assert.equal(csv.charCodeAt(0), 0xfeff, 'CSV 開頭有 BOM')
-  assert.match(csv, /用戶/)
-  log('範例 CSV')
+  log('範例名單')
 
   // ── 獎項：新增、鍵盤排序、刪除（先問） ──
   assert.equal(await count(p, '.lt-prize'), 5)
@@ -73,7 +69,7 @@ export default async ({ browser, assert, log }) => {
   log('開始前的檢查')
 
   // ── 號碼模式：範圍錯誤與修正 ──
-  await p.goto(`${HOME}#numbers`)
+  await p.goto(`${HOME}?e2e=1#numbers`) // 只換 #hash 不會重新載入，加查詢字串才會整頁重開
   await p.waitFor('.lt-nums')
   await p.evaluate(() => {
     const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }
@@ -93,11 +89,8 @@ export default async ({ browser, assert, log }) => {
   assert.match(await text(p, '.lt-nums__count'), /21/)
   log('號碼 1 到 N')
 
-  // ── 保存：勾了才寫、重新整理還原、取消勾選刪 key；只寫 cs-lottery-tool- 開頭的 key ──
+  // ── 自動保存：不用勾選就存、重新整理還原、「清除進度」先問再刪；只寫 cs-lottery-tool- 開頭的 key ──
   await p.goto(HOME)
-  assert.equal(await p.evaluate((k) => localStorage.getItem(k), KEY), null, '預設不存')
-  await p.click('.lt-opts__save input[type=checkbox]')
-  await p.waitFor((k) => !!localStorage.getItem(k), { args: [KEY] })
   await p.evaluate(() => {
     const el = document.querySelector('.lt-opts__title input')
     el.value = '測試活動'
@@ -107,23 +100,40 @@ export default async ({ browser, assert, log }) => {
   await p.waitFor((k) => (localStorage.getItem(k) ?? '').includes('測試活動'), { args: [KEY] })
   await p.goto(HOME)
   await p.waitFor(() => document.querySelector('.lt-opts__title input')?.value === '測試活動')
-  assert.ok(await p.evaluate(() => document.querySelector('.lt-opts__save input[type=checkbox]')?.checked), '重新整理後還是勾著')
-  assert.ok(await visible(p, '.lt-home__restored'), '說明載入了上次保存的進度')
-  await p.click('.lt-opts__save input[type=checkbox]')
-  await p.waitFor((k) => localStorage.getItem(k) === null, { args: [KEY] })
   assert.ok(await p.evaluate(() => Object.keys(localStorage).every((k) => k.startsWith('cs-lottery-tool-') || k === 'casper-theme')), '只寫這支工具自己的 key')
+  await p.evaluate(() => document.querySelector('.lt-opts__save .lt-savebar__clear').click())
+  await p.waitFor(() => [...document.querySelectorAll('dialog[open] button')].some((x) => x.textContent.trim() === '清除'))
+  await p.evaluate(() => [...document.querySelectorAll('dialog[open] button')].find((x) => x.textContent.trim() === '清除').click())
+  await p.waitFor(() => document.querySelector('.lt-opts__title input')?.value !== '測試活動')
+  await p.waitFor((k) => !(localStorage.getItem(k) ?? '').includes('測試活動'), { args: [KEY] })
   assert.deepEqual(p.problems(), [])
-  log('這台裝置保存進度')
+  log('自動保存、還原、清除進度')
 
   // ── 開始抽獎：打開主持台（主持台本身在 host.e2e.mjs 測） ──
   await p.click('.lt-home__start')
   await p.waitFor('.lt-home[data-host]')
+  await p.waitFor(() => document.activeElement?.id === 'lt-host-h')
   log('開始抽獎打開主持台')
+
+  // ── 抽一位、結束、匯出 CSV：檔名 lottery-tool-draw-<時間>.csv，有 BOM，裡面是真的抽到的那一位 ──
+  await p.key(' ')
+  await p.waitFor('.lt-host__reveal.is-landed .lt-host__name', { timeout: 6000 })
+  const winner = await text(p, '.lt-host__name')
+  await p.evaluate(() => [...document.querySelectorAll('.lt-host__progress-actions button')].find((x) => x.textContent.includes('結束並看結果')).click())
+  await p.waitFor('.lt-res__tile')
+  await p.click('.lt-res__btns button:nth-of-type(2)')
+  const [csvName] = await browser.downloaded({ count: 1 })
+  assert.match(csvName, /^lottery-tool-draw-\d{8}-\d{4}\.csv$/)
+  const csv = readFileSync(join(browser.downloadDir, csvName), 'utf8')
+  assert.equal(csv.charCodeAt(0), 0xfeff, 'CSV 開頭有 BOM')
+  assert.ok(csv.includes(winner), '得獎者在 CSV 裡')
+  assert.deepEqual(p.problems(), [])
+  log('得獎名單 CSV')
   await p.close()
 
   // ── 手機 375px：分頁、開獎列不固定在視窗底部、編輯獎項面板 ──
   const m = await browser.newPage({ width: 375, height: 760, mobile: true, scale: 2 })
-  await m.goto(HOME)
+  await fresh(m, HOME)
   assert.equal(await count(m, '.lt-home__tab'), 3)
   assert.ok(await visible(m, '.lt-list__text'), '預設是名單分頁')
   assert.ok(!(await visible(m, '.lt-prizes')), '獎項藏起來')
@@ -150,7 +160,7 @@ export default async ({ browser, assert, log }) => {
 
   // ── 減少動態效果：示範不播，說明直接顯示結果 ──
   const r = await browser.newPage({ width: 1280, height: 900, reducedMotion: true })
-  await r.goto(HOME)
+  await fresh(r, HOME)
   await r.waitFor('.lt-demo__stage.is-still')
   assert.equal(await count(r, '.lt-demo__btn'), 0, '沒有暫停鈕')
   await r.close()
