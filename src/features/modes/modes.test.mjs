@@ -11,9 +11,9 @@ const navOf = (code, pages) => pages.map((page) => ({
 }))
 const pagesIn = (code) => config.pages.filter((p) => p.locales === '*' || p.locales.includes(code)).map((p) => p.id)
 
-test('順序：zh-tw 是名單抽獎、號碼 1 到 N、轉盤、分組、排座位、留言抽獎；en 是 Name Draw、Number Draw、Wheel Spinner、Random Groups、Seating Chart（轉盤 2026-12-10 加開 en；是非轉盤 2026-12-23 接在轉盤後面）', () => {
-  assert.deepEqual(modeIds('zh-tw', pagesIn('zh-tw')), ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats', 'comments'])
-  assert.deepEqual(modeIds('en', pagesIn('en')), ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats'])
+test('順序：zh-tw 是名單抽獎、號碼 1 到 N、轉盤、分組、排座位、留言抽獎；en 是 Name Draw、Number Draw、Wheel Spinner、Random Groups、Seating Chart（轉盤 2026-12-10 加開 en；是非轉盤 2026-12-23、抽號碼與數字轉盤 2026-12-24 接在轉盤後面）', () => {
+  assert.deepEqual(modeIds('zh-tw', pagesIn('zh-tw')), ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats', 'comments'])
+  assert.deepEqual(modeIds('en', pagesIn('en')), ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats'])
 })
 
 test('每個子頁抽法都對到 tool.config.mjs 的一頁，首頁模式都在 home', () => {
@@ -53,6 +53,7 @@ test('modeTabs 在首頁：同頁模式連 #hash、目前模式 aria-current="tr
     { id: 'numbers', href: '#numbers', current: 'true' },
     { id: 'wheel', href: `${BASE}wheel/`, current: null },
     { id: 'yesno', href: `${BASE}yes-or-no-wheel/`, current: null },
+    { id: 'numpick', href: `${BASE}numbers/`, current: null },
     { id: 'teams', href: `${BASE}teams/`, current: null },
     { id: 'seats', href: `${BASE}seats/`, current: null },
     { id: 'comments', href: `${BASE}comments/`, current: null },
@@ -66,6 +67,7 @@ test('modeTabs 在留言抽獎頁：留言抽獎是目前子頁，名單抽獎�
     ['numbers', `${BASE}#numbers`, null],
     ['wheel', `${BASE}wheel/`, null],
     ['yesno', `${BASE}yes-or-no-wheel/`, null],
+    ['numpick', `${BASE}numbers/`, null],
     ['teams', `${BASE}teams/`, null],
     ['seats', `${BASE}seats/`, null],
     ['comments', `${BASE}comments/`, 'page'],
@@ -91,6 +93,6 @@ test('modeTabs 在子頁：名單抽獎連首頁本身、其他首頁模式帶 #
   assert.equal(tabs.find((t) => t.id === 'comments').href, `${BASE}comments/`)
   assert.deepEqual(tabs.filter((t) => t.current).map((t) => [t.id, t.current]), [['teams', 'page']])
   const en = modeTabs({ code: 'en', nav: navOf('en', pagesIn('en')), page: 'seats' })
-  assert.deepEqual(en.map((t) => t.href), [`${BASE}en/`, `${BASE}en/#numbers`, `${BASE}en/wheel/`, `${BASE}en/yes-or-no-wheel/`, `${BASE}en/teams/`, `${BASE}en/seats/`])
-  assert.equal(en[5].current, 'page')
+  assert.deepEqual(en.map((t) => t.href), [`${BASE}en/`, `${BASE}en/#numbers`, `${BASE}en/wheel/`, `${BASE}en/yes-or-no-wheel/`, `${BASE}en/numbers/`, `${BASE}en/teams/`, `${BASE}en/seats/`])
+  assert.equal(en[6].current, 'page')
 })

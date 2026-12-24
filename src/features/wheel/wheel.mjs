@@ -84,7 +84,7 @@ import { fmtDateTime } from '../../lib/format.mjs'
 /**
  * @typedef {{ mode: 'none' }
  *   | { mode: 'stack', chars: string[], size: number, y: number, step: number }
- *   | { mode: 'tangent', text: string, size: number, y: number }
+ *   | { mode: 'tangent', text: string, size: number, y: number, under?: boolean }
  *   | { mode: 'radial', text: string, size: number, x: number, truncated: boolean }} LabelLayout
  */
 

@@ -2,16 +2,18 @@
 // 首頁的 #hash 模式在 hydration 之後才套用，也跟著 hashchange 換。各功能做好後在自己的 <功能>.e2e.mjs 測主要流程。
 // 先 npm run build 或 build:preview；本機跑 npm run check:e2e（headless Chrome，一次一個、低優先權）。
 const PAGES = [
-  ['/lottery-tool/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats', 'comments']],
-  ['/lottery-tool/wheel/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats', 'comments']],
-  ['/lottery-tool/yes-or-no-wheel/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats', 'comments']],
-  ['/lottery-tool/teams/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats', 'comments']],
-  ['/lottery-tool/seats/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats', 'comments']],
-  ['/lottery-tool/en/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats']],
-  ['/lottery-tool/en/wheel/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats']],
-  ['/lottery-tool/en/yes-or-no-wheel/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats']],
-  ['/lottery-tool/en/teams/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats']],
-  ['/lottery-tool/en/seats/', ['list', 'numbers', 'wheel', 'yesno', 'teams', 'seats']],
+  ['/lottery-tool/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats', 'comments']],
+  ['/lottery-tool/wheel/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats', 'comments']],
+  ['/lottery-tool/yes-or-no-wheel/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats', 'comments']],
+  ['/lottery-tool/numbers/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats', 'comments']],
+  ['/lottery-tool/teams/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats', 'comments']],
+  ['/lottery-tool/seats/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats', 'comments']],
+  ['/lottery-tool/en/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats']],
+  ['/lottery-tool/en/wheel/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats']],
+  ['/lottery-tool/en/yes-or-no-wheel/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats']],
+  ['/lottery-tool/en/numbers/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats']],
+  ['/lottery-tool/en/teams/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats']],
+  ['/lottery-tool/en/seats/', ['list', 'numbers', 'wheel', 'yesno', 'numpick', 'teams', 'seats']],
 ]
 
 export default async ({ browser, assert, log }) => {

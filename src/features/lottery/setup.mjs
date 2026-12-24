@@ -3,7 +3,6 @@
 // 桌機一打開時的範例得獎名單拿掉了（站長 2026-12-03「得獎名單的範例預設先移除」）：沒開獎前得獎名單是空的。
 // 這裡不放顯示用的字：回傳結構（種類加數字），元件照種類選 messages/home 的 key（list、numbers、prizes、draw、results）。
 // 不碰 Vue、DOM、localStorage；src/features/lottery/setup.test.mjs。
-import { MAX_RANGE, parseExclude, toInt } from '../../lib/names.mjs'
 import * as draw from '../../lib/draw.mjs'
 import { LIMITS } from './session.mjs'
 
@@ -16,7 +15,6 @@ import { LIMITS } from './session.mjs'
 /** @typedef {import('./session.mjs').SetupPrize} SetupPrize */
 /** @typedef {import('./session.mjs').SetupState} SetupState */
 /** @typedef {import('./session.mjs').HomeMode} HomeMode */
-/** @typedef {import('./session.mjs').RangeInput} RangeInput */
 
 /** 名額上限（跟保存的上限一樣） */
 export const MAX_QUOTA = LIMITS.quota
@@ -104,44 +102,10 @@ export function sameName(dups, show) {
 
 // ── 號碼 1 到 N ──────────────────────────────────────────────────────
 
-/** @typedef {'missing' | 'order' | 'tooMany' | 'allSkipped'} RangeProblem 號碼範圍的錯誤（numbers.errors.<這個>） */
-
-/**
- * @typedef {object} RangeInfo
- * @property {number} from 讀不到是 NaN
- * @property {number} to
- * @property {number} count 可以抽幾個號碼
- * @property {boolean} valid
- * @property {RangeProblem | null} error
- * @property {number[]} skipped 範圍裡會跳過的號碼
- * @property {number} outside 跳過清單裡不在範圍內、不算的個數
- * @property {number} max 號碼最多幾個（names.mjs 的 MAX_RANGE）
- */
-
-/**
- * 號碼面板的檢查（「號碼範圍不對：「到」要大於或等於「從」。」）
- * @param {Partial<RangeInput> | null | undefined} range
- * @returns {RangeInfo}
- */
-export function rangeInfo(range) {
-  const r = range ?? {}
-  const from = toInt(r.from)
-  const to = toInt(r.to)
-  const ex = parseExclude(r.excludeText ?? '')
-  /** @type {RangeInfo} */
-  const res = { from, to, count: 0, valid: false, error: null, skipped: [], outside: 0, max: MAX_RANGE }
-  if (Number.isNaN(from) || Number.isNaN(to)) return { ...res, error: 'missing' }
-  if (from > to) return { ...res, error: 'order' }
-  if (to - from + 1 > MAX_RANGE) return { ...res, error: 'tooMany' }
-  for (const n of ex) {
-    if (n >= from && n <= to) res.skipped.push(n)
-    else res.outside += 1
-  }
-  res.count = to - from + 1 - res.skipped.length
-  if (res.count <= 0) return { ...res, count: 0, error: 'allSkipped' }
-  res.valid = true
-  return res
-}
+// 檢查搬到 lib/range.mjs（抽號碼頁 features/numbers 也用），這裡照舊匯出
+/** @typedef {import('../../lib/range.mjs').RangeProblem} RangeProblem */
+/** @typedef {import('../../lib/range.mjs').RangeInfo} RangeInfo */
+export { rangeInfo } from '../../lib/range.mjs'
 
 // ── 開始抽獎前的檢查 ─────────────────────────────────────────────────
 

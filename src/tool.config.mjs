@@ -24,6 +24,11 @@ const pages = [
   // ads: false：新頁先不放廣告，有 10 次 Google 點擊再拿掉這個設定（工作台原則 review-new-page）
   { id: 'yesno', path: 'yes-or-no-wheel/', component: './pages/YesNoPage.vue', type: 'tool', schema: 'WebPage',
     locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false, ads: false },
+  // 抽號碼與數字轉盤 2026-12-24（站長同意，docs/research/2026-12-24-next-tools/casper-4-to-8.md 第 5 節）：中文主打數字抽籤，英文主打 number wheel。
+  // locales 寫死 en、zh-tw（不是 '*'）：日文版（ja-locale 分支）沒有這一頁。跟首頁號碼模式的分工在
+  // workspace 的 docs/projects/lottery-tool/numbers-2026-12-24/keyword-split.md。ads: false 同上，有 10 次 Google 點擊再拿掉
+  { id: 'numpick', path: 'numbers/', component: './pages/NumbersPage.vue', type: 'tool', schema: 'WebPage',
+    locales: ['en', 'zh-tw'], siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false, ads: false },
   { id: 'teams', path: 'teams/', component: './pages/TeamsPage.vue', type: 'tool', schema: 'WebPage',
     locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
   { id: 'seats', path: 'seats/', component: './pages/SeatsPage.vue', type: 'tool', schema: 'WebPage',

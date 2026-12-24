@@ -2,7 +2,7 @@
  * 自動保存進度（build-plan 第 6 節；站長 2026-12-03「『這台裝置保存進度』預設直接存」）：掛載後一律把狀態寫進 localStorage，
  * 不用勾選；使用者按「清除進度」（components/SaveBar.vue）才刪掉。使用者自己命名、存多份的「儲存」是另一個機制（use-saves.ts）。
  *
- *   - key 一律是 cs-lottery-tool-<name>：首頁 draw、轉盤 wheel、是非轉盤 yesno、分組 teams、座位 seats、留言抽獎頁 comments（PERSIST_NAMES）。
+ *   - key 一律是 cs-lottery-tool-<name>：首頁 draw、轉盤 wheel、是非轉盤 yesno、抽號碼 numpick、分組 teams、座位 seats、留言抽獎頁 comments（PERSIST_NAMES）。
  *     根語系（zh-tw）以外的語系多一段語系代碼，例如 cs-lottery-tool-en-draw：各語系的進度分開存，英文頁不會讀到繁中頁存的範例
  *     （站長 2026-12-06，lib/persist.mjs 的 persistKeyFor）。opts.locale 一定要給
  *     comments 在 2026-12-03 之前只存留言規則（那時留言抽獎在首頁），之後存整頁（抽獎設定與事件加規則），舊資料讀到就當沒存過、刪掉
@@ -31,7 +31,7 @@ import { computed, getCurrentInstance, onBeforeUnmount, onMounted, readonly, ref
 import { PERSIST_PREFIX, decodeSaved, encodeSaved, fingerprint, persistKeyFor, sameAsBaseline } from '../lib/persist.mjs'
 
 export { PERSIST_PREFIX }
-export const PERSIST_NAMES = ['draw', 'wheel', 'yesno', 'teams', 'seats', 'comments'] as const
+export const PERSIST_NAMES = ['draw', 'wheel', 'yesno', 'numpick', 'teams', 'seats', 'comments'] as const
 export type PersistName = (typeof PERSIST_NAMES)[number]
 export const SAVE_DELAY = 400
 

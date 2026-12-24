@@ -32,7 +32,7 @@ const n = (v: number) => Math.round(v * 1000) / 1000
         <text v-if="l.mode === 'stack'" :fill="ink(secs[i])" :class="secs[i].spent && 'is-spent'" :font-size="l.size" text-anchor="middle">
           <tspan v-for="(c, k) in l.chars" :key="k" x="0" :y="l.y + l.step * k">{{ c }}</tspan>
         </text>
-        <text v-else-if="l.mode === 'tangent'" :fill="ink(secs[i])" :class="secs[i].spent && 'is-spent'" :font-size="l.size" text-anchor="middle" x="0" :y="l.y">{{ l.text }}</text>
+        <text v-else-if="l.mode === 'tangent'" :fill="ink(secs[i])" :class="secs[i].spent && 'is-spent'" :font-size="l.size" text-anchor="middle" x="0" :y="l.y" :text-decoration="l.under ? 'underline' : undefined">{{ l.text }}</text>
         <text
           v-else
           :fill="ink(secs[i])"

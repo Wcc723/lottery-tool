@@ -373,6 +373,7 @@
     "numbers": "Number Draw",
     "wheel": "Wheel Spinner",
     "yesno": "Yes or No",
+    "numpick": "Number Wheel",
     "teams": "Random Groups",
     "seats": "Seating Chart"
   },
@@ -434,6 +435,7 @@
     "home": "Draw winners from a name list or number range with prizes.",
     "wheel": "Spin a wheel with weights, prize counts, and booth mode.",
     "yesno": "Spin for a random yes or no, add Maybe, or play Best of 3.",
+    "numpick": "Spin a number wheel or draw up to 100 numbers at once.",
     "teams": "Split a class list into random groups with optional rules.",
     "seats": "Arrange a class into rows, pin seats, shuffle, and print."
   },

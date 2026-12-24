@@ -1,0 +1,258 @@
+// 抽號碼與數字轉盤頁的操作測試（en 與 zh-tw、電腦 1280 與手機 390，四組同時跑，各自一份儲存空間）：
+//   1. 打開就能抽：預先產生的 HTML 就有 1 到 10；中文先看號碼、英文先看轉盤；沒動過不寫存檔、不建 AudioContext
+//   2. 有動畫時：滾動的號碼、轉盤一個一個停；轉盤停下來指針指著最後一個號碼；抽的途中改不了範圍
+//   3. 減少動態效果：改範圍、跳號（輸入與點號碼牌）、一次抽好幾個、抽到完剛好每個一次、全部放回、復原、關掉「不再出現」
+//   4. 每一種錯誤與提示；1,000 個以上改用號碼；一次抽 100 個；重新整理後還在；抽到一半離開也記得
+//   5. 全螢幕（電腦）：空白鍵抽、Esc 關、焦點回到按鈕；手機沒有橫向溢出、結果看得到
+// 先 npm run build 或 build:preview；node scripts/e2e.mjs numbers
+import { readFileSync } from 'node:fs'
+
+const LANGS = [['en', '/lottery-tool/en/'], ['zh-tw', '/lottery-tool/']]
+const SIZES = [['電腦', { width: 1280, height: 900 }], ['手機', { width: 390, height: 844, mobile: true }]]
+const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8')
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const FAKE_AUDIO = `(() => {
+  const rec = { ctors: 0, starts: [] }
+  class Fake {
+    constructor() { rec.ctors += 1; this.state = 'running'; this.destination = {}; this.currentTime = 0 }
+    resume() { return Promise.resolve() }
+    close() { this.state = 'closed'; return Promise.resolve() }
+    decodeAudioData(ab) { return Promise.resolve({ bytes: ab.byteLength, duration: 0.2 }) }
+    createBufferSource() { const n = { buffer: null, connect: (x) => x, stop() {} }; n.start = () => rec.starts.push(n.buffer.bytes); return n }
+    createGain() { return { gain: { value: 1 }, connect: (x) => x } }
+  }
+  Object.defineProperty(window, '__fakeAudio', { value: rec })
+  window.AudioContext = Fake
+  window.webkitAudioContext = Fake
+  // 四組同時跑、共用一個剪貼簿：記在自己這一頁
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve() } } })
+  window.__events = []
+  window.gtag = (...a) => window.__events.push(a)
+})();`
+
+export default async ({ browser, assert, log }) => {
+  const one = async ([code, base], [device, size]) => {
+    const MSG = JSON.parse(read(`src/i18n/messages/numpick/${code}.json`))
+    const PATH = `${base}numbers/`
+    const KEY = `cs-lottery-tool-${code === 'zh-tw' ? '' : `${code}-`}numpick`
+    const WHERE = `${code} ${device}`
+    const nf = new Intl.NumberFormat(code === 'zh-tw' ? 'zh-Hant-TW' : 'en-US')
+    /** 訊息檔的字，照頁面的做法代入（複數、千分位） */
+    const say = (key, vars = {}) => {
+      let v = key.split('.').reduce((o, k) => o[k], MSG)
+      if (v.$plural) v = v.$plural[vars.n === 1 && v.$plural.one ? 'one' : 'other']
+      return v.replace(/\{(\w+)\}/g, (_, k) => (typeof vars[k] === 'number' ? nf.format(vars[k]) : String(vars[k])))
+    }
+    const open = async (opts = {}) => {
+      const p = await browser.newPage({ ...size, isolated: true, ...opts })
+      await p.send('Page.addScriptToEvaluateOnNewDocument', { source: FAKE_AUDIO })
+      await p.goto(PATH)
+      return p
+    }
+    const text = (p, s) => p.evaluate((sel) => document.querySelector(sel)?.textContent.trim() ?? null, s)
+    const texts = (p, s) => p.evaluate((sel) => [...document.querySelectorAll(sel)].map((e) => e.textContent.trim()), s)
+    const nums = async (p, s) => (await texts(p, s)).map(Number)
+    const saved = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), KEY)
+    const has = (p, s) => p.evaluate((sel) => !!document.querySelector(sel), s)
+    const view = (p, v) => p.click(`.lt-np__bar .lt-seg__item:nth-child(${v === 'numbers' ? 1 : 2}) .lt-chip`)
+    /** 像使用者一樣選起來、重打 */
+    const fill = async (p, name, value) => {
+      await p.click(`[data-np-${name}]`)
+      await p.evaluate((s) => document.querySelector(s).select(), `[data-np-${name}]`)
+      if (value === '') await p.key('Backspace')
+      else await p.type(value)
+      assert.equal(await p.evaluate((s) => document.querySelector(s).value, `[data-np-${name}]`), value, `${WHERE} 填 ${name}`)
+    }
+    const total = (p) => p.evaluate(() => Number((document.querySelector('[data-np-total]')?.textContent ?? '0').replace(/[^\d]/g, '')))
+    const press = (p) => p.evaluate(() => (document.querySelector('.lt-np__stage [data-np-draw]') ? '.lt-np__stage [data-np-draw]' : '.lt-np__stage [data-wheel-spin]')).then((s) => p.click(s))
+    const draw = async (p, n, timeout = 15_000) => {
+      const before = await total(p)
+      await press(p)
+      await p.waitFor((k) => Number((document.querySelector('[data-np-total]')?.textContent ?? '0').replace(/[^\d]/g, '')) === k, { timeout, args: [before + n] })
+      const got = await nums(p, '.lt-np__stage [data-np-num]')
+      assert.equal(got.length, n)
+      assert.equal(new Set(got).size, n, `${WHERE} 同一次有重複：${got}`)
+      assert.deepEqual((await nums(p, '[data-np-drawn] li.is-latest')).slice(0, n), [...got].reverse().slice(0, 200), '紀錄最新的在前面')
+      return got
+    }
+    const aria = (p) => p.evaluate(() => document.querySelector('[data-wheel-svg]').getAttribute('aria-label'))
+    const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+
+    // 1. 打開
+    const p = await open()
+    const html = await p.evaluate(async () => (await fetch(location.href)).text())
+    assert.ok(code === 'en' ? (html.match(/data-wheel-svg/g) ?? []).length === 1 : html.includes('data-np-draw'), '預先產生的 HTML 就有工具')
+    assert.deepEqual(await p.evaluate(() => ['from', 'to', 'count'].map((x) => document.querySelector(`[data-np-${x}]`).value)), ['1', '10', '1'])
+    assert.equal(await text(p, '[data-np-left]'), say('left', { n: 10 }))
+    assert.equal(await has(p, '[data-wheel-svg]'), code === 'en', '英文先看轉盤，中文先看號碼')
+    assert.equal(await text(p, '.lt-np-stage__none'), say(code === 'en' ? 'result.noneWheel' : 'result.none'))
+    assert.equal((await texts(p, '[data-np-board] button')).length, 10)
+    assert.equal(await p.evaluate(() => document.querySelector('.lt-modes__tab[aria-current]').dataset.mode), 'numpick')
+    assert.ok(!/[—–]/.test(await text(p, 'main')), '沒有破折號')
+    assert.ok(await overflow(p) <= 0, `${WHERE} 橫向溢出`)
+    await sleep(600)
+    assert.equal(await saved(p), null, '沒動過就不存')
+    assert.equal(await p.evaluate(() => window.__fakeAudio.ctors), 0)
+
+    // 2. 有動畫：號碼
+    await view(p, 'numbers')
+    await p.waitFor('[data-np-draw]')
+    await press(p)
+    await p.waitFor('.lt-np__stage .lt-reel__strip.is-rolling')
+    assert.equal(await text(p, '[data-np-draw]'), say('draw.busy'))
+    assert.equal(await p.evaluate(() => document.querySelector('[data-np-to]').readOnly), true, '抽的途中不能改範圍')
+    assert.equal((await nums(p, '[data-np-num]')).length, 0, '還沒停不公布')
+    await press(p)
+    await p.waitFor('[data-np-num]', { timeout: 8000 })
+    const [first] = await nums(p, '[data-np-num]')
+    assert.ok(first >= 1 && first <= 10)
+    assert.equal(await total(p), 1, '連按兩下只抽一次')
+    assert.equal(await text(p, '[data-np-left]'), say('left', { n: 9 }))
+    const starts = await p.evaluate(() => window.__fakeAudio.starts)
+    assert.ok(starts.length > 3 && starts.at(-1) !== starts[0], `喀聲 ${starts.length - 1} 聲加停下一聲`)
+
+    // 轉盤：剩 9 個，一次抽 3 個，一個一個停
+    await view(p, 'wheel')
+    await p.waitFor('[data-wheel-svg]')
+    assert.equal(await aria(p), say('stage.aria', { n: 10 }), '號碼畫面抽到的那個留著變灰，指針沒指著它就不說停在哪')
+    await fill(p, 'count', '3')
+    await press(p)
+    await p.waitFor(() => document.querySelectorAll('.lt-np__stage [data-np-num]').length === 1, { timeout: 8000 })
+    assert.equal(await p.evaluate(() => document.querySelectorAll('.lt-np__stage .lt-np-ball').length), 3, '三個位置先留好')
+    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-wheel-svg] path').length), 9, '之前抽過的拿掉了')
+    await p.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 4, { timeout: 12_000 })
+    const three = await nums(p, '.lt-np__stage [data-np-num]')
+    assert.equal(new Set([first, ...three]).size, 4, '抽過的沒有再出現')
+    assert.equal(await aria(p), say('stage.ariaAt', { n: 9, at: String(three[2]) }), '指針停在最後一個')
+    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-wheel-svg] path.is-spent').length), 3)
+    const events = await p.evaluate(() => window.__events.filter((e) => e[0] === 'event').map((e) => [e[1], e[2]]))
+    assert.deepEqual(events, [['lottery_draw', { trigger: 'numbers' }], ['lottery_spin', {}]], '兩種畫面各送一次事件，不帶號碼')
+
+    // 抽到一半就離開：照樣記得
+    await fill(p, 'count', '2')
+    await press(p)
+    await sleep(200)
+    await p.goto(PATH)
+    await p.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 6)
+    assert.equal(await p.evaluate(() => document.querySelector('[data-np-count]').value), '2', '設定也還在')
+    assert.equal(new Set(await nums(p, '[data-np-drawn] li')).size, 6)
+    assert.deepEqual(p.problems(), [], `${WHERE} 動畫`)
+    await p.close()
+
+    // 3. 減少動態效果，操作從頭走到尾
+    const q = await open({ reducedMotion: true })
+    await view(q, 'numbers')
+    await fill(q, 'to', '45')
+    await fill(q, 'skip', code === 'en' ? '7, 20-25' : '7、20-25')
+    assert.equal(await text(q, '[data-np-left]'), say('left', { n: 38 }))
+    await q.click('[data-np-board] li:nth-child(3) button')
+    assert.equal(await q.evaluate(() => document.querySelector('[data-np-skip]').value), ['3', '7', '20-25'].join(MSG.separator), '點號碼牌會寫進欄位')
+    await q.click('[data-np-board] li:nth-child(7) button')
+    assert.equal(await q.evaluate(() => document.querySelector('[data-np-skip]').value), ['3', '20-25'].join(MSG.separator), '再點一次放回來')
+    const pool = Array.from({ length: 45 }, (_, i) => i + 1).filter((n) => n !== 3 && !(n >= 20 && n <= 25))
+    await fill(q, 'count', '6')
+    assert.equal(await text(q, '[data-np-draw]'), say('draw.many', { n: 6 }))
+    // Enter 也能抽
+    await q.key('Enter')
+    await q.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 6)
+    assert.ok((await nums(q, '[data-np-num]')).every((n) => pool.includes(n)))
+    for (let k = 0; k < 5; k++) await draw(q, 6)
+    assert.equal(await text(q, '[data-np-note] span'), say('notice.short', { n: 2 }), '剩 2 個時先說')
+    await draw(q, 2)
+    assert.deepEqual((await nums(q, '[data-np-drawn] li')).sort((a, b) => a - b), pool, '抽到完剛好每個一次')
+    assert.equal(await text(q, '[data-np-note] span'), say('notice.empty'))
+    await press(q)
+    await sleep(100)
+    assert.equal(await total(q), 38, '抽完再按不會多')
+    await q.click('[data-np-copy]')
+    assert.deepEqual((await q.evaluate(() => window.__copied)).split(MSG.separator).map(Number), (await nums(q, '[data-np-drawn] li')).reverse(), '複製照抽出的順序')
+    await q.click('[data-np-refill]')
+    await q.waitFor(() => !document.querySelector('[data-np-drawn]'))
+    assert.equal(await text(q, '[data-np-left]'), say('left', { n: 38 }))
+    assert.ok(await q.evaluate(() => document.activeElement?.matches('[data-np-draw]')), '放回之後焦點在「抽」')
+    await q.click('[data-np-undo]')
+    await q.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 38)
+    await q.click('[data-np-reset]')
+    await q.waitFor(() => !document.querySelector('[data-np-drawn]'))
+
+    // 關掉「不再出現」：1 到 3 一次 3 個可以一直抽
+    await fill(q, 'skip', '')
+    await fill(q, 'to', '3')
+    await fill(q, 'count', '3')
+    await q.click('[data-np-keepout]')
+    for (let k = 0; k < 3; k++) assert.deepEqual((await draw(q, 3)).sort(), [1, 2, 3])
+    assert.equal(await text(q, '[data-np-left]'), say('left', { n: 3 }))
+    await q.click('[data-np-keepout]')
+    await q.waitFor('[data-np-refill]')
+    await q.click('[data-np-refill]')
+
+    // 4. 錯誤與提示
+    const note = async (name, value, key, vars) => { await fill(q, name, value); assert.equal(await text(q, '[data-np-note] span'), say(key, vars), `${WHERE} ${name}=${value}`) }
+    await note('to', '0', 'errors.order')
+    await press(q)
+    await sleep(100)
+    assert.equal(await total(q), 0, '範圍不對按了不抽')
+    await note('to', '', 'errors.missing')
+    await note('to', '200000', 'errors.tooMany', { max: 100000 })
+    await note('to', '99999999999', 'errors.tooBig', { max: 999999999 })
+    await fill(q, 'to', '3')
+    await note('skip', '1-3', 'errors.allSkipped')
+    await fill(q, 'skip', '')
+    await note('count', '0', 'errors.count', { max: 100 })
+    await note('count', '101', 'errors.count', { max: 100 })
+    await fill(q, 'to', '5000')
+    await fill(q, 'count', '100')
+    assert.equal(await has(q, '[data-np-note]'), false)
+    await draw(q, 100)
+    assert.ok(await overflow(q) <= 0, `${WHERE} 一次 100 個橫向溢出`)
+    await view(q, 'wheel')
+    assert.equal(await text(q, '[data-np-note] span'), say('notice.big', { max: 1000 }))
+    assert.equal(await has(q, '[data-wheel-svg]'), false, '超過 1,000 個改用號碼')
+    await fill(q, 'to', '300')
+    await fill(q, 'count', '1')
+    await q.waitFor('[data-wheel-svg]')
+    const [w] = await draw(q, 1)
+    assert.equal(await text(q, '.lt-np__stage [data-wheel-reading]'), String(w), '格子太窄時指針下寫號碼')
+    await sleep(600)
+    const s = await saved(q)
+    assert.equal(s.data.log.flat().length, 101)
+    await q.goto(PATH)
+    await q.waitFor('[data-np-drawn]')
+    assert.deepEqual(await nums(q, '.lt-np__stage [data-np-num]'), [w], '重新整理後結果還在')
+    assert.deepEqual(q.problems(), [], `${WHERE} 操作`)
+
+    // 5. 全螢幕（電腦）與手機
+    if (size.mobile) {
+      assert.equal(await q.evaluate(() => getComputedStyle(document.querySelector('[data-np-full]')).display), 'none')
+      const box = await q.evaluate(() => { const r = document.querySelector('[data-np-result]').getBoundingClientRect(); return { small: [...document.querySelectorAll('.lt-np button, .lt-np input:not([type=checkbox]):not([type=radio])')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 43.5).length, width: Math.round(r.width) } })
+      assert.equal(box.small, 0, '按鈕與欄位都有 44px 高')
+      await draw(q, 1)
+      await sleep(700)
+      const seen = await q.evaluate(() => { const r = document.querySelector('[data-np-result]').getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 })
+      assert.ok(seen, '抽完結果在畫面裡')
+    } else {
+      await fill(q, 'to', '20')
+      await q.click('[data-np-reset]')
+      await q.click('[data-np-full]')
+      await q.waitFor('[data-np-fullscreen]')
+      await q.waitFor(() => !document.fullscreenEnabled || !!document.fullscreenElement)
+      await q.waitFor(() => document.activeElement?.closest('[data-np-fullscreen]'))
+      await q.evaluate(() => document.activeElement.blur())
+      await q.key(' ')
+      await q.waitFor(() => document.querySelectorAll('[data-np-fullscreen] [data-np-num]').length === 1)
+      const n = Number(await text(q, '[data-np-fullscreen] [data-np-num]'))
+      assert.ok(n >= 1 && n <= 20)
+      const under = await q.evaluate(() => Math.round(document.querySelector('.lt-np-full__hint').getBoundingClientRect().bottom - innerHeight))
+      assert.ok(under <= 0, `全螢幕一頁放不下，超出 ${under}px`)
+      await q.key('Escape')
+      await q.waitFor(() => !document.querySelector('[data-np-fullscreen]'))
+      await q.waitFor(() => document.activeElement?.matches('[data-np-full]'))
+    }
+    const links = await q.evaluate(() => [...document.querySelectorAll('.cs-prose a')].map((a) => new URL(a.href).pathname + new URL(a.href).hash))
+    assert.deepEqual(links, [`${base}#numbers`, `${base}wheel/`], '說明連到同語系的首頁號碼模式與轉盤頁')
+    assert.deepEqual(q.problems(), [], `${WHERE} 全螢幕與手機`)
+    await q.close()
+    log(`${WHERE}：打開就能抽、動畫、跳號、抽到完、放回與復原、錯誤、保存${size.mobile ? '、手機' : '、全螢幕'}`)
+  }
+  await Promise.all(LANGS.flatMap((l) => SIZES.map((s) => one(l, s))))
+}
