@@ -319,8 +319,8 @@ export function filterAccounts(list, query) {
  * @property {boolean} masked 公告遮住部分帳號
  */
 
-/** 讀回來的字串上限：超過就不收那個欄位 */
-export const SETTINGS_LIMITS = { keywords: 500, exclude: 20_000 }
+/** 讀回來的字串上限：超過就不收那個欄位。排除帳號不設：以前超過 2 萬字元，重新整理後不聲不響變空白，被排除的又抽得到（2026-12-24） */
+export const SETTINGS_LIMITS = { keywords: 500 }
 
 /**
  * 要存的設定（純 JSON）
@@ -347,7 +347,7 @@ export function fromSettings(data) {
   if (typeof d.each === 'boolean') out.each = d.each
   if (typeof d.keywords === 'string' && d.keywords.length <= SETTINGS_LIMITS.keywords) out.keywords = d.keywords
   if (d.keywordMode === 'any' || d.keywordMode === 'all') out.keywordMode = d.keywordMode
-  if (typeof d.exclude === 'string' && d.exclude.length <= SETTINGS_LIMITS.exclude) out.exclude = d.exclude
+  if (typeof d.exclude === 'string') out.exclude = d.exclude
   if (typeof d.minTags === 'number' && Number.isFinite(d.minTags)) out.minTags = Math.max(0, Math.min(MAX_TAGS, Math.floor(d.minTags)))
   if (typeof d.open === 'boolean') out.open = d.open
   if (typeof d.masked === 'boolean') out.masked = d.masked

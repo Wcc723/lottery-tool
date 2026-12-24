@@ -138,5 +138,8 @@ test('保存的設定：只有規則；讀回來的每個欄位各自驗，不�
     minTags: MAX_TAGS, masked: false,
   })
   assert.deepEqual(fromSettings({ minTags: -3.7 }), { minTags: 0 })
+  const exclude = Array.from({ length: 3000 }, (_, i) => `user_${i}`).join('\n')
+  assert.ok(exclude.length > 20_000)
+  assert.deepEqual(fromSettings({ exclude }), { exclude }, '排除帳號再長也讀得回來：少了它，排除的人又抽得到')
   assert.deepEqual(fromSettings({ minTags: Number.NaN, text: '貼上的原文' }), {}, '原文不在設定裡，就算有也不收')
 })

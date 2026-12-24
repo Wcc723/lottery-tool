@@ -194,6 +194,16 @@ test('還原時不合的欄位用預設值，不是物件回 null，壞掉的事
   assert.equal(many(LIMITS.prizes + 1)?.length, LIMITS.prizes, '真的太多只留前面的，不整份丟掉')
 })
 
+test('排除號碼超過 1 萬字元：重新整理讀得回來，可以抽的一樣多', () => {
+  const excludeText = Array.from({ length: 2500 }, (_, i) => i + 1).join(',')
+  assert.ok(excludeText.length > 10_000)
+  const setup = { ...defaults(ZH), mode: 'numbers', range: { from: 1, to: 5000, excludeText } }
+  const back = fromSaved(JSON.parse(JSON.stringify(toSaved(setup, null))), defaults(ZH)).setup
+  assert.ok(back.range.excludeText === excludeText)
+  const people = peopleFor('numbers', back, { people: [] }, []).map((p) => Number(p.name))
+  assert.deepEqual([people.length, Math.min(...people)], [2500, 2501])
+})
+
 test('範例名單也能整份照原型流程抽：一場、撤銷、名字都不是真名', () => {
   const { setup, parsed } = fresh()
   const ev = withSource(seeded(9), () => {

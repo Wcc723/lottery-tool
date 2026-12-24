@@ -90,7 +90,7 @@ export const SAMPLE_COLORS = ['green', 'cyan', 'indigo', 'orange', 'pink']
 /** 存檔時事件的撤銷紀錄只留幾步（localStorage 有容量上限） */
 export const SAVED_UNDO_LIMIT = 20
 /** 讀回來的資料的上限：超過就不收那個欄位 */
-export const LIMITS = { title: 200, listText: 2_000_000, excludeText: 10_000, rangeField: 12, prizes: 1000, prizeName: 200, prizeId: 64, quota: 999, quickCount: 99 }
+export const LIMITS = { title: 200, listText: 2_000_000, rangeField: 12, prizes: 1000, prizeName: 200, prizeId: 64, quota: 999, quickCount: 99 }
 
 /** @param {unknown} m @returns {m is HomeMode} */
 export const isHomeMode = (m) => HOME_MODES.includes(/** @type {HomeMode} */ (m))
@@ -322,8 +322,8 @@ export function fromSaved(data, base) {
       const v = s.range[k]
       if ((typeof v === 'number' && Number.isFinite(v)) || str(v, LIMITS.rangeField) !== null) setup.range[k] = /** @type {number | string} */ (v)
     }
-    const ex = str(s.range.excludeText, LIMITS.excludeText)
-    if (ex !== null) setup.range.excludeText = ex
+    // 排除號碼不設長度上限：以前超過 1 萬字元就不收，重新整理後不聲不響變空白，被排除的又抽得到（2026-12-24）
+    if (typeof s.range.excludeText === 'string') setup.range.excludeText = s.range.excludeText
   }
   if (Array.isArray(s.prizes)) {
     /** @type {SetupPrize[]} */
