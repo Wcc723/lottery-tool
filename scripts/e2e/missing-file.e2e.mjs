@@ -26,9 +26,20 @@ export default async function run({ browser, assert, log }) {
   let mode = 'ok'
   let documents = 0
   let hits = 0
+  let oldSite = false // 換資料夾名稱以前的版本：同一批檔案放在 assets/ 底下
   browser.intercept((url) => {
-    if (url === '/lottery-tool/') documents += 1
-    if (basename(url) !== basename(file)) return null
+    if (url === '/lottery-tool/') {
+      documents += 1
+      if (oldSite) return { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' }, body: html.replaceAll('/assets/r2/', '/assets/') }
+    }
+    const r2 = url.startsWith('/lottery-tool/assets/r2/')
+    if (basename(url) !== basename(file) || r2 === oldSite) {
+      if (!oldSite || r2 || !url.startsWith('/lottery-tool/assets/')) return null
+      // 舊版的程式檔：內容裡的預先下載清單也要是舊路徑
+      const js = url.endsWith('.js')
+      const body = readFileSync(join(ROOT, 'dist/lottery-tool/assets/r2', basename(url)))
+      return { status: 200, headers: { 'content-type': js ? 'text/javascript' : 'text/css' }, body: js ? body.toString().replaceAll('assets/r2/', 'assets/') : body }
+    }
     hits += 1
     if (mode === 'ok') return { status: 200, headers: { 'content-type': 'text/javascript', 'cache-control': cacheOf(url) }, body: readFileSync(join(ROOT, 'dist/lottery-tool', file)) }
     return { status: 404, headers: { 'content-type': 'text/html', 'cache-control': mode === 'before-fix' ? LONG : cacheOf(url) }, body: '404' }
@@ -67,8 +78,9 @@ export default async function run({ browser, assert, log }) {
     await works(always)
     await always.close()
 
-    // 對照：以前的 404 帶一年快取，檔案到了、重新整理也沒用（這支測試真的抓得到這個問題）
+    // 以前的 404 帶一年快取：檔案到了、重新整理也沒用；換了資料夾名稱的新版一上，重新整理就好
     mode = 'before-fix'
+    oldSite = true
     const old = await browser.newPage({ ...size, isolated: true })
     const before = hits
     await old.goto('/lottery-tool/', { wait: false })
@@ -79,8 +91,11 @@ export default async function run({ browser, assert, log }) {
     await reload(old)
     assert.equal(hits, got, `${name} 對照組：重新整理後瀏覽器沒有再來要這個檔`)
     assert.equal(await old.evaluate(mounted), false, `${name} 對照組：壞檔被記住，重新整理也不會好`)
+    oldSite = false
+    await reload(old)
+    await works(old)
     await old.close()
-    log(`${name}：先 404 後正常、一直 404、對照組`)
+    log(`${name}：先 404 後正常、一直 404、早就記住壞檔的瀏覽器`)
   }
   browser.intercept(null)
 }

@@ -25,7 +25,8 @@ if (plan.errors.length) throw new Error(`tool.config.mjs 與訊息檔有 ${plan.
 export default defineConfig({
   base,
   // dist 的檔案路徑跟線上網址一一對齊；wrangler.jsonc 的 assets.directory 維持 ./dist
-  build: { outDir: `dist/${config.slug}` },
+  // 程式檔放 assets/r2/：2026-12-24 以前的 404 帶一年快取，已經記住壞檔的瀏覽器要換網址才救得回來；改快取規則時才需要再換
+  build: { outDir: `dist/${config.slug}`, assetsDir: 'assets/r2' },
   plugins: [vue(), csI18nPlugin(plan, config, { rebuild: () => buildPlan(config) })],
   ssgOptions: {
     // /about 寫成 about/index.html，canonical 才能帶尾斜線
