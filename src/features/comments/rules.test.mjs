@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  MAX_TAGS, SETTINGS_LIMITS, applyRules, breakdown, eligibleAccounts, excerpt, filterAccounts, fromSettings, keywordsOf, mentionsOf, pasteIntoList,
+  MAX_TAGS, applyRules, breakdown, eligibleAccounts, excerpt, filterAccounts, fromSettings, keywordsOf, mentionsOf, pasteIntoList,
   peopleSignature, poolCount, splitList, summary, toPeople, toSettings,
 } from './rules.mjs'
 import { personKey } from '../../lib/draw.mjs'
@@ -134,10 +134,13 @@ test('保存的設定：只有規則；讀回來的每個欄位各自驗，不�
   assert.equal('keywordsAuto' in (fromSettings({ keywords: '聖誕快樂' }) ?? {}), false, '以前的存檔沒有這個欄位')
   assert.equal(fromSettings(null), null)
   assert.equal(fromSettings([]), null)
-  assert.deepEqual(fromSettings({ platform: 'tiktok', each: 'yes', keywords: 'x'.repeat(SETTINGS_LIMITS.keywords + 1), keywordMode: 'some', minTags: 50, open: 1, masked: false }), {
+  assert.deepEqual(fromSettings({ platform: 'tiktok', each: 'yes', keywords: ['x'], keywordMode: 'some', minTags: 50, open: 1, masked: false }), {
     minTags: MAX_TAGS, masked: false,
   })
   assert.deepEqual(fromSettings({ minTags: -3.7 }), { minTags: 0 })
+  const keywords = Array.from({ length: 120 }, (_, i) => `關鍵字${i}`).join(', ')
+  assert.ok(keywords.length > 500)
+  assert.deepEqual(fromSettings({ keywords }), { keywords }, '關鍵字再長也讀得回來：少了它，沒寫關鍵字的也抽得到')
   const exclude = Array.from({ length: 3000 }, (_, i) => `user_${i}`).join('\n')
   assert.ok(exclude.length > 20_000)
   assert.deepEqual(fromSettings({ exclude }), { exclude }, '排除帳號再長也讀得回來：少了它，排除的人又抽得到')
