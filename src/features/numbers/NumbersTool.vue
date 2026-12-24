@@ -143,7 +143,7 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
           <input type="checkbox" :checked="w.state.keepOut" :disabled="w.busy.value" data-np-keepout @change="w.set({ keepOut: ($event.target as HTMLInputElement).checked })">
           <span>{{ t('keepOut') }}</span>
         </label>
-        <span v-if="w.range.value.valid" class="lt-pill lt-np__left" role="status" data-np-left>{{ t('left', { n: w.pool.value.length }) }}</span>
+        <span v-if="w.range.value.valid && !unread" class="lt-pill lt-np__left" role="status" data-np-left>{{ t('left', { n: w.pool.value.length }) }}</span>
       </div>
     </div>
     <div v-if="note" :class="['lt-note', 'lt-np__note', w.problem.value && !w.exhausted.value ? 'lt-np__error' : 'lt-note--warn']" data-np-note>
@@ -242,6 +242,7 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
   .lt-np__drawn:focus-visible { outline: var(--cs-size-focus-ring) solid var(--cs-primary); outline-offset: 2px; }
   .lt-np__drawn li { min-inline-size: 40px; padding: 3px 10px; border-radius: var(--cs-radius-pill); background: var(--cs-soft); color: var(--cs-blue-800); font-size: 15px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
   .lt-np__drawn li.is-latest { background: var(--cs-blue-btn-face); color: var(--cs-blue-btn-text); }
+  .lt-np .lt-input[aria-invalid="true"] { border-color: var(--cs-red-700); }
   .lt-np .lt-np__unread { color: var(--cs-red-700); font-weight: 700; }
   .lt-np__acts { display: flex; flex-wrap: wrap; gap: 10px; padding-block-end: var(--cs-shadow-depth); }
   .lt-np__acts [aria-disabled="true"] { color: var(--cs-text-2); cursor: not-allowed; }
@@ -255,7 +256,7 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
   }
   .lt-np__tile:hover { background: var(--cs-section); }
   .lt-np__tile:focus-visible { outline: var(--cs-size-focus-ring) solid var(--cs-primary); outline-offset: 2px; }
-  .lt-np__tile.is-out { border-color: transparent; background: var(--cs-gray-200); color: var(--cs-text-2); }
+  .lt-np__tile.is-out { border-color: transparent; background: var(--cs-soft); color: var(--cs-blue-800); }
   .lt-np__tile.is-skipped { border: 2px dashed var(--cs-gray-400); background: none; color: var(--cs-text-2); text-decoration: line-through; }
   .lt-np__tile.is-hit { border-color: var(--cs-blue-btn-face); background: var(--cs-blue-btn-face); color: var(--cs-blue-btn-text); }
 

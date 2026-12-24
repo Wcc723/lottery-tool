@@ -41,7 +41,7 @@ const label = computed(() => (props.w.willDraw.value > 1 ? t('draw.many', { n: p
           </template>
         </li>
       </ol>
-      <p v-else class="lt-np-stage__none">{{ w.busy.value ? t('draw.busy') : t(w.view.value === 'wheel' ? 'result.noneWheel' : 'result.none') }}</p>
+      <p v-else class="lt-np-stage__none">{{ w.busy.value ? t('draw.busy') : !w.canDraw.value ? '' : t(w.view.value === 'wheel' ? 'result.noneWheel' : 'result.none') }}</p>
     </div>
     <button
       v-if="w.view.value === 'numbers'"

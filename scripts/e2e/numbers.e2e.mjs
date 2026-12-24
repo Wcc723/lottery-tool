@@ -193,6 +193,7 @@ export default async ({ browser, assert, log }) => {
     await q.click('.lt-np__stage [data-np-draw]')
     assert.equal(await text(q, '[data-np-note] span'), say('skip.unread', { text: 'abc' }))
     assert.equal(await count(q), 0, '有看不懂的字時不給抽')
+    assert.equal(await has(q, '[data-np-left]'), false, '抽不了就不說可抽幾個')
     await fill(q, 'skip', '7 -3')
     assert.equal(await text(q, '[data-np-left]'), say('left', { n: 44 }), '「7 -3」是 7 和 -3')
     await fill(q, 'from', '-2')
