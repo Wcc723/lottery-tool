@@ -117,6 +117,37 @@ export default async ({ browser, assert, log }) => {
   await p.close()
   log('從首頁打開投影、都抽完再撤銷')
 
+  // 手很快的時候：確認和「抽下一位」擠在同一刻，剛抽出的那位不會被撤掉；取消之後馬上又按 Z，新的確認框照樣有用；不在場選單按取消，空白鍵是抽
+  {
+    const q = await browser.newPage({ width: 1280, height: 900, reducedMotion: true, isolated: true })
+    const ids = async () => { await sleep(500); return q.evaluate(() => JSON.parse(localStorage.getItem('cs-lottery-tool-draw')).data.event.records.map((r) => r.id)) }
+    await q.goto(START)
+    assert.ok(await mark(q, '.lt-card', '開始抽獎')); await q.click('[data-e2e]')
+    await q.waitFor('.lt-host')
+    for (let i = 0; i < 2; i++) { await q.key(' '); await sleep(40) }
+    const two = await ids()
+    assert.equal(two.length, 2)
+    await q.key('z'); await q.waitFor(ASK)
+    await q.evaluate((s) => { document.querySelector(`${s} .lt-confirm__danger`).click(); document.querySelector('.lt-host__draw').click(); return true }, ASK)
+    const after = await ids()
+    assert.equal(after.length, 3, '抽出一位，沒有撤掉')
+    assert.deepEqual(after.slice(0, 2), two, '前面兩位都在')
+    await q.key('z'); await q.waitFor(ASK)
+    await q.evaluate((s) => { document.querySelector(`${s} button`).click(); document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', code: 'KeyZ', bubbles: true, cancelable: true })); return true }, ASK)
+    await sleep(100)
+    await q.click(`${ASK} .lt-confirm__danger`)
+    assert.deepEqual(await ids(), two, '第二次的確認框按得動')
+    await q.click('[data-lt-absent]')
+    await q.waitFor('.lt-host__absent-menu'); await sleep(40)
+    assert.ok(await q.evaluate(() => !!document.activeElement.closest('.lt-host__absent-menu')), '選單打開時焦點在裡面')
+    assert.ok(await mark(q, '.lt-host__absent-menu', '取消')); await q.click('[data-e2e]'); await sleep(40)
+    await q.key(' ')
+    assert.equal((await ids()).length, 3, '取消之後按空白鍵是抽')
+    assert.deepEqual(q.problems(), [])
+    await q.close()
+    log('手很快的時候也不會撤錯人')
+  }
+
   // 投影裡的 Z：一樣先問，問的時候空白鍵、Z 都不會改到名單，也不會在後面抽
   {
     const q = await browser.newPage({ width: 1280, height: 900, reducedMotion: true, isolated: true })

@@ -14,12 +14,10 @@ const opts = ref<ConfirmOptions | null>(null)
 const titleId = useId()
 const msgId = useId()
 let resolver: ((ok: boolean) => void) | null = null
-let result = false
 
 function ask(o: ConfirmOptions): Promise<boolean> {
-  resolver?.(false)
+  settle(false)
   opts.value = o
-  result = false
   return new Promise((resolve) => {
     resolver = resolve
     void nextTick(() => {
@@ -29,16 +27,22 @@ function ask(o: ConfirmOptions): Promise<boolean> {
     })
   })
 }
-function onClose() {
+/**
+ * 按下去當場就回答，不等 close 事件：close 晚一拍才來，那一拍裡按到「抽下一位」，撤銷就會撤到剛抽出的那位。
+ * 晚到的 close 如果遇到框已經又打開（連著按 Z），是上一次的，不理
+ */
+function settle(ok: boolean) {
   const r = resolver
   resolver = null
-  r?.(result)
+  r?.(ok)
 }
-function accept() {
-  result = true
+const onClose = () => { if (!dialog.value?.open) settle(false) }
+function answer(ok: boolean) {
   dialog.value?.close()
+  settle(ok)
 }
-const cancel = () => dialog.value?.close()
+const accept = () => answer(true)
+const cancel = () => answer(false)
 defineExpose({ ask })
 </script>
 

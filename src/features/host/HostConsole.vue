@@ -202,10 +202,7 @@ function onSelect(prizeId: string) {
 async function doUndo() {
   if (busy.value || !session.event) return
   if (!session.canUndo) { showNotice(t('host.notice.nothingToUndo')); return }
-  const ask = session.undoConfirm()
-  if (ask && !(await ui.confirm(ask))) return
-  openAbsentId.value = null
-  const undone = session.undo()
+  const undone = await session.askUndo(ui.confirm)
   if (undone) showNotice(session.undoText(undone))
   // 都抽完之後撤銷：大按鈕這時才畫出來
   if (byPointer) setTimeout(focusDraw)
@@ -244,7 +241,7 @@ function exportCsv() { session.exportCsv() }
 /**
  * 滑鼠或觸控按過主持台的任何一顆鈕，焦點都還給大按鈕：不然接著按空白鍵不是抽，是再撤銷一位、再跳過一個獎、再打開投影
  * （2026-12-24 體驗巡檢）。用鍵盤 Tab 上去按的（detail 是 0）焦點留在鈕上。掛在 capture：投影、加碼獎的視窗打開前焦點就要在大按鈕，
- * 關掉時才會還給它。得獎名單裡的不在場選單、加碼獎視窗裡的鈕不管
+ * 關掉時才會還給它
  */
 let byPointer = false
 function focusDraw() {
@@ -253,7 +250,12 @@ function focusDraw() {
 }
 function onAnyClick(e: MouseEvent) {
   const b = (e.target as Element | null)?.closest('button')
-  if (!b || b === drawBtn.value || b.closest('.lt-host__winlist')) return
+  if (!b || b === drawBtn.value) return
+  // 得獎名單的不在場選單：打開時焦點在選單裡，收起來（取消、再按一次）才還給大按鈕
+  if (b.closest('.lt-host__winlist')) {
+    if (e.detail > 0) setTimeout(() => { if (!openAbsentId.value) focusDraw() })
+    return
+  }
   if (b.closest('dialog')) { byPointer ||= e.detail > 0; return }
   byPointer = e.detail > 0
   if (!byPointer) return

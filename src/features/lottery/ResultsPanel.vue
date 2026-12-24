@@ -75,9 +75,7 @@ function onCsv() {
   session.exportCsv()
 }
 async function onUndo() {
-  const ask = session.undoConfirm()
-  if (ask && !(await ui.confirm(ask))) return
-  const info = session.undo()
+  const info = await session.askUndo(ui.confirm)
   if (info) ui.notify(session.undoText(info))
 }
 function toggle(g: PrizeGroup) {

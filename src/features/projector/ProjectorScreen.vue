@@ -290,9 +290,7 @@ function onNext() {
 async function onUndo() {
   if (roll.value || !session.event || !session.ui.hostOpen) return
   if (!session.canUndo) { showMsg(t('projector.msg.nothingToUndo')); return }
-  const ask = session.undoConfirm()
-  if (ask && !(await props.confirm(ask))) return
-  session.undo()
+  await session.askUndo(props.confirm)
 }
 
 useSessionEvent('changed', (p: ChangedPayload) => {

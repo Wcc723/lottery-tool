@@ -213,8 +213,8 @@ export interface Session {
 
   prizeName(prize: Prize | null | undefined): string
   undoText(info: UndoInfo | null | undefined): string
-  /** 撤銷前要問的話（標題、內容、按鈕）；不用問是 null */
-  undoConfirm(): ConfirmOptions | null
+  /** 撤銷上一步，會拿掉得獎者的先用 ask（畫面上的確認框）問；沒撤是 null */
+  askUndo(ask: (o: ConfirmOptions) => Promise<boolean>): Promise<UndoInfo | null>
   resultText(event?: DrawEvent | null): string
   csvRows(event?: DrawEvent | null): (string | number)[][]
   exportCsv(event?: DrawEvent | null): boolean
@@ -492,6 +492,15 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       }
     }
     /**
+     * 撤銷。會拿掉得獎者的先問（ask 是所在畫面的確認框），問的時候名單又變了就不做：問的是哪一位，撤的就是哪一位
+     */
+    async function askUndo(ask: (o: ConfirmOptions) => Promise<boolean>): Promise<UndoInfo | null> {
+      const o = undoConfirm()
+      const at = rev.value
+      if (o && (!(await ask(o)) || rev.value !== at)) return null
+      return undo()
+    }
+    /**
      * 撤銷之前要不要先問：會拿掉得獎者的（抽出、不在場重抽）要，撤了沒有重做可救；只換獎項、插入加碼獎的不問。
      * 主持台、投影、得獎名單的撤銷（按鈕與 Z 鍵）都先看這個（2026-12-24：不能一個鍵就改掉得獎名單）
      */
@@ -554,7 +563,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       attachExtra: (x: SessionExtra) => { extra.value = markRaw(x) },
       prizeName,
       undoText,
-      undoConfirm,
+      askUndo,
       resultText,
       csvRows,
       exportCsv,
