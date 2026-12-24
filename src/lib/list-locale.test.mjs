@@ -42,6 +42,30 @@ test('日文名單：第一列就是要抽的那一筆時不能被當成表頭�
   assert.equal(isHeaderCell('とても長い見出しの出席番号', words), false, '超過 10 個字不是表頭')
 })
 
+test('日文名單：「かな」是名字也是讀音欄名，只有一格像表頭不算；括號寫法認得，找不到姓名欄時不抽員工編號', () => {
+  assert.deepEqual(jaNames('かな,営業部\n佐藤花子,総務部'), ['かな', '佐藤花子'])
+  assert.deepEqual(jaNames('かな\nはるか'), ['かな', 'はるか'])
+  assert.deepEqual(jaNames('山田太郎,営業部\n佐藤花子,総務部'), ['山田太郎', '佐藤花子'])
+  assert.deepEqual(jaNames('かな,所属\nさとう,総務部'), ['さとう'], '兩格都是表頭的字')
+  const names = ['山田太郎', '佐藤花子']
+  for (const head of ['氏名（漢字）', '氏名 (漢字)', '氏名漢字', 'フルネーム', 'おなまえ', '担当者', '参加者氏名', '受講者名簿']) {
+    const r = parse(`社員番号,${head},所属部署\n001,山田太郎,営業部\n002,佐藤花子,総務部`, { words })
+    assert.deepEqual([r.nameCol, r.people.map((p) => p.name)], [1, names], head)
+  }
+  assert.deepEqual(parse('氏名（カナ）,氏名（漢字）\nヤマダ,山田太郎', { words }).people.map((p) => p.name), ['山田太郎'], '讀音不是姓名欄')
+  assert.deepEqual(jaNames('番号,部署\n1,営業部'), ['1'], '真的沒有別的欄就照舊第一欄')
+  assert.deepEqual(jaNames('お名前（必須）\n参加者A'), ['参加者A'])
+})
+
+test('日文轉盤：叫「景品」的項目不吃掉、認得「品名」「商品名」、全形數字也是數字欄', () => {
+  assert.deepEqual(bulk('景品,1\nはずれ,2'), ['景品', 'はずれ'])
+  assert.deepEqual(bulk('品名,数量\nタオル,3\n本,5'), ['タオル', '本'])
+  assert.deepEqual(bulk('商品名\t在庫\nタオル\t３'), ['タオル'])
+  assert.deepEqual(bulk('景品A,３\n景品B,５'), ['景品A', '景品B'])
+  for (const first of ['1位', '景品A', '番号札']) assert.deepEqual(bulk(`${first}\nはずれ`), [first, 'はずれ'])
+  assert.deepEqual(parseBulk('景品A,３\n景品B,５').map((x) => x.name), ['景品A', '３', '景品B', '５'], '其他語系照舊')
+})
+
 test('日文轉盤：CSV、試算表的「景品」「在庫」列拿掉，讀景品那一欄；一行一個時不猜表頭', () => {
   assert.deepEqual(bulk('景品,在庫\nお菓子の詰め合わせ,3\nはずれ,10'), ['お菓子の詰め合わせ', 'はずれ'])
   assert.deepEqual(bulk('番号\t名前\n1\t参加者A\n2\t参加者B'), ['参加者A', '参加者B'])

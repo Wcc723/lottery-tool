@@ -11,7 +11,7 @@
 //   rangeCount(1, 40, [7, 23])  → 38（不合法回 -1）
 //   parseExclude('3、7，10～12') → [3, 7, 10, 11, 12]
 // 語系自己的表頭字（日文的「氏名」「部署」）由呼叫端用 words 傳進來（lib/list-locale.mjs），沒傳就是下面的字表。
-import { isHeaderWord, isNameWord } from './list-locale.mjs'
+import { isHeaderRow, isHeaderWord, isNameWord, nameColFallback } from './list-locale.mjs'
 
 /**
  * @typedef {object} Person 名單上的一筆
@@ -92,7 +92,7 @@ export function isNameHeader(cell, words) {
 }
 
 /** @param {string[]} row @param {import('./list-locale.mjs').ListWords} [words] */
-const looksLikeHeader = (row, words) => !!row?.length && row.some((c) => isHeaderCell(c, words))
+const looksLikeHeader = (row, words) => !!row?.length && (words ? isHeaderRow(row.map(cleanCell), (c) => isNameHeader(c, words), (c) => isHeaderCell(c, words)) : row.some((c) => isHeaderCell(c)))
 
 /**
  * RFC 4180 的解析，分隔字可以換。引號沒關上回 null
@@ -283,6 +283,7 @@ export function parse(input, opts = {}) {
   } else if (header) {
     const hi = header.findIndex((c) => isNameHeader(c, opts.words))
     if (hi >= 0) nameCol = hi
+    else if (opts.words) nameCol = nameColFallback(header.map(cleanCell), opts.words)
   }
 
   /** @type {Person[]} */

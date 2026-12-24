@@ -19,7 +19,7 @@
 //   …動畫從 plan.from 轉到 plan.to，花 plan.duration 毫秒…
 //   const entry = finishSpin(state, plan, new Date())
 import { float, int, pickWeighted } from '../../lib/rng.mjs'
-import { parse as parseNames, toInt } from '../../lib/names.mjs'
+import { parse as parseNames, toInt, normalizeDigits } from '../../lib/names.mjs'
 import { PALETTE_ORDER, isToneKey } from '../../lib/palette.mjs'
 import { fmtDateTime } from '../../lib/format.mjs'
 
@@ -484,6 +484,9 @@ export function parseBulk(text, words) {
   const isName = (c) => NAME_HEADER_RE.test(c) || !!words?.wheelNames.has(c)
   /** @param {string} c */
   const isOther = (c) => OTHER_HEADER_RE.test(c) || !!words?.wheelOthers.has(c)
+  // 日文頁：全形數字（日文輸入法打的「３」）也是數字欄；「景品,1」第二格是數字，是一個叫「景品」的項目，不是表頭
+  /** @param {string} c */
+  const isNum = (c) => isNumCell(words ? normalizeDigits(c) : c)
   const r = parseNames(text, { header: false })
   if (!r.count) return []
   /** @type {string[][]} */
@@ -494,13 +497,13 @@ export function parseBulk(text, words) {
     let col = 0
     const head = rows[0].filter((c) => c !== '')
     const nameAt = rows[0].findIndex(isName)
-    if (nameAt >= 0 || (head.length > 0 && head.every((c) => isName(c) || isOther(c)))) {
+    if ((nameAt >= 0 && !(words && head.some(isNum))) || (head.length > 0 && head.every((c) => isName(c) || isOther(c)))) {
       rows = rows.slice(1)
       col = Math.max(0, nameAt)
       cells = rows.map((row) => row[col] ?? '')
     } else {
       const width = Math.max(...rows.map((row) => row.length))
-      const textCols = Array.from({ length: width }, (_, i) => i).filter((i) => rows.some((row) => (row[i] ?? '') !== '' && !isNumCell(row[i] ?? '')))
+      const textCols = Array.from({ length: width }, (_, i) => i).filter((i) => rows.some((row) => (row[i] ?? '') !== '' && !isNum(row[i] ?? '')))
       if (textCols.length >= 2 && r.mode === 'csv') cells = rows.flat()
       else cells = rows.map((row) => row[textCols.length === 1 ? textCols[0] : 0] ?? '')
     }

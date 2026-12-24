@@ -155,24 +155,27 @@ export default async ({ browser, assert, log }) => {
   assert.ok(await p.evaluate(() => { const n = document.querySelector('.lt-pj__name').getBoundingClientRect(); return n.left >= 0 && n.right <= innerWidth }), '名字沒有超出投影畫面')
   await p.key('Escape')
   await p.waitFor(() => !document.querySelector('dialog.lt-stage[open]'))
-  // 抽到全部獎項滿：空白鍵抽或換獎，最後按結束
+  // 一路按空白鍵：抽、換獎，最後一個獎（1等）抽滿時說明下一步，再按一次進結果
   await p.click('#lt-host-h')
-  for (let i = 0; i < 12 && !(await p.evaluate(() => !!document.querySelector('.lt-host__finished')) ); i++) {
-    const before = await count(p, '.lt-host__win:not(.is-absent)')
+  let last = ''
+  for (let i = 0; i < 8 && (await count(p, '.lt-host')); i++) {
+    last = await p.evaluate(() => document.querySelector('.lt-host').innerText)
     await p.key(' ')
     await new Promise((r) => setTimeout(r, 250))
-    if (!(await count(p, '.lt-host'))) break
-    if (before === 0 && i > 8) break
   }
-  if (await count(p, '.lt-host')) {
-    const end = await p.evaluate(() => [...document.querySelectorAll('.lt-host button')].map((b) => b.textContent.trim()))
-    const label = [M.host.finished.results, M.host.end].find((x) => end.includes(x))
-    await press(p, label, { scope: '.lt-host' })
-  }
+  assert.ok(last.includes(fmt(M.host.card.fullLast, { prize: '1等', n: 1 })), `最後一個獎抽滿的提示：${last}`)
   await p.waitFor(() => !document.querySelector('.lt-host'))
   await p.waitFor('.lt-res__tile')
   assert.equal(await count(p, '.lt-res__tile'), 3)
-  const won = await p.evaluate(() => [...document.querySelectorAll('.lt-res__chip:not(.is-absent), .lt-res__row:not(.is-absent) .lt-res__name')].map((e) => e.textContent.trim()))
+  /** 得獎名單的每一格：[獎名, 名字…]，不在場的加「（不在）」。小格子裡名字後面還有部門與標籤，只取名字 */
+  const board = () => p.evaluate(() => [...document.querySelectorAll('.lt-res__tile')].map((t) => [t.querySelector('.lt-res__prize').textContent.trim(), ...[...t.querySelectorAll('.lt-res__chip, .lt-res__row')].map((r) => {
+    const el = r.querySelector('.lt-res__name, s') ?? [...r.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim())
+    return `${el.textContent.trim()}${r.classList.contains('is-absent') ? '（不在）' : ''}`
+  })]))
+  const before = await board()
+  const won = before.flatMap((t) => t.slice(1)).filter((n) => !n.endsWith('（不在）'))
+  assert.deepEqual(await texts(p, '.lt-res__tile .lt-res__prize'), ['3等', M.session.prize.bonus, '1等'], '加碼獎排在目前獎項後面')
+  assert.equal(won.length, 4)
   await wording(p, '得獎名單')
   clean(p, '開獎')
   log(`開獎：${won.length} 位`)
@@ -189,6 +192,9 @@ export default async ({ browser, assert, log }) => {
   const winners = rows.slice(1).filter((r) => r[at(C.status)] === C.won).map((r) => r[at(C.name)])
   assert.equal(winners.length, 4, '3等 2 名、加碼 1 名、1等 1 名')
   assert.equal(new Set(winners).size, winners.length, '沒有人得兩次')
+  assert.deepEqual([...winners].sort(), [...won].sort(), 'CSV 跟畫面上的得獎名單是同一批人')
+  const perPrize = (n) => rows.slice(1).filter((r) => r[at(C.status)] === C.won && r[at(C.prize)] === n).length
+  assert.deepEqual([perPrize('3等'), perPrize(M.session.prize.bonus), perPrize('1等')], [2, 1, 1], '每個獎的名額')
   assert.ok(!winners.includes(first), '不放回的那位沒有再抽到')
   assert.equal(rows.slice(1).filter((r) => r[at(C.status)] !== C.won).length, 1, '不在場的紀錄也在')
   await p.evaluate(() => { navigator.clipboard.writeText = (t) => { window.__copied = t; return Promise.resolve() }; return true })
@@ -200,11 +206,12 @@ export default async ({ browser, assert, log }) => {
   log('CSV 與複製')
 
   // ── 6. 重新整理還在；另存一份、清除進度、載回來 ──
-  await p.waitFor((k) => (localStorage.getItem(k) ?? '').includes('参加者F'), { args: [KEY] })
+  await p.waitFor((k) => { const s = localStorage.getItem(k) ?? ''; return s.includes('参加者F') && s.includes('absent') }, { args: [KEY] })
   await p.goto(HOME)
   await p.waitFor('.lt-res__tile')
   assert.equal(await text(p, '.lt-list .lt-pill'), fmt(M.list.count, { n: 6 }))
   assert.equal(await text(p, '.lt-home__restored-text'), M.draw.restored)
+  assert.deepEqual(await board(), before, '重新整理後得獎名單與不在場的紀錄都還在')
   await p.evaluate(() => { document.querySelector('.lt-opts').open = true; return true })
   await press(p, TOOL.saves.open, { scope: '.lt-opts__save' })
   await p.waitFor('dialog.lt-saves[open] [data-save-name]')
@@ -224,13 +231,17 @@ export default async ({ browser, assert, log }) => {
   await p.waitFor(() => !document.querySelector('dialog.lt-saves[open]') || !!document.querySelector('[data-save-ask="yes"]'))
   if (await count(p, '[data-save-ask="yes"]')) await p.click('[data-save-ask="yes"]')
   await p.waitFor((s) => document.querySelector('.lt-list .lt-pill')?.textContent.trim() === s, { args: [fmt(M.list.count, { n: 6 })] })
+  await p.waitFor('.lt-res__tile')
+  assert.deepEqual(await board(), before, '載回來的得獎名單一樣')
   clean(p, '保存')
   log('自動保存、另存、清除、載入')
   await p.close()
 
   // ── 7. 數字抽選：錯誤、〜 與全形數字、真的抽 ──
-  const n = await fresh({ width: 1280, height: 900, reducedMotion: true }, `${HOME}#numbers`)
+  const n = await fresh({ width: 1280, height: 900, reducedMotion: true })
+  await n.click('.lt-modes__tab[data-mode="numbers"]') // 從分頁點進去，不是直接開網址
   await n.waitFor('.lt-nums')
+  await n.waitFor(() => document.querySelector('.lt-modes__tab[aria-current]')?.dataset.mode === 'numbers')
   assert.equal(await text(n, '.lt-modes__tab[aria-current]'), TOOL.modes.numbers)
   const nums = '.lt-nums__input'
   await n.evaluate((s) => { const [a, b] = document.querySelectorAll(s); const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }; set(a, '10'); set(b, '1'); return true }, nums)
@@ -256,11 +267,41 @@ export default async ({ browser, assert, log }) => {
     got.push(await text(n, '.lt-host__name'))
   }
   assert.deepEqual([...got].sort((a, b) => a - b), ['2', '10'], '只剩 2 與 10 可以抽，不重複')
-  await n.waitFor('.lt-host__short, .lt-host__notice, .lt-host__card')
+  await n.waitFor((s) => document.querySelector('.lt-host__short')?.textContent.trim() === s, { args: [M.host.short.empty.number] })
+  await n.key(' ')
+  await new Promise((r) => setTimeout(r, 250))
+  assert.ok(await count(n, '.lt-host__winlist .lt-host__win') <= 2, '號碼抽完就不能再抽')
   await wording(n, '號碼抽完')
   clean(n, '號碼')
+  // 分頁的連結是正式網址，本機點下去會離開測試站：比對位址，真的點過去在線上驗收做
+  const tabHref = (q, mode) => q.evaluate((m) => new URL(document.querySelector(`.lt-modes__tab[data-mode="${m}"]`).href).pathname, mode)
+  assert.equal(await tabHref(n, 'wheel'), '/lottery-tool/ja/wheel/')
+  await n.goto('/lottery-tool/ja/wheel/')
+  await n.waitFor('.lt-modes__tab[aria-current][data-mode="wheel"]')
+  assert.equal(await tabHref(n, 'list'), HOME)
+  assert.equal(await tabHref(n, 'numbers'), HOME)
+  log('數字抽選、分頁連結')
+
+  // ── 7b. 日文名單容易認錯的寫法：欄名有括號、有人就叫「かな」、員工編號在第一欄。抽兩位，抽到的是名字 ──
+  const h = await fresh({ width: 1280, height: 900, reducedMotion: true })
+  await fill(h, '.lt-list__text', '社員番号,氏名（漢字）,所属部署\n001,かな,営業部\n002,佐藤花子,総務部')
+  await h.waitFor((s) => document.querySelector('.lt-list .lt-pill')?.textContent.trim() === s, { args: [fmt(M.list.count, { n: 2 })] })
+  await h.click('.lt-home__start')
+  await h.waitFor('.lt-host')
+  await h.waitFor(() => document.activeElement?.id === 'lt-host-h')
+  const drawn = []
+  for (let i = 0; i < 2; i++) {
+    await h.key(' ')
+    await h.waitFor((k) => document.querySelectorAll('.lt-host__winlist .lt-host__win').length === k, { args: [i + 1] })
+    drawn.push(await text(h, '.lt-host__name'))
+  }
+  assert.deepEqual(drawn.sort(), ['かな', '佐藤花子'])
+  await fill(h, '.lt-list__text', 'かな,営業部\n佐藤花子,総務部')
+  assert.equal(await text(h, '.lt-list .lt-pill'), fmt(M.list.count, { n: 2 }), '第一列是人就不當表頭')
+  clean(h, '名單的寫法')
+  await h.close()
   await n.close()
-  log('數字抽選')
+  log('容易認錯的名單')
 
   // ── 8. 手機：打名單、三個分頁、開獎列、結果（觸控） ──
   for (const [width, height] of [[390, 844], [360, 640]]) {
