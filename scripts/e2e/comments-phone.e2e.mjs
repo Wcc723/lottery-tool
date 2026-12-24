@@ -56,6 +56,30 @@ export default async ({ browser, assert, log }) => {
   await p.close()
   log('結果：標題看得到、複製公告')
 
+  // 貼網址、只貼帳號名單都讀不到：提示要講清楚該貼什麼，不能只叫人去檢查平台；Facebook 的說明也要寫在電腦版做（2026-12-25 體驗巡檢）
+  const q = await browser.newPage({ width: 390, height: 664, mobile: true, scale: 2, reducedMotion: true, isolated: true })
+  await q.goto('/lottery-tool/comments/')
+  for (const pf of ['ig', 'threads', 'fb']) {
+    await q.evaluate((s) => { document.querySelector(s).click(); return true }, `${SEL('platform')} input[value="${pf}"]`)
+    await q.waitFor((s, v) => document.querySelector(`${s} input[value="${v}"]`)?.checked, { args: [SEL('platform'), pf] })
+    assert.match(await q.evaluate(() => document.querySelector('.lt-cm__hint').innerText), /在電腦版打開貼文/, `${pf} 的說明寫了在電腦版`)
+  }
+  await q.evaluate((s) => { document.querySelector(s).click(); return true }, `${SEL('platform')} input[value="ig"]`)
+  const setText = (text) => q.evaluate((s, v) => { const el = document.querySelector(s); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); return true }, SEL('paste'), text)
+  for (const text of ['https://www.instagram.com/p/DAbCdEfGhIj/', '@user_a\n@user_b\n@user_c']) {
+    // 先清空，等上一筆的提示消失，才不會把上一筆的提示當成這一筆的
+    await setText('')
+    await q.waitFor(() => !document.querySelector('[data-lt-comments="notices"]'))
+    await setText(text)
+    await q.waitFor(() => /貼文網址/.test(document.querySelector('[data-lt-comments="notices"]')?.innerText ?? ''))
+    const note = await q.evaluate(() => { const r = document.querySelector('[data-lt-comments="notices"]').getBoundingClientRect(); return { text: document.querySelector('[data-lt-comments="notices"]').innerText, wide: r.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth } })
+    assert.match(note.text, /帳號名單/); assert.match(note.text, /目前是 Instagram/); assert.equal(note.wide, true, '提示沒有超出畫面')
+  }
+  assert.ok(await q.evaluate((s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize) >= 16, SEL('paste')), '手機的貼上框至少 16px，iPhone 點進去不會放大畫面')
+  assert.deepEqual(q.problems(), [])
+  await q.close()
+  log('貼網址、帳號名單：提示講清楚要貼什麼')
+
   const d = await browser.newPage({ width: 1280, height: 900, reducedMotion: true, isolated: true })
   await d.goto('/lottery-tool/comments/')
   assert.ok(await mark(d, '.lt-card', '投影模式')); await d.click('[data-e2e]')

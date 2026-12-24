@@ -156,10 +156,14 @@
         "c": "4469b2124095"
       },
       "comments.hint.fb": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-24",
         "s": null,
-        "c": "2527e1b3d98b"
+        "c": "8d918c2cefd9",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "comments.paste.sampleBadge": {
         "by": "casper",
@@ -186,10 +190,14 @@
         "c": "88d314736e26"
       },
       "comments.notice.nothing": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-24",
         "s": null,
-        "c": "358c1f99b6c9"
+        "c": "ea7e26a13123",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "comments.notice.suggest": {
         "by": "casper",
@@ -1085,7 +1093,7 @@
     "hint": {
       "ig": "在電腦版打開貼文，把留言都展開後按 Ctrl+A（Mac 按 ⌘A）全選整頁，複製後貼進來。",
       "threads": "在電腦版打開貼文，往下捲到回覆都載入，按 Ctrl+A（Mac 按 ⌘A）全選整頁，複製後貼進來。",
-      "fb": "留言排序先改成「所有留言」並展開回覆，再按 Ctrl+A（Mac 按 ⌘A）全選整頁，複製後貼進來。"
+      "fb": "在電腦版打開貼文，留言排序先改成「所有留言」並展開回覆，再按 Ctrl+A（Mac 按 ⌘A）全選整頁，複製後貼進來。"
     },
     "paste": {
       "sampleBadge": "範例",
@@ -1094,7 +1102,7 @@
       "clear": "清空"
     },
     "notice": {
-      "nothing": "讀不到留言。確認上面選的平台對不對（目前是 {platform}），且是全選整頁後複製的。",
+      "nothing": "讀不到留言。請全選整頁，複製後貼進來，只有貼文網址或帳號名單都不夠。也確認一下上面選的平台對不對（目前是 {platform}）。",
       "suggest": "這段看起來像 {platform} 的留言。",
       "switchTo": "改成 {platform}",
       "skippedPost": "貼文內文不算{unit}，已略過。"
