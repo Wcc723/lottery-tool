@@ -8,8 +8,15 @@ import * as draw from '../../lib/draw.mjs'
 /** @typedef {import('../../lib/draw.mjs').DrawRecord} DrawRecord */
 /** @typedef {import('../../lib/draw.mjs').PrizeGroup} PrizeGroup */
 
-/** 一次抽好幾位時最多畫幾格，其他的說「還有 N 位」 */
+/** 一次抽好幾位時一頁最多幾格（直式螢幕比較窄，格子少一點）；更多人就換頁，每頁停 PAGE_MS */
 export const BATCH_MAX = 40
+export const BATCH_MAX_PORTRAIT = 10
+/** 很矮的橫式螢幕（手機橫放、投到電視）：按鈕至少 44px，剩下的高度只夠 3 列 */
+export const BATCH_MAX_SHORT = 18
+/** 得獎者超過一頁時自動換頁的間隔：40 個名字大約要看這麼久 */
+export const PAGE_MS = 6000
+/** 一次抽超過這個人數，畫面整個給這一批：下方「這個獎的得獎者」是同一批人，收起來名字才夠大 */
+export const BATCH_WITH_LIST = 6
 
 /** 投影的揭曉節奏（比主持台慢一點，全場看得到名字滾動） */
 export const PROJECTOR_ROLL = Object.freeze({ ms: 2600, msMany: 2200, start: 150, step: 70, cap: 1000, tail: 200 })
@@ -53,21 +60,41 @@ export function cardGrid(count, portrait = false) {
 }
 
 /**
- * 一次抽出 k 位時的格子：cols 欄、rows 列、名字字級上限 maxU（--u 的倍數）、要不要放角色、格子要不要擠一點
+ * 一次抽出 k 位時的格子：cols 欄、rows 列、一頁 size 格、共 pages 頁、名字字級上限 maxU（--u 的倍數）、要不要放角色、
+ * 格子要不要擠一點、full 是不是整個畫面都給這一批。字級另外照格子的寬與高縮（ProjectorScreen 的 .lt-pj__cell-name），
+ * 所以人再多也不會蓋到頁首或疊在一起
  * @param {number} k
  * @param {boolean} [portrait]
- * @returns {{ cols: number, rows: number, maxU: number, mascot: boolean, dense: boolean }}
+ * @param {boolean} [short] 橫式但很矮（手機橫放）
+ * @returns {{ cols: number, rows: number, size: number, pages: number, maxU: number, mascot: boolean, dense: boolean, full: boolean }}
  */
-export function batchLayout(k, portrait = false) {
+export function batchLayout(k, portrait = false, short = false) {
+  const max = portrait ? BATCH_MAX_PORTRAIT : short ? BATCH_MAX_SHORT : BATCH_MAX
+  const size = Math.max(1, Math.min(k, max))
+  const pages = Math.max(1, Math.ceil(k / max))
+  const full = k > BATCH_WITH_LIST
   if (portrait) {
-    const cols = k <= 1 ? 1 : 2
-    const rows = Math.ceil(Math.min(k, BATCH_MAX) / cols)
-    return { cols, rows, maxU: rows <= 1 ? 110 : rows <= 2 ? 84 : rows <= 4 ? 60 : 40, mascot: k <= 2, dense: rows >= 5 }
+    const cols = size <= 1 ? 1 : 2
+    const rows = Math.ceil(size / cols)
+    return { cols, rows, size, pages, maxU: rows <= 1 ? 110 : rows <= 2 ? 84 : rows <= 4 ? 60 : 48, mascot: k <= 2, dense: rows >= 5, full }
   }
-  const cols = k <= 3 ? k : k <= 4 ? 2 : k <= 6 ? 3 : k <= 12 ? 4 : k <= 20 ? 5 : k <= 30 ? 6 : 8
-  const rows = Math.ceil(Math.min(k, BATCH_MAX) / cols)
-  const maxU = rows <= 1 ? (k <= 2 ? 150 : 120) : rows === 2 ? 110 : rows === 3 ? 80 : rows === 4 ? 56 : 40
-  return { cols, rows, maxU, mascot: k <= 6, dense: rows >= 4 }
+  const cols = short ? (size <= 3 ? size : Math.ceil(size / (size <= 8 ? 2 : 3)))
+    : size <= 3 ? size : size <= 4 ? 2 : size <= 6 ? 3 : size <= 12 ? 4 : size <= 20 ? 5 : size <= 30 ? 6 : 8
+  const rows = Math.ceil(size / cols)
+  const maxU = rows <= 1 ? (k <= 2 ? 150 : 120) : rows === 2 ? 110 : rows === 3 ? 100 : rows === 4 ? 80 : 64
+  return { cols, rows, size, pages, maxU, mascot: k <= BATCH_WITH_LIST, dense: rows >= (short ? 2 : 4), full }
+}
+
+/**
+ * 第 page 頁（0 起算）是第幾位到第幾位，換頁鈕寫「41–80／200」；page 超過頁數就繞回來
+ * @param {number} k
+ * @param {number} page
+ * @param {{ size: number, pages: number }} lay batchLayout 的結果
+ * @returns {{ page: number, from: number, to: number }} from、to 是 slice 用的位置
+ */
+export function batchPage(k, page, lay) {
+  const i = ((Math.floor(page) % lay.pages) + lay.pages) % lay.pages
+  return { page: i, from: i * lay.size, to: Math.min(k, (i + 1) * lay.size) }
 }
 
 /**

@@ -31,7 +31,7 @@ import { useHostText } from '../host/use-host-text'
 import HostIcon from '../host/HostIcon.vue'
 import RevealReel from '../host/RevealReel.vue'
 import {
-  BATCH_MAX, PROJECTOR_ROLL, batchLayout, canPickCards, cardGrid, cardStatus, kindAfter, pickAction, primaryFor, recentWinners, screenKind,
+  BATCH_MAX, PAGE_MS, PROJECTOR_ROLL, batchLayout, batchPage, canPickCards, cardGrid, cardStatus, kindAfter, pickAction, primaryFor, recentWinners, screenKind,
   slotItems, slotLayout, splitParen,
 } from './layout.mjs'
 
@@ -52,8 +52,11 @@ const cardList = useTemplateRef<HTMLElement>('cardList')
 
 // ── 直式螢幕（手機）換一套排法 ─────────────────────────────────────────
 const portrait = ref(false)
+/** 橫式但很矮（手機橫放、鏡像到電視）：一頁的格子少一點 */
+const short = ref(false)
 let mql: MediaQueryList | null = null
-const syncPortrait = () => { portrait.value = !!mql?.matches }
+let mqlShort: MediaQueryList | null = null
+const syncPortrait = () => { portrait.value = !!mql?.matches; short.value = !!mqlShort?.matches }
 
 // ── 畫面上的事件：進行中的那一場，或還沒開始時用現在的設定預覽 ─────────
 const model = computed<{ ev: DrawEvent; preview: boolean }>(() => {
@@ -107,7 +110,30 @@ const kind = computed(() => screenKind(ev.value, session.ui.projector, !!roll.va
 
 /** 揭曉畫面中間那幾位：滾動中的，或最近一次抽出的 */
 const shownRecs = computed(() => (roll.value ? roll.value.recs : batch.value))
-const layout = computed(() => batchLayout(shownRecs.value.length, portrait.value))
+const layout = computed(() => batchLayout(shownRecs.value.length, portrait.value, short.value))
+
+// ── 一次抽超過一頁的人：停下來之後自動換頁，按換頁鈕或左右鍵就改成自己換 ──
+const page = ref(0)
+const pageAuto = ref(true)
+const paged = computed(() => kind.value === 'reveal' && !roll.value && layout.value.pages > 1)
+const pageAt = computed(() => batchPage(shownRecs.value.length, roll.value ? 0 : page.value, layout.value))
+const cells = computed(() => shownRecs.value.slice(pageAt.value.from, pageAt.value.to))
+const pageText = computed(() => `${tx.n(pageAt.value.from + 1)}–${tx.n(pageAt.value.to)} / ${tx.n(shownRecs.value.length)}`)
+let pageTimer: ReturnType<typeof setTimeout> | undefined
+/** 滑鼠或觸控按換頁鈕：焦點還給畫面，接著按空白鍵才會抽下一輪，不是再翻一頁（鍵盤按的 detail 是 0，焦點留在鈕上） */
+function onPageBtn(e: MouseEvent) {
+  turnPage(1)
+  if (e.detail > 0) screenEl.value?.focus({ preventScroll: true })
+}
+function turnPage(delta: number) {
+  if (!paged.value) return
+  pageAuto.value = false
+  page.value = batchPage(shownRecs.value.length, page.value + delta, layout.value).page
+}
+watch([paged, pageAuto, page, batch], () => {
+  clearTimeout(pageTimer)
+  if (paged.value && pageAuto.value) pageTimer = setTimeout(() => { page.value = pageAt.value.page + 1 < layout.value.pages ? pageAt.value.page + 1 : 0 }, PAGE_MS)
+}, { immediate: true })
 
 // ── 顏色 ──────────────────────────────────────────────────────────────
 const toneVars = (color: string) => toneStyle(color, '--pj-tone')
@@ -264,6 +290,8 @@ useSessionEvent('changed', (p: ChangedPayload) => {
   if (session.ui.projector === 'closed') return
   stopRoll()
   landed.value = false
+  page.value = 0
+  pageAuto.value = true
   const next = kindAfter(p, p.event)
   if (next && session.ui.projector !== next) session.openProjector(next)
   const drew = (p.action === 'draw' || p.action === 'markAbsent') && p.records.length > 0
@@ -313,12 +341,16 @@ useHotkeys({
   n: onNext,
   z: onUndo,
   p: () => props.close(),
+  ArrowRight: () => turnPage(1),
+  ArrowLeft: () => turnPage(-1),
 }, { root: () => screenEl.value })
 
 onMounted(() => {
   try { mql = window.matchMedia?.('(max-aspect-ratio: 4/5)') ?? null } catch { mql = null }
+  try { mqlShort = window.matchMedia?.('(max-height: 520px)') ?? null } catch { mqlShort = null }
   syncPortrait()
   mql?.addEventListener?.('change', syncPortrait)
+  mqlShort?.addEventListener?.('change', syncPortrait)
   window.addEventListener('resize', syncScroll)
   screenEl.value?.focus({ preventScroll: true })
   nextTick(syncScroll)
@@ -326,7 +358,9 @@ onMounted(() => {
 onBeforeUnmount(() => {
   stopRoll()
   clearTimeout(msgTimer)
+  clearTimeout(pageTimer)
   mql?.removeEventListener?.('change', syncPortrait)
+  mqlShort?.removeEventListener?.('change', syncPortrait)
   window.removeEventListener('resize', syncScroll)
 })
 </script>
@@ -349,7 +383,7 @@ onBeforeUnmount(() => {
     <!-- 揭曉 -->
     <template v-if="kind === 'reveal' && g.prize">
       <section class="lt-pj__main" :aria-label="t('projector.reveal.label')">
-        <div :class="['lt-pj__hero', shownRecs.length > 1 && 'is-batch']">
+        <div :class="['lt-pj__hero', shownRecs.length > 1 && 'is-batch', layout.full && 'is-full']">
           <div :class="['lt-pj__hero-text', landed && 'is-landed']">
             <template v-if="shownRecs.length <= 1">
               <p class="lt-pj__congrats" :style="prizeTone">
@@ -367,19 +401,24 @@ onBeforeUnmount(() => {
               </p>
               <ul
                 :class="['lt-pj__batch', layout.dense && 'is-dense']"
-                :style="{ '--pj-cols': String(layout.cols), '--pj-cell-max': `calc(${layout.maxU} * var(--u))` }"
+                :style="{ '--pj-cols': String(layout.cols), '--pj-rows': String(layout.rows), '--pj-cell-max': `calc(${layout.maxU} * var(--u))` }"
                 :aria-hidden="roll ? 'true' : undefined"
               >
-                <li v-for="(r, i) in shownRecs.slice(0, BATCH_MAX)" :key="`${roll ? roll.id : 'b'}-${r.id}`" class="lt-pj__cell" :style="prizeTone">
+                <li v-for="(r, i) in cells" :key="`${roll ? roll.id : 'b'}-${r.id}`" class="lt-pj__cell" :style="prizeTone">
                   <span class="lt-pj__cell-slot">{{ r.slot }}</span>
-                  <RevealReel v-if="roll" class="lt-pj__reel lt-pj__reel--cell" :names="roll.reels[i]" :ms="roll.ms" :delay="roll.delays[i]" :spacing="0.06" />
-                  <template v-else>
-                    <span class="lt-pj__cell-name" :style="tx.fit(r.name, 0.06)">{{ r.name }}</span>
-                    <span v-if="extra(r)" class="lt-pj__cell-extra">{{ extra(r) }}</span>
-                  </template>
+                  <div class="lt-pj__cell-in">
+                    <RevealReel v-if="roll" class="lt-pj__reel lt-pj__reel--cell" :names="roll.reels[i]" :ms="roll.ms" :delay="roll.delays[i]" :spacing="0.06" />
+                    <template v-else>
+                      <span class="lt-pj__cell-name" :style="tx.fit(r.name, 0.06)">{{ r.name }}</span>
+                      <span v-if="extra(r)" class="lt-pj__cell-extra">{{ extra(r) }}</span>
+                    </template>
+                  </div>
                 </li>
-                <li v-if="shownRecs.length > BATCH_MAX" class="lt-pj__cell-more">{{ t(`projector.reveal.moreCells.${unit}`, { n: shownRecs.length - BATCH_MAX }) }}</li>
               </ul>
+              <p v-if="layout.pages > 1" class="lt-pj__pager">
+                <template v-if="roll">{{ t(`projector.reveal.moreCells.${unit}`, { n: shownRecs.length - cells.length }) }}</template>
+                <button v-else type="button" class="lt-pj__key lt-pj__page" aria-keyshortcuts="ArrowRight" @click="onPageBtn">{{ pageText }}<HostIcon name="chevron-right" :size="18" /></button>
+              </p>
             </template>
           </div>
           <div v-if="shownRecs.length <= 1 || layout.mascot" :class="['lt-pj__mascot-circle', shownRecs.length > 1 && 'is-small']">
@@ -388,7 +427,7 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <section v-if="slots" class="lt-pj__bottom" :style="prizeTone">
+      <section v-if="slots && !layout.full" class="lt-pj__bottom" :style="prizeTone">
         <h3 id="lt-pj-slots-h" class="lt-pj__sub">{{ slots.title }}</h3>
         <p v-if="slots.lay.mode === 'recent' && !slots.recent.length" class="lt-pj__empty-line">{{ t('projector.slots.empty') }}</p>
         <ol
@@ -491,6 +530,7 @@ onBeforeUnmount(() => {
 
     <!-- 角落：站名與網址、鍵盤提示（觸控也能按） -->
     <footer class="lt-pj__foot">
+      <p v-if="session.storageBlocked" class="lt-pj__warn" role="status">{{ t('tool.storage.blocked') }}</p>
       <p class="lt-pj__brand"><span class="lt-pj__brand-name">{{ t('tool.name') }}</span><span class="lt-pj__url">{{ t('projector.url') }}</span></p>
       <p class="lt-pj__keys">
         <button v-if="primary.kind !== 'none'" type="button" class="lt-pj__key" aria-keyshortcuts="Space" :aria-disabled="roll ? 'true' : undefined" @click="onPrimary">
@@ -579,27 +619,39 @@ onBeforeUnmount(() => {
   .lt-reel.lt-pj__reel { --lt-reel-h: calc(286 * var(--u)); --lt-reel-max: calc(260 * var(--u)); --lt-reel-min: calc(24 * var(--u)); color: var(--pj-ink); }
   .lt-pj__reel .lt-reel__item { letter-spacing: .06em; }
   .lt-pj__reel .lt-reel__strip.is-rolling { transition-timing-function: cubic-bezier(.1, .7, .14, 1); }
-  .lt-reel.lt-pj__reel--cell { --lt-reel-max: var(--pj-cell-max, calc(80 * var(--u))); --lt-reel-h: calc(var(--pj-cell-max, calc(80 * var(--u))) * 1.25); --lt-reel-min: calc(22 * var(--u)); }
+  .lt-reel.lt-pj__reel--cell { --lt-reel-max: min(var(--pj-cell-max, calc(80 * var(--u))), 54cqb); --lt-reel-h: min(calc(var(--pj-cell-max, calc(80 * var(--u))) * 1.25), 90cqb); --lt-reel-min: calc(22 * var(--u)); }
 
   /* 一次好幾位 */
   .lt-pj__hero.is-batch { gap: calc(64 * var(--u)); }
-  .lt-pj__batch { inline-size: 100%; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--pj-cols, 3), minmax(0, 1fr)); gap: calc(20 * var(--u)); }
-  .lt-pj__batch.is-dense { gap: calc(12 * var(--u)); }
+  .lt-pj__hero.is-batch .lt-pj__hero-text { align-self: stretch; justify-content: center; min-block-size: 0; }
+  .lt-pj__hero.is-full .lt-pj__hero-text { max-inline-size: none; }
+  .lt-pj__hero.is-batch .lt-pj__congrats { flex: none; }
+  /* 每一列最高 220u；放不下時全部的列一起變矮，字跟著格子縮（.lt-pj__cell-in 是 size container），不會超出這一區 */
+  .lt-pj__batch {
+    --pj-row-gap: calc(20 * var(--u));
+    flex: 0 1 calc(var(--pj-rows, 1) * 220 * var(--u) + (var(--pj-rows, 1) - 1) * var(--pj-row-gap)); min-block-size: 0;
+    inline-size: 100%; margin: 0; padding: 0; list-style: none; display: grid; gap: var(--pj-row-gap);
+    grid-template-columns: repeat(var(--pj-cols, 3), minmax(0, 1fr)); grid-template-rows: repeat(var(--pj-rows, 1), minmax(0, 1fr));
+  }
+  .lt-pj__batch.is-dense { --pj-row-gap: calc(12 * var(--u)); }
   .lt-pj__cell {
-    position: relative; min-width: 0; padding: calc(16 * var(--u)) calc(24 * var(--u)); container-type: inline-size;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u));
+    position: relative; min-width: 0; min-block-size: 0; padding: max(calc(30 * var(--u)), calc(6 * var(--u) + 12px)) calc(24 * var(--u)) calc(14 * var(--u)); display: flex;
     border: 2px solid var(--pj-tone, var(--cs-primary)); border-radius: calc(20 * var(--u)); background: var(--pj-card-bg);
     box-shadow: 0 calc(4 * var(--u)) 0 var(--pj-tone, var(--cs-primary));
   }
-  .lt-pj__batch.is-dense .lt-pj__cell { padding: calc(8 * var(--u)) calc(16 * var(--u)); border-radius: calc(14 * var(--u)); }
-  .lt-pj__cell-slot { position: absolute; inset-block-start: calc(6 * var(--u)); inset-inline-start: calc(14 * var(--u)); font-family: var(--cs-font-en); font-size: max(11px, calc(22 * var(--u))); font-weight: 800; color: var(--pj-tone-text, var(--cs-cyan-700)); }
+  .lt-pj__batch.is-dense .lt-pj__cell { padding: max(calc(28 * var(--u)), calc(6 * var(--u) + 12px)) calc(14 * var(--u)) calc(6 * var(--u)); border-radius: calc(14 * var(--u)); }
+  /* size container 放在沒有 padding、border 的內層：Safari 16.6 以前的 cqb 會把 padding、border 也算進去 */
+  .lt-pj__cell-in { flex: 1; min-width: 0; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--u)); }
+  .lt-pj__cell-slot { position: absolute; inset-block-start: calc(6 * var(--u)); inset-inline-start: calc(14 * var(--u)); font-family: var(--cs-font-en); font-size: max(11px, calc(22 * var(--u))); line-height: 1; font-weight: 800; color: var(--pj-tone-text, var(--cs-cyan-700)); }
   .lt-pj__cell-name {
-    max-inline-size: 100%; font-size: clamp(calc(22 * var(--u)), calc(100cqi / var(--lt-len, 3)), var(--pj-cell-max, calc(80 * var(--u))));
+    max-inline-size: 100%; font-size: clamp(calc(22 * var(--u)), calc(100cqi / var(--lt-len, 3)), min(var(--pj-cell-max, calc(80 * var(--u))), 54cqb));
     line-height: 1.15; font-weight: 900; letter-spacing: .06em; color: var(--pj-ink); overflow-wrap: anywhere;
+    /* 三十個字以上的顯示名稱最多兩行，後面用刪節號；主持台有完整的名字 */
+    flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   }
-  .lt-pj__cell-extra { max-inline-size: 100%; font-size: max(calc(18 * var(--u)), calc(var(--pj-cell-max, calc(80 * var(--u))) * .36)); font-weight: 700; color: var(--pj-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lt-pj__batch.is-dense .lt-pj__cell-extra { font-size: calc(18 * var(--u)); }
-  .lt-pj__cell-more { display: flex; align-items: center; justify-content: center; font-size: calc(28 * var(--u)); font-weight: 800; color: var(--pj-muted); }
+  .lt-pj__cell-extra { flex: none; max-inline-size: 100%; font-size: clamp(calc(18 * var(--u)), 20cqb, calc(var(--pj-cell-max, calc(80 * var(--u))) * .36)); line-height: 1.3; font-weight: 700; color: var(--pj-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lt-pj__pager { flex: none; margin: 0; display: flex; align-items: center; justify-content: center; min-block-size: var(--cs-size-tap); font-size: calc(28 * var(--u)); font-weight: 800; color: var(--pj-muted); }
+  .lt-pj__key.lt-pj__page { font-size: max(15px, calc(28 * var(--u))); font-weight: 800; }
 
   /* 下方：這個獎的得獎者、獎項順序。格子照 4 欄（獎項卡 5 欄）算寬度；列太多時這一區自己捲動（最多約 3 列、獎項卡 2 列） */
   .lt-pj__bottom { flex: none; min-width: 0; display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
@@ -670,6 +722,7 @@ onBeforeUnmount(() => {
 
   /* 角落 */
   .lt-pj__foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)) calc(24 * var(--u)); }
+  .lt-pj__warn { flex: 1 1 100%; margin: 0; padding: calc(8 * var(--u)) calc(20 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--cs-yellow-100); color: var(--cs-yellow-800); font-size: max(14px, calc(22 * var(--u))); font-weight: 700; }
   .lt-pj__brand { margin: 0; display: flex; align-items: baseline; gap: calc(12 * var(--u)); font-size: max(13px, calc(22 * var(--u))); color: var(--pj-muted); }
   .lt-pj__brand-name { font-weight: 800; }
   .lt-pj__url { font-family: var(--cs-font-en); font-weight: 700; }
@@ -713,6 +766,7 @@ onBeforeUnmount(() => {
   .lt-pj.is-portrait .lt-pj__hero { flex-direction: column; gap: calc(28 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__hero.is-batch { gap: calc(24 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__hero-text { flex: none; inline-size: 100%; max-inline-size: none; }
+  .lt-pj.is-portrait .lt-pj__hero.is-batch .lt-pj__hero-text { flex: 0 1 auto; block-size: 100%; }
   .lt-pj.is-portrait .lt-pj__mascot-circle { inline-size: calc(260 * var(--u)); block-size: calc(260 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__mascot-circle.is-wait { inline-size: calc(300 * var(--u)); block-size: calc(300 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__mascot-circle.is-small { inline-size: calc(180 * var(--u)); block-size: calc(180 * var(--u)); }

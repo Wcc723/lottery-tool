@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import * as draw from '../../lib/draw.mjs'
 import { resetSource, seeded, setSource } from '../../lib/rng.mjs'
 import {
-  BATCH_MAX, RECENT_MAX, SLOTS_MAX, batchLayout, canPickCards, cardGrid, cardStatus, kindAfter, pickAction, primaryFor, recentWinners, screenKind,
+  BATCH_MAX, BATCH_MAX_PORTRAIT, BATCH_MAX_SHORT, BATCH_WITH_LIST, RECENT_MAX, SLOTS_MAX, batchLayout, batchPage, canPickCards, cardGrid, cardStatus, kindAfter, pickAction, primaryFor, recentWinners, screenKind,
   slotItems, slotLayout, splitParen,
 } from './layout.mjs'
 
@@ -44,6 +44,23 @@ test('cardGrid、batchLayout', () => {
   assert.equal(batchLayout(100).rows, 5, `最多 ${BATCH_MAX} 格`)
   assert.equal(batchLayout(3, true).cols, 2)
   assert.equal(batchLayout(1, true).mascot, true)
+})
+
+test('batchLayout、batchPage：超過一頁就換頁，每個人剛好出現一次；超過 6 位整個畫面給這一批', () => {
+  for (const [portrait, short, max] of /** @type {[boolean, boolean, number][]} */ ([[false, false, BATCH_MAX], [true, false, BATCH_MAX_PORTRAIT], [false, true, BATCH_MAX_SHORT]])) {
+    for (const k of [1, 2, 6, 7, 10, 11, 12, 40, 41, 50, 200, 999]) {
+      const lay = batchLayout(k, portrait, short)
+      assert.ok(lay.size <= max)
+      if (short) assert.ok(lay.rows <= 3, '很矮的螢幕最多 3 列')
+      assert.ok(lay.cols * lay.rows >= lay.size, '一頁放得下 size 格')
+      assert.equal(lay.full, k > BATCH_WITH_LIST)
+      const seen = Array.from({ length: lay.pages }, (_, i) => batchPage(k, i, lay)).flatMap(({ from, to }) => Array.from({ length: to - from }, (_, i) => from + i))
+      assert.deepEqual(seen, Array.from({ length: k }, (_, i) => i), `${k} 位`)
+    }
+  }
+  const lay = batchLayout(200)
+  assert.deepEqual(batchPage(200, 5, lay), { page: 0, from: 0, to: 40 }, '最後一頁之後回到第一頁')
+  assert.deepEqual(batchPage(200, -1, lay), { page: 4, from: 160, to: 200 }, '第一頁往前到最後一頁')
 })
 
 test('primaryFor、kindAfter、screenKind', () => {

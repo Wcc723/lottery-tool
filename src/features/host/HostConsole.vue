@@ -406,7 +406,7 @@ useHotkeys({
                 <span class="lt-host__name" :style="tx.fit(batch[0].name)">{{ batch[0].name }}</span>
                 <span v-if="extra(batch[0])" class="lt-host__extra">{{ extra(batch[0]) }}</span>
               </template>
-              <ul v-else class="lt-host__multi">
+              <ul v-else class="lt-host__multi" :tabindex="batch.length > 4 ? 0 : undefined" @keydown.space.stop>
                 <li v-for="r in batch" :key="r.id" class="lt-host__multi-cell">
                   <span class="lt-host__multi-slot">{{ r.slot }}</span>
                   <span class="lt-host__multi-name" :style="tx.fit(r.name)">{{ r.name }}</span>
@@ -478,6 +478,7 @@ useHotkeys({
         </div>
 
         <p v-if="notice" class="lt-host__notice">{{ notice }}</p>
+        <p v-if="session.storageBlocked" class="lt-host__notice is-warn" role="status">{{ t('tool.storage.blocked') }}</p>
 
         <p class="lt-host__keys">
           <HostIcon name="keyboard" :size="16" />
@@ -616,9 +617,10 @@ useHotkeys({
   .lt-reel.lt-host__reel--cell { --lt-reel-max: 30px; --lt-reel-h: 34px; --lt-reel-min: 14px; }
 
   /* 一次好幾位 */
-  .lt-host__multi { inline-size: 100%; margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px; }
+  /* 一次抽幾十位時格子區自己捲動，下面的大按鈕才不用捲很遠 */
+  .lt-host__multi { box-sizing: border-box; max-block-size: min(60vh, 440px); overflow-y: auto; overscroll-behavior: contain; inline-size: 100%; margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px; }
   .lt-host__multi-cell {
-    position: relative; min-width: 0; min-block-size: 64px; padding: 10px 12px 8px; container-type: inline-size;
+    position: relative; min-width: 0; min-block-size: 64px; padding: 18px 12px 8px; container-type: inline-size;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     border: 2px solid var(--lt-tone-line, var(--cs-blue-200)); border-radius: 12px; background: var(--lt-tone-soft, var(--cs-blue-50));
   }
@@ -654,6 +656,7 @@ useHotkeys({
   .lt-host [aria-disabled='true']:not(.lt-host__draw) { opacity: .6; cursor: progress; }
   .lt-host button:disabled:not(.lt-host__draw):not(.lt-host__iconbtn) { opacity: .5; cursor: not-allowed; }
   .lt-host__notice { margin: 0; padding: 10px 14px; border-radius: var(--cs-radius-callout); background: var(--cs-soft); font-size: 15px; font-weight: 700; line-height: 1.6; }
+  .lt-host__notice.is-warn { background: var(--cs-yellow-100); color: var(--cs-yellow-800); }
   .lt-host__keys { margin: 0; display: flex; align-items: flex-start; gap: 8px; color: var(--cs-text-2); font-size: 13px; line-height: 2; }
   .lt-host__keys > svg { flex: none; margin-block-start: 6px; }
   .lt-host__keys .lt-kbd { margin-inline: 2px; }
