@@ -334,6 +334,8 @@ function onPresentClose() {
 
   /* 1 名單 */
   .lt-teams__list { font-family: var(--cs-font-code); font-size: 15px; }
+  /* 觸控裝置至少 16px：iPhone 的 Safari 點進比較小的輸入框會自動放大整個畫面 */
+  @media (pointer: coarse) { .lt-teams__list { font-size: 16px; } }
   .lt-teams__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
   .lt-teams__pill {
     display: inline-flex; align-items: center; gap: 6px; min-block-size: 32px; padding: 0 12px;
