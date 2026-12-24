@@ -143,6 +143,13 @@ export default async ({ browser, assert, log }) => {
     assert.ok(await mark(q, '.lt-host__absent-menu', '取消')); await q.click('[data-e2e]'); await sleep(40)
     await q.key(' ')
     assert.equal((await ids()).length, 3, '取消之後按空白鍵是抽')
+    // 先前用過滑鼠，之後改用鍵盤：在「下一個獎項」上按 Z 再取消，焦點留在「下一個獎項」
+    assert.ok(await mark(q, '.lt-host', '下一個獎項')); await q.click('[data-e2e]'); await sleep(40)
+    await q.key(' '); await sleep(40)
+    await q.evaluate(() => { document.querySelector('[data-e2e]').focus(); return true })
+    await q.key('z'); await q.waitFor(ASK); await q.key('Escape')
+    await q.waitFor(() => !document.querySelector('.lt-confirm[open]')); await sleep(40)
+    assert.match(await q.evaluate(() => document.activeElement.textContent), /下一個獎項/)
     assert.deepEqual(q.problems(), [])
     await q.close()
     log('手很快的時候也不會撤錯人')

@@ -199,13 +199,13 @@ function onSelect(prizeId: string) {
   showNotice(t('host.notice.selected', { prize: tx.prize(prize) }))
   nextTick(() => drawBtn.value?.focus())
 }
-async function doUndo() {
+async function doUndo(e?: Event) {
   if (busy.value || !session.event) return
   if (!session.canUndo) { showNotice(t('host.notice.nothingToUndo')); return }
   const undone = await session.askUndo(ui.confirm)
   if (undone) showNotice(session.undoText(undone))
-  // 都抽完之後撤銷：大按鈕這時才畫出來
-  if (byPointer) setTimeout(focusDraw)
+  // 都抽完之後撤銷：大按鈕這時才畫出來。用鍵盤撤的，焦點留在原來的地方
+  if (e instanceof MouseEvent && e.detail > 0) setTimeout(focusDraw)
 }
 function toggleProjector() {
   // 揭曉中也能開投影：主持台直接停在結果（結果早就決定了），投影接著顯示
