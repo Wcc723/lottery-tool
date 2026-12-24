@@ -387,6 +387,19 @@ export default async ({ browser, assert, log }) => {
     assert.equal(await count(p, '[data-wheel-stock]'), 0, '貼上的不帶庫存')
     assert.equal(await count(p, '[data-wheel-pct]'), 0)
 
+    // 沒有表頭的 CSV：部門不能上轉盤
+    await p.click('[data-wheel-paste]')
+    await p.waitFor(`${MODAL} textarea`)
+    await fill(p, `${MODAL} textarea`, '用戶 A,業務部\n用戶 B,行銷部\n用戶 C,業務部')
+    await p.click(`${MODAL} [data-wheel-dialog-ok]`)
+    await p.waitFor((s) => !document.querySelector(s), { args: [MODAL] })
+    assert.deepEqual(await texts(p, NAMES), ['用戶 A', '用戶 B', '用戶 C'])
+    await p.click('[data-wheel-paste]')
+    await p.waitFor(`${MODAL} textarea`)
+    await fill(p, `${MODAL} textarea`, '馬克杯\n帆布袋')
+    await p.click(`${MODAL} [data-wheel-dialog-ok]`)
+    await p.waitFor((s) => !document.querySelector(s), { args: [MODAL] })
+
     // 加在後面（Tab 分隔，例如從 Excel 複製）
     await p.click('[data-wheel-paste]')
     await p.waitFor(`${MODAL} textarea`)

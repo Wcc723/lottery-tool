@@ -474,7 +474,8 @@ const isNumCell = (c) => /^[+-]?\d+(?:\.\d+)?$/.test(c)
  *   - 一行一個、一行用 , ， 、 ; 隔開、多行裡用頓號或全形逗號隔開：每一格都是項目（多行時少數幾行有半形逗號，也照逗號切）
  *   - CSV（多數行有半形逗號）、Excel 複製的欄位（Tab）：第一列像表頭就拿掉，讀名稱那一欄（表頭是「姓名」「名稱」這類的那一欄，沒有就第一欄）。
  *     沒有表頭時，只有一欄是字、其他欄都是數字（「帆布袋, 2, 5」這種舊寫法、座號）就讀那一欄；
- *     CSV 有兩欄以上是字（「牛肉麵, 水餃」打好幾行）就每一格都是項目；Excel 的欄位一律讀第一欄
+ *     CSV 每一行的欄數都一樣（「王小明,業務部」好幾行）是表格，只讀第一個字的欄：不然部門也會上轉盤、被抽中（2026-12-24 內容查核）；
+ *     欄數不一樣才是隨手用逗號隔開的清單，每一格都是項目。Excel 的欄位一律讀第一欄
  * @param {unknown} text
  * @returns {{ name: string, weight: number, stock: number | null }[]}
  */
@@ -496,8 +497,9 @@ export function parseBulk(text) {
     } else {
       const width = Math.max(...rows.map((row) => row.length))
       const textCols = Array.from({ length: width }, (_, i) => i).filter((i) => rows.some((row) => (row[i] ?? '') !== '' && !isNumCell(row[i] ?? '')))
-      if (textCols.length >= 2 && r.mode === 'csv') cells = rows.flat()
-      else cells = rows.map((row) => row[textCols.length === 1 ? textCols[0] : 0] ?? '')
+      const table = rows.length >= 2 && rows.every((row) => row.length === width)
+      if (textCols.length >= 2 && r.mode === 'csv' && !table) cells = rows.flat()
+      else cells = rows.map((row) => row[textCols.length === 1 || (textCols.length > 1 && r.mode === 'csv') ? textCols[0] : 0] ?? '')
     }
   } else {
     for (const row of rows) for (const c of row) cells.push(...(r.mode === 'lines' ? c.split(',') : [c]))
