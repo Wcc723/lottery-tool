@@ -21,6 +21,14 @@ const stageEl = useTemplateRef<HTMLElement>('stageEl')
 const w = useNumbers(stageEl)
 const ids = { from: useId(), to: useId(), count: useId(), skip: useId(), skipHint: useId(), note: useId() }
 
+const seg = useTemplateRef<InstanceType<typeof SegControl>>('seg')
+/** 亮著的永遠是畫面上真的那一種：號碼太多、轉盤放不下時點「轉盤」還是號碼，把 radio 撥回來（值沒變，Vue 不會自己改）。範圍改小就自動換成轉盤 */
+function pickView(v: string | number) {
+  w.set({ view: v as View })
+  void nextTick(() => {
+    for (const el of (seg.value?.$el as HTMLElement | undefined)?.querySelectorAll('input') ?? []) el.checked = el.value === w.view.value
+  })
+}
 const views = computed(() => VIEWS.map((v) => ({ value: v, label: t(`view.${v}`), disabled: w.busy.value })))
 const text = (e: Event) => (e.target as HTMLInputElement).value
 const fromBad = computed(() => Number.isNaN(w.range.value.from))
@@ -89,7 +97,7 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
 <template>
   <div class="lt-np">
     <div class="lt-np__bar">
-      <SegControl :model-value="w.state.view" :options="views" :legend="t('view.legend')" hide-legend @update:model-value="(v: string | number) => w.set({ view: v as View })" />
+      <SegControl ref="seg" :model-value="w.view.value" :options="views" :legend="t('view.legend')" hide-legend @update:model-value="pickView" />
       <div class="lt-np__tools">
         <button type="button" class="b3d-lite lt-btn-sm lt-np__sound" :aria-pressed="w.sound.enabled.value ? 'true' : 'false'" data-np-sound @click="w.sound.toggle()">
           <WheelIcon :name="w.sound.enabled.value ? 'volume' : 'volume-off'" :size="16" />{{ t('sound') }}
@@ -123,11 +131,13 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
           @input="w.set({ count: text($event) })"
         >
       </div>
-      <label class="lt-check lt-np__keep">
-        <input type="checkbox" :checked="w.state.keepOut" :disabled="w.busy.value" data-np-keepout @change="w.set({ keepOut: ($event.target as HTMLInputElement).checked })">
-        <span>{{ t('keepOut') }}</span>
-      </label>
-      <span v-if="w.range.value.valid" class="lt-pill lt-np__left" role="status" data-np-left>{{ t('left', { n: w.pool.value.length }) }}</span>
+      <div class="lt-np__rule">
+        <label class="lt-check lt-np__keep">
+          <input type="checkbox" :checked="w.state.keepOut" :disabled="w.busy.value" data-np-keepout @change="w.set({ keepOut: ($event.target as HTMLInputElement).checked })">
+          <span>{{ t('keepOut') }}</span>
+        </label>
+        <span v-if="w.range.value.valid" class="lt-pill lt-np__left" role="status" data-np-left>{{ t('left', { n: w.pool.value.length }) }}</span>
+      </div>
     </div>
     <div v-if="note" :class="['lt-note', 'lt-np__note', w.problem.value && !w.exhausted.value ? 'lt-np__error' : 'lt-note--warn']" data-np-note>
       <span :id="ids.note">{{ note }}</span>
@@ -205,10 +215,11 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
   .lt-np .lt-btn-sm { gap: 6px; }
   .lt-np .lt-np__sound[aria-pressed="false"] { color: var(--cs-text-2); }
   .lt-np__range { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
-  .lt-np__input { inline-size: 132px; font-family: var(--cs-font-mono); font-size: 18px; font-weight: 700; }
+  .lt-np__input { inline-size: 156px; padding-inline: 12px; font-family: var(--cs-font-mono); font-size: 18px; font-weight: 700; }
   .lt-np .lt-pill { padding: 4px 12px; border-radius: var(--cs-radius-pill); background: var(--cs-soft); color: var(--cs-blue-800); font-size: 14px; font-weight: 700; }
-  .lt-np__keep { gap: 8px; min-block-size: 48px; }
-  .lt-np__left { margin-block-end: 8px; }
+  .lt-np__rule { display: flex; align-items: center; gap: 14px; min-inline-size: 0; }
+  .lt-np__keep { gap: 8px; min-inline-size: 0; min-block-size: 48px; }
+  .lt-np__left { flex: none; white-space: nowrap; }
   .lt-np__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
   .lt-np__error { border: 1px solid var(--cs-red-200); background: var(--cs-red-50); color: var(--cs-red-800); }
 
@@ -251,10 +262,12 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
   @media (max-width: 767px) {
     .lt-np { gap: 14px; }
     .lt-np__main { grid-template-columns: minmax(0, 1fr); }
-    .lt-np__range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .lt-np__input { inline-size: 100%; }
-    .lt-np__keep { grid-column: 1 / 3; min-block-size: var(--cs-size-tap); font-size: 15px; line-height: 1.35; }
-    .lt-np__left { grid-column: 3; justify-self: end; align-self: center; margin-block-end: 0; }
+    /* 從、到要看得到完整的九位數（字小於 16px 時 iOS 會放大畫面） */
+    .lt-np__range { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 7fr) minmax(0, 5fr); gap: 10px 8px; }
+    .lt-np__input { inline-size: 100%; padding-inline: 6px; font-size: 16px; appearance: textfield; }
+    .lt-np__input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+    .lt-np__rule { grid-column: 1 / -1; justify-content: space-between; gap: 10px; }
+    .lt-np__keep { min-block-size: var(--cs-size-tap); font-size: 15px; line-height: 1.35; }
     .lt-np__full { display: none; }
   }
 }
