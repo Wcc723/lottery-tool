@@ -57,6 +57,8 @@ export const defaultView = (code) => (code === 'zh-tw' ? 'numbers' : 'wheel')
 /** @param {string} code @returns {NumbersState} */
 export const emptyState = (code) => ({ view: defaultView(code), from: '1', to: '10', count: '1', excludeText: '', keepOut: true, log: [], rot: START_ROT })
 
+/** 解析時代表「到」的字元：使用者打不出來，才不會跟打錯的字混在一起 */
+const TO = '\u0001'
 /**
  * 跳過的號碼：「3、7、20-25」，頓號、逗號、空格都能隔開，全形數字與「到」「~」也收，負數寫 -3、-5--2。
  * 減號前面有空格、後面沒有的是負號：「2 -3」是 2 和 -3，「2 - 3」「2-3」才是範圍。
@@ -64,18 +66,20 @@ export const emptyState = (code) => ({ view: defaultView(code), from: '1', to: '
  * @param {string} text @returns {{ ranges: [number, number][], unread: string[] }}
  */
 export function parseSkip(text) {
-  const clean = String(text ?? '').normalize('NFKC').replace(/[−–—]/g, '-').replace(/(\d)(?:\s*(?:to|到|至|~|〜)\s*|\s+-\s+|-\s*)(?=-?\d)/gi, '$1..')
+  const clean = String(text ?? '').normalize('NFKC').replace(/[−–—]/g, '-').replace(/(\d)(?:\s*(?:to|到|至|~|〜)\s*|\s+-\s+|-\s*)(?=-?\d)/gi, `$1${TO}`)
   /** @type {[number, number][]} */
   const ranges = []
   /** @type {string[]} */
   const unread = []
   for (const part of clean.split(/[\s,、;]+/).filter(Boolean)) {
-    const m = /^(-?\d{1,12})(?:\.\.(-?\d{1,12}))?$/.exec(part)
-    if (!m) { unread.push(part.replaceAll('..', '-')); continue }
+    const m = /^(-?\d{1,12})(?:\u0001(-?\d{1,12}))?$/.exec(part)
+    if (!m) { unread.push(part.replaceAll(TO, '-')); continue }
     const a = Number(m[1])
     const b = m[2] === undefined ? a : Number(m[2])
     ranges.push(a <= b ? [a, b] : [b, a])
   }
+  // 剛好到上限：後面可能被切掉了，不能當成完整的清單
+  if (clean.length >= MAX_SKIP_TEXT) unread.push('…')
   return { ranges, unread }
 }
 
@@ -288,7 +292,7 @@ export function sanitizeState(raw, code) {
   s.from = digits(r.from, s.from)
   s.to = digits(r.to, s.to)
   s.count = digits(r.count, s.count)
-  s.excludeText = text(r.excludeText, '', MAX_SKIP_TEXT)
+  s.excludeText = typeof r.excludeText === 'string' ? r.excludeText.slice(0, MAX_SKIP_TEXT) : ''
   s.keepOut = typeof r.keepOut === 'boolean' ? r.keepOut : true
   for (const b of r.log.slice(-MAX_LOG)) {
     if (!Array.isArray(b)) continue

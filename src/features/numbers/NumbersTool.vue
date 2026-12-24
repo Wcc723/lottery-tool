@@ -54,7 +54,7 @@ function onEnter(e: KeyboardEvent) {
 
 /** 按住 Enter 不放：按鈕會一直重複按，只算第一次（空白鍵是放開才算，不會） */
 function onHold(e: KeyboardEvent) {
-  if (e.repeat && e.key === 'Enter') e.preventDefault()
+  if (e.repeat && e.key === 'Enter' && e.target instanceof HTMLButtonElement) e.preventDefault()
 }
 /** 「全部放回」與「復原」在同一個位置互換：按完把焦點交給換上來的那個 */
 const acts = useTemplateRef<HTMLElement>('acts')

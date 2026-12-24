@@ -267,6 +267,9 @@ export default async ({ browser, assert, log }) => {
     await fill(q, 'to', '300')
     assert.equal(await lit(), 'numbers', '點了亮著的號碼，範圍改小也不換')
     await view(q, 'wheel')
+    await q.click('[data-np-reset]')
+    assert.equal(await has(q, '.lt-np__stage [data-wheel-reading]'), false, '還沒抽，指針下面不寫')
+    await q.click('[data-np-undo]')
     const [w] = await draw(q, 1)
     assert.equal(await text(q, '.lt-np__stage [data-wheel-reading]'), String(w), '格子太窄時指針下寫號碼')
     await q.click('[data-np-reset]')
@@ -361,6 +364,13 @@ export default async ({ browser, assert, log }) => {
       assert.ok(await d.evaluate(() => document.querySelector('[data-np-to]').readOnly), '兩邊同時在播')
       for (const x of [d, e]) await x.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 2)
       assert.deepEqual((await flat(d)).sort(), [1, 2], '兩邊各拿一個')
+      // 通知還沒到（同一頁自己寫的不會有 storage 事件）：播完不能蓋掉別人剛存的，結果框還是自己抽的那個
+      await d.click('[data-np-reset]')
+      await press(d)
+      const own = await d.evaluate((k) => { const v = JSON.parse(localStorage.getItem(k)); const n = v.data.log.flat()[0]; v.data.log.push([3 - n]); localStorage.setItem(k, JSON.stringify(v)); return n }, KEY)
+      await d.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 2)
+      assert.deepEqual(await flat(d), [own, 3 - own], '播完沒有蓋掉別人存的')
+      assert.deepEqual(await nums(d, '.lt-np__stage [data-np-num]'), [own], '結果框是自己抽的')
       assert.deepEqual([...d.problems(), ...e.problems()], [])
       await Promise.all([d.close(), e.close()])
     }

@@ -370,6 +370,26 @@
           "gemini",
           "codex"
         ]
+      },
+      "modes.numpick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": null,
+        "c": "682d43bd3d79",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "cards.numpick": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": null,
+        "c": "2a25a39b4042",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],

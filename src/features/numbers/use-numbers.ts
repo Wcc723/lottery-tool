@@ -9,7 +9,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, type Ref } from 'vue'
 import { useI18n } from '../../i18n'
 import { sample } from '../../lib/rng.mjs'
-import { decodeSaved, fingerprint } from '../../lib/persist.mjs'
+import { decodeSaved } from '../../lib/persist.mjs'
 import { persistKey, usePersist } from '../../composables/use-persist'
 import { announce } from '../../composables/use-announce'
 import { prefersReducedMotion } from '../../composables/use-reduced-motion'
@@ -48,6 +48,8 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   const rollDelays = shallowRef<number[]>([])
   /** 「全部放回」之前的紀錄與轉盤角度：可以復原，直到下一次抽 */
   const undoLog = shallowRef<Pick<NumbersState, 'log' | 'rot'> | null>(null)
+  /** 結果框要留著的這批：抽的時候另一個分頁也抽了，紀錄最後一批是別人的，結果框還是顯示這個分頁剛抽的 */
+  const held = shallowRef<number[] | null>(null)
   const sound = useWheelSound(i18n.locale)
 
   let spinPlan: NumberSpin | null = null
@@ -63,7 +65,7 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   const all = computed(() => N.numbersOf(shown.value))
   const out = computed(() => N.outOf(state))
   const pool = computed(() => N.poolOf(all.value, out.value))
-  const last = computed(() => N.lastOf(state))
+  const last = computed(() => held.value ?? N.lastOf(state))
   const drawn = computed(() => state.log.flat())
   const recent = computed(() => N.recentOf(state, N.SHOWN_MAX))
   /** 這次會抽幾個：不夠就全部 */
@@ -76,14 +78,17 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   const secs = computed(() => (view.value === 'wheel' ? N.numberSectors(all.value, wheel.value) : []))
   const many = computed(() => secs.value.length > LABEL_LIMIT)
   const layouts = computed(() => (many.value ? [] : N.numberLabels(secs.value, all.value)))
-  const showReading = computed(() => secs.value.length > 0 && (many.value || labelsDropped(layouts.value)))
-  const reading = computed(() => (showReading.value ? readingAt(secs.value, curRot.value) : ''))
-  /** 指針停著的號碼是不是這次抽到的（改過範圍之後就不是了；起始位置在兩格的交界，不算停在哪一個） */
+  /** 這次轉盤停的號碼：一個一個轉的是最後一個，太多個只轉一次的是第一個 */
+  const stop = computed(() => last.value[last.value.length <= N.SPIN_EACH_MAX ? last.value.length - 1 : 0])
+  /** 指針停著的號碼：不是這次停的那個就是 null（改過範圍、還沒抽；起始位置在兩格的交界，不算停在哪一個） */
   const pointed = computed(() => {
-    if (state.rot === N.START_ROT) return null
+    if (busy.value || state.rot === N.START_ROT) return null
     const at = readingAt(secs.value, state.rot)
-    return !busy.value && last.value.some((n) => String(n) === at) ? at : null
+    return at === String(stop.value) ? at : null
   })
+  /** 格子太窄、寫不下號碼時，指針下面寫現在指著哪個；沒停在這次的號碼上就不寫 */
+  const showReading = computed(() => secs.value.length > 0 && (many.value || labelsDropped(layouts.value)) && (busy.value || pointed.value !== null))
+  const reading = computed(() => (showReading.value ? readingAt(secs.value, curRot.value) : ''))
   const ariaLabel = computed(() => t(pointed.value === null ? 'stage.aria' : 'stage.ariaAt', { n: secs.value.length, at: pointed.value ?? '' }))
 
   /** 全部跳過時畫的也是現在的範圍，才點得回來 */
@@ -114,11 +119,10 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     return r.nums.map((_, i) => ({ num: stopped.value[i] ?? null, strip: null, delay: 0 }))
   })
 
-  // 比 usePersist 早註冊：卸載時先記下抽到一半的結果，usePersist 的 onBeforeUnmount 才寫得到
   onBeforeUnmount(() => {
-    window.removeEventListener('pagehide', onPageHide)
     window.removeEventListener('storage', onStorage)
-    onPageHide()
+    window.removeEventListener('pageshow', onStorage)
+    dropRun()
   })
 
   function dropRun() {
@@ -133,58 +137,59 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     if (!s) return false
     dropRun()
     undoLog.value = null
+    held.value = null
     Object.assign(state, s)
     rest()
     return true
   }
   /**
-   * 存檔。正在抽的時候連這次的結果一起存：結果按下去就決定了，先存才不會關掉分頁就不見，
-   * 另一個分頁也才知道這幾個號碼不能再抽。
-   * 掛載時 usePersist 量「一開始的樣子」的那次回 undefined：這頁有動過才存（watch 給固定值），
-   * 改回跟一開始一樣也照存，不然另一個分頁不知道紀錄清掉了
+   * 存檔與兩個分頁。規則只有一條：每個動作（抽、改設定、放回、復原）先讀最新的存檔、改、馬上寫，其他時候都不寫。
+   * 抽的時候一按下去就把結果存好，動畫播完或離開頁面都不用再寫：關掉分頁不會掉，另一個分頁也馬上知道這幾個號碼抽過了。
+   * watch 給固定值，usePersist 不會自己排寫入；掛載時它量「一開始的樣子」的那次回 undefined，
+   * 之後改回跟一開始一樣也照存，不然另一個分頁不知道紀錄清掉了
    */
   let ready = false
-  const persist = usePersist<NumbersState | undefined>('numpick', {
-    locale: i18n.locale, version: VERSION, load: apply, watch: () => 0,
-    save: () => {
-      if (!ready) return undefined
-      const s = N.toSaved(state)
-      if (run.value) N.record(s, run.value.nums)
-      return s
-    },
-  })
-  /**
-   * 同一頁開了兩個分頁：另一個分頁存了，這邊就換成存檔現在的樣子，兩邊才不會抽到同一個號碼、後存的蓋掉前一份。
-   * 只讀不寫，兩邊才不會來回寫個沒完；讀現在的存檔、不看事件帶的值，因為事件會排隊，帶的可能已經舊了。正在抽就等抽完再換
-   */
-  let stale = false
-  function sync() {
-    stale = false
-    let raw: string | null
-    try { raw = window.localStorage.getItem(persistKey('numpick', i18n.locale)) } catch { return }
-    const data = raw === null ? N.emptyState(i18n.locale) : decodeSaved(raw, VERSION)?.data
-    if (data && fingerprint(data) !== fingerprint(N.toSaved(state))) apply(data)
+  const persist = usePersist<NumbersState | undefined>('numpick', { locale: i18n.locale, version: VERSION, load: apply, watch: () => 0, save: snapshot })
+  /** 正在抽的時候，這次的結果畫面上還沒公布，存檔裡已經有了 */
+  function snapshot() {
+    if (!ready) return undefined
+    const s = N.toSaved(state)
+    if (run.value) N.record(s, run.value.nums)
+    return s
   }
-  function onStorage(e: StorageEvent) {
-    if (e.key !== null && e.key !== persistKey('numpick', i18n.locale)) return
-    if (busy.value) stale = true
-    else sync()
+  /** 最近一次讀到或寫進去的存檔：不一樣才是別的分頁動過。寫不進去（瀏覽器擋、滿了）時不會變，就照這個分頁自己的走 */
+  let seen: string | null = null
+  function readRaw() {
+    try { return window.localStorage.getItem(persistKey('numpick', i18n.locale)) } catch { return seen }
+  }
+  function sync() {
+    const raw = readRaw()
+    if (raw === seen) return false
+    seen = raw
+    const data = raw === null ? N.emptyState(i18n.locale) : decodeSaved(raw, VERSION)?.data
+    return !!data && apply(data)
+  }
+  function save() {
+    persist.saveNow()
+    seen = readRaw()
+  }
+  function onStorage() {
+    if (!busy.value) sync()
   }
 
   const list = (nums: readonly number[]) => nums.join(t('separator'))
 
-  /** 公布：記進紀錄、念出來 */
+  /** 公布：記進畫面上的紀錄、念出來。存檔在按下去的時候就寫好了 */
   function finish() {
     const r = run.value
     if (!r) return
-    if (r.view === 'wheel') {
-      // 正在轉最後一個：停在算好的角度。還沒輪到最後一個就收尾（離開頁面、減少動態效果）：指針直接停到它那一格
-      const p = spinPlan && r.i === r.each.length - 1 ? spinPlan : N.spinTo(wheel.value.nums, r.each[r.each.length - 1], state.rot, 1)
-      state.rot = mod360(p.to)
-    }
+    if (spinPlan) state.rot = mod360(spinPlan.to)
     dropRun()
+    held.value = null
     N.record(state, r.nums)
-    curRot.value = state.rot
+    // 抽的時候另一個分頁也動過：紀錄換成最新的（已經有這批）
+    if (sync()) held.value = r.nums
+    rest()
     announce(`${t('live.result', { list: list(r.nums) })}${state.keepOut ? ` ${t('left', { n: pool.value.length })}` : ''}`)
   }
   /** 只捲剛好看得到的距離；抽的時候已經捲去看別的地方就不拉回來 */
@@ -197,14 +202,8 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
       root?.querySelector('[data-np-result]')?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
     })
   }
-  /** 公布完：抽的時候另一個分頁也存過，存檔裡已經有兩邊的，換成那一份；沒有就存自己的（多了指針停的位置） */
-  function settle() {
-    finish()
-    if (stale) sync()
-    else persist.saveNow()
-  }
   function done() {
-    settle()
+    finish()
     sound.end()
     showResult()
   }
@@ -260,6 +259,7 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     if (busy.value) return
     // 按按鈕是使用者手勢：這時才建 AudioContext
     sound.unlock()
+    sync()
     if (!canDraw.value || count.value === null) { announce(problem.value, { assertive: true }); return }
     const nums = N.draw(pool.value, count.value)
     const v = view.value
@@ -267,8 +267,8 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     else trackDraw('numbers')
     undoLog.value = null
     run.value = { nums, view: v, each: nums.length <= N.SPIN_EACH_MAX ? nums : nums.slice(0, 1), i: 0 }
+    save()
     if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') { done(); return }
-    persist.saveNow()
     if (v === 'numbers') { startReels(nums); return }
     startSpin(performance.now())
     raf = requestAnimationFrame(stepWheel)
@@ -277,44 +277,53 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   /* ---------- 設定：抽的時候都不理，號碼不能在動畫底下變 ---------- */
   /** 轉盤上的號碼變了：指針指著的不是這次抽到的，就轉到這次停的那個號碼；它不在轉盤上（或還沒抽）就回到兩格的交界 */
   function rest() {
+    const n = stop.value
     if (secs.value.length && pointed.value === null) {
-      const n = last.value[last.value.length <= N.SPIN_EACH_MAX ? last.value.length - 1 : 0]
       state.rot = wheel.value.nums.includes(n) ? mod360(N.spinTo(wheel.value.nums, n, state.rot, 1).to) : N.START_ROT
     }
     curRot.value = state.rot
   }
   function set(patch: Partial<Pick<NumbersState, 'view' | 'from' | 'to' | 'count' | 'excludeText' | 'keepOut'>>) {
     if (busy.value) return
+    sync()
     Object.assign(state, patch)
     rest()
-    persist.schedule()
+    save()
   }
-  const toggleSkip = (n: number) => set({ excludeText: N.toggleSkip(state.excludeText, n, t('separator')) })
+  function toggleSkip(n: number) {
+    if (!busy.value) sync()
+    set({ excludeText: N.toggleSkip(state.excludeText, n, t('separator')) })
+  }
   function putBack() {
-    if (busy.value || !state.log.length) return
+    if (busy.value) return
+    sync()
+    if (!state.log.length) return
     undoLog.value = { log: state.log.map((b) => [...b]), rot: state.rot }
     state.log = []
+    held.value = null
     rest()
-    persist.saveNow()
+    save()
     announce(t('live.reset'))
   }
   function undo() {
-    if (busy.value || !undoLog.value) return
+    if (busy.value) return
+    // 放回之後另一個分頁又抽過：已經沒有得復原（sync 會清掉 undoLog）
+    sync()
+    if (!undoLog.value) return
     Object.assign(state, undoLog.value)
     undoLog.value = null
     rest()
-    persist.saveNow()
+    save()
     announce(t('live.undone'))
   }
 
-  function onPageHide() {
-    if (run.value) settle()
-  }
   onMounted(() => {
     ready = true
+    seen = readRaw()
     sound.prepare()
-    window.addEventListener('pagehide', onPageHide)
     window.addEventListener('storage', onStorage)
+    // 從上一頁回來（bfcache）：離開時收不到通知
+    window.addEventListener('pageshow', onStorage)
   })
   provideWheelStage({ state, curRot, secs, layouts, ariaLabel, spin: draw, many, showReading, reading, canSpin: canDraw })
 

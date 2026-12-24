@@ -110,6 +110,8 @@ test('點號碼牌：點一下加、再點一下拿掉，連續三個以上才�
   assert.deepEqual(range(-5, 5, '-4--2').skipped, [-4, -3, -2])
   assert.equal(N.toggleSkip('20-25', 4, ', '), '4, 20-25', '範圍外打好的留著')
   assert.equal(N.toggleSkip('abc 4', 7, ', '), '4, 7, abc', '看不懂的也留著')
+  const typo = N.toggleSkip('1....3', 5, ', ')
+  assert.deepEqual(N.parseSkip(typo), { ranges: [[5, 5]], unread: ['1....3'] }, '打錯的字點完號碼牌還是打錯的字')
   assert.equal(N.toggleSkip('1-100000, 3-9', 5, ', '), '1-4, 6-100000', '重疊的範圍一起拿掉')
 })
 
@@ -204,5 +206,6 @@ test('同一段貼一千次也只展開一次；改過的存檔，欄位顯示�
   const s = N.sanitizeState({ log: [], from: '１', to: '1.5', count: ' 3 ' }, 'en')
   assert.deepEqual([s.from, s.to, s.count], ['1', '', '3'])
   const longest = Array.from({ length: 99999 }, (_, i) => String(-999999999 + i)).join(', ')
-  assert.ok(longest.length <= N.MAX_SKIP_TEXT, '最長的清單也放得下')
+  assert.equal(range(-999999999, -999900000, longest).count, 1, '最長的清單也放得下')
+  assert.deepEqual(range(1, 5, '1'.padEnd(N.MAX_SKIP_TEXT, ' ')).unread, ['…'], '到上限就不能當成完整的')
 })
