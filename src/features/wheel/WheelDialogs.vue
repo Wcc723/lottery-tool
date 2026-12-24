@@ -2,7 +2,7 @@
 /**
  * 轉盤頁的對話框，一個 <dialog>（showModal，蓋得住錨定廣告、外面 inert）換不同內容：
  *   confirm(opts)  清空項目、清除紀錄、離開攤位模式；回 Promise<boolean>
- *   paste()        貼上清單（也可以匯入 CSV、TXT 檔）：取代目前的項目或加在後面；一律權重 1（wheel.mjs 的 parseBulk）
+ *   paste()        貼上清單（也可以匯入 CSV、TXT 檔）：取代目前的項目或加在後面；一律權重 1（wheel.mjs 的 readBulk）
  * 「數字 1 到 N」與換預設的對話框，站長 2026-12-10 拿掉預設清單時一起拿掉了。
  * 編輯一個項目的對話框是另一個（WheelItemDialog.vue）。
  * Esc、取消都是 false；收尾只掛在 close。內容只在開著時畫（SSR 只有一個空的 <dialog>）。
@@ -11,7 +11,7 @@
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useI18n } from '../../i18n'
 import { useWheel } from './use-wheel'
-import { MAX_ITEMS, parseBulk } from './wheel.mjs'
+import { MAX_ITEMS } from './wheel.mjs'
 import TextDropZone from '../../components/TextDropZone.vue'
 import WheelIcon from './WheelIcon.vue'
 
@@ -73,8 +73,7 @@ function paste() {
 
 function submit() {
   if (kind.value === 'paste') {
-    const rows = parseBulk(pasteText.value)
-    const r = w.paste(rows, pasteMode.value === 'append')
+    const r = w.paste(pasteText.value, pasteMode.value === 'append')
     if (!r.ok) {
       error.value = r.reason === 'tooMany' ? t('dialogs.paste.tooMany', { max: MAX_ITEMS, n: r.count }) : t('dialogs.paste.empty')
       document.getElementById(fieldId)?.focus()

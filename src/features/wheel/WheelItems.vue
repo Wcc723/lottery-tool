@@ -91,6 +91,12 @@ watch(() => w.state.items.length, (n) => {
   }
 })
 
+/** 按完那一列就收起來了：焦點到「新增」 */
+async function everyCell() {
+  w.useEveryCell()
+  await nextTick()
+  if (!w.oneColumnOn.value) addButton()?.focus() // 超過上限沒換成：留在原地，上面有提醒
+}
 async function restore(id: string) {
   w.restore(id)
   await nextTick()
@@ -116,6 +122,11 @@ async function restoreAll() {
           <WheelIcon name="plus" :size="16" />{{ t('items.add') }}
         </button>
       </div>
+    </div>
+
+    <div v-if="w.oneColumnOn.value" class="lt-wheel-items__note" data-wheel-onecol>
+      <p>{{ t('items.oneColumn.note') }}</p>
+      <button type="button" class="lt-wheel-textbtn" data-wheel-everycell @click="everyCell">{{ t('items.oneColumn.all') }}</button>
     </div>
 
     <ul v-if="shown.length" class="lt-wheel-items__list" :aria-labelledby="ids.h">
@@ -280,6 +291,12 @@ async function restoreAll() {
   .lt-wheel-quick .lt-wheel-quick__btn { flex: 1 1 auto; gap: 8px; }
 
   .lt-wheel-items__removed { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: var(--cs-size-border) dashed var(--cs-line-2); border-radius: var(--cs-radius-tile); }
+  .lt-wheel-items__note {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-block-end: 8px; padding: 8px 14px;
+    border-radius: var(--cs-radius-input); background: var(--cs-yellow-100); color: var(--cs-yellow-800); font-size: 15px; line-height: 1.6;
+  }
+  .lt-wheel-items__note p { margin: 0; flex: 1 1 14em; }
+  .lt-wheel-items__note .lt-wheel-textbtn { margin-inline: -8px; }
   .lt-wheel-items__removed-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .lt-wheel-items__removed-title { color: var(--cs-text-2); font-size: 14px; font-weight: 700; }
   .lt-wheel-items__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }

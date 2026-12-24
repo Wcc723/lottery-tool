@@ -476,16 +476,19 @@ const isNumCell = (c) => /^[+-]?\d+(?:\.\d+)?$/.test(c)
  *     沒有表頭時，只有一欄是字、其他欄都是數字（「帆布袋, 2, 5」這種舊寫法、座號）就讀那一欄；
  *     CSV 每一行的欄數都一樣（「王小明,業務部」好幾行）是表格，只讀第一個字的欄：不然部門也會上轉盤、被抽中（2026-12-24 內容查核）；
  *     欄數不一樣、或逗號後面有空格（「牛肉麵, 水餃」）是隨手打的清單，每一格都是項目。Excel 的欄位一律讀第一欄
+ * @typedef {{ name: string, weight: number, stock: number | null }} BulkRow
  * @param {unknown} text
- * @returns {{ name: string, weight: number, stock: number | null }[]}
+ * @returns {{ rows: BulkRow[], all: BulkRow[] | null }} all：rows 只取了表格的一欄時，每一格都當項目的樣子。
+ *   隨手打的「牛肉麵,水餃」好幾行跟「姓名,部門」的 CSV 長得一樣，分不出來：先只取一欄，畫面上讓人改（items.oneColumn）
  */
-export function parseBulk(text) {
+export function readBulk(text) {
   const r = parseNames(text, { header: false })
-  if (!r.count) return []
+  if (!r.count) return { rows: [], all: null }
   /** @type {string[][]} */
   let rows = r.rows.map((row) => row.map((c) => String(c == null ? '' : c).trim()))
   /** @type {string[]} */
   let cells = []
+  let oneColumn = false
   if (r.mode === 'csv' || r.mode === 'tsv') {
     let col = 0
     const head = rows[0].filter((c) => c !== '')
@@ -500,19 +503,27 @@ export function parseBulk(text) {
       const typed = /,[ \u3000]/.test(String(text).replace(/(^|,)"(?:[^"\n]|"")*"/gm, '$1')) // 程式匯出的 CSV 逗號後面不會有空格
       const table = !typed && rows.length >= 2 && rows.every((row) => row.length === width)
       if (textCols.length !== 1 && r.mode === 'csv' && !table) cells = rows.flat()
-      else cells = rows.map((row) => row[textCols.length === 1 || (textCols.length > 1 && r.mode === 'csv') ? textCols[0] : 0] ?? '')
+      else {
+        oneColumn = textCols.length >= 2 && r.mode === 'csv'
+        cells = rows.map((row) => row[textCols.length === 1 || (textCols.length > 1 && r.mode === 'csv') ? textCols[0] : 0] ?? '')
+      }
     }
   } else {
     for (const row of rows) for (const c of row) cells.push(...(r.mode === 'lines' ? c.split(',') : [c]))
   }
-  /** @type {{ name: string, weight: number, stock: number | null }[]} */
-  const out = []
-  for (const c of cells) {
-    const name = c.trim().slice(0, MAX_NAME)
-    if (name) out.push({ name, weight: 1, stock: null })
+  const make = (/** @type {string[]} */ list) => {
+    /** @type {BulkRow[]} */
+    const out = []
+    for (const c of list) {
+      const name = c.trim().slice(0, MAX_NAME)
+      if (name) out.push({ name, weight: 1, stock: null })
+    }
+    return out
   }
-  return out
+  return { rows: make(cells), all: oneColumn ? make(rows.flat()) : null }
 }
+/** @param {unknown} text @returns {BulkRow[]} */
+export const parseBulk = (text) => readBulk(text).rows
 
 /* ---------- 改項目（呼叫端傳 reactive 的 state，畫面跟著變） ---------- */
 

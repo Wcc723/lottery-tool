@@ -16,7 +16,7 @@
  *   - 項目欄空的時候的大輸入框（WheelItems）：quickAdd 照「貼上清單」的規則加進來（一律權重 1）；它把輸入框登記在 quickField，
  *     轉盤上沒有任何項目時按「轉」，焦點跳過去
  */
-import { computed, inject, onBeforeUnmount, onMounted, provide, reactive, ref, watch, type InjectionKey } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, shallowRef, watch, type InjectionKey } from 'vue'
 import { useI18n } from '../../i18n'
 import { usePersist } from '../../composables/use-persist'
 import { useSaves } from '../../composables/use-saves'
@@ -146,6 +146,7 @@ function createWheelStore() {
     const s = W.sanitizeState(data)
     if (!s) return false
     dropSpin()
+    oneColumn.value = null // 換了一份：項目的 id 會重複，提示不能留著
     Object.assign(state, s)
     curRot.value = s.rot
     return true
@@ -225,6 +226,7 @@ function createWheelStore() {
     }
     // 按「轉」是使用者手勢：這時才建 AudioContext（iOS Safari 要這樣才有聲音）
     sound.unlock()
+    oneColumn.value = null
     // 真的開始轉才送（正在轉、沒有項目、全部送完都在上面擋掉）；轉盤鈕、攤位模式、空白鍵、「拿掉再轉」都經過這裡，一次只送一筆
     track('lottery_spin')
     if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
@@ -254,6 +256,7 @@ function createWheelStore() {
       if (!id) tell(t('notices.maxItems', { max: W.MAX_ITEMS }), 'warn')
       return null
     }
+    oneColumn.value = null
     announce(t(id ? 'live.updated' : 'live.added', { name: it.name }))
     return it
   }
@@ -269,18 +272,39 @@ function createWheelStore() {
     if (busy()) return
     state.options[name] = !state.options[name]
   }
-  function paste(rows: ReturnType<typeof W.parseBulk>, append: boolean) {
+  /** 剛貼上的只取了表格的一欄：項目清單上面有一行提示，可以改成每一格都是項目。轉了、改了項目、換了一份就收起來 */
+  const oneColumn = shallowRef<{ ids: string[]; all: W.BulkRow[] } | null>(null)
+  const oneColumnOn = computed(() => !!oneColumn.value && !spinning.value && oneColumn.value.ids.every((id) => state.items.some((it) => it.id === id)))
+  function paste(text: string, append: boolean) {
     if (busy()) return { ok: false as const, reason: 'busy' as const, count: 0 }
-    const r = W.pasteItems(state, rows, { append })
+    const read = W.readBulk(text)
+    const r = W.pasteItems(state, read.rows, { append })
     if (r.ok) {
       curRot.value = state.rot
-      announce(t('live.pasted', { n: r.added }))
+      // 每一格都加會超過上限的，一定是真的表格：不提
+      const all = read.all && state.items.length - r.added + read.all.length <= W.MAX_ITEMS ? read.all : null
+      oneColumn.value = all ? { ids: state.items.slice(-r.added).map((it) => it.id), all } : null
+      // 等「貼上清單」的對話框關掉再播報：寫在關掉的對話框裡，報讀器念不到
+      void nextTick(() => announce(t('live.pasted', { n: r.added }) + (all ? ` ${t('items.oneColumn.note')}` : '')))
     }
     return r
   }
+  /** 「改成每格都加入」：剛加的那幾個換成每一格 */
+  function useEveryCell() {
+    const o = oneColumn.value
+    if (busy() || !o || !oneColumnOn.value) return
+    const others = state.items.filter((it) => !o.ids.includes(it.id))
+    // 之後又加了項目，放不下了就不動
+    if (others.length + o.all.length > W.MAX_ITEMS) { oneColumn.value = null; tell(t('notices.maxItems', { max: W.MAX_ITEMS }), 'warn'); return }
+    state.items = others
+    W.pasteItems(state, o.all, { append: true })
+    curRot.value = state.rot
+    oneColumn.value = null
+    announce(t('items.oneColumn.live', { n: state.items.length }))
+  }
   /** 項目欄空的時候的大輸入框：照「貼上清單」的規則（一律權重 1），空的轉盤直接加進來 */
   function quickAdd(text: string) {
-    return paste(W.parseBulk(text), true)
+    return paste(text, true)
   }
   function clearItems() {
     if (busy()) return
@@ -341,7 +365,7 @@ function createWheelStore() {
     itemsSummary, logSummary, ariaLabel,
     displayName, leftText, resultMetaText, pctText,
     persist, saves, tell,
-    spin, newItemColor, saveItem, removeItem, toggle, paste, quickAdd, clearItems,
+    spin, newItemColor, saveItem, removeItem, toggle, paste, oneColumnOn, useEveryCell, quickAdd, clearItems,
     restore, restoreAll, clearLog, exportCsv,
   }
 }

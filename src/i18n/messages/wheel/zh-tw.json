@@ -1,11 +1,11 @@
 {
   "$meta": {
-    "updatedAt": null,
+    "updatedAt": "2026-12-24",
     "firstReviewedAt": "2026-12-03",
     "review": {
       "meta.title": {
         "by": "ai-cross",
-        "at": "2026-12-23",
+        "at": "2026-12-24",
         "s": null,
         "c": "d8cba9654c8b",
         "ai": [
@@ -15,7 +15,7 @@
       },
       "meta.description": {
         "by": "ai-cross",
-        "at": "2026-12-23",
+        "at": "2026-12-24",
         "s": null,
         "c": "f55792a44b6d",
         "ai": [
@@ -910,6 +910,36 @@
         "at": "2026-12-10",
         "s": null,
         "c": "5af105c45647"
+      },
+      "items.oneColumn.note": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": null,
+        "c": "9b14885918f3",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "items.oneColumn.all": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": null,
+        "c": "552ffb5bf9af",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "items.oneColumn.live": {
+        "by": "ai-cross",
+        "at": "2026-12-24",
+        "s": null,
+        "c": "97d4ec6e69f6",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],
@@ -971,6 +1001,11 @@
       "hint": "可用逗號、頓號隔開，或貼上 Excel、CSV（只讀第一欄）。機率都一樣，加入後點項目改權重或庫存。",
       "submit": "加入轉盤",
       "addOne": "一個一個新增"
+    },
+    "oneColumn": {
+      "note": "看起來像表格，目前只把名稱那欄加進轉盤。",
+      "all": "每格當成一個項目",
+      "live": "已改為每格一個項目。轉盤共有 {n} 個項目。"
     },
     "removed": {
       "title": "已拿掉 {n} 個",

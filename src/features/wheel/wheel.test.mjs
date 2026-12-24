@@ -238,6 +238,8 @@ test('貼上清單：像表頭的字也是項目（手機、一年級、業務�
   assert.deepEqual(names('"用戶 A",業務部,台北\n"用戶 B",,台中'), ['用戶 A', '用戶 B'], '有引號、有空格子也一樣')
   assert.deepEqual(names('1,用戶 A,業務部\n2,用戶 B,行銷部'), ['用戶 A', '用戶 B'], '第一欄是座號：讀第一個有字的欄')
   assert.deepEqual(names('用戶 A,業務部'), ['用戶 A', '業務部'], '只有一行還是照逗號切')
+  assert.deepEqual(W.readBulk('牛肉麵,水餃\n拉麵,咖哩飯').all?.map((x) => x.name), ['牛肉麵', '水餃', '拉麵', '咖哩飯'], '分不出來：另外給每一格都當項目的樣子')
+  for (const t of ['名稱,權重\n杯子,1', '1,用戶 A\n2,用戶 B', '牛肉麵, 水餃\n拉麵, 咖哩飯', '杯子\n貼紙']) assert.equal(W.readBulk(t).all, null, t)
   assert.deepEqual(names('1,2,3\n4,5'), ['1', '2', '3', '4', '5'], '號碼打好幾行、每行數量不同：每個都是項目')
   assert.deepEqual(names('杯子,帆布袋\n貼紙\n謝謝參加'), ['杯子', '帆布袋', '貼紙', '謝謝參加'], '少數幾行有半形逗號也切')
   assert.deepEqual(names('王小明，李大華\n陳小美'), ['王小明', '李大華', '陳小美'])
