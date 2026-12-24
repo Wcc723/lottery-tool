@@ -188,7 +188,10 @@ test('還原時不合的欄位用預設值，不是物件回 null，壞掉的事
   assert.deepEqual(r.setup.prizes, [{ id: 'a', name: '頭獎', quota: 1, color: 'green' }, { id: 'a-2', name: '二獎', quota: 2, color: 'red' }])
   assert.deepEqual(r.setup.options, { noRepeat: true, absentExcluded: true, batch: 'one' })
   assert.equal(r.event, null)
-  assert.equal(fromSaved({ setup: { prizes: Array.from({ length: LIMITS.prizes + 1 }, () => ({ name: 'x' })) } }, base)?.setup.prizes.length, 5, '太多獎項不收')
+  const many = (/** @type {number} */ n) => fromSaved({ setup: { prizes: Array.from({ length: n }, (_, i) => ({ id: `p${i}`, name: `獎 ${i + 1}`, quota: 1 })) } }, base)?.setup.prizes.map((p) => p.name)
+  assert.deepEqual([many(101)?.length, many(101)?.at(-1)], [101, '獎 101'], '超過 100 項也讀得回來，不會變回範例的獎項')
+  assert.equal(fromSaved({ setup: { prizes: [{ name: 'x'.repeat(300) }] } }, base)?.setup.prizes[0].name.length, LIMITS.prizeName, '名稱太長是截短，不是整項不見')
+  assert.equal(many(LIMITS.prizes + 1)?.length, LIMITS.prizes, '真的太多只留前面的，不整份丟掉')
 })
 
 test('範例名單也能整份照原型流程抽：一場、撤銷、名字都不是真名', () => {

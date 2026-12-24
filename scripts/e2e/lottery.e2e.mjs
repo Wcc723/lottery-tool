@@ -166,6 +166,21 @@ export default async ({ browser, assert, log }) => {
   await r.close()
   log('減少動態效果')
 
+  // ── 獎項超過 100 項：加得上去，重新整理還在，也抽得動 ──
+  const g = await browser.newPage({ width: 1280, height: 900, reducedMotion: true, isolated: true })
+  await g.goto(HOME)
+  await g.waitFor('.lt-prizes__add')
+  const rows = () => count(g, '.lt-prizes__list > li')
+  const had = await rows()
+  await g.evaluate(async (n) => { for (let i = 0; i < n; i++) { document.querySelector('.lt-prizes__add').click(); await new Promise((r) => setTimeout(r, 0)) } return true }, 104 - had)
+  await g.waitFor((n) => document.querySelectorAll('.lt-prizes__list > li').length === n, { args: [104] })
+  await new Promise((r) => setTimeout(r, 900))
+  await g.goto(HOME)
+  await g.waitFor((n) => document.querySelectorAll('.lt-prizes__list > li').length === n, { args: [104] })
+  assert.deepEqual(g.problems(), [])
+  await g.close()
+  log('獎項 104 項，重新整理還在')
+
   // ── en 首頁（build:preview 才有）：假名字是 User A… ──
   const e = await browser.newPage({ width: 1280, height: 900 })
   await e.goto('/lottery-tool/en/', { wait: false }).catch(() => {})

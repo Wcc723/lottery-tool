@@ -90,7 +90,7 @@ export const SAMPLE_COLORS = ['green', 'cyan', 'indigo', 'orange', 'pink']
 /** 存檔時事件的撤銷紀錄只留幾步（localStorage 有容量上限） */
 export const SAVED_UNDO_LIMIT = 20
 /** 讀回來的資料的上限：超過就不收那個欄位 */
-export const LIMITS = { title: 200, listText: 2_000_000, excludeText: 10_000, rangeField: 12, prizes: 100, prizeName: 200, prizeId: 64, quota: 999, quickCount: 99 }
+export const LIMITS = { title: 200, listText: 2_000_000, excludeText: 10_000, rangeField: 12, prizes: 1000, prizeName: 200, prizeId: 64, quota: 999, quickCount: 99 }
 
 /** @param {unknown} m @returns {m is HomeMode} */
 export const isHomeMode = (m) => HOME_MODES.includes(/** @type {HomeMode} */ (m))
@@ -325,14 +325,15 @@ export function fromSaved(data, base) {
     const ex = str(s.range.excludeText, LIMITS.excludeText)
     if (ex !== null) setup.range.excludeText = ex
   }
-  if (Array.isArray(s.prizes) && s.prizes.length <= LIMITS.prizes) {
+  if (Array.isArray(s.prizes)) {
     /** @type {SetupPrize[]} */
     const list = []
     const ids = new Set()
-    for (const raw of s.prizes) {
+    // 太多就讀前面那些，不整份丟掉：以前超過 100 項的，重新整理會變回範例的獎項（2026-12-24 內容查核）
+    for (const raw of s.prizes.slice(0, LIMITS.prizes)) {
       if (!isObj(raw)) continue
-      const name = str(raw.name, LIMITS.prizeName)
-      if (name === null) continue
+      if (typeof raw.name !== 'string') continue
+      const name = raw.name.slice(0, LIMITS.prizeName)
       let id = str(raw.id, LIMITS.prizeId) || `p${list.length + 1}`
       while (ids.has(id)) id = `${id}-${list.length + 1}`
       ids.add(id)

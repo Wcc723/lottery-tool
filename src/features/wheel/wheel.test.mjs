@@ -221,7 +221,7 @@ test('貼上清單：一行一個、頓號、Excel 與 CSV 只讀名稱，一律
   assert.deepEqual(W.parseBulk('   '), [])
 })
 
-test('貼上清單：像表頭的字也是項目（手機、一年級、業務部門），逗號打好幾行：欄數一樣是表格、只讀名稱，不一樣才每一格都是項目', () => {
+test('貼上清單：像表頭的字也是項目（手機、一年級、業務部門），CSV 只讀名稱，隨手用逗號打好幾行每一格都是項目', () => {
   const names = (t) => W.parseBulk(t).map((x) => x.name)
   assert.deepEqual(names('手機\n耳機\n行動電源'), ['手機', '耳機', '行動電源'], '頭獎是手機，不能被當成表頭吃掉')
   assert.deepEqual(names('手機、耳機、行動電源'), ['手機', '耳機', '行動電源'])
@@ -229,11 +229,16 @@ test('貼上清單：像表頭的字也是項目（手機、一年級、業務�
   assert.deepEqual(names('一年級\n二年級\n三年級'), ['一年級', '二年級', '三年級'])
   assert.deepEqual(names('業務部門\n研發部門'), ['業務部門', '研發部門'])
   assert.deepEqual(names('A公司,B公司,C公司'), ['A公司', 'B公司', 'C公司'])
-  assert.deepEqual(names('牛肉麵, 水餃\n拉麵, 咖哩飯, 炒飯'), ['牛肉麵', '水餃', '拉麵', '咖哩飯', '炒飯'], '每行數量不同：隨手打的清單，每一格都是項目')
+  assert.deepEqual(names('牛肉麵, 水餃\n拉麵, 咖哩飯'), ['牛肉麵', '水餃', '拉麵', '咖哩飯'], '逗號後面有空格：隨手打的清單，每一格都是項目')
+  assert.deepEqual(names('牛肉麵,水餃\n拉麵,咖哩飯,炒飯'), ['牛肉麵', '水餃', '拉麵', '咖哩飯', '炒飯'], '每行數量不同：也是隨手打的清單')
+  assert.deepEqual(names('"Lee, Ann",Sales\n"Wu, Bo",HR'), ['Lee, Ann', 'Wu, Bo'], '引號裡的逗號不算')
+  assert.deepEqual(names('"Lee ""Ann, A""",Sales\n"Wu, Bo",HR'), ['Lee "Ann, A"', 'Wu, Bo'], '引號裡還有引號也一樣')
+  assert.deepEqual(names('16" 螢幕, 鍵盤\n滑鼠, 24" 螢幕'), ['16" 螢幕', '鍵盤', '滑鼠', '24" 螢幕'], '英吋符號不是 CSV 的引號')
   assert.deepEqual(names('用戶 A,業務部\n用戶 B,行銷部\n用戶 C,業務部'), ['用戶 A', '用戶 B', '用戶 C'], '沒有表頭的 CSV：部門不能上轉盤')
   assert.deepEqual(names('"用戶 A",業務部,台北\n"用戶 B",,台中'), ['用戶 A', '用戶 B'], '有引號、有空格子也一樣')
   assert.deepEqual(names('1,用戶 A,業務部\n2,用戶 B,行銷部'), ['用戶 A', '用戶 B'], '第一欄是座號：讀第一個有字的欄')
   assert.deepEqual(names('用戶 A,業務部'), ['用戶 A', '業務部'], '只有一行還是照逗號切')
+  assert.deepEqual(names('1,2,3\n4,5'), ['1', '2', '3', '4', '5'], '號碼打好幾行、每行數量不同：每個都是項目')
   assert.deepEqual(names('杯子,帆布袋\n貼紙\n謝謝參加'), ['杯子', '帆布袋', '貼紙', '謝謝參加'], '少數幾行有半形逗號也切')
   assert.deepEqual(names('王小明，李大華\n陳小美'), ['王小明', '李大華', '陳小美'])
   assert.deepEqual(names('Name,Team\nUser A,Red\nUser B,Blue'), ['User A', 'User B'], '英文表頭')
