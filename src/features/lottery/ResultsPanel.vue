@@ -110,6 +110,7 @@ defineExpose({ focusHeading, root: () => heading.value })
         <button type="button" :class="['b3d-lite', 'lt-btn-sm', !session.canUndo && 'lt-res__undo--off']" :disabled="!session.canUndo" :title="undoTitle || undefined" @click="onUndo">
           <HomeIcon name="undo" :size="16" />{{ t('results.undo') }}
         </button>
+        <slot name="actions" />
       </div>
     </div>
 
@@ -226,10 +227,12 @@ defineExpose({ focusHeading, root: () => heading.value })
 
   @media (max-width: 639px) {
     .lt-res { gap: 12px; padding-block-start: 0; border: 0; }
-    .lt-res__title { font-size: 18px; }
+    /* 抽完會捲到這個標題：讓開黏在上緣的分頁列 */
+    .lt-res__title { font-size: 18px; scroll-margin-block-start: 64px; }
     .lt-res__btns { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-inline-start: 0; }
     .lt-res__btns button { min-block-size: 48px; font-size: 16px; }
     .lt-res__undo--off { display: none; }
+    .lt-res__btns .lt-res__announce { grid-column: 1 / -1; order: -1; }
     .lt-res.is-noprize .lt-res__btns { display: none; }
     .lt-res__empty { display: none; }
     .lt-res__plan { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }

@@ -311,6 +311,7 @@ export function filterAccounts(list, query) {
  * @property {boolean} each
  * @property {string} keywords
  * @property {boolean} [keywordsAuto] 關鍵字是範例預填的、使用者沒改過；沒有這個欄位的是 2026-12-24 以前的存檔
+ * @property {boolean} [titleAuto] 活動名稱是範例帶進來的、使用者沒改過；以前的存檔沒有這個欄位
  * @property {'any' | 'all'} keywordMode
  * @property {string} exclude
  * @property {number} minTags
@@ -329,7 +330,7 @@ export const SETTINGS_LIMITS = { keywords: 500, exclude: 20_000 }
 export const toSettings = (s) => ({
   platform: s.platform, each: !!s.each, keywords: String(s.keywords), keywordMode: s.keywordMode === 'all' ? 'all' : 'any',
   exclude: String(s.exclude), minTags: s.minTags, open: !!s.open, masked: !!s.masked,
-  keywordsAuto: !!s.keywordsAuto,
+  keywordsAuto: !!s.keywordsAuto, titleAuto: !!s.titleAuto,
 })
 
 /**
@@ -351,5 +352,6 @@ export function fromSettings(data) {
   if (typeof d.open === 'boolean') out.open = d.open
   if (typeof d.masked === 'boolean') out.masked = d.masked
   if (typeof d.keywordsAuto === 'boolean') out.keywordsAuto = d.keywordsAuto
+  if (typeof d.titleAuto === 'boolean') out.titleAuto = d.titleAuto
   return out
 }

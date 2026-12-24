@@ -42,6 +42,6 @@ const style = computed(() => {
     white-space: nowrap; overflow: hidden; line-height: 1; font-weight: 900; letter-spacing: .04em;
     font-size: clamp(var(--lt-reel-min), calc((100cqi - 4px) / var(--lt-len, 3)), var(--lt-reel-max));
   }
-  @media (prefers-reduced-motion: reduce) { .lt-reel__strip.is-rolling { animation: none; transform: translateY(var(--lt-reel-to, 0)); } }
+  @media (prefers-reduced-motion: reduce) { .lt-reel__strip.is-rolling { animation-duration: 0s !important; } }
 }
 </style>

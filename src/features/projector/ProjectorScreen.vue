@@ -59,7 +59,11 @@ const portrait = ref(false)
 const short = ref(false)
 let mql: MediaQueryList | null = null
 let mqlShort: MediaQueryList | null = null
-const syncPortrait = () => { portrait.value = !!mql?.matches; short.value = !!mqlShort?.matches }
+/** 用手指操作（手機、平板）：沒有空白鍵，抽的那顆做成大按鈕 */
+const touch = ref(false)
+let mqlTouch: MediaQueryList | null = null
+const handheld = computed(() => portrait.value || touch.value)
+const syncPortrait = () => { portrait.value = !!mql?.matches; short.value = !!mqlShort?.matches; touch.value = !!mqlTouch?.matches }
 
 // ── 畫面上的事件：進行中的那一場，或還沒開始時用現在的設定預覽 ─────────
 const model = computed<{ ev: DrawEvent; preview: boolean }>(() => {
@@ -355,7 +359,9 @@ useHotkeys({
 onMounted(() => {
   try { mql = window.matchMedia?.('(max-aspect-ratio: 4/5)') ?? null } catch { mql = null }
   try { mqlShort = window.matchMedia?.('(max-height: 520px)') ?? null } catch { mqlShort = null }
+  try { mqlTouch = window.matchMedia?.('(pointer: coarse)') ?? null } catch { mqlTouch = null }
   syncPortrait()
+  mqlTouch?.addEventListener?.('change', syncPortrait)
   mql?.addEventListener?.('change', syncPortrait)
   mqlShort?.addEventListener?.('change', syncPortrait)
   window.addEventListener('resize', syncScroll)
@@ -368,6 +374,7 @@ onBeforeUnmount(() => {
   clearTimeout(pageTimer)
   mql?.removeEventListener?.('change', syncPortrait)
   mqlShort?.removeEventListener?.('change', syncPortrait)
+  mqlTouch?.removeEventListener?.('change', syncPortrait)
   window.removeEventListener('resize', syncScroll)
 })
 </script>
@@ -540,8 +547,11 @@ onBeforeUnmount(() => {
       <p v-if="session.storageBlocked" class="lt-pj__warn" role="status">{{ t('tool.storage.blocked') }}</p>
       <p class="lt-pj__brand"><span class="lt-pj__brand-name">{{ t('tool.name') }}</span><span class="lt-pj__url">{{ t('projector.url') }}</span></p>
       <p class="lt-pj__keys">
-        <button v-if="primary.kind !== 'none'" type="button" class="lt-pj__key" aria-keyshortcuts="Space" :aria-disabled="roll ? 'true' : undefined" @click="onPrimary">
-          <kbd class="lt-pj__kbd lt-pj__kbd--text">{{ t('projector.keys.space') }}</kbd><span>{{ primaryLabel }}</span>
+        <button
+          v-if="primary.kind !== 'none'" type="button" :class="handheld ? ['b3d', 'lt-pj__go'] : 'lt-pj__key'"
+          aria-keyshortcuts="Space" :aria-disabled="roll ? 'true' : undefined" @click="onPrimary"
+        >
+          <kbd v-if="!handheld" class="lt-pj__kbd lt-pj__kbd--text">{{ t('projector.keys.space') }}</kbd><span>{{ primaryLabel }}</span>
         </button>
         <button v-if="kind === 'reveal' && pickable" type="button" class="lt-pj__key" :aria-disabled="roll ? 'true' : undefined" @click="showOrder">
           <HostIcon name="list" :size="18" /><span>{{ t('projector.keys.order') }}</span>
@@ -550,7 +560,7 @@ onBeforeUnmount(() => {
           <HostIcon name="fullscreen" :size="18" /><span>{{ fullscreen ? t('projector.keys.fullscreenExit') : t('projector.keys.fullscreen') }}</span>
         </button>
         <button type="button" class="lt-pj__key" aria-keyshortcuts="Escape" @click="close()">
-          <kbd class="lt-pj__kbd">{{ t('projector.keys.esc') }}</kbd><span>{{ t('projector.keys.exit') }}</span>
+          <kbd v-if="!handheld" class="lt-pj__kbd">{{ t('projector.keys.esc') }}</kbd><span>{{ t('projector.keys.exit') }}</span>
         </button>
       </p>
     </footer>
@@ -740,6 +750,7 @@ onBeforeUnmount(() => {
   }
   .lt-pj__key:hover { color: var(--pj-ink); background: var(--pj-hover); }
   .lt-pj__key[aria-disabled='true'] { opacity: .6; cursor: progress; }
+  .lt-pj__go { min-block-size: 52px; padding-inline: 28px; font-size: max(18px, calc(26 * var(--u))); }
   .lt-pj__kbd { font-family: var(--cs-font-mono); font-size: max(12px, calc(15 * var(--u))); font-weight: 700; line-height: 1.4; padding: 1px 10px; border: 2px solid currentColor; border-radius: 8px; }
   .lt-pj__kbd--text { font-family: var(--cs-font-sans); }
 
@@ -774,15 +785,20 @@ onBeforeUnmount(() => {
   .lt-pj.is-portrait .lt-pj__hero.is-batch { gap: calc(24 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__hero-text { flex: none; inline-size: 100%; max-inline-size: none; }
   .lt-pj.is-portrait .lt-pj__hero.is-batch .lt-pj__hero-text { flex: 0 1 auto; block-size: 100%; }
-  .lt-pj.is-portrait .lt-pj__mascot-circle { inline-size: calc(260 * var(--u)); block-size: calc(260 * var(--u)); }
-  .lt-pj.is-portrait .lt-pj__mascot-circle.is-wait { inline-size: calc(300 * var(--u)); block-size: calc(300 * var(--u)); }
-  .lt-pj.is-portrait .lt-pj__mascot-circle.is-small { inline-size: calc(180 * var(--u)); block-size: calc(180 * var(--u)); }
+  /* 高度不夠時（名字折行、小手機）先縮吉祥物，再縮名字：不要讓「恭喜」往上疊到進度那一行 */
+  .lt-pj.is-portrait .lt-pj__mascot-circle { flex: 0 1 auto; min-block-size: 0; aspect-ratio: 1; inline-size: auto; block-size: calc(260 * var(--u)); }
+  .lt-pj.is-portrait .lt-pj__mascot-circle.is-wait { block-size: calc(300 * var(--u)); }
+  .lt-pj.is-portrait .lt-pj__mascot-circle.is-small { block-size: calc(180 * var(--u)); }
+  .lt-pj.is-portrait .lt-pj__name { font-size: clamp(calc(40 * var(--u)), min(calc(92cqi / var(--lt-len, 3)), 9.5dvh), calc(260 * var(--u))); }
+  .lt-pj.is-portrait .lt-pj__extra { min-block-size: 0; font-size: calc(52 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__wait-text { flex: none; inline-size: 100%; align-items: center; text-align: center; }
   .lt-pj.is-portrait .lt-pj__wait-h, .lt-pj.is-portrait .lt-pj__left { justify-content: center; }
   .lt-pj.is-portrait .lt-pj__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-block-size: calc(2 * 120 * var(--u) + var(--pj-gap) + 8 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__card { block-size: calc(120 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__slots { grid-template-columns: repeat(var(--pj-cols, 2), minmax(0, 1fr)); max-block-size: calc(4 * 72 * var(--u) + 3 * 12 * var(--u) + 8 * var(--u)); }
   .lt-pj.is-portrait .lt-pj__foot { justify-content: center; }
+  .lt-pj.is-portrait .lt-pj__keys { justify-content: center; inline-size: 100%; }
+  .lt-pj.is-portrait .lt-pj__go { flex: 1 1 100%; margin-block-end: var(--cs-shadow-depth); }
 
   @media (prefers-reduced-motion: reduce) {
     .lt-pj__mascot.is-float,

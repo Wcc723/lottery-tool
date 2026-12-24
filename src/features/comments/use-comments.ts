@@ -51,6 +51,8 @@ export interface CommentsState {
   keywords: string
   /** 關鍵字是範例預填的，使用者沒動過那個輸入框（打一樣的字也算動過，CommentsPanel 的 @input） */
   keywordsAuto: boolean
+  /** 活動名稱是範例帶進來的、使用者沒改過 */
+  titleAuto: boolean
   keywordMode: 'any' | 'all'
   exclude: string
   minTags: number
@@ -150,6 +152,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
   const scope = effectScope(true)
   return scope.run(() => {
     const copy = sampleCopy(t, tm)
+    const sampleTitle = t('comments.sample.title')
     const samples = new Map<Platform, Sample>()
     const sampleOf = (p: Platform) => {
       let s = samples.get(p)
@@ -162,7 +165,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       const first = sampleOf('ig')
       return {
         platform: 'ig', text: first.text, isSample: true, total: String(first.total ?? ''),
-        each: false, keywords: SAMPLE_KEYWORD, keywordsAuto: true, keywordMode: 'any', exclude: first.exclude, minTags: 0, open: true, masked: true,
+        each: false, keywords: SAMPLE_KEYWORD, keywordsAuto: true, titleAuto: true, keywordMode: 'any', exclude: first.exclude, minTags: 0, open: true, masked: true,
       }
     }
     const state = reactive<CommentsState>(initial())
@@ -274,31 +277,43 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       if (state.isSample) applySample(p)
       flush()
     }
+    /**
+     * 框裡從範例換成使用者自己的留言：跟著範例預填的東西一起拿掉（留言總數、排除的小編帳號、活動名稱；關鍵字等留言讀好了在
+     * dropSampleKeyword 拿掉）。留著的話，總數會跳出假的「貼不全」、公告第一行會是範例的活動名稱。使用者自己改過的不動
+     */
+    function leaveSample() {
+      if (!state.isSample) return
+      state.isSample = false
+      const total = sampleOf(state.platform).total
+      if (total != null && state.total === String(total)) state.total = ''
+      if (isSampleExclude(state.exclude, copy)) state.exclude = ''
+      if (state.titleAuto && session.setup.title === sampleTitle) session.setup.title = ''
+    }
     function input(text: string) {
       state.text = text
-      state.isSample = false
+      leaveSample()
       if (timer) clearTimeout(timer)
       timer = setTimeout(flush, PARSE_DELAY)
     }
     function replaceWith(text: string) {
       state.text = String(text)
-      state.isSample = false
-      state.total = ''
+      // 範例還在時先填好的總數是這篇貼文的，留著；已經是自己的留言又換一篇，上一篇的總數就清掉
+      if (!state.isSample) state.total = ''
+      leaveSample()
       if (isSampleExclude(state.exclude, copy)) state.exclude = ''
       flush()
     }
     function loadSample() {
       state.isSample = true
       if (!state.keywords.trim()) { state.keywords = SAMPLE_KEYWORD; state.keywordsAuto = true }
+      if (!session.setup.title.trim()) { session.setup.title = sampleTitle; state.titleAuto = true }
       applySample(state.platform)
       flush()
     }
     function clear() {
-      const wasSample = state.isSample
       state.text = ''
-      state.isSample = false
+      leaveSample()
       state.total = ''
-      if (wasSample && isSampleExclude(state.exclude, copy)) state.exclude = ''
       flush()
     }
     function stepTags(delta: number) {
@@ -327,7 +342,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       if (!s) return
       const platformChanged = s.platform != null && s.platform !== state.platform
       // 2026-12-24 以前的存檔沒記關鍵字是不是範例的：剛好是範例那幾個字就當成範例的，換成自己的留言時才會拿掉
-      Object.assign(state, s, { keywordsAuto: s.keywordsAuto ?? s.keywords === SAMPLE_KEYWORD })
+      Object.assign(state, s, { keywordsAuto: s.keywordsAuto ?? s.keywords === SAMPLE_KEYWORD, titleAuto: s.titleAuto === true })
       if (state.isSample) {
         if (platformChanged) {
           const smp = sampleOf(state.platform)
@@ -343,7 +358,15 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     }
 
     // ── 保存：規則設定跟這頁的抽獎設定放在同一份（session.attachExtra），自動保存、「儲存」、「清除進度」都由 session 處理 ──
-    session.attachExtra({ save: () => toSettings(state), load: loadRules, reset: resetAll })
+    /** 開始抽獎前：打字還沒滿 220 ms、名單還是上一份（甚至是範例）的，先整理好再抽 */
+    function settle() {
+      if (!timer) return
+      flush()
+      analysis.value = analyze(parsedText.value, state.platform)
+      dropSampleKeyword()
+      session.commentsPeople = people.value
+    }
+    session.attachExtra({ save: () => toSettings(state), load: loadRules, reset: resetAll, settle, titleEdited: () => { state.titleAuto = false } })
     // 範例整理出來的帳號建立時就交給抽獎（SSR 與 hydration 算出來的一樣），一開始就看得到「抽獎名單 235 人」
     session.commentsPeople = people.value
 

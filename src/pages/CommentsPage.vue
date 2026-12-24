@@ -16,6 +16,8 @@ import PageHero from '../components/PageHero.vue'
 import ToolCard from '../components/ToolCard.vue'
 import Sections from '../components/Sections.vue'
 import MoreTools from '../components/MoreTools.vue'
+import CopyButton from '../components/CopyButton.vue'
+import { useI18n } from '../i18n'
 import { useSession } from '../features/lottery/use-session'
 import LotteryHome from '../features/lottery/LotteryHome.vue'
 import HostConsole from '../features/host/HostConsole.vue'
@@ -26,8 +28,9 @@ import CommentsResult from '../features/comments/CommentsResult.vue'
 import CommentsAnnouncement from '../features/comments/CommentsAnnouncement.vue'
 import CommentsDisclaimer from '../features/comments/CommentsDisclaimer.vue'
 
+const { t } = useI18n()
 const session = useSession()
-useComments()
+const store = useComments()
 </script>
 
 <template>
@@ -45,6 +48,13 @@ useComments()
       </template>
       <template #commentsEnd="{ split }">
         <CommentsDisclaimer v-if="split" />
+      </template>
+      <!-- 手機抽完停在「結果」，公告在「留言」那一頁很下面：這裡也放一顆複製公告（2026-12-24 體驗巡檢） -->
+      <template #commentsResults="{ split }">
+        <CopyButton
+          v-if="!split && store.announcement"
+          class="lt-res__announce" :text="() => store.announcement?.text ?? ''" :label="t('comments.announce.copy')" data-lt-comments="copy-results"
+        />
       </template>
       <template #host>
         <HostConsole />

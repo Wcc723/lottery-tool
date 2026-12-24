@@ -252,15 +252,18 @@ function onAnyClick(e: MouseEvent) {
   const b = (e.target as Element | null)?.closest('button')
   if (!b || b === drawBtn.value) return
   // 得獎名單的不在場選單：打開時焦點在選單裡，收起來（取消、再按一次）才還給大按鈕
-  if (b.closest('.lt-host__winlist')) {
-    if (e.detail > 0) setTimeout(() => { if (!openAbsentId.value) focusDraw() })
-    return
-  }
+  if (b.closest('.lt-host__winlist')) { inWinlist = e.detail > 0; return }
   if (b.closest('dialog')) { byPointer ||= e.detail > 0; return }
   byPointer = e.detail > 0
   if (!byPointer) return
   focusDraw()
   setTimeout(focusDraw) // 都抽完之後插入加碼獎這類：動作做完、畫面更新之後，大按鈕才畫出來
+}
+/** 按鈕自己的動作做完之後（bubble）：不在場選單收起來了，焦點才還給大按鈕。不用計時器：馬上按 Esc 的話會晚到，把焦點從那一列帶走 */
+let inWinlist = false
+function afterClick() {
+  if (inWinlist && !openAbsentId.value) void nextTick(focusDraw)
+  inWinlist = false
 }
 /** 加碼獎視窗關掉：都抽完時打開的，大按鈕這時才有 */
 function onBonusClosed() { if (byPointer) focusDraw() }
@@ -319,7 +322,7 @@ useHotkeys({
     :class="{ 'is-rolling': busy }"
     tabindex="-1"
     aria-labelledby="lt-host-h"
-    @click.capture="onAnyClick"
+    @click.capture="onAnyClick" @click="afterClick"
   >
     <!-- 標題列：開獎中、活動名稱、名單只在這台裝置 -->
     <div class="lt-host__top">

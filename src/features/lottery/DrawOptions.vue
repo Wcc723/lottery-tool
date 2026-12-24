@@ -25,7 +25,7 @@ function onToggle(e: Event) {
   if (ui.isPhone.value) phoneOpen.value = (e.target as HTMLDetailsElement).open
 }
 function onTitle(e: Event) {
-  session.setup.title = (e.target as HTMLInputElement).value
+  session.editTitle((e.target as HTMLInputElement).value)
 }
 function onNoRepeat(e: Event) {
   session.setup.options = { ...session.setup.options, noRepeat: (e.target as HTMLInputElement).checked }

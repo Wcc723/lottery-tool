@@ -188,7 +188,7 @@ export default async ({ browser, assert, log }) => {
   assert.notEqual(pos, 'fixed', '大按鈕不固定在畫面底部（錨定廣告）')
   await pressButton(s, '投影模式', { scope: '.lt-host', tap: true })
   await s.waitFor(() => !!document.querySelector('dialog.lt-stage[open] .lt-pj.is-portrait'))
-  await s.tap('.lt-pj__key')
+  await s.tap('.lt-pj__go')
   await s.waitFor('.lt-pj.is-reveal')
   await s.tap('.lt-pj__close')
   await s.waitFor(() => !document.querySelector('dialog.lt-stage[open]'))

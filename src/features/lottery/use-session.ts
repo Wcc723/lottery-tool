@@ -121,6 +121,10 @@ export interface SessionExtra {
   load(data: unknown): void
   /** 「清除進度」之後回到一開始 */
   reset(): void
+  /** 開始抽獎前：還在等著整理的名單先整理好 */
+  settle?(): void
+  /** 使用者動了活動名稱（貼上一模一樣的字也算） */
+  titleEdited?(): void
 }
 
 export interface SessionUi {
@@ -185,6 +189,10 @@ export interface Session {
   /** 哪一頁：首頁 'draw'、留言抽獎頁 'comments' */
   readonly page: SessionPage
 
+  /** 開始之前先整理好還在等的名單（要在檢查名單、獎項之前叫） */
+  prepare(): void
+  /** 使用者改活動名稱 */
+  editTitle(title: string): void
   startEvent(): DrawEvent | null
   drawNext(count?: number): DrawRecord[]
   markAbsent(drawId: string, opts?: { putBack?: boolean; redraw?: boolean }): { absent: DrawRecord; replacement: DrawRecord | null } | null
@@ -385,7 +393,14 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       emit('changed', { records: [], short: false, absent: null, prize: null, undone: null, event: ev, ...payload })
     }
 
+    /** 檢查能不能開始之前先叫：打字還沒整理完的名單先整理好，不然會拿上一份名單來判斷 */
+    const prepare = () => { extra.value?.settle?.() }
+    function editTitle(title: string) {
+      setup.title = title
+      extra.value?.titleEdited?.()
+    }
     function startEvent() {
+      prepare()
       if (!people.value.length) return null
       const ev = markRaw(draw.create(eventConfig(mode.value, setup, parsed.value, commentsPeople.value)))
       eventRef.value = ev
@@ -538,6 +553,8 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       strings,
       saves,
       page,
+      prepare,
+      editTitle,
       startEvent,
       drawNext,
       markAbsent,

@@ -146,10 +146,17 @@ async function confirmStartOver() {
   })
 }
 async function onStart() {
+  session.prepare()
   const v = validation.value
   if (!v.ok) return showWhy(v)
   if (!(await confirmStartOver())) return
   if (!session.startEvent()) ui.notify(t('draw.errors.listEmpty'), 'warn')
+}
+/** 手機底部的按鈕在還不能開始時按：先把剛打的名單整理好，其實可以了就直接開始 */
+function onWhy() {
+  const was = validation.value.ok
+  session.prepare()
+  return !was && validation.value.ok ? onStart() : showWhy(validation.value)
 }
 function onContinue() {
   session.openHost()
@@ -160,6 +167,7 @@ async function onProjector() {
     session.openProjector()
     return
   }
+  session.prepare()
   const v = validation.value
   if (!v.ok) return showWhy(v)
   if (!(await confirmStartOver())) return
@@ -252,9 +260,11 @@ useSessionEvent('ended', async () => {
       </div>
       <slot v-if="mode === 'comments'" name="commentsEnd" :split="split" />
 
-      <ResultsPanel :id="ids.panelResults" ref="results" data-panel="results" v-bind="panel('results')" @continue="onContinue" />
+      <ResultsPanel :id="ids.panelResults" ref="results" data-panel="results" v-bind="panel('results')" @continue="onContinue">
+        <template v-if="mode === 'comments'" #actions><slot name="commentsResults" :split="split" /></template>
+      </ResultsPanel>
 
-      <PhoneBar :validation="validation" :stale="stale" @start="onStart" @continue="onContinue" @why="showWhy(validation)" />
+      <PhoneBar :validation="validation" :stale="stale" @start="onStart" @continue="onContinue" @why="onWhy" />
     </div>
 
     <slot v-if="session.ui.hostOpen" name="host" />
