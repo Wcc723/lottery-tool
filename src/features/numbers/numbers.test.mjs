@@ -89,6 +89,8 @@ test('跳過的號碼：分隔、範圍、全形、負數都讀得到，看不�
   assert.deepEqual(read('3、7, 20-25  ３０；1~2').ranges, [[3, 3], [7, 7], [20, 25], [30, 30], [1, 2]])
   assert.deepEqual(read('20 到 25, 9-7, 4 to 6').ranges, [[20, 25], [7, 9], [4, 6]])
   assert.deepEqual(read('-3, -5--2').ranges, [[-3, -3], [-5, -2]])
+  assert.deepEqual(read('2 -3').ranges, [[2, 2], [-3, -3]], '空格加負號是另一個號碼')
+  assert.deepEqual(read('2 - 3, 5- 7, 1 - -1').ranges, [[2, 3], [5, 7], [-1, 1]])
   assert.deepEqual(read('7, abc, 2.5, 1-2-3'), { ranges: [[7, 7]], unread: ['abc', '2.5', '1-2-3'] })
   assert.deepEqual(read(''), { ranges: [], unread: [] })
   assert.deepEqual(range(-5, 5, '-3, 2').skipped, [-3, 2])
@@ -97,16 +99,18 @@ test('跳過的號碼：分隔、範圍、全形、負數都讀得到，看不�
 })
 
 test('點號碼牌：點一下加、再點一下拿掉，連續三個以上才合併，讀回來一樣', () => {
-  assert.equal(N.formatSkip([3, 7, 8, 20, 21, 22], ', '), '3, 7, 8, 20-22')
+  assert.equal(N.formatSkip([[7, 8], [3, 3], [20, 21], [22, 22]], ', '), '3, 7, 8, 20-22')
   assert.equal(N.formatSkip([], ', '), '')
   let text = ''
-  for (const n of [5, 3, 4, 9]) text = N.toggleSkip(range(1, 10, text), n, '、')
+  for (const n of [5, 3, 4, 9]) text = N.toggleSkip(text, n, '、')
   assert.equal(text, '3-5、9')
   assert.deepEqual(range(1, 10, text).skipped, [3, 4, 5, 9])
-  assert.equal(N.toggleSkip(range(1, 10, text), 4, '、'), '3、5、9')
-  const neg = N.toggleSkip(range(-5, 5, '-4, -3'), -2, ', ')
-  assert.equal(neg, '-4--2')
-  assert.deepEqual(range(-5, 5, neg).skipped, [-4, -3, -2])
+  assert.equal(N.toggleSkip(text, 4, '、'), '3、5、9')
+  assert.equal(N.toggleSkip('-4, -3', -2, ', '), '-4--2')
+  assert.deepEqual(range(-5, 5, '-4--2').skipped, [-4, -3, -2])
+  assert.equal(N.toggleSkip('20-25', 4, ', '), '4, 20-25', '範圍外打好的留著')
+  assert.equal(N.toggleSkip('abc 4', 7, ', '), '4, 7, abc', '看不懂的也留著')
+  assert.equal(N.toggleSkip('1-100000, 3-9', 5, ', '), '1-4, 6-100000', '重疊的範圍一起拿掉')
 })
 
 test('號碼牌：60 張以內才畫，全部跳過也要畫；跳過、抽過、這次抽到分得出來', () => {

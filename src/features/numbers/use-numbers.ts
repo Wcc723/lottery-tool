@@ -88,13 +88,16 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
 
   /** 全部跳過時畫的也是現在的範圍，才點得回來 */
   const board = computed(() => { const r = range.value.error === 'allSkipped' ? range.value : shown.value; return N.hasBoard(r) ? N.boardOf(r, out.value, last.value) : [] })
-  const canDraw = computed(() => !busy.value && range.value.valid && count.value !== null && pool.value.length > 0)
+  /** 跳過的欄位裡第一個看不懂的字。有的話先不給抽：以為跳過了、結果抽到，比抽不了嚴重 */
+  const unread = computed(() => range.value.unread[0]?.slice(0, 20) ?? '')
+  const canDraw = computed(() => !busy.value && range.value.valid && !unread.value && count.value !== null && pool.value.length > 0)
   /** 範圍對，但號碼都抽完了：提示旁邊放「全部放回」 */
   const exhausted = computed(() => !busy.value && range.value.valid && !pool.value.length && drawn.value.length > 0)
   /** 現在為什麼抽不了 */
   const problem = computed(() => {
     if (range.value.error) return t(`errors.${range.value.error}`, { max: range.value.error === 'tooBig' ? N.MAX_NUMBER : range.value.max })
     if (count.value === null) return t('errors.count', { max: N.MAX_COUNT })
+    if (unread.value) return t('skip.unread', { text: unread.value })
     return pool.value.length ? '' : t('notice.empty')
   })
   /** 抽得了，但要先知道的事 */
@@ -263,7 +266,7 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     rest()
     persist.schedule()
   }
-  const toggleSkip = (n: number) => set({ excludeText: N.toggleSkip(range.value, n, t('separator')) })
+  const toggleSkip = (n: number) => set({ excludeText: N.toggleSkip(state.excludeText, n, t('separator')) })
   function putBack() {
     if (busy.value || !state.log.length) return
     undoLog.value = { log: state.log.map((b) => [...b]), rot: state.rot }
@@ -294,7 +297,7 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   provideWheelStage({ state, curRot, secs, layouts, ariaLabel, spin: draw, many, showReading, reading, canSpin: canDraw })
 
   return {
-    state, range, count, busy, view, pool, last, drawn, recent, balls, rollMs, board, willDraw, canDraw, exhausted, problem, notice, undoLog, sound, persist, list,
+    state, range, count, busy, view, pool, last, drawn, recent, balls, rollMs, board, willDraw, canDraw, exhausted, unread, problem, notice, undoLog, sound, persist, list,
     draw, set, toggleSkip, putBack, undo,
   }
 }

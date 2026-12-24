@@ -59,11 +59,12 @@ export const emptyState = (code) => ({ view: defaultView(code), from: '1', to: '
 
 /**
  * 跳過的號碼：「3、7、20-25」，頓號、逗號、空格都能隔開，全形數字與「到」「~」也收，負數寫 -3、-5--2。
+ * 減號前面有空格、後面沒有的是負號：「2 -3」是 2 和 -3，「2 - 3」「2-3」才是範圍。
  * 首頁的 parseExclude 不收負數、看不懂的字直接不理；這裡要告訴使用者哪個字沒讀到
  * @param {string} text @returns {{ ranges: [number, number][], unread: string[] }}
  */
 export function parseSkip(text) {
-  const clean = String(text ?? '').normalize('NFKC').replace(/[−–—]/g, '-').replace(/(\d)\s*(?:to|到|至|~|〜|-)\s*(?=-?\d)/gi, '$1..')
+  const clean = String(text ?? '').normalize('NFKC').replace(/[−–—]/g, '-').replace(/(\d)(?:\s*(?:to|到|至|~|〜)\s*|\s+-\s+|-\s*)(?=-?\d)/gi, '$1..')
   /** @type {[number, number][]} */
   const ranges = []
   /** @type {string[]} */
@@ -146,22 +147,29 @@ function trimLog(log) {
 
 /* ---------- 跳過的號碼：點號碼牌改輸入框的字 ---------- */
 
-/** 由小到大的號碼寫成「3、7、20-25」，連續三個以上才合併 @param {readonly number[]} nums @param {string} sep */
-export function formatSkip(nums, sep) {
-  /** @type {string[]} */
-  const out = []
-  for (let i = 0; i < nums.length;) {
-    let j = i
-    while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j += 1
-    if (j - i >= 2) out.push(`${nums[i]}-${nums[j]}`)
-    else for (let k = i; k <= j; k++) out.push(String(nums[k]))
-    i = j + 1
+/** 範圍排好、接起來，寫成「3、7、20-25」，連續三個以上才合併 @param {readonly [number, number][]} ranges @param {string} sep */
+export function formatSkip(ranges, sep) {
+  /** @type {[number, number][]} */
+  const merged = []
+  for (const [a, b] of [...ranges].sort((x, y) => x[0] - y[0])) {
+    const end = merged[merged.length - 1]
+    if (end && a <= end[1] + 1) end[1] = Math.max(end[1], b)
+    else merged.push([a, b])
   }
-  return out.join(sep)
+  return merged.flatMap(([a, b]) => (b - a >= 2 ? [`${a}-${b}`] : a === b ? [`${a}`] : [`${a}`, `${b}`])).join(sep)
 }
 
-/** 點一下號碼牌：沒跳過的變跳過，跳過的放回來。只留範圍裡的，回新的輸入框文字 @param {Pick<NumbersRange, 'skipped'>} r @param {number} n @param {string} sep */
-export const toggleSkip = (r, n, sep) => formatSkip(r.skipped.includes(n) ? r.skipped.filter((x) => x !== n) : [...r.skipped, n].sort((a, b) => a - b), sep)
+/**
+ * 點一下號碼牌：沒跳過的變跳過，跳過的放回來。回新的輸入框文字；範圍外的、看不懂的都留著（使用者自己打的，不能默默拿掉）
+ * @param {string} text @param {number} n @param {string} sep
+ */
+export function toggleSkip(text, n, sep) {
+  const { ranges, unread } = parseSkip(text)
+  const on = ranges.some(([a, b]) => a <= n && n <= b)
+  /** @type {[number, number][]} */
+  const next = on ? ranges.flatMap(([a, b]) => /** @type {[number, number][]} */ (a <= n && n <= b ? [[a, n - 1], [n + 1, b]] : [[a, b]])).filter(([a, b]) => a <= b) : [...ranges, [n, n]]
+  return [formatSkip(next, sep), ...unread].filter(Boolean).join(sep)
+}
 
 /** 畫不畫號碼牌：張數放得下。全部跳過時也要畫，才點得回來 @param {Pick<NumbersRange, 'valid' | 'error' | 'from' | 'to'>} r */
 export const hasBoard = (r) => (r.valid || r.error === 'allSkipped') && r.to - r.from + 1 <= BOARD_MAX

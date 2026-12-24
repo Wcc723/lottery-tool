@@ -33,15 +33,17 @@ const views = computed(() => VIEWS.map((v) => ({ value: v, label: t(`view.${v}`)
 const text = (e: Event) => (e.target as HTMLInputElement).value
 const fromBad = computed(() => Number.isNaN(w.range.value.from))
 const toBad = computed(() => !w.range.value.valid && !fromBad.value)
-const note = computed(() => w.problem.value || w.notice.value)
-/** 跳過的欄位裡第一個看不懂的字：說明換成提示，位置不變，打字中不會把下面推來推去 */
-const unread = computed(() => w.range.value.unread[0]?.slice(0, 20) ?? '')
+/** 正在打跳過的號碼：看不懂的字先只在欄位下面說，離開欄位才放到上面的提示（打到「20-」就跳出來，欄位會一直上下動） */
+const typingSkip = ref(false)
+const unread = w.unread
+const note = computed(() => (unread.value && typingSkip.value ? '' : w.problem.value || w.notice.value))
 const latest = computed(() => w.last.value.length)
 
 /** 欄位裡按 Enter 是「填好了」：焦點交給抽的按鈕（手機的鍵盤也跟著收起來），再按一次才抽。直接抽的話，只是想確認輸入的人會不小心開獎 */
 function onEnter(e: KeyboardEvent) {
   if (e.isComposing) return
   e.preventDefault()
+  if (!w.canDraw.value) return
   stageEl.value?.querySelector<HTMLElement>('[data-np-draw], [data-wheel-spin]')?.focus()
 }
 
@@ -174,7 +176,8 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
             <label class="lt-label" :for="ids.skip">{{ t('skip.label') }}</label>
             <input
               :id="ids.skip" class="lt-input" type="text" autocomplete="off" :placeholder="t('skip.placeholder')" :maxlength="MAX_SKIP_TEXT" data-np-skip
-              :value="w.state.excludeText" :readonly="w.busy.value" :aria-describedby="ids.skipHint" @input="w.set({ excludeText: text($event) })" @keydown.enter="onEnter"
+              :value="w.state.excludeText" :readonly="w.busy.value" :aria-invalid="unread ? 'true' : 'false'" :aria-describedby="ids.skipHint"
+              @input="w.set({ excludeText: text($event) })" @focus="typingSkip = true" @blur="typingSkip = false" @keydown.enter="onEnter"
             >
             <span :id="ids.skipHint" :class="['lt-hint', unread && 'lt-np__unread']" role="status" data-np-skiphint>{{ unread ? t('skip.unread', { text: unread }) : t('skip.hint') }}</span>
           </div>

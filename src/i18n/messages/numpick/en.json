@@ -6,7 +6,7 @@
   },
   "meta": {
     "title": "Random Number Wheel: Free Spinner & Number Picker",
-    "description": "Spin a wheel of numbers or use the rolling display. Set a custom range, draw up to 100 at once, skip numbers, and copy results in this number picker.",
+    "description": "Draw 1 to 100 unique numbers at once with this number picker. Set a custom range, skip numbers, avoid repeats, and spin a wheel or roll numbers.",
     "ogImageAlt": "A little slate-blue ghost hugging a blue toolbox, with a ruler, a pencil and a calculator floating around it"
   },
   "nav": "Random Number Wheel",
@@ -37,7 +37,7 @@
     "tooMany": "Narrow the range to {max} numbers or fewer.",
     "allSkipped": "Every number is skipped. Leave at least one in the range.",
     "tooBig": "Use numbers from -{max} to {max}.",
-    "count": "Enter a number from 1 to {max} for Per draw."
+    "count": "Enter a whole number from 1 to {max} for Per draw."
   },
   "notice": {
     "empty": "All numbers drawn. Put them back to start over.",
@@ -93,8 +93,8 @@
     "empty": "None drawn yet.",
     "more": {
       "$plural": {
-        "one": "Showing the latest {n} number. Use Copy to get the full list.",
-        "other": "Showing the latest {n} numbers. Use Copy to get the full list."
+        "one": "Showing the latest {n} number. Use Copy all to get the full list.",
+        "other": "Showing the latest {n} numbers. Use Copy all to get the full list."
       }
     },
     "copy": "Copy all",
@@ -105,9 +105,9 @@
     "h2": "Skip numbers",
     "label": "Numbers to skip",
     "placeholder": "e.g. 7, 20-25",
-    "hint": "Separate numbers with commas or spaces. Use a hyphen for a range, like 20-25.",
+    "hint": "Separate with commas or spaces. Write ranges as 20-25 or 20 to 25.",
     "hintBoard": "Or select any number below to skip it, and select it again to remove the skip.",
-    "unread": "Couldn't read: {text}. Use numbers or ranges like 20-25.",
+    "unread": "Can't read \"{text}\" in Numbers to skip. Fix it to draw.",
     "tile": "Skip {n}",
     "tileOut": "Skip {n}, already drawn"
   },
@@ -127,7 +127,7 @@
       "h2": "How to set a custom range and draw multiple numbers",
       "body": [
         "This number picker starts at 1 to 10, so you can draw right away or enter your own Min and Max. Set Per draw from 1 to 100 to pick several unique numbers at once, and switch between Wheel and Numbers anytime without losing your settings or history. You can toggle sound or open fullscreen on a computer and press Space to draw.",
-        "Min and Max take numbers from -999,999,999 to 999,999,999 with both ends included, up to 100,000 numbers in a range. The wheel fits up to 1,000 numbers and switches to Numbers view above that, spinning one by one for 10 or fewer numbers or spinning once and showing the rest together for 11 or more. It is free on phones and computers with no download or sign-in."
+        "Min and Max take numbers from -999,999,999 to 999,999,999 with both ends included, up to 100,000 numbers in a range. The wheel holds up to 1,000 numbers and switches to Numbers view above that. For draws of 10 or fewer, the wheel spins one by one, and for 11 or more it spins once and shows the rest together. It is free on phones and computers with no download or sign-in."
       ]
     },
     "skip": {
