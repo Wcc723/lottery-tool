@@ -7,7 +7,7 @@
 //   - 同一次抽好幾個一定不重複；keepOut（抽過的不再出現）決定下一次還抽不抽得到
 //   - 只有一份紀錄 log：每抽一次一筆（號碼陣列）。抽過哪些、這次的結果、還剩幾個都從它算；「全部放回」就是清掉 log
 import { float, int, sample } from '../../lib/rng.mjs'
-import { parseExclude, toInt } from '../../lib/names.mjs'
+import { MAX_RANGE, toInt } from '../../lib/names.mjs'
 import { rangeInfo } from '../../lib/range.mjs'
 import { chordAt, colorCycle, labelLayout, mod360, sectors, targetRotation, textWidth, uniformLabels } from '../wheel/wheel.mjs'
 
@@ -16,7 +16,7 @@ import { chordAt, colorCycle, labelLayout, mod360, sectors, targetRotation, text
 /** @typedef {import('../../lib/range.mjs').RangeInfo} RangeInfo */
 /** @typedef {'numbers' | 'wheel'} View */
 /** @typedef {import('../../lib/range.mjs').RangeProblem | 'tooBig'} NumbersProblem */
-/** @typedef {Omit<RangeInfo, 'error'> & { error: NumbersProblem | null }} NumbersRange */
+/** @typedef {Omit<RangeInfo, 'error'> & { error: NumbersProblem | null, unread: string[] }} NumbersRange unread 是跳過的欄位裡看不懂的字 */
 
 /**
  * @typedef {object} NumbersState 也是存進 localStorage 的 data。輸入框的值照使用者打的字存
@@ -42,8 +42,10 @@ export const WHEEL_MAX = 1000
 export const BOARD_MAX = 60
 /** 轉盤一次抽好幾個：這麼多以內一個一個轉，再多只轉一次、其他一起公布 */
 export const SPIN_EACH_MAX = 10
-/** 保存最多幾筆、抽過的號碼最多幾個（留最新的） */
-export const MAX_LOG = 10000
+/** 紀錄最多留幾個號碼（最新的）。要跟範圍的上限一樣大：丟掉舊的會讓抽過的又抽得到 */
+export const MAX_LOG = MAX_RANGE
+/** 跳過的欄位最多幾個字（輸入框也用這個上限，存得進去就讀得回來）：100,000 個號碼一個一個列也放得下 */
+export const MAX_SKIP_TEXT = 1000000
 /** 抽過的號碼在畫面上最多列幾個（最新的），複製拿得到全部 */
 export const SHOWN_MAX = 200
 /** 還沒轉時指針停在兩格的交界，不會看起來已經有答案 */
@@ -55,11 +57,40 @@ export const defaultView = (code) => (code === 'zh-tw' ? 'numbers' : 'wheel')
 /** @param {string} code @returns {NumbersState} */
 export const emptyState = (code) => ({ view: defaultView(code), from: '1', to: '10', count: '1', excludeText: '', keepOut: true, log: [], rot: START_ROT })
 
-/** 範圍的檢查：跟首頁同一份，多擋太大的號碼 @param {Pick<NumbersState, 'from' | 'to' | 'excludeText'>} s @returns {NumbersRange} */
+/**
+ * 跳過的號碼：「3、7、20-25」，頓號、逗號、空格都能隔開，全形數字與「到」「~」也收，負數寫 -3、-5--2。
+ * 首頁的 parseExclude 不收負數、看不懂的字直接不理；這裡要告訴使用者哪個字沒讀到
+ * @param {string} text @returns {{ ranges: [number, number][], unread: string[] }}
+ */
+export function parseSkip(text) {
+  const clean = String(text ?? '').normalize('NFKC').replace(/[−–—]/g, '-').replace(/(\d)\s*(?:to|到|至|~|〜|-)\s*(?=-?\d)/gi, '$1..')
+  /** @type {[number, number][]} */
+  const ranges = []
+  /** @type {string[]} */
+  const unread = []
+  for (const part of clean.split(/[\s,、;]+/).filter(Boolean)) {
+    const m = /^(-?\d{1,12})(?:\.\.(-?\d{1,12}))?$/.exec(part)
+    if (!m) { unread.push(part.replaceAll('..', '-')); continue }
+    const a = Number(m[1])
+    const b = m[2] === undefined ? a : Number(m[2])
+    ranges.push(a <= b ? [a, b] : [b, a])
+  }
+  return { ranges, unread }
+}
+
+/** 範圍的檢查：從、到跟首頁同一份（lib/range.mjs），多擋太大的號碼；跳過的用 parseSkip @param {Pick<NumbersState, 'from' | 'to' | 'excludeText'>} s @returns {NumbersRange} */
 export function checkRange(s) {
-  const r = rangeInfo(s)
-  if (Math.abs(r.from) > MAX_NUMBER || Math.abs(r.to) > MAX_NUMBER) return { ...r, count: 0, valid: false, error: 'tooBig' }
-  return r
+  const r = rangeInfo({ from: s.from, to: s.to })
+  const { ranges, unread } = parseSkip(s.excludeText)
+  if (Math.abs(r.from) > MAX_NUMBER || Math.abs(r.to) > MAX_NUMBER) return { ...r, unread, count: 0, valid: false, error: 'tooBig' }
+  if (!r.valid) return { ...r, unread }
+  /** @type {Set<number>} */
+  const skip = new Set()
+  for (const [a, b] of ranges) for (let n = Math.max(a, r.from); n <= Math.min(b, r.to); n++) skip.add(n)
+  const skipped = [...skip].sort((a, b) => a - b)
+  const count = r.count - skipped.length
+  if (!count) return { ...r, unread, skipped, count, valid: false, error: 'allSkipped' }
+  return { ...r, unread, skipped, count }
 }
 
 /** 一次抽幾個：1 到 MAX_COUNT 的整數，其他回 null @param {unknown} v */
@@ -84,6 +115,14 @@ export const outOf = (s) => new Set(s.keepOut ? s.log.flat() : [])
 /** 現在抽得到的號碼 @param {readonly number[]} all numbersOf() 的結果 @param {ReadonlySet<number>} out */
 export const poolOf = (all, out) => (out.size ? all.filter((n) => !out.has(n)) : [...all])
 
+/** 抽過的號碼，給畫面列：新的一批在前面，同一批照抽出的順序（跟結果框一樣） @param {Pick<NumbersState, 'log'>} s @param {number} max */
+export function recentOf(s, max) {
+  /** @type {number[]} */
+  const out = []
+  for (let i = s.log.length - 1; i >= 0 && out.length < max; i--) out.push(...s.log[i])
+  return out.slice(0, max)
+}
+
 /** 這次的結果；還沒抽是空的 @param {Pick<NumbersState, 'log'>} s @returns {number[]} */
 export const lastOf = (s) => s.log[s.log.length - 1] ?? []
 
@@ -107,8 +146,8 @@ function trimLog(log) {
 
 /* ---------- 跳過的號碼：點號碼牌改輸入框的字 ---------- */
 
-/** 由小到大的號碼寫成「3, 7, 20-25」，連續三個以上才合併 @param {readonly number[]} nums @param {string} sep */
-export function formatExclude(nums, sep) {
+/** 由小到大的號碼寫成「3、7、20-25」，連續三個以上才合併 @param {readonly number[]} nums @param {string} sep */
+export function formatSkip(nums, sep) {
   /** @type {string[]} */
   const out = []
   for (let i = 0; i < nums.length;) {
@@ -121,14 +160,11 @@ export function formatExclude(nums, sep) {
   return out.join(sep)
 }
 
-/** 點一下號碼牌：沒跳過的變跳過，跳過的放回來。回新的輸入框文字 @param {string} text @param {number} n @param {string} sep */
-export function toggleExclude(text, n, sep) {
-  const now = parseExclude(text)
-  return formatExclude(now.includes(n) ? now.filter((x) => x !== n) : [...now, n].sort((a, b) => a - b), sep)
-}
+/** 點一下號碼牌：沒跳過的變跳過，跳過的放回來。只留範圍裡的，回新的輸入框文字 @param {Pick<NumbersRange, 'skipped'>} r @param {number} n @param {string} sep */
+export const toggleSkip = (r, n, sep) => formatSkip(r.skipped.includes(n) ? r.skipped.filter((x) => x !== n) : [...r.skipped, n].sort((a, b) => a - b), sep)
 
-/** 畫不畫號碼牌：張數放得下，而且沒有負數（跳過清單不收負數） @param {Pick<NumbersRange, 'valid' | 'from' | 'to'>} r */
-export const hasBoard = (r) => r.valid && r.from >= 0 && r.to - r.from + 1 <= BOARD_MAX
+/** 畫不畫號碼牌：張數放得下。全部跳過時也要畫，才點得回來 @param {Pick<NumbersRange, 'valid' | 'error' | 'from' | 'to'>} r */
+export const hasBoard = (r) => (r.valid || r.error === 'allSkipped') && r.to - r.from + 1 <= BOARD_MAX
 
 /** 號碼牌的每一張 @param {Pick<NumbersRange, 'from' | 'to' | 'skipped'>} r @param {ReadonlySet<number>} out @param {readonly number[]} last
  *  @returns {{ num: number, state: 'in' | 'skipped' | 'out', hit: boolean }[]} */
@@ -238,7 +274,7 @@ export function sanitizeState(raw, code) {
   s.from = text(r.from, s.from, 20)
   s.to = text(r.to, s.to, 20)
   s.count = text(r.count, s.count, 20)
-  s.excludeText = text(r.excludeText, '', 5000)
+  s.excludeText = text(r.excludeText, '', MAX_SKIP_TEXT)
   s.keepOut = typeof r.keepOut === 'boolean' ? r.keepOut : true
   for (const b of r.log.slice(-MAX_LOG)) {
     if (!Array.isArray(b)) continue

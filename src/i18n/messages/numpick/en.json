@@ -6,21 +6,21 @@
   },
   "meta": {
     "title": "Random Number Wheel: Free Spinner & Number Picker",
-    "description": "Spin a wheel of numbers or switch to big rolling numbers. Set any range, draw up to 100 at once with no repeats, skip numbers, and start free with no login.",
+    "description": "Spin a wheel of numbers or use the rolling display. Set a custom range, draw up to 100 at once, skip numbers, and copy results in this number picker.",
     "ogImageAlt": "A little slate-blue ghost hugging a blue toolbox, with a ruler, a pencil and a calculator floating around it"
   },
   "nav": "Random Number Wheel",
   "h1": "Random Number Wheel",
-  "lead": "Use this free number picker for 1 to 10 or any range, draw up to 100 numbers at once, and switch between the spinning wheel and big rolling numbers.",
+  "lead": "Spin the wheel or switch to rolling numbers to draw up to 100 numbers at once.",
   "sound": "Sound",
   "separator": ", ",
   "left": {
     "$plural": {
-      "one": "{n} number left",
-      "other": "{n} numbers left"
+      "one": "{n} available",
+      "other": "{n} available"
     }
   },
-  "keepOut": "No repeats",
+  "keepOut": "Keep drawn numbers out",
   "view": {
     "legend": "Choose view",
     "numbers": "Numbers",
@@ -29,15 +29,15 @@
   "fields": {
     "from": "Min",
     "to": "Max",
-    "count": "Count"
+    "count": "Per draw"
   },
   "errors": {
-    "missing": "Enter whole numbers for both Min and Max.",
-    "order": "Make Max greater than or equal to Min.",
+    "missing": "Enter numbers without decimals for Min and Max.",
+    "order": "Make Max the same as Min or higher.",
     "tooMany": "Narrow the range to {max} numbers or fewer.",
     "allSkipped": "Every number is skipped. Leave at least one in the range.",
-    "tooBig": "Use numbers up to {max}.",
-    "count": "Enter a count from 1 to {max}."
+    "tooBig": "Use numbers from -{max} to {max}.",
+    "count": "Enter a number from 1 to {max} for Per draw."
   },
   "notice": {
     "empty": "All numbers drawn. Put them back to start over.",
@@ -77,12 +77,12 @@
     "busy": "Drawing..."
   },
   "result": {
-    "label": "Result",
+    "label": "This draw",
     "none": "Press the button below to draw.",
     "noneWheel": "Press Spin in the center of the wheel."
   },
   "drawn": {
-    "h2": "Drawn numbers",
+    "h2": "All drawn numbers",
     "listLabel": "Drawn numbers, newest first",
     "total": {
       "$plural": {
@@ -97,7 +97,7 @@
         "other": "Showing the latest {n} numbers. Use Copy to get the full list."
       }
     },
-    "copy": "Copy",
+    "copy": "Copy all",
     "reset": "Put all back",
     "undo": "Undo"
   },
@@ -106,7 +106,8 @@
     "label": "Numbers to skip",
     "placeholder": "e.g. 7, 20-25",
     "hint": "Separate numbers with commas or spaces. Use a hyphen for a range, like 20-25.",
-    "hintBoard": "Or select any number below to skip it, and select it again to put it back.",
+    "hintBoard": "Or select any number below to skip it, and select it again to remove the skip.",
+    "unread": "Couldn't read: {text}. Use numbers or ranges like 20-25.",
     "tile": "Skip {n}",
     "tileOut": "Skip {n}, already drawn"
   },
@@ -118,39 +119,41 @@
   },
   "live": {
     "result": "Drawn: {list}",
-    "reset": "All numbers put back.",
+    "reset": "Drawn numbers put back.",
     "undone": "History restored."
   },
   "sections": {
     "how": {
       "h2": "How to set a custom range and draw multiple numbers",
       "body": [
-        "This random number wheel opens ready for 1 to 10, and you can change Min and Max to any whole numbers, including zero or negative values, for ranges up to 100,000 numbers (up to 999,999,999). Set Count from 1 to 100 to draw several unique numbers at once, and switch freely between the spinning wheel and big rolling numbers while keeping the same settings and history. The wheel holds up to 1,000 numbers and spins them out one by one when you draw up to 10, while larger ranges automatically switch to Numbers view. It runs free in your phone or computer browser with no login or download, plus optional sound and a desktop fullscreen mode where Space triggers a draw."
+        "This number picker starts at 1 to 10, so you can draw right away or enter your own Min and Max. Set Per draw from 1 to 100 to pick several unique numbers at once, and switch between Wheel and Numbers anytime without losing your settings or history. You can toggle sound or open fullscreen on a computer and press Space to draw.",
+        "Min and Max take numbers from -999,999,999 to 999,999,999 with both ends included, up to 100,000 numbers in a range. The wheel fits up to 1,000 numbers and switches to Numbers view above that, spinning one by one for 10 or fewer numbers or spinning once and showing the rest together for 11 or more. It is free on phones and computers with no download or sign-in."
       ]
     },
     "skip": {
       "h2": "How to skip numbers and avoid repeats",
       "body": [
-        "Type numbers or ranges like 7 and 20-25 into the skip field to leave them out, or select number tiles directly when your range has 60 or fewer numbers and select them again to put them back. No repeats is on by default so each drawn number stays out until the pool is empty, or you can uncheck it to draw from the full range every time. You can copy your drawn list, press Put all back to start over, and hit Undo if you reset by mistake. Your range, skipped numbers, and draw history stay in your browser on this device and are never uploaded, so they are still there when you come back."
+        "Type numbers or ranges like 7 and 20-25 (including negative numbers) into the skip box to leave them out. When your range has 60 or fewer numbers, you can also select tiles below the box to skip them and select them again to remove the skip. Keep drawn numbers out is checked by default so drawn numbers stay out of later draws until none are available. Uncheck it to let drawn numbers come back in future draws, while any numbers you skipped manually still stay out.",
+        "Use Copy all to copy your full draw list, or Put all back to clear drawn numbers while keeping your range and skipped numbers intact. If you reset by mistake, Undo brings your history back until the next draw. Your range, skipped numbers, and draw history stay in your browser on this device and are never uploaded, so they are still there when you return."
       ]
     },
     "fair": {
       "h2": "Does every number have an equal chance?",
       "body": [
-        "Yes. Each draw is picked first with your browser's cryptographic random number generator, giving every remaining number the same odds. The spinning wheel and rolling numbers only animate the result that was already selected."
+        "Yes. Every number that can still be drawn has the exact same chance of being picked. Your browser picks the result first using its built-in secure random generator, and the spinning wheel or rolling numbers simply show what was chosen."
       ]
     },
     "prizes": {
-      "h2": "Need to draw numbers by prize?",
+      "h2": "Need to draw numbers for different prizes?",
       "body": [
-        "This number picker focuses on quick draws without prize tiers, name lists, or file exports. To assign prizes and draw winners by tier, use the Number Draw tab on the Random Draw home page."
+        "This page is built for quick number draws without prize lists, name rosters, or file exports. To set up prizes and draw winners for each one, use the Number Draw tab on the Random Draw home page."
       ],
       "link": "Go to Number Draw"
     },
     "custom": {
       "h2": "Can I put names or custom text on the wheel?",
       "body": [
-        "This wheel of numbers only spins whole numbers in your chosen range. To spin names, choices, or custom labels on a wheel, head over to the Wheel Spinner page."
+        "This page only puts numbers from your range on the wheel. To spin names, choices, or custom text, head over to the Wheel Spinner page."
       ],
       "link": "Open Wheel Spinner"
     }

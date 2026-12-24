@@ -9,7 +9,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, type Ref } from 'vue'
 import { useI18n } from '../../i18n'
 import { sample } from '../../lib/rng.mjs'
-import { usePersist } from '../../composables/use-persist'
+import { decodeSaved, fingerprint } from '../../lib/persist.mjs'
+import { persistKey, usePersist } from '../../composables/use-persist'
 import { announce } from '../../composables/use-announce'
 import { prefersReducedMotion } from '../../composables/use-reduced-motion'
 import { track, trackDraw } from '../../core/track.mjs'
@@ -24,6 +25,9 @@ import type { NumberSpin, NumbersRange, NumbersState, View } from './numbers.mjs
 const ROLL = { ms: 1600, msMany: 1300, start: 60, step: 80, cap: 800, tail: 120 }
 /** 一條滾動的號碼有幾個；很多條一起滾時短一點，手機才順 */
 const stripLength = (count: number) => (count <= 10 ? 18 : 8)
+
+/** 存檔格式的版本 */
+const VERSION = 1
 
 /** 畫面上的一個號碼：num 是 null 表示還沒公布；strip 是正在滾的那一條 */
 export interface Ball { num: number | null; strip: string[] | null; delay: number }
@@ -42,8 +46,8 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   const strips = shallowRef<string[][]>([])
   const rollMs = ref(0)
   const rollDelays = shallowRef<number[]>([])
-  /** 「全部放回」之前的紀錄：可以復原，直到下一次抽 */
-  const undoLog = shallowRef<number[][] | null>(null)
+  /** 「全部放回」之前的紀錄與轉盤角度：可以復原，直到下一次抽 */
+  const undoLog = shallowRef<Pick<NumbersState, 'log' | 'rot'> | null>(null)
   const sound = useWheelSound(i18n.locale)
 
   let spinPlan: NumberSpin | null = null
@@ -61,6 +65,7 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   const pool = computed(() => N.poolOf(all.value, out.value))
   const last = computed(() => N.lastOf(state))
   const drawn = computed(() => state.log.flat())
+  const recent = computed(() => N.recentOf(state, N.SHOWN_MAX))
   /** 這次會抽幾個：不夠就全部 */
   const willDraw = computed(() => Math.min(count.value ?? 1, pool.value.length))
 
@@ -81,7 +86,8 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   })
   const ariaLabel = computed(() => t(pointed.value === null ? 'stage.aria' : 'stage.ariaAt', { n: secs.value.length, at: pointed.value ?? '' }))
 
-  const board = computed(() => (N.hasBoard(shown.value) ? N.boardOf(shown.value, out.value, last.value) : []))
+  /** 全部跳過時畫的也是現在的範圍，才點得回來 */
+  const board = computed(() => { const r = range.value.error === 'allSkipped' ? range.value : shown.value; return N.hasBoard(r) ? N.boardOf(r, out.value, last.value) : [] })
   const canDraw = computed(() => !busy.value && range.value.valid && count.value !== null && pool.value.length > 0)
   /** 範圍對，但號碼都抽完了：提示旁邊放「全部放回」 */
   const exhausted = computed(() => !busy.value && range.value.valid && !pool.value.length && drawn.value.length > 0)
@@ -108,6 +114,7 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   // 比 usePersist 早註冊：卸載時先記下抽到一半的結果，usePersist 的 onBeforeUnmount 才寫得到
   onBeforeUnmount(() => {
     window.removeEventListener('pagehide', onPageHide)
+    window.removeEventListener('storage', onStorage)
     onPageHide()
   })
 
@@ -118,20 +125,33 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     stopped.value = []
     strips.value = []
   }
+  function apply(data: unknown) {
+    const s = N.sanitizeState(data, i18n.locale)
+    if (!s) return false
+    dropRun()
+    undoLog.value = null
+    Object.assign(state, s)
+    curRot.value = s.rot
+    return true
+  }
+  /** 最近一次存的內容，認得出另一個分頁寫回來的是不是自己剛存的 */
+  let mine: string | null = null
+  // 不看 state 自動存（watch 給固定值）：只有使用者在這個分頁動過才存，跟著另一個分頁換的不算，兩邊才不會互相蓋
   const persist = usePersist<NumbersState>('numpick', {
-    locale: i18n.locale,
-    version: 1,
-    save: () => N.toSaved(state),
-    load: (data) => {
-      const s = N.sanitizeState(data, i18n.locale)
-      if (!s) return false
-      dropRun()
-      Object.assign(state, s)
-      curRot.value = s.rot
-      return true
-    },
-    watch: () => state,
+    locale: i18n.locale, version: VERSION, load: apply, watch: () => 0,
+    save: () => { const data = N.toSaved(state); mine = fingerprint(data); return data },
   })
+  /**
+   * 同一頁開了兩個分頁：另一個分頁存了就跟著換，兩邊才不會抽到同一個號碼、後存的蓋掉前一份。
+   * 換完馬上存一次同樣的內容，usePersist 才知道這裡有存檔（之後清空時要刪）；對方看到是自己的內容就不理。正在抽的時候不換，抽完存自己的
+   */
+  function onStorage(e: StorageEvent) {
+    if (e.key !== persistKey('numpick', i18n.locale) || busy.value) return
+    const data = e.newValue === null ? N.emptyState(i18n.locale) : decodeSaved(e.newValue, VERSION)?.data
+    const got = data ? fingerprint(data) : null
+    if (!got || got === mine || got === fingerprint(N.toSaved(state))) return
+    if (apply(data)) persist.saveNow()
+  }
 
   const list = (nums: readonly number[]) => nums.join(t('separator'))
 
@@ -152,13 +172,17 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   /** 只捲剛好看得到的距離；抽的時候已經捲去看別的地方就不拉回來 */
   function showResult() {
     void nextTick(() => {
-      const box = stageEl.value?.getBoundingClientRect()
+      // 全螢幕開著時看的是那裡面的舞台
+      const root = document.querySelector('[data-np-fullscreen]') ?? stageEl.value
+      const box = root?.getBoundingClientRect()
       if (!box || box.bottom < 0 || box.top > window.innerHeight) return
-      stageEl.value?.querySelector('[data-np-result]')?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+      root?.querySelector('[data-np-result]')?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
     })
   }
   function done() {
     finish()
+    // 馬上存（不等 usePersist 的 400 毫秒）：另一個分頁才來得及知道
+    persist.saveNow()
     sound.end()
     showResult()
   }
@@ -237,20 +261,23 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
     if (busy.value) return
     Object.assign(state, patch)
     rest()
+    persist.schedule()
   }
-  const toggleSkip = (n: number) => set({ excludeText: N.toggleExclude(state.excludeText, n, t('separator')) })
+  const toggleSkip = (n: number) => set({ excludeText: N.toggleSkip(range.value, n, t('separator')) })
   function putBack() {
     if (busy.value || !state.log.length) return
-    undoLog.value = state.log.map((b) => [...b])
+    undoLog.value = { log: state.log.map((b) => [...b]), rot: state.rot }
     state.log = []
     rest()
+    persist.saveNow()
     announce(t('live.reset'))
   }
   function undo() {
     if (busy.value || !undoLog.value) return
-    state.log = undoLog.value
+    Object.assign(state, undoLog.value)
     undoLog.value = null
     rest()
+    persist.saveNow()
     announce(t('live.undone'))
   }
 
@@ -262,11 +289,12 @@ export function useNumbers(stageEl: Readonly<Ref<HTMLElement | null>>) {
   onMounted(() => {
     sound.prepare()
     window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('storage', onStorage)
   })
   provideWheelStage({ state, curRot, secs, layouts, ariaLabel, spin: draw, many, showReading, reading, canSpin: canDraw })
 
   return {
-    state, range, count, busy, view, pool, last, drawn, balls, rollMs, board, willDraw, canDraw, exhausted, problem, notice, undoLog, sound, persist, list,
+    state, range, count, busy, view, pool, last, drawn, recent, balls, rollMs, board, willDraw, canDraw, exhausted, problem, notice, undoLog, sound, persist, list,
     draw, set, toggleSkip, putBack, undo,
   }
 }

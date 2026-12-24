@@ -52,6 +52,7 @@ export default async ({ browser, assert, log }) => {
     const text = (p, s) => p.evaluate((sel) => document.querySelector(sel)?.textContent.trim() ?? null, s)
     const texts = (p, s) => p.evaluate((sel) => [...document.querySelectorAll(sel)].map((e) => e.textContent.trim()), s)
     const nums = async (p, s) => (await texts(p, s)).map(Number)
+    const count = (p) => p.evaluate(() => document.querySelectorAll('[data-np-drawn] li').length)
     const saved = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), KEY)
     const has = (p, s) => p.evaluate((sel) => !!document.querySelector(sel), s)
     const view = (p, v) => p.click(`.lt-np__bar .lt-seg__item:nth-child(${v === 'numbers' ? 1 : 2}) .lt-chip`)
@@ -72,7 +73,7 @@ export default async ({ browser, assert, log }) => {
       const got = await nums(p, '.lt-np__stage [data-np-num]')
       assert.equal(got.length, n)
       assert.equal(new Set(got).size, n, `${WHERE} 同一次有重複：${got}`)
-      assert.deepEqual((await nums(p, '[data-np-drawn] li.is-latest')).slice(0, n), [...got].reverse().slice(0, 200), '紀錄最新的在前面')
+      assert.deepEqual(await nums(p, '[data-np-drawn] li.is-latest'), got, '紀錄最新的在前面，順序跟結果一樣')
       return got
     }
     const aria = (p) => p.evaluate(() => document.querySelector('[data-wheel-svg]').getAttribute('aria-label'))
@@ -131,7 +132,7 @@ export default async ({ browser, assert, log }) => {
     // 抽到一半就離開：照樣記得
     await fill(p, 'count', '2')
     await press(p)
-    await sleep(200)
+    assert.deepEqual(await p.evaluate(() => [document.querySelector('[data-np-to]').readOnly, document.querySelectorAll('[data-np-drawn] li').length]), [true, 4], '離開前還在抽、還沒記')
     await p.goto(PATH)
     await p.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 6)
     assert.equal(await p.evaluate(() => document.querySelector('[data-np-count]').value), '2', '設定也還在')
@@ -152,9 +153,14 @@ export default async ({ browser, assert, log }) => {
     const pool = Array.from({ length: 45 }, (_, i) => i + 1).filter((n) => n !== 3 && !(n >= 20 && n <= 25))
     await fill(q, 'count', '6')
     assert.equal(await text(q, '[data-np-draw]'), say('draw.many', { n: 6 }))
-    // Enter 也能抽
+    // 欄位裡按 Enter 只是填好了，不會開獎；焦點到了抽的按鈕，再按才抽，按住不放只抽一次
     await q.key('Enter')
-    await q.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 6)
+    assert.ok(await q.evaluate(() => document.activeElement?.matches('.lt-np__stage [data-np-draw]')), 'Enter 把焦點交給抽的按鈕')
+    assert.equal(await count(q), 0)
+    await q.key('Enter')
+    for (let k = 0; k < 3; k++) await q.key('Enter', { repeat: true })
+    await sleep(100)
+    assert.equal(await count(q), 6, '按住 Enter 只抽一次')
     assert.ok((await nums(q, '[data-np-num]')).every((n) => pool.includes(n)))
     for (let k = 0; k < 5; k++) await draw(q, 6)
     assert.equal(await text(q, '[data-np-note] span'), say('notice.short', { n: 2 }), '剩 2 個時先說')
@@ -165,15 +171,32 @@ export default async ({ browser, assert, log }) => {
     await sleep(100)
     assert.equal(await total(q), 38, '抽完再按不會多')
     await q.click('[data-np-copy]')
-    assert.deepEqual((await q.evaluate(() => window.__copied)).split(MSG.separator).map(Number), (await nums(q, '[data-np-drawn] li')).reverse(), '複製照抽出的順序')
+    assert.deepEqual((await q.evaluate(() => window.__copied)).split(MSG.separator).map(Number), await q.evaluate((k) => JSON.parse(localStorage.getItem(k)).data.log.flat(), KEY), '複製照抽出的順序')
     await q.click('[data-np-refill]')
     await q.waitFor(() => !document.querySelector('[data-np-drawn]'))
     assert.equal(await text(q, '[data-np-left]'), say('left', { n: 38 }))
     assert.ok(await q.evaluate(() => document.activeElement?.matches('[data-np-draw]')), '放回之後焦點在「抽」')
     await q.click('[data-np-undo]')
     await q.waitFor(() => document.querySelectorAll('[data-np-drawn] li').length === 38)
+    assert.ok(await q.evaluate(() => document.activeElement?.matches('[data-np-reset]')), '復原之後焦點在「全部放回」')
     await q.click('[data-np-reset]')
     await q.waitFor(() => !document.querySelector('[data-np-drawn]'))
+    assert.ok(await q.evaluate(() => document.activeElement?.matches('[data-np-undo]')), '放回之後焦點在「復原」')
+
+    // 跳過的欄位：看不懂的字要說；負數也能跳；全部跳過時號碼牌還點得回來
+    await fill(q, 'skip', '7 abc')
+    assert.equal(await text(q, '[data-np-skiphint]'), say('skip.unread', { text: 'abc' }))
+    await fill(q, 'from', '-2')
+    await fill(q, 'to', '1')
+    await fill(q, 'skip', '-2--1')
+    assert.equal(await text(q, '[data-np-skiphint]'), say('skip.hint'))
+    assert.equal(await text(q, '[data-np-left]'), say('left', { n: 2 }))
+    for (const k of [3, 4]) await q.click(`[data-np-board] li:nth-child(${k}) button`)
+    assert.equal(await text(q, '[data-np-note] span'), say('errors.allSkipped'))
+    assert.deepEqual(await q.evaluate(() => [...document.querySelectorAll('[data-np-board] button')].map((b) => b.getAttribute('aria-pressed'))), ['true', 'true', 'true', 'true'])
+    await q.click('[data-np-board] li:nth-child(4) button')
+    assert.equal(await text(q, '[data-np-left]'), say('left', { n: 1 }))
+    await fill(q, 'from', '1')
 
     // 關掉「不再出現」：1 到 3 一次 3 個可以一直抽
     await fill(q, 'skip', '')
@@ -213,6 +236,9 @@ export default async ({ browser, assert, log }) => {
     await q.waitFor('[data-wheel-svg]')
     const [w] = await draw(q, 1)
     assert.equal(await text(q, '.lt-np__stage [data-wheel-reading]'), String(w), '格子太窄時指針下寫號碼')
+    await q.click('[data-np-reset]')
+    await q.click('[data-np-undo]')
+    assert.equal(await text(q, '.lt-np__stage [data-wheel-reading]'), String(w), '復原之後指針還在同一個號碼')
     await sleep(600)
     const s = await saved(q)
     assert.equal(s.data.log.flat().length, 101)
@@ -226,10 +252,14 @@ export default async ({ browser, assert, log }) => {
       assert.equal(await q.evaluate(() => getComputedStyle(document.querySelector('[data-np-full]')).display), 'none')
       const box = await q.evaluate(() => { const r = document.querySelector('[data-np-result]').getBoundingClientRect(); return { small: [...document.querySelectorAll('.lt-np button, .lt-np input:not([type=checkbox]):not([type=radio])')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 43.5).length, width: Math.round(r.width) } })
       assert.equal(box.small, 0, '按鈕與欄位都有 44px 高')
+      // 矮的手機畫面：轉盤在中間時結果在下面看不到，抽完要自己捲出來
+      await q.viewport(390, 460, true, 1)
+      const seen = () => q.evaluate(() => { const r = document.querySelector('[data-np-result]').getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 })
+      await q.rectOf('.lt-np__stage [data-wheel-spin]')
+      assert.equal(await seen(), false, '抽之前結果在畫面外')
       await draw(q, 1)
-      await sleep(700)
-      const seen = await q.evaluate(() => { const r = document.querySelector('[data-np-result]').getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 })
-      assert.ok(seen, '抽完結果在畫面裡')
+      await sleep(400)
+      assert.ok(await seen(), '抽完結果在畫面裡')
     } else {
       await fill(q, 'to', '20')
       await q.click('[data-np-reset]')
@@ -247,6 +277,26 @@ export default async ({ browser, assert, log }) => {
       await q.key('Escape')
       await q.waitFor(() => !document.querySelector('[data-np-fullscreen]'))
       await q.waitFor(() => document.activeElement?.matches('[data-np-full]'))
+
+      // 同一頁開兩個分頁：一邊抽了、放回了，另一邊跟著換，兩邊抽不到同一個號碼
+      const [a, c] = await Promise.all([browser.newPage({ ...size, reducedMotion: true }), browser.newPage({ ...size, reducedMotion: true })])
+      await a.goto(PATH)
+      await a.evaluate((k) => localStorage.removeItem(k), KEY)
+      await Promise.all([a.goto(PATH), c.goto(PATH)])
+      const seenNums = []
+      for (let k = 0; k < 6; k++) {
+        const [me, other] = k % 2 ? [a, c] : [c, a]
+        seenNums.push(...await draw(me, 1))
+        await other.waitFor((n) => document.querySelectorAll('[data-np-drawn] li').length === n, { args: [k + 1] })
+      }
+      assert.equal(new Set(seenNums).size, 6, `兩個分頁抽到同一個：${seenNums}`)
+      await a.click('[data-np-reset]')
+      await c.waitFor(() => !document.querySelector('[data-np-drawn]'))
+      await sleep(900)
+      assert.deepEqual([await count(a), await count(c)], [0, 0])
+      assert.ok(await a.evaluate(() => !!document.querySelector('[data-np-undo]')), '另一個分頁跟著換之後，這邊還能復原')
+      assert.deepEqual([...a.problems(), ...c.problems()], [])
+      await Promise.all([a.close(), c.close()])
     }
     const links = await q.evaluate(() => [...document.querySelectorAll('.cs-prose a')].map((a) => new URL(a.href).pathname + new URL(a.href).hash))
     assert.deepEqual(links, [`${base}#numbers`, `${base}wheel/`], '說明連到同語系的首頁號碼模式與轉盤頁')

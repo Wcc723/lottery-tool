@@ -12,7 +12,7 @@ import SegControl from '../../components/SegControl.vue'
 import StageDialog from '../../components/StageDialog.vue'
 import WheelIcon from '../wheel/WheelIcon.vue'
 import NumbersStage from './NumbersStage.vue'
-import { SHOWN_MAX, VIEWS } from './numbers.mjs'
+import { MAX_SKIP_TEXT, VIEWS } from './numbers.mjs'
 import type { View } from './numbers.mjs'
 import { useNumbers } from './use-numbers'
 
@@ -26,17 +26,28 @@ const text = (e: Event) => (e.target as HTMLInputElement).value
 const fromBad = computed(() => Number.isNaN(w.range.value.from))
 const toBad = computed(() => !w.range.value.valid && !fromBad.value)
 const note = computed(() => w.problem.value || w.notice.value)
-/** 最新的在前面；太多時只列最新的，複製拿得到全部 */
-const drawnShown = computed(() => w.drawn.value.slice(-SHOWN_MAX).reverse())
+/** 跳過的欄位裡第一個看不懂的字：說明換成提示，位置不變，打字中不會把下面推來推去 */
+const unread = computed(() => w.range.value.unread[0]?.slice(0, 20) ?? '')
 const latest = computed(() => w.last.value.length)
 
-/** Enter 直接抽（輸入法選字中不算） */
+/** 欄位裡按 Enter 是「填好了」：焦點交給抽的按鈕（手機的鍵盤也跟著收起來），再按一次才抽。直接抽的話，只是想確認輸入的人會不小心開獎 */
 function onEnter(e: KeyboardEvent) {
   if (e.isComposing) return
   e.preventDefault()
-  w.draw()
+  stageEl.value?.querySelector<HTMLElement>('[data-np-draw], [data-wheel-spin]')?.focus()
 }
 
+/** 按住 Enter 不放：按鈕會一直重複按，只算第一次（空白鍵是放開才算，不會） */
+function onHold(e: KeyboardEvent) {
+  if (e.repeat && e.key === 'Enter') e.preventDefault()
+}
+/** 「全部放回」與「復原」在同一個位置互換：按完把焦點交給換上來的那個 */
+const acts = useTemplateRef<HTMLElement>('acts')
+function swap(run: () => void, next: string) {
+  if (w.busy.value) return
+  run()
+  void nextTick(() => acts.value?.querySelector<HTMLElement>(next)?.focus())
+}
 /** 提示裡的「全部放回」按完就不見了：焦點交給「抽」 */
 function refill(e: MouseEvent) {
   const root = (e.currentTarget as HTMLElement).closest<HTMLElement>('.lt-np-full, .lt-np')
@@ -112,7 +123,11 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
           @input="w.set({ count: text($event) })"
         >
       </div>
-      <span class="lt-pill lt-np__left" role="status" data-np-left>{{ t('left', { n: w.range.value.valid ? w.pool.value.length : 0 }) }}</span>
+      <label class="lt-check lt-np__keep">
+        <input type="checkbox" :checked="w.state.keepOut" :disabled="w.busy.value" data-np-keepout @change="w.set({ keepOut: ($event.target as HTMLInputElement).checked })">
+        <span>{{ t('keepOut') }}</span>
+      </label>
+      <span v-if="w.range.value.valid" class="lt-pill lt-np__left" role="status" data-np-left>{{ t('left', { n: w.pool.value.length }) }}</span>
     </div>
     <div v-if="note" :class="['lt-note', 'lt-np__note', w.problem.value && !w.exhausted.value ? 'lt-np__error' : 'lt-note--warn']" data-np-note>
       <span :id="ids.note">{{ note }}</span>
@@ -120,7 +135,7 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
     </div>
 
     <div class="lt-np__main">
-      <div ref="stageEl" class="lt-np__stage"><NumbersStage :w="w" :still="isFull" /></div>
+      <div ref="stageEl" class="lt-np__stage" @keydown="onHold"><NumbersStage :w="w" :still="isFull" /></div>
 
       <div class="lt-np__side">
         <section class="lt-np__block" aria-labelledby="lt-np-drawn">
@@ -128,21 +143,17 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
             <h2 id="lt-np-drawn" class="lt-np__h2">{{ t('drawn.h2') }}</h2>
             <span v-if="w.drawn.value.length" class="lt-np__n" data-np-total>{{ t('drawn.total', { n: w.drawn.value.length }) }}</span>
           </div>
-          <label class="lt-check">
-            <input type="checkbox" :checked="w.state.keepOut" :disabled="w.busy.value" data-np-keepout @change="w.set({ keepOut: ($event.target as HTMLInputElement).checked })">
-            <span>{{ t('keepOut') }}</span>
-          </label>
-          <ol v-if="drawnShown.length" class="lt-np__drawn" tabindex="0" :aria-label="t('drawn.listLabel')" data-np-drawn>
-            <li v-for="(n, i) in drawnShown" :key="w.drawn.value.length - i" :class="i < latest && 'is-latest'">{{ n }}</li>
+          <ol v-if="w.recent.value.length" class="lt-np__drawn" tabindex="0" :aria-label="t('drawn.listLabel')" data-np-drawn>
+            <li v-for="(n, i) in w.recent.value" :key="w.drawn.value.length - i" :class="i < latest && 'is-latest'">{{ n }}</li>
           </ol>
           <p v-else class="lt-np__empty">{{ t('drawn.empty') }}</p>
-          <p v-if="w.drawn.value.length > drawnShown.length" class="lt-hint">{{ t('drawn.more', { n: drawnShown.length }) }}</p>
-          <div v-if="w.drawn.value.length || w.undoLog.value" class="lt-np__acts">
+          <p v-if="w.drawn.value.length > w.recent.value.length" class="lt-hint">{{ t('drawn.more', { n: w.recent.value.length }) }}</p>
+          <div v-if="w.drawn.value.length || w.undoLog.value" ref="acts" class="lt-np__acts">
             <template v-if="w.drawn.value.length">
               <CopyButton small :text="() => w.list(w.drawn.value)" :label="t('drawn.copy')" data-np-copy />
-              <button type="button" class="b3d-lite lt-btn-sm" :aria-disabled="w.busy.value ? 'true' : 'false'" data-np-reset @click="w.putBack()"><WheelIcon name="refresh" :size="16" />{{ t('drawn.reset') }}</button>
+              <button type="button" class="b3d-lite lt-btn-sm" :aria-disabled="w.busy.value ? 'true' : 'false'" data-np-reset @click="swap(w.putBack, '[data-np-undo]')"><WheelIcon name="refresh" :size="16" />{{ t('drawn.reset') }}</button>
             </template>
-            <button v-else type="button" class="b3d-lite lt-btn-sm" data-np-undo @click="w.undo()"><WheelIcon name="undo" :size="16" />{{ t('drawn.undo') }}</button>
+            <button v-else type="button" class="b3d-lite lt-btn-sm" data-np-undo @click="swap(w.undo, '[data-np-reset]')"><WheelIcon name="undo" :size="16" />{{ t('drawn.undo') }}</button>
           </div>
           <p v-if="w.persist.blocked.value" class="lt-np__empty">{{ t('tool.storage.blocked') }}</p>
         </section>
@@ -152,12 +163,13 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
           <div class="lt-field">
             <label class="lt-label" :for="ids.skip">{{ t('skip.label') }}</label>
             <input
-              :id="ids.skip" class="lt-input" type="text" autocomplete="off" :placeholder="t('skip.placeholder')" data-np-skip
+              :id="ids.skip" class="lt-input" type="text" autocomplete="off" :placeholder="t('skip.placeholder')" :maxlength="MAX_SKIP_TEXT" data-np-skip
               :value="w.state.excludeText" :readonly="w.busy.value" :aria-describedby="ids.skipHint" @input="w.set({ excludeText: text($event) })" @keydown.enter="onEnter"
             >
-            <span :id="ids.skipHint" class="lt-hint">{{ w.board.value.length ? t('skip.hintBoard') : t('skip.hint') }}</span>
+            <span :id="ids.skipHint" :class="['lt-hint', unread && 'lt-np__unread']" role="status" data-np-skiphint>{{ unread ? t('skip.unread', { text: unread }) : t('skip.hint') }}</span>
           </div>
-          <ul v-if="w.board.value.length" class="lt-np__board" data-np-board>
+          <p v-if="w.board.value.length" class="lt-hint">{{ t('skip.hintBoard') }}</p>
+          <ul v-if="w.board.value.length" :class="['lt-np__board', w.board.value.length <= 10 && 'lt-np__board--ten']" data-np-board>
             <li v-for="b in w.board.value" :key="b.num">
               <button
                 type="button" :class="['lt-np__tile', `is-${b.state}`, b.hit && !w.busy.value && 'is-hit']" :aria-pressed="b.state === 'skipped' ? 'true' : 'false'"
@@ -170,9 +182,9 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
     </div>
 
     <StageDialog ref="stage" :label="t('full.label')" @close="onFullClose">
-      <div ref="fullRoot" class="lt-np-full" data-np-fullscreen>
+      <div ref="fullRoot" class="lt-np-full" data-np-fullscreen @keydown="onHold">
         <div class="lt-np-full__top">
-          <span class="lt-pill">{{ t('left', { n: w.range.value.valid ? w.pool.value.length : 0 }) }}</span>
+          <span class="lt-pill">{{ t('left', { n: w.pool.value.length }) }}</span>
           <button type="button" class="b3d-lite lt-btn-sm" data-np-exit @click="stage?.close()"><WheelIcon name="close" :size="16" />{{ t('full.exit') }}</button>
         </div>
         <NumbersStage :w="w" big />
@@ -195,13 +207,14 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
   .lt-np__range { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
   .lt-np__input { inline-size: 132px; font-family: var(--cs-font-mono); font-size: 18px; font-weight: 700; }
   .lt-np .lt-pill { padding: 4px 12px; border-radius: var(--cs-radius-pill); background: var(--cs-soft); color: var(--cs-blue-800); font-size: 14px; font-weight: 700; }
+  .lt-np__keep { gap: 8px; min-block-size: 48px; }
   .lt-np__left { margin-block-end: 8px; }
   .lt-np__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
   .lt-np__error { border: 1px solid var(--cs-red-200); background: var(--cs-red-50); color: var(--cs-red-800); }
 
   .lt-np__main { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: start; gap: 24px 32px; min-inline-size: 0; }
   .lt-np__stage { min-inline-size: 0; }
-  .lt-np__side { display: flex; flex-direction: column; gap: 26px; min-inline-size: 0; }
+  .lt-np__side { container-type: inline-size; display: flex; flex-direction: column; gap: 26px; min-inline-size: 0; }
   .lt-np__block { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; }
   .lt-np__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
   .lt-np__h2 { font-size: 20px; font-weight: 800; }
@@ -210,10 +223,13 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
   .lt-np__drawn:focus-visible { outline: var(--cs-size-focus-ring) solid var(--cs-primary); outline-offset: 2px; }
   .lt-np__drawn li { min-inline-size: 40px; padding: 3px 10px; border-radius: var(--cs-radius-pill); background: var(--cs-soft); color: var(--cs-blue-800); font-size: 15px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
   .lt-np__drawn li.is-latest { background: var(--cs-blue-btn-face); color: var(--cs-blue-btn-text); }
+  .lt-np .lt-np__unread { color: var(--cs-red-700); font-weight: 700; }
   .lt-np__acts { display: flex; flex-wrap: wrap; gap: 10px; padding-block-end: var(--cs-shadow-depth); }
   .lt-np__acts [aria-disabled="true"] { color: var(--cs-text-2); cursor: not-allowed; }
 
   .lt-np__board { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .lt-np__board--ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @container (min-width: 440px) { .lt-np__board { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; } }
   .lt-np__tile {
     inline-size: 100%; min-block-size: 44px; padding: 0; border: 1px solid var(--cs-blue-200); border-radius: var(--cs-radius-code); background: var(--cs-bg); color: var(--cs-text);
     font: inherit; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -237,7 +253,8 @@ watch(() => stage.value?.fullscreen, (now, before) => { if (before && !now) stag
     .lt-np__main { grid-template-columns: minmax(0, 1fr); }
     .lt-np__range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .lt-np__input { inline-size: 100%; }
-    .lt-np__left { grid-column: 1 / -1; justify-self: start; margin-block-end: 0; }
+    .lt-np__keep { grid-column: 1 / 3; min-block-size: var(--cs-size-tap); font-size: 15px; line-height: 1.35; }
+    .lt-np__left { grid-column: 3; justify-self: end; align-self: center; margin-block-end: 0; }
     .lt-np__full { display: none; }
   }
 }

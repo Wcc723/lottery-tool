@@ -2,7 +2,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { resetSource, seeded, setSource } from '../../lib/rng.mjs'
-import { parseExclude } from '../../lib/names.mjs'
 import { angleUnderPointer, sectorIndexAt } from '../wheel/wheel.mjs'
 import * as N from './numbers.mjs'
 
@@ -66,6 +65,16 @@ test('抽過的不再出現：抽到完剛好每個一次；關掉就一直抽�
   assert.deepEqual(N.poolOf(nums(44, 48), N.outOf(s)), [46, 47, 48])
 })
 
+test('100,000 個號碼一次抽 100 個，抽到完都不重複（紀錄不能先丟掉）', () => {
+  const all = nums(1, 100000)
+  const s = state()
+  const order = N.draw(all, all.length)
+  for (let i = 0; i < 99900; i += 100) N.record(s, order.slice(i, i + 100))
+  const left = N.poolOf(all, N.outOf(s))
+  assert.equal(left.length, 100)
+  assert.deepEqual(N.draw(left, 100).sort((a, b) => a - b), order.slice(99900).sort((a, b) => a - b))
+})
+
 test('紀錄太多時丟最舊的', () => {
   const s = state()
   for (let i = 0; i < N.MAX_LOG / 100 + 5; i++) N.record(s, Array.from({ length: 100 }, (_, k) => i * 100 + k))
@@ -75,27 +84,44 @@ test('紀錄太多時丟最舊的', () => {
   assert.equal(s.log.flat().length, N.MAX_LOG)
 })
 
-test('跳過的號碼：點一下加、再點一下拿掉，連續三個以上才合併，讀回來一樣', () => {
-  assert.equal(N.formatExclude([3, 7, 8, 20, 21, 22], ', '), '3, 7, 8, 20-22')
-  assert.equal(N.formatExclude([], ', '), '')
-  let text = ''
-  for (const n of [5, 3, 4, 9]) text = N.toggleExclude(text, n, '、')
-  assert.equal(text, '3-5、9')
-  assert.deepEqual(parseExclude(text), [3, 4, 5, 9])
-  assert.equal(N.toggleExclude(text, 4, '、'), '3、5、9')
-  assert.equal(N.toggleExclude('7, abc', 7, ', '), '')
+test('跳過的號碼：分隔、範圍、全形、負數都讀得到，看不懂的說出來', () => {
+  const read = (t) => N.parseSkip(t)
+  assert.deepEqual(read('3、7, 20-25  ３０；1~2').ranges, [[3, 3], [7, 7], [20, 25], [30, 30], [1, 2]])
+  assert.deepEqual(read('20 到 25, 9-7, 4 to 6').ranges, [[20, 25], [7, 9], [4, 6]])
+  assert.deepEqual(read('-3, -5--2').ranges, [[-3, -3], [-5, -2]])
+  assert.deepEqual(read('7, abc, 2.5, 1-2-3'), { ranges: [[7, 7]], unread: ['abc', '2.5', '1-2-3'] })
+  assert.deepEqual(read(''), { ranges: [], unread: [] })
+  assert.deepEqual(range(-5, 5, '-3, 2').skipped, [-3, 2])
+  assert.deepEqual(range(1, 5, '1-999999999999').error, 'allSkipped')
+  assert.deepEqual(range(1, 5, '4, x').unread, ['x'])
 })
 
-test('號碼牌：60 張以內、沒有負數才畫；跳過、抽過、這次抽到分得出來', () => {
+test('點號碼牌：點一下加、再點一下拿掉，連續三個以上才合併，讀回來一樣', () => {
+  assert.equal(N.formatSkip([3, 7, 8, 20, 21, 22], ', '), '3, 7, 8, 20-22')
+  assert.equal(N.formatSkip([], ', '), '')
+  let text = ''
+  for (const n of [5, 3, 4, 9]) text = N.toggleSkip(range(1, 10, text), n, '、')
+  assert.equal(text, '3-5、9')
+  assert.deepEqual(range(1, 10, text).skipped, [3, 4, 5, 9])
+  assert.equal(N.toggleSkip(range(1, 10, text), 4, '、'), '3、5、9')
+  const neg = N.toggleSkip(range(-5, 5, '-4, -3'), -2, ', ')
+  assert.equal(neg, '-4--2')
+  assert.deepEqual(range(-5, 5, neg).skipped, [-4, -3, -2])
+})
+
+test('號碼牌：60 張以內才畫，全部跳過也要畫；跳過、抽過、這次抽到分得出來', () => {
   assert.equal(N.hasBoard(range(1, 60)), true)
   assert.equal(N.hasBoard(range(0, 60)), false)
-  assert.equal(N.hasBoard(range(-1, 5)), false)
+  assert.equal(N.hasBoard(range(-1, 5)), true)
   assert.equal(N.hasBoard(range(5, 1)), false)
+  assert.equal(N.hasBoard(range(1, 3, '1-3')), true)
   const s = state({ log: [[1], [4, 2]] })
   assert.deepEqual(N.boardOf(range(1, 5, '3'), N.outOf(s), N.lastOf(s)), [
     { num: 1, state: 'out', hit: false }, { num: 2, state: 'out', hit: true }, { num: 3, state: 'skipped', hit: false },
     { num: 4, state: 'out', hit: true }, { num: 5, state: 'in', hit: false },
   ])
+  assert.deepEqual(N.recentOf(s, 10), [4, 2, 1], '新的一批在前面，批次裡照抽出的順序')
+  assert.deepEqual(N.recentOf(s, 2), [4, 2])
 })
 
 test('轉盤上的號碼：之前抽過的拿掉，最近一次的留著變灰；轉動中格子不變', () => {

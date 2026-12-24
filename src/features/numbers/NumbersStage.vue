@@ -5,6 +5,7 @@
  */
 import { computed } from 'vue'
 import { useI18n } from '../../i18n'
+import { visualLength } from '../host/reel.mjs'
 import RevealReel from '../host/RevealReel.vue'
 import WheelStage from '../wheel/WheelStage.vue'
 import type { NumbersStore } from './use-numbers'
@@ -19,8 +20,11 @@ const size = computed(() => {
 })
 /** 排幾欄：2 到 4 個排兩欄，字比較大；6 個以上排兩列。全螢幕的轉盤下面只有一列的高度 */
 const cols = computed(() => { const n = balls.value.length; if (props.big && props.w.view.value === 'wheel') return Math.max(1, Math.min(n, 10)); return n <= 1 ? 1 : n <= 4 ? 2 : n === 5 ? 3 : Math.ceil(n / 2) })
+const texts = computed(() => balls.value.map((b) => b.strip?.at(-1) ?? String(b.num ?? '')))
 /** 最長的號碼幾個字：格子至少要放得下 */
-const digits = computed(() => Math.max(1, ...balls.value.map((b) => String(b.num ?? '').length), ...balls.value.map((b) => b.strip?.at(-1)?.length ?? 0)))
+const digits = computed(() => Math.max(1, ...texts.value.map((s) => s.length)))
+/** 同一批字級一樣大，照最長的那個（RevealReel 自己是一個一個算） */
+const longest = computed(() => Math.max(1, ...texts.value.map((s) => visualLength(s))))
 const label = computed(() => (props.w.willDraw.value > 1 ? t('draw.many', { n: props.w.willDraw.value }) : t('draw.one')))
 </script>
 
@@ -29,7 +33,7 @@ const label = computed(() => (props.w.willDraw.value > 1 ? t('draw.many', { n: p
     <WheelStage v-if="w.view.value === 'wheel'" :big="big" :still="still" />
     <div class="lt-np-stage__result" data-np-result>
       <span class="lt-np-stage__label">{{ t('result.label') }}</span>
-      <ol v-if="balls.length" :class="['lt-np-balls', `lt-np-balls--${size}`]" :style="{ '--lt-np-digits': String(digits), '--lt-np-cols': String(cols) }" data-np-balls>
+      <ol v-if="balls.length" :class="['lt-np-balls', `lt-np-balls--${size}`]" :style="{ '--lt-np-digits': String(digits), '--lt-np-cols': String(cols), '--lt-np-len': String(longest) }" data-np-balls>
         <li v-for="(b, i) in balls" :key="i" :class="['lt-np-ball', b.num !== null ? 'is-set' : !b.strip && 'is-waiting']">
           <template v-if="b.strip"><RevealReel :key="`r${b.strip.at(-1)}`" :names="b.strip" :ms="w.rollMs.value" :delay="b.delay" :spacing="0" /></template>
           <template v-else-if="b.num !== null">
@@ -73,6 +77,7 @@ const label = computed(() => (props.w.willDraw.value > 1 ? t('draw.many', { n: p
   }
   .lt-np-balls--lots { --lt-np-gap: 6px; }
   .lt-np-balls--lots .lt-np-ball { flex: 0 0 max(52px, calc(var(--lt-np-digits) * 11px + 20px)); }
+  .lt-np-balls .lt-reel__item { font-size: clamp(var(--lt-reel-min), calc((100cqi - 4px) / max(var(--lt-len, 1), var(--lt-np-len, 1))), var(--lt-reel-max)); }
   /* 停下來的號碼不淡出上下緣，只有滾動中才要 */
   .lt-np-ball.is-set .lt-reel { -webkit-mask-image: none; mask-image: none; }
   .lt-np-balls:not(.lt-np-balls--one) .lt-np-ball { overflow: hidden; border: 1px solid var(--cs-blue-200); border-radius: var(--cs-radius-tile); background: var(--cs-bg); }
@@ -109,8 +114,8 @@ const label = computed(() => (props.w.willDraw.value > 1 ? t('draw.many', { n: p
   .lt-np-stage--big.lt-np-stage--wheel .lt-np-balls--one .lt-reel { --lt-reel-h: 100px; --lt-reel-max: 92px; }
   .lt-np-stage--big.lt-np-stage--wheel .lt-np-balls:not(.lt-np-balls--one):not(.lt-np-balls--lots) .lt-reel { --lt-reel-h: 60px; --lt-reel-max: 44px; }
   @media (max-width: 767px) {
-    .lt-np-stage--numbers:not(.lt-np-stage--big) .lt-np-stage__result { min-block-size: 210px; }
-    .lt-np-stage--numbers:not(.lt-np-stage--big) .lt-np-balls--one .lt-reel { --lt-reel-h: 150px; --lt-reel-max: 128px; }
+    .lt-np-stage--numbers:not(.lt-np-stage--big) .lt-np-stage__result { min-block-size: 186px; }
+    .lt-np-stage--numbers:not(.lt-np-stage--big) .lt-np-balls--one .lt-reel { --lt-reel-h: 130px; --lt-reel-max: 112px; }
   }
 }
 </style>
