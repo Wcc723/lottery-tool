@@ -158,7 +158,7 @@ test('setupStale：名稱、名額、不重複、名單上的人改了才算', (
   const ev = draw.create({ title: setup.title, people: parsed.people, prizes: setup.prizes, options: setup.options, mode: 'list' })
   assert.equal(setupStale(ev, setup, 'list', parsed.people), false)
   assert.equal(setupStale(null, setup, 'list', []), false)
-  assert.equal(setupStale(ev, { ...setup, title: '春酒' }, 'list', parsed.people), true)
+  assert.equal(setupStale(ev, { ...setup, title: '春酒' }, 'list', parsed.people), false, '只改活動名稱：接著開獎時直接換，不用問')
   assert.equal(setupStale(ev, { ...setup, options: { ...setup.options, noRepeat: false } }, 'list', parsed.people), true)
   assert.equal(setupStale(ev, setup, 'numbers', parsed.people), true)
   assert.equal(setupStale(ev, setup, 'list', parsed.people.slice(1)), true)

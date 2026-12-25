@@ -212,26 +212,31 @@ async function startNew() {
   if (!validation.value.ok) return void showWhy(validation.value)
   return session.startEvent()
 }
+/** 接著開上一場：改過的活動名稱帶進去。重新整理後框裡換回範例時，範例的名稱不能蓋掉自己的；換回範例之後自己又打的名稱要算 */
+function reopen() {
+  if (!sampleShown.value || session.setup.title !== t('comments.sample.title')) session.syncTitle()
+  if (!session.ui.hostOpen) session.openHost()
+}
 async function onContinue() {
   session.prepare()
   // 「得獎名單」那區的「繼續開獎」還在：要重開的那一場一樣照畫面上的設定
   if (old.value === 'replace') return onStart()
   const which = await whichList()
   if (which === 'new') await startNew()
-  else if (which) session.openHost()
+  else if (which) reopen()
 }
 async function onProjector() {
   session.prepare()
   const v = validation.value
   // 抽過人、設定又改過：先問。名單是空的、號碼範圍不對時沒有新的可以開，照舊接著開
   if (live.value && !swapped() && (old.value === 'keep' || !v.ok)) {
-    if (!session.ui.hostOpen) session.openHost()
+    reopen()
     session.openProjector()
     return
   }
   if (live.value && swapped()) {
     const which = await whichList()
-    if (which === 'old') { session.openHost(); session.openProjector() } else if (which && await startNew()) session.openProjector('waiting')
+    if (which === 'old') { reopen(); session.openProjector() } else if (which && await startNew()) session.openProjector('waiting')
     return
   }
   if (!(await sidesOk())) return

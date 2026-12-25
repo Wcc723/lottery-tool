@@ -35,6 +35,8 @@ const presentBtn = useTemplateRef<HTMLButtonElement>('presentBtn')
 const exitBtn = useTemplateRef<HTMLButtonElement>('exitBtn')
 
 const stepInvalid = ref(false)
+/** 正在打的字。清空、只打了第一個 1 還不算數，這時畫面重畫不能把舊數字塞回去（2026-12-25：刪掉 6 再打 5 變成 65） */
+const stepDraft = ref<string | null>(null)
 const fresh = ref(false)
 const flash = ref<{ i: number; seq: number } | null>(null)
 
@@ -53,16 +55,25 @@ const sentenceGap = computed(() => t('problems.then', { first: '', second: '' })
 const iconFor = (k: RuleKind) => (k === 'apart' ? 'split' : k === 'together' ? 'link' : 'scale')
 
 function onStepInput(e: Event) {
-  stepInvalid.value = !tm.setStep((e.target as HTMLInputElement).value)
+  stepDraft.value = (e.target as HTMLInputElement).value
+  stepInvalid.value = !tm.setStep(stepDraft.value)
 }
 function onStepCommit(e: Event) {
   const el = e.target as HTMLInputElement
   if (el.value !== String(tm.stepValue.value)) el.value = String(tm.stepValue.value)
+  resetStep()
+}
+function resetStep() {
+  stepDraft.value = null
   stepInvalid.value = false
+}
+function onStepBy(d: 1 | -1) {
+  tm.stepBy(d)
+  resetStep()
 }
 function onSplit(v: string | number) {
   tm.setSplit(v === 'size' ? 'size' : 'count')
-  stepInvalid.value = false
+  resetStep()
 }
 function onClear() {
   tm.clearList()
@@ -70,7 +81,7 @@ function onClear() {
 }
 function onFix(fix: Fix) {
   tm.applyFix(fix)
-  stepInvalid.value = false
+  resetStep()
   void nextTick(() => stepInput.value?.focus())
 }
 function onDelete(id: string) {
@@ -172,7 +183,7 @@ function onPresentClose() {
         <div class="lt-teams__steprow">
           <label class="lt-teams__steplabel" for="lt-teams-n">{{ isCount ? t('split.countLabel') : t('split.sizeLabel') }}</label>
           <div class="lt-teams__stepper">
-            <button type="button" class="lt-teams__iconbtn" aria-controls="lt-teams-n" :aria-label="isCount ? t('split.countMinus') : t('split.sizeMinus')" @click="tm.stepBy(-1)">
+            <button type="button" class="lt-teams__iconbtn" aria-controls="lt-teams-n" :aria-label="isCount ? t('split.countMinus') : t('split.sizeMinus')" @click="onStepBy(-1)">
               <TeamsIcon name="minus" :size="16" />
             </button>
             <input
@@ -184,14 +195,14 @@ function onPresentClose() {
               min="2"
               step="1"
               :max="tm.stepMax.value"
-              :value="tm.stepValue.value"
+              :value="stepDraft ?? tm.stepValue.value"
               :aria-invalid="stepInvalid || tm.summaryBad.value ? 'true' : 'false'"
               aria-describedby="lt-teams-summary"
               @input="onStepInput"
               @change="onStepCommit"
               @blur="onStepCommit"
             >
-            <button type="button" class="lt-teams__iconbtn" aria-controls="lt-teams-n" :aria-label="isCount ? t('split.countPlus') : t('split.sizePlus')" @click="tm.stepBy(1)">
+            <button type="button" class="lt-teams__iconbtn" aria-controls="lt-teams-n" :aria-label="isCount ? t('split.countPlus') : t('split.sizePlus')" @click="onStepBy(1)">
               <TeamsIcon name="plus" :size="16" />
             </button>
           </div>

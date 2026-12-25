@@ -198,6 +198,8 @@ export interface Session {
   prepare(): void
   /** 使用者改活動名稱 */
   editTitle(title: string): void
+  /** 接著開獎之前把改過的活動名稱帶進這一場 */
+  syncTitle(): void
   startEvent(): DrawEvent | null
   drawNext(count?: number): DrawRecord[]
   markAbsent(drawId: string, opts?: { putBack?: boolean; redraw?: boolean }): { absent: DrawRecord; replacement: DrawRecord | null } | null
@@ -431,6 +433,13 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       setup.title = title
       extra.value?.titleEdited?.()
     }
+    /** 接著開獎之前：活動名稱改過就換成新的，得獎名單不動。畫面上是範例、或名稱清空了就留著原來的 */
+    function syncTitle() {
+      const ev = eventRef.value
+      if (!ev || !setup.title.trim() || ev.title === setup.title) return
+      ev.title = setup.title
+      bump()
+    }
     function startEvent() {
       prepare()
       // 右邊那欄姓名還沒說要不要算：不管從哪裡按的都不開始。畫面先問（LotteryHome 的 sidesOk），這裡是最後一道
@@ -596,6 +605,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       page,
       prepare,
       editTitle,
+      syncTitle,
       startEvent,
       drawNext,
       markAbsent,

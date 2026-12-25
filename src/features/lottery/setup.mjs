@@ -274,7 +274,8 @@ export function samePeople(a, b) {
 }
 
 /**
- * 這一場開始之後設定改過了（「改過的設定不會套用到這一場」）：活動名稱、不重複得獎、模式、獎項名稱與名額、名單上的人
+ * 這一場開始之後設定改過了（「改過的設定不會套用到這一場」）：不重複得獎、模式、獎項名稱與名額、名單上的人。
+ * 活動名稱不算：接著開獎時直接換成新的（session.syncTitle），不用為了改名稱重開一場、清掉得獎名單（2026-12-25）
  * @param {DrawEvent | null | undefined} ev
  * @param {SetupState} setup
  * @param {HomeMode} mode
@@ -282,7 +283,6 @@ export function samePeople(a, b) {
  */
 export function setupStale(ev, setup, mode, people) {
   if (!ev) return false
-  if (String(ev.title) !== String(setup.title)) return true
   if (!!ev.options.noRepeat !== !!setup.options.noRepeat) return true
   if (ev.mode && ev.mode !== mode) return true
   const own = ev.prizes.filter((p) => !p.bonus && !p.implicit)
