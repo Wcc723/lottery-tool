@@ -19,6 +19,12 @@ export default [
     await p.wait((was) => JSON.stringify([...document.querySelectorAll('.lt-teams-results .lt-teams-gcard')].map((c) => [...c.querySelectorAll('li')].map((li) => li.innerText.trim()))) !== was, { args: [JSON.stringify(a)] })
     assert.deepEqual(sorted((await groups(p)).flat()), sorted(many), '重分之後有人不見了')
   } },
+  { name: '投影開著、名單改到分不出來時按「全部重分」：投影關掉、看得到原因，不會整片空白出不去', path: `${HOME}teams/`, on: ['phone', 'desktop'], reducedMotion: true, async run(p, assert) {
+    await p.fill('#lt-teams-list', TEN.join('\n')); await p.fill('#lt-teams-n', '3'); await p.click('.lt-teams__start'); await p.wait('.lt-teams-results .lt-teams-gcard')
+    await p.fill('#lt-teams-list', '只有一個人'); await p.click('.lt-teams-results__present'); await p.wait('dialog.lt-stage[open] .lt-teams-present')
+    await p.click(`dialog.lt-stage[open] .lt-teams-present__actions button`); await p.wait(() => !document.querySelector('dialog.lt-stage[open]'))
+    assert.ok(await p.text('[role="alert"]'), '看得到為什麼分不出來')
+  } },
   { name: '座位表換成自己的班：每人剛好一個位子，隨機換過、重新整理都還在', path: `${HOME}seats/`, on: ['phone', 'desktop'], reducedMotion: true, async run(p, assert) {
     await p.click('[data-seats-edit]'); await p.fill('dialog[open] textarea', TEN.join('\n')); await p.click('dialog[open] .b3d'); await p.wait(() => !document.querySelector('dialog[open]'))
     assert.deepEqual(sorted(await seats(p)), sorted(TEN), '有人沒有位子或坐了兩個'); await p.click('.lt-seats__shuffle')

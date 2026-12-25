@@ -5,7 +5,7 @@
  * 狀態與動作在 use-teams.ts，句子在 text.mjs，演算法在 groups.mjs。SSR 畫的是這個語系的範例名單與範例結果（固定種子，沒有條件）。
  * 版面：夠寬時兩欄並排，窄的時候上下排；沒有固定在視窗底部的列（會跟 AdSense 的錨定廣告疊在一起，build-plan 第 12 節）
  */
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import SegControl from '../../components/SegControl.vue'
 import CopyButton from '../../components/CopyButton.vue'
 import TextDropZone from '../../components/TextDropZone.vue'
@@ -107,6 +107,8 @@ function onRedo(i: number) {
   tm.redrawGroup(i)
   flash.value = { i, seq: (flash.value?.seq ?? 0) + 1 }
 }
+// 名單改過、分不出來（或另一個分頁清掉了）：投影裡沒有結果可以放，整片空白又沒有按鈕。關掉，回到寫著原因的那一頁（2026-12-25）
+watch(view, (v) => { if (!v) stage.value?.close() })
 async function openPresent() {
   if (!view.value) return
   stage.value?.open()
