@@ -12,6 +12,7 @@ import SidesNote from '../../components/SidesNote.vue'
 import TextDropZone from '../../components/TextDropZone.vue'
 import { announce } from '../../composables/use-announce'
 import { newList, sameSides } from '../../lib/names.mjs'
+import { overSample } from '../../lib/over-sample.mjs'
 import { MAX_STUDENTS, parseRoster } from './seats.mjs'
 import SeatsDialog from './SeatsDialog.vue'
 import SeatsIcon from './SeatsIcon.vue'
@@ -57,6 +58,8 @@ function onText() {
   // 欄數變少時，之前選的欄可能不在了
   if (col.value != null && col.value >= parsed.value.columns.length) col.value = null
 }
+/** 打開時框裡是範例班級：貼上、拖進來的整份換掉，跟選檔一樣。看框裡現在的字：注音還沒選好字時 draft 還是舊的 */
+const onOver = (e: ClipboardEvent | DragEvent) => overSample(e, props.store.example.value && (e.target as HTMLTextAreaElement).value === props.store.rosterText.value, onFile)
 function onFile(text: string) {
   draft.value = text
   col.value = null
@@ -89,6 +92,8 @@ defineExpose({ open })
       spellcheck="false"
       autocomplete="off"
       autofocus
+      @paste="onOver"
+      @drop="onOver"
       @input="onText"
     />
     <div class="lt-seats-roster__meta">

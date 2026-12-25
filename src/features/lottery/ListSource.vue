@@ -7,6 +7,7 @@
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useI18n } from '../../i18n'
 import { parse, sameSides } from '../../lib/names.mjs'
+import { overSample } from '../../lib/over-sample.mjs'
 import { announce } from '../../composables/use-announce'
 import SidesNote from '../../components/SidesNote.vue'
 import TextDropZone from '../../components/TextDropZone.vue'
@@ -78,6 +79,12 @@ function editList(text: string) {
   session.setup.listText = text
   if (was.sides && !sameSides(was, session.parsed)) session.setup.listOptions = { ...session.setup.listOptions, sides: 'auto' }
 }
+/** 還是範例時，貼上、拖進來的整份換掉範例。手機的「貼上」鈕（onPaste）本來就這樣 */
+function replaceSample(text: string) {
+  setList(text)
+  announce(t('list.live.pasted', { n: session.parsed.count }))
+}
+const onOver = (e: ClipboardEvent | DragEvent) => overSample(e, isSample.value, replaceSample)
 const sidesNote = useTemplateRef<InstanceType<typeof SidesNote>>('sidesNote')
 function focus() {
   textarea.value?.focus()
@@ -193,6 +200,8 @@ defineExpose({ focus, askSides: () => sidesNote.value?.focus() })
         autocomplete="off"
         :value="session.setup.listText"
         :aria-describedby="describedBy"
+        @paste="onOver"
+        @drop="onOver"
         @beforeinput="onBeforeInput"
         @input="onInput"
       />

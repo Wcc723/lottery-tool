@@ -17,6 +17,7 @@ import { useI18n } from '../../i18n'
 import SegControl from '../../components/SegControl.vue'
 import { MASCOT } from '../../components/brand.mjs'
 import { announce } from '../../composables/use-announce'
+import { overSample } from '../../lib/over-sample.mjs'
 import { PLATFORMS, isPlatform, type Platform } from './parse.mjs'
 import { MAX_TAGS, useComments } from './use-comments'
 import CommentsIcon from './CommentsIcon.vue'
@@ -85,22 +86,7 @@ function onInput(e: Event) {
   store.input((e.target as HTMLTextAreaElement).value)
 }
 /** 框裡是範例時，貼上或拖進來的文字整段換掉範例（不是接在範例後面） */
-function onPaste(e: ClipboardEvent) {
-  if (!s.isSample) return
-  let text = ''
-  try { text = e.clipboardData?.getData('text/plain') || e.clipboardData?.getData('text') || '' } catch { text = '' }
-  if (!text) return
-  e.preventDefault()
-  store.replaceWith(text)
-}
-function onDrop(e: DragEvent) {
-  if (!s.isSample) return
-  let text = ''
-  try { text = e.dataTransfer?.getData('text/plain') || '' } catch { text = '' }
-  if (!text) return
-  e.preventDefault()
-  store.replaceWith(text)
-}
+const onOver = (e: ClipboardEvent | DragEvent) => overSample(e, s.isSample, store.replaceWith)
 
 // ── 換成範例、清空：自己貼的留言會不見，先問一次 ──
 const confirmKind = ref<'sample' | 'clear' | null>(null)
@@ -199,8 +185,8 @@ onBeforeUnmount(() => { if (liveTimer) clearTimeout(liveTimer) })
         :value="s.text"
         data-lt-comments="paste"
         @input="onInput"
-        @paste="onPaste"
-        @drop="onDrop"
+        @paste="onOver"
+        @drop="onOver"
       />
       <div class="lt-cm__tools">
         <span v-if="s.isSample" class="lt-cm__sample" data-lt-comments="sample-note">

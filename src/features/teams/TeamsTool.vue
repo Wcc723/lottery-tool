@@ -18,6 +18,8 @@ import TeamsIcon from './TeamsIcon.vue'
 import GroupCards from './GroupCards.vue'
 import RuleDialog from './RuleDialog.vue'
 import { track } from '../../core/track.mjs'
+import { announce } from '../../composables/use-announce'
+import { overSample } from '../../lib/over-sample.mjs'
 import { useTeams } from './use-teams'
 import type { RulePayload } from './use-teams'
 import type { Fix } from './groups.mjs'
@@ -54,6 +56,12 @@ const balanceParts = computed(() => {
 const sentenceGap = computed(() => t('problems.then', { first: '', second: '' }))
 const iconFor = (k: RuleKind) => (k === 'apart' ? 'split' : k === 'together' ? 'link' : 'scale')
 
+/** 名冊還是範例時，貼上、拖進來的整份換掉範例 */
+function replaceSample(text: string) {
+  tm.setList(text)
+  announce(t('tool.sides.live', { n: tm.people.value.length }))
+}
+const onOver = (e: ClipboardEvent | DragEvent) => overSample(e, !!state.sample, replaceSample)
 function onStepInput(e: Event) {
   stepDraft.value = (e.target as HTMLInputElement).value
   stepInvalid.value = !tm.setStep(stepDraft.value)
@@ -160,6 +168,8 @@ function onPresentClose() {
           autocomplete="off"
           :placeholder="tm.placeholder"
           :value="state.listText"
+          @paste="onOver"
+          @drop="onOver"
           @input="tm.setList(($event.target as HTMLTextAreaElement).value)"
         />
         <div class="lt-teams__meta">
