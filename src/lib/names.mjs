@@ -250,6 +250,8 @@ const EN_GROUP_RE = /\b(?:resources?|services?|technology|departments?|dept|team
 const cjkPart = (c) => (c.length > 40 ? c : c.replace(/^[a-z][a-z.'’-]*(?: [a-z][a-z.'’-]*)?[ _-]*(?=[㐀-鿿])/i, '').replace(/([㐀-鿿])[ _-]*[（(]?[a-z][a-z .'’-]*[)）]?$/i, '$1'))
 /** 一格看起來是人名，兩個字的「李安」、有英文名的「王小明 Amy」、「王先生」也算 @param {string} c */
 const someone = (c) => (personLike(c) && !EN_GROUP_RE.test(c)) || (SHORT_NAME_RE.test(c) && !GROUP_RE.test(c)) || TITLED_RE.test(c) || (/[a-z]/i.test(c) && !GROUP_RE.test(c) && PERSON_RE.test(cjkPart(c)) && !GROUP_RE.test(cjkPart(c)))
+/** 職稱結尾的：前面可能是姓，也可能是部門 */
+const POST_RE = /(經理|協理|副理|主任|專員|助理|秘書|總監|工程師|設計師|老師|長)$/
 /** 「高雄店」「陳文科」：姓開頭、又像分店或科別，單看一格分不出來 @param {string} c */
 const either = (c) => PERSON_RE.test(c) && GROUP_RE.test(c) && !CALLED_RE.test(c)
 /**
@@ -284,7 +286,8 @@ function byContent(rows, col, width) {
   const no = now.filter(notPerson).length >= now.length * 0.8
   /** 每一組只出現一次 */
   const each = now.filter((c) => GROUP_RE.test(c) && !CODE_RE.test(c) && !isWhen(c)).length >= now.length * 0.5 && new Set(now).size === now.length
-  if (named.length === 1 && people.length === 1 && no && !each) return { col: people[0], unsure: false }
+  // 「歐陽經理、歐陽經理」是人，「業務經理、業務經理」是職務，字面上分不出來：先問，不自己換
+  if (named.length === 1 && people.length === 1 && no && !each && !now.some((c) => POST_RE.test(c))) return { col: people[0], unsure: false }
   return { col, unsure: people.length > 0 || whenBelow(rows, col) || (no && (named.length > 0 || others.some((i) => namesBelow(rows, i) && !cells(i).some((c) => EN_GROUP_RE.test(c))))) }
 }
 /** 欄名和它下面一定會是的內容。兩個都對得上，第一列就是標題 @type {[RegExp, (c: string) => boolean][]} */
