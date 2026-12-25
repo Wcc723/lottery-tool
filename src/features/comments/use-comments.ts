@@ -171,6 +171,8 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     const state = reactive<CommentsState>(initial())
     /** 使用者動過框裡的留言或平台（自己按「範例」也算）。重新整理後自動放回來的範例不算 */
     const touched = ref(false)
+    /** 使用者自己選了用範例抽（按「載入範例」，或開始抽獎前選「用範例」）。換平台不算：框裡還是自動放的範例 */
+    const picked = ref(false)
     /** 真正拿去整理的文字（打字時晚 220 ms 跟上） */
     const parsedText = ref(state.text)
     let timer: ReturnType<typeof setTimeout> | null = null
@@ -310,6 +312,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     }
     function loadSample() {
       touched.value = true
+      picked.value = true
       state.isSample = true
       if (!state.keywords.trim()) { state.keywords = SAMPLE_KEYWORD; state.keywordsAuto = true }
       if (!session.setup.title.trim()) { session.setup.title = sampleTitle; state.titleAuto = true }
@@ -338,6 +341,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     function resetAll() {
       Object.assign(state, initial())
       touched.value = false
+      picked.value = false
       flush()
     }
 
@@ -346,6 +350,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
      * 自己貼的留言照舊留著。讀不出來（舊存檔沒有這一份）就不動
      */
     function loadRules(data: unknown) {
+      picked.value = false
       const s = fromSettings(data)
       if (!s) return
       const platformChanged = s.platform != null && s.platform !== state.platform
@@ -374,7 +379,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       dropSampleKeyword()
       session.commentsPeople = people.value
     }
-    session.attachExtra({ save: () => toSettings(state), load: loadRules, reset: resetAll, settle, titleEdited: () => { state.titleAuto = false }, isSample: () => state.isSample && !touched.value })
+    session.attachExtra({ save: () => toSettings(state), load: loadRules, reset: resetAll, settle, titleEdited: () => { state.titleAuto = false }, isSample: () => state.isSample && !touched.value, autoSample: () => state.isSample && !picked.value, acceptSample: () => { picked.value = true } })
     // 範例整理出來的帳號建立時就交給抽獎（SSR 與 hydration 算出來的一樣），一開始就看得到「抽獎名單 235 人」
     session.commentsPeople = people.value
 

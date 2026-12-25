@@ -70,7 +70,7 @@ const validation = computed<Validation>(() => validate({
   mode: mode.value, count: session.pool.count, rangeError: mode.value === 'numbers' ? rangeInfo(session.setup.range).error : null, prizes: session.setup.prizes,
 }))
 /** 留言抽獎：貼的留言不存檔，重新整理後框裡是自動放回的範例。這時的名單不算數，不能拿來比、也不能拿來蓋掉自己那一場 */
-const sampleShown = computed(() => mode.value === 'comments' && session.commentsSample && session.restored)
+const sampleShown = computed(() => mode.value === 'comments' && session.commentsSample && session.broughtBack)
 const changed = computed(() => {
   void session.rev
   const ev = session.event
@@ -168,13 +168,36 @@ async function sidesOk() {
   await listSource.value?.askSides()
   return false
 }
-async function onStart() {
+/** 留言抽獎：重新整理後框裡是自動放回的範例，不能拿來開新的一場。先請主辦人把留言再貼一次；只想試玩的可以選用範例抽。
+ * 回 null 不開始；不然回一個函式，真的要開始那一刻才叫：選了用範例的到那時才算數，中間按了取消，下次照樣問 */
+async function commentsOk(): Promise<(() => void) | null> {
+  if (!session.needComments) return () => {}
+  const r = await ui.choose({
+    title: t('comments.again.title'), message: t('comments.again.message'), confirm: t('comments.again.confirm'), other: t('comments.again.other'),
+  })
+  if (r === 'other') return () => session.acceptSample()
+  if (r !== 'yes') return null
+  await setTab('list')
+  await nextTick()
+  // 整段選起來：不管用哪一種方式貼，都是換掉範例，不會接在範例中間
+  const box = root.value?.querySelector<HTMLTextAreaElement>('[data-lt-comments="paste"]')
+  box?.focus()
+  box?.select()
+  box?.scrollIntoView({ block: 'center' })
+  return null
+}
+async function onStart(): Promise<void> {
   session.prepare()
+  const go = await commentsOk()
+  if (!go) return
   const v = validation.value
   if (!(await sidesOk())) return
   if (!v.ok) return showWhy(v)
   if (!(await confirmStartOver())) return
-  if (!session.startEvent() && (await sidesOk())) ui.notify(t('draw.errors.listEmpty'), 'warn')
+  go()
+  if (session.startEvent()) return
+  if (session.needComments) return onStart() // 問的時候另一個分頁又存了一次：重新問
+  if (await sidesOk()) ui.notify(t('draw.errors.listEmpty'), 'warn')
 }
 /** 手機底部的按鈕在還不能開始時按：先把剛打的名單整理好，其實可以了就直接開始 */
 function onWhy() {
@@ -207,10 +230,12 @@ async function whichList(): Promise<'old' | 'new' | null> {
   }
 }
 /** 選了「用新名單重新開始」：獎項名額沒填好就先帶去改，舊的那一場不動 */
-async function startNew() {
-  if (!(await sidesOk())) return null
+async function startNew(): Promise<unknown> {
+  const go = await commentsOk()
+  if (!go || !(await sidesOk())) return null
   if (!validation.value.ok) return void showWhy(validation.value)
-  return session.startEvent()
+  go()
+  return session.startEvent() ?? (session.needComments ? startNew() : null)
 }
 /** 接著開上一場：改過的活動名稱帶進去。重新整理後框裡換回範例時，範例的名稱不能蓋掉自己的；換回範例之後自己又打的名稱要算 */
 function reopen() {
@@ -225,7 +250,7 @@ async function onContinue() {
   if (which === 'new') await startNew()
   else if (which) reopen()
 }
-async function onProjector() {
+async function onProjector(): Promise<void> {
   session.prepare()
   const v = validation.value
   // 抽過人、設定又改過：先問。名單是空的、號碼範圍不對時沒有新的可以開，照舊接著開
@@ -239,10 +264,14 @@ async function onProjector() {
     if (which === 'old') { reopen(); session.openProjector() } else if (which && await startNew()) session.openProjector('waiting')
     return
   }
+  const go = await commentsOk()
+  if (!go) return
   if (!(await sidesOk())) return
   if (!v.ok) return showWhy(v)
   if (!(await confirmStartOver())) return
+  go()
   if (session.startEvent()) session.openProjector('waiting')
+  else if (session.needComments) return onProjector()
   else await sidesOk()
 }
 
@@ -268,7 +297,7 @@ useSessionEvent('ended', async () => {
   <div ref="root" class="lt-home" :data-phone-tab="phoneTab" :data-host="session.ui.hostOpen ? 'open' : undefined">
     <p v-if="showRestored && !session.ui.hostOpen" class="lt-note lt-home__restored" role="status">
       <HomeIcon name="info" />
-      <span class="lt-home__restored-text">{{ t('draw.restored') }}</span>
+      <span class="lt-home__restored-text">{{ t('draw.restored') }}<template v-if="session.needComments">{{ t('comments.again.restored') }}</template></span>
       <button v-if="canContinue" type="button" class="b3d-lite lt-btn-sm" @click="onContinue">{{ t('draw.continue') }}</button>
     </p>
 

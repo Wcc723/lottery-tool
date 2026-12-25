@@ -1,6 +1,6 @@
 {
   "$meta": {
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2026-12-25",
     "firstReviewedAt": "2026-12-03",
     "review": {
       "meta.title": {
@@ -1048,6 +1048,56 @@
         "at": "2026-12-03",
         "s": null,
         "c": "ca3f8b349747"
+      },
+      "comments.again.title": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "d867f9cbc011",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "comments.again.message": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "e9c6f47b2041",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "comments.again.confirm": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "099b5b0b8706",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "comments.again.other": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "26cd8ab22709",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "comments.again.restored": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "a91a54774add",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],
@@ -1227,6 +1277,13 @@
       "clearBody": "貼上的 {n} 則{unit}會清空，規則會留著。",
       "clearOk": "清空",
       "cancel": "取消"
+    },
+    "again": {
+      "title": "要用範例留言抽獎嗎？",
+      "message": "現在是範例留言，框裡貼的留言不會保存。要抽自己的，請先貼上。",
+      "confirm": "回去貼留言",
+      "other": "用範例試抽",
+      "restored": "框裡的留言沒有保存。繼續開獎不用重貼，重新開一場時再貼就好。"
     },
     "live": {
       "summaryPeople": "符合資格 {n} 人，被刷掉 {rejected} 則",

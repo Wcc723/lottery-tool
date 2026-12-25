@@ -260,8 +260,8 @@ function showMsg(text: string) {
   msgTimer = setTimeout(() => { msg.value = '' }, 3600)
 }
 
-/** 開始不了的原因：右邊那欄姓名還沒說要不要算，或沒有人可以抽 */
-const cannotStart = () => t(session.mode === 'list' && session.parsed.sides?.ask ? 'tool.sides.must' : `projector.msg.empty.${session.mode}`)
+/** 開始不了的原因：留言框裡是自動放回的範例、右邊那欄姓名還沒說要不要算，或沒有人可以抽 */
+const cannotStart = () => t(session.needComments ? 'comments.again.message' : session.mode === 'list' && session.parsed.sides?.ask ? 'tool.sides.must' : `projector.msg.empty.${session.mode}`)
 
 // ── 動作 ──────────────────────────────────────────────────────────────
 function onPrimary() {

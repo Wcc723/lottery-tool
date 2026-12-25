@@ -127,6 +127,10 @@ export interface SessionExtra {
   titleEdited?(): void
   /** 框裡是自動放的範例，使用者還沒動過（留言不存檔，重新整理後會變回範例） */
   isSample?(): boolean
+  /** 框裡是範例，而且不是使用者自己選的（換過平台也算） */
+  autoSample?(): boolean
+  /** 使用者說了要用範例抽 */
+  acceptSample?(): void
 }
 
 export interface SessionUi {
@@ -173,6 +177,10 @@ export interface Session {
   commentsPeople: Person[]
   /** 留言抽獎：框裡是自動放的範例留言，還沒動過（attachExtra 的 isSample） */
   readonly commentsSample: boolean
+  /** 這台裝置存過的進度或「儲存」的一份套回來過：貼的留言不在裡面，框裡的範例是自動放的。清除進度後變回 false */
+  readonly broughtBack: boolean
+  /** 留言抽獎：套回來過、框裡又是範例，使用者還沒說要用範例抽。這時不開始新的一場，先請他把留言再貼一次（2026-12-26：重新整理後清掉得獎名單再抽，抽到範例的帳號） */
+  readonly needComments: boolean
   readonly event: DrawEvent | null
   readonly rev: number
   readonly ui: Readonly<SessionUi>
@@ -196,6 +204,8 @@ export interface Session {
 
   /** 開始之前先整理好還在等的名單（要在檢查名單、獎項之前叫） */
   prepare(): void
+  /** 使用者選了用範例留言抽：needComments 變回 false */
+  acceptSample(): void
   /** 使用者改活動名稱 */
   editTitle(title: string): void
   /** 接著開獎之前把改過的活動名稱帶進這一場 */
@@ -314,6 +324,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
     const commentsPeople = shallowRef<Person[]>([])
     const eventRef = shallowRef<DrawEvent | null>(null)
     const rev = ref(0)
+    const applied = ref(false)
     const ui = reactive<SessionUi>({ hostOpen: false, projector: 'closed', rolling: false })
 
     const listeners = new Map<keyof SessionEvents, Set<Listener>>()
@@ -353,6 +364,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       if (!r) return false
       Object.assign(setup, r.setup)
       eventRef.value = r.event ? markRaw(r.event) : null
+      applied.value = true
       Object.assign(ui, { hostOpen: false, projector: 'closed', rolling: false })
       extra.value?.load((data as { extra?: unknown }).extra)
       bump()
@@ -362,6 +374,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
     function resetAll() {
       Object.assign(setup, base())
       eventRef.value = null
+      applied.value = false
       Object.assign(ui, { hostOpen: false, projector: 'closed', rolling: false })
       extra.value?.reset()
       bump()
@@ -427,6 +440,8 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       emit('changed', { records: [], short: false, absent: null, prize: null, undone: null, event: ev, ...payload })
     }
 
+    const broughtBack = computed(() => applied.value || persist.restored.value)
+    const needComments = computed(() => mode.value === 'comments' && broughtBack.value && (extra.value?.autoSample?.() ?? false))
     /** 檢查能不能開始之前先叫：打字還沒整理完的名單先整理好，不然會拿上一份名單來判斷 */
     const prepare = () => { extra.value?.settle?.() }
     function editTitle(title: string) {
@@ -443,7 +458,8 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
     function startEvent() {
       prepare()
       // 右邊那欄姓名還沒說要不要算：不管從哪裡按的都不開始。畫面先問（LotteryHome 的 sidesOk），這裡是最後一道
-      if (!people.value.length || (mode.value === 'list' && parsed.value.sides?.ask)) return null
+      // 留言抽獎框裡是自動放回的範例也一樣（LotteryHome 的 commentsOk）
+      if (!people.value.length || (mode.value === 'list' && parsed.value.sides?.ask) || needComments.value) return null
       const ev = markRaw(draw.create(eventConfig(mode.value, setup, parsed.value, commentsPeople.value)))
       eventRef.value = ev
       ui.hostOpen = true
@@ -586,6 +602,9 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       setup,
       commentsPeople,
       commentsSample: computed(() => extra.value?.isSample?.() ?? false),
+      broughtBack,
+      needComments,
+      acceptSample: () => { extra.value?.acceptSample?.() },
       event: eventRef,
       rev,
       ui: readonly(ui),
