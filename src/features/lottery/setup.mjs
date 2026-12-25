@@ -280,6 +280,23 @@ export function setupStale(ev, setup, mode, people) {
   return !samePeople(ev.people, people)
 }
 
+/**
+ * 設定改過之後，舊的那一場怎麼辦（按「投影模式」時）：
+ *   - keep：接著開舊的。設定沒改過；或畫面上是範例、舊的是自己的名單（留言抽獎重新整理後框裡會換回範例，不能拿範例蓋掉自己的）
+ *   - replace：照畫面上的設定重開。還沒抽出任何人，丟掉不會少東西。以前一律接舊的：先開投影看過範例、再換成自己的名單，
+ *     投影照樣抽範例的人（2026-12-25）
+ *   - ask：抽過人了，先問要不要清掉
+ * @param {DrawEvent | null | undefined} ev
+ * @param {boolean} stale setupStale 的結果
+ * @param {boolean} sample 畫面上的名單是範例
+ * @param {readonly Person[]} people 現在的名單
+ * @returns {'keep' | 'replace' | 'ask'}
+ */
+export function oldEvent(ev, stale, sample, people) {
+  if (!ev || !stale || (sample && !samePeople(ev.people, people))) return 'keep'
+  return ev.records.length ? 'ask' : 'replace'
+}
+
 /** 事件還沒抽完 @param {DrawEvent | null | undefined} ev */
 export const eventLive = (ev) => !!ev && !draw.progress(ev).done
 

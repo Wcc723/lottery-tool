@@ -1,20 +1,74 @@
 // 抽的一定是畫面上那份名單（2026-12-25 走查：正式站會抽到別人）。只看使用者看得到的：人數、提醒、投影上的名字。
-import { HOME, draw, finish, home, start, tab, texts, typeNames, typePrizes } from './lt.mjs'
+import { HOME, draw, finish, home, msg, start, tab, texts, typeNames } from './lt.mjs'
 
 const NAMES = Array.from({ length: 12 }, (_, i) => `真員工${i + 1}`)
+const C = (k) => `[data-lt-comments="${k}"]`
+// Facebook 複製下來的樣子：名字、留言、時間、讚、回覆
+const PASTE = ['甲同學', '乙同學', '丙同學'].map((n) => [n, '我要報名', '4天', '讚', '回覆'].join('\n')).join('\n')
+/** 首頁的「投影模式」（電腦才有） */
+const openProjector = async (p) => { await p.click(`text=${home.draw.projector}`); await p.wait('dialog.lt-stage[open] .lt-pj') }
+/** 關掉投影，再按「結束並看結果」回設定頁 */
+const leave = async (p) => { await p.click('.lt-pj__close'); await p.wait(() => !document.querySelector('dialog.lt-stage[open]')); await p.click(`text=${home.host.end}`); await p.wait('.lt-home__start') }
+/** 投影上按空白鍵抽一次，回大字的名字（一次抽一位） */
+const drawOnStage = async (p) => { await p.key(' '); await p.wait(() => !!document.querySelector('.lt-pj__name'), { timeout: 12000 }); return p.text('.lt-pj__name') }
 
 export default [
   {
     name: '抽過之後名單換掉一個人、人數沒變：一樣提醒這一場還是舊名單',
     path: HOME,
     async run(p, assert) {
-      const note = async () => { await tab(p, 1); return (await texts(p, '.lt-home__stale, .lt-bar__note')).filter((x) => x.includes(home.draw.stale)).length }
+      const note = async () => { await tab(p, 1); return (await texts(p, '.lt-home__stale, .lt-bar__why')).filter((x) => x.includes(home.draw.stale)).length }
       await typeNames(p, NAMES); await start(p); await draw(p); await finish(p)
       assert.equal(await note(), 0, '名單沒動，不提醒')
       await typeNames(p, ['新來的人', ...NAMES.slice(1)])
       assert.equal(await note(), 1, '換掉一個人，要提醒')
       await typeNames(p, NAMES)
       assert.equal(await note(), 0, '改回來就不提醒')
+    },
+  },
+  {
+    name: '先開投影看過範例，再換成自己的名單：投影抽的是自己的人，不問也不接舊的',
+    path: HOME, on: ['desktop'],
+    async run(p, assert) {
+      await openProjector(p); const left = await p.text('.lt-pj__left'); await leave(p)
+      await typeNames(p, NAMES)
+      assert.deepEqual(await texts(p, '.lt-home__stale'), [], '還沒抽過，沒有「這一場」可以提醒')
+      await openProjector(p); assert.notEqual(await p.text('.lt-pj__left'), left); assert.ok((await p.text('.lt-pj__left')).includes('12'), '還剩 12 人')
+      assert.ok(NAMES.includes(await drawOnStage(p)), '抽到的是自己名單上的人')
+    },
+  },
+  {
+    name: '用範例試抽過一位，再換成自己的名單按投影模式：先問要不要重開；取消不會少人，確定就用自己的名單',
+    path: HOME, on: ['desktop'],
+    async run(p, assert) {
+      await openProjector(p); const sample = await drawOnStage(p); await leave(p); await typeNames(p, NAMES)
+      const ask = async () => { await p.click(`text=${home.draw.projector}`); await p.wait('dialog.lt-confirm[open]') }
+      await ask(); await p.key('Escape'); await p.wait(() => !document.querySelector('dialog.lt-confirm[open]'))
+      assert.equal(await p.eval(() => !!document.querySelector('.lt-pj')), false); assert.ok((await texts(p, '.lt-res__name, .lt-res__chip')).join().includes(sample), '取消之後得獎名單還在')
+      await ask(); await p.click(`text=${home.draw.restart.confirm}`); await p.wait('dialog.lt-stage[open] .lt-pj')
+      assert.ok(NAMES.includes(await drawOnStage(p)))
+    },
+  },
+  {
+    name: '抽到一半、什麼都沒改：按投影模式直接接著抽，不問',
+    path: HOME, on: ['desktop'],
+    async run(p, assert) {
+      await typeNames(p, NAMES); await start(p); const [first] = await draw(p); await finish(p)
+      await p.reload(); await openProjector(p); assert.ok((await p.text('.lt-pj')).includes(first), '投影上看得到剛剛抽出的人')
+      assert.equal(await p.eval(() => !!document.querySelector('dialog.lt-confirm[open]')), false)
+    },
+  },
+  {
+    name: '留言抽獎：看過範例的投影再貼自己的留言，抽的是自己的；重新整理後框裡變回範例，也不會拿範例蓋掉自己那一場',
+    path: `${HOME}comments/`, on: ['desktop'],
+    async run(p, assert) {
+      await openProjector(p); await leave(p)
+      await p.click(`${C('platform')} label:has(input[value="fb"])`); await p.fill(C('paste'), PASTE)
+      await p.wait((q) => document.querySelector(q).innerText.trim() === '3', { args: [C('eligible')] })
+      await openProjector(p); assert.ok((await p.text('.lt-pj__left')).includes('3'))
+      await p.reload(); assert.ok((await p.text('.lt-cm')).includes(msg('comments').list?.sampleBadge ?? home.list.sampleBadge), '重新整理後框裡是範例')
+      await openProjector(p); assert.ok((await p.text('.lt-pj__left')).includes('3'), '還是自己的三位')
+      assert.match(await drawOnStage(p), /^[甲乙丙]同學$/)
     },
   },
 ]

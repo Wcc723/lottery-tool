@@ -366,7 +366,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       dropSampleKeyword()
       session.commentsPeople = people.value
     }
-    session.attachExtra({ save: () => toSettings(state), load: loadRules, reset: resetAll, settle, titleEdited: () => { state.titleAuto = false } })
+    session.attachExtra({ save: () => toSettings(state), load: loadRules, reset: resetAll, settle, titleEdited: () => { state.titleAuto = false }, isSample: () => state.isSample })
     // 範例整理出來的帳號建立時就交給抽獎（SSR 與 hydration 算出來的一樣），一開始就看得到「抽獎名單 235 人」
     session.commentsPeople = people.value
 

@@ -125,6 +125,8 @@ export interface SessionExtra {
   settle?(): void
   /** 使用者動了活動名稱（貼上一模一樣的字也算） */
   titleEdited?(): void
+  /** 畫面上的名單是範例 */
+  isSample?(): boolean
 }
 
 export interface SessionUi {
@@ -168,6 +170,8 @@ export interface Session {
   mode: HomeMode
   readonly setup: SetupState
   commentsPeople: Person[]
+  /** 留言抽獎：框裡是範例留言（attachExtra 的 isSample） */
+  readonly commentsSample: boolean
   readonly event: DrawEvent | null
   readonly rev: number
   readonly ui: Readonly<SessionUi>
@@ -536,6 +540,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       mode,
       setup,
       commentsPeople,
+      commentsSample: computed(() => extra.value?.isSample?.() ?? false),
       event: eventRef,
       rev,
       ui: readonly(ui),

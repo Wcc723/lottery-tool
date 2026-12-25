@@ -7,7 +7,7 @@ import { MAX_RANGE, parse } from '../../lib/names.mjs'
 import { defaults, parseList, showLabelFor } from './session.mjs'
 import {
   DUP_LIMIT, MAX_PICK, canAdjustColumns, clampInt, columnNote, commentsSamplePrizes, dropIndex,
-  eventLive, groupsWithRecords, isSamplePrizes, phoneBar, preview, prizeSummary, quotaTotal, rangeInfo, reorder, resultMeta,
+  eventLive, groupsWithRecords, isSamplePrizes, oldEvent, phoneBar, preview, prizeSummary, quotaTotal, rangeInfo, reorder, resultMeta,
   sameName, setupStale, shiftOf, tileStatus, validate,
 } from './setup.mjs'
 
@@ -150,6 +150,25 @@ test('setupStale：名稱、名額、不重複、名單上的人改了才算', (
   assert.equal(setupStale(ev, setup, 'list', [{ ...first, name: '新來的人' }, ...rest]), true, '換掉一個人')
   assert.equal(setupStale(ev, setup, 'list', [{ ...first, extra: { 部門: '別的部門' } }, ...rest]), true, '改了部門')
   assert.equal(setupStale(ev, setup, 'list', parsed.people.map((p, k) => ({ ...p, id: `r${k + 9}` }))), false, '列號不同不算')
+})
+
+test('oldEvent：舊的那一場接著開、重開、先問', () => {
+  const { setup, parsed } = fresh()
+  const make = () => draw.create({ title: setup.title, people: parsed.people, prizes: setup.prizes, options: setup.options, mode: 'list' })
+  const own = [{ id: 'r1', name: '真員工', extra: {} }]
+  const ev = make()
+  assert.equal(oldEvent(null, false, false, own), 'keep')
+  assert.equal(oldEvent(ev, false, true, parsed.people), 'keep', '沒改過')
+  assert.equal(oldEvent(ev, true, false, own), 'replace', '看過範例的投影、還沒抽，換成自己的名單')
+  assert.equal(oldEvent(ev, true, true, parsed.people), 'replace', '名單都是範例、只改了獎項')
+  draw.drawNext(ev, 1)
+  assert.equal(oldEvent(ev, true, false, own), 'ask', '抽過人了')
+  draw.undo(ev)
+  assert.equal(oldEvent(ev, true, false, own), 'replace', '撤銷到一筆都沒有')
+  const mine = draw.create({ title: setup.title, people: own, prizes: setup.prizes, options: setup.options, mode: 'comments' })
+  assert.equal(oldEvent(mine, true, true, parsed.people), 'keep', '自己的留言不存檔，重新整理後框裡是範例：不能拿範例蓋掉自己的')
+  draw.drawNext(mine, 1)
+  assert.equal(oldEvent(mine, true, true, parsed.people), 'keep')
 })
 
 /** @param {Partial<Parameters<typeof phoneBar>[0]>} over */

@@ -22,7 +22,7 @@ import { prefersReducedMotion } from '../../composables/use-reduced-motion'
 import { useSession, useSessionEvent } from './use-session'
 import type { HomeMode } from './session.mjs'
 import { HOME_UI, homeSamples, usePhoneQuery, type ConfirmOptions, type HomeUi, type PhoneTab, type ToastKind } from './home-ui'
-import { eventLive, rangeInfo, setupStale, validate, type Validation } from './setup.mjs'
+import { eventLive, oldEvent, rangeInfo, setupStale, validate, type Validation } from './setup.mjs'
 import ListSource from './ListSource.vue'
 import NumbersSource from './NumbersSource.vue'
 import PrizeEditor from './PrizeEditor.vue'
@@ -67,9 +67,14 @@ const mode = computed<HomeMode>(() => (props.mode === 'numbers' || props.mode ==
 const validation = computed<Validation>(() => validate({
   mode: mode.value, count: session.pool.count, rangeError: mode.value === 'numbers' ? rangeInfo(session.setup.range).error : null, prizes: session.setup.prizes,
 }))
-const live = computed(() => { void session.rev; return eventLive(session.event) })
+const changed = computed(() => { void session.rev; return !session.ui.hostOpen && setupStale(session.event, session.setup, mode.value, session.people) })
+const sampleShown = computed(() => (mode.value === 'comments' ? session.commentsSample : mode.value === 'list' && session.setup.listText === samples.listText))
+/** 之前開的那一場（還沒抽完）怎麼辦：接著開、照畫面上的設定重開、先問 */
+const old = computed(() => { void session.rev; return oldEvent(session.event, changed.value, sampleShown.value, session.people) })
+// 要重開的那一場當成沒開過：不出現「繼續開獎」和「改過的設定不會套用到這一場」
+const live = computed(() => { void session.rev; return eventLive(session.event) && old.value !== 'replace' })
 const canContinue = computed(() => live.value && !session.ui.hostOpen)
-const stale = computed(() => { void session.rev; return canContinue.value && setupStale(session.event, session.setup, mode.value, session.people) })
+const stale = computed(() => canContinue.value && changed.value)
 const whyShown = ref(false)
 const whyText = computed(() => (whyShown.value && !validation.value.ok ? t(validation.value.key) : ''))
 watch(() => validation.value.ok, (ok) => { if (ok) whyShown.value = false })
@@ -159,16 +164,19 @@ function onWhy() {
   return !was && validation.value.ok ? onStart() : showWhy(validation.value)
 }
 function onContinue() {
+  // 「得獎名單」那區的「繼續開獎」還在：要重開的那一場一樣照畫面上的設定
+  if (old.value === 'replace') return onStart()
   session.openHost()
 }
 async function onProjector() {
-  if (live.value) {
+  session.prepare()
+  const v = validation.value
+  // 抽過人、設定又改過：先問。名單是空的、號碼範圍不對時沒有新的可以開，照舊接著開
+  if (live.value && (old.value === 'keep' || !v.ok)) {
     if (!session.ui.hostOpen) session.openHost()
     session.openProjector()
     return
   }
-  session.prepare()
-  const v = validation.value
   if (!v.ok) return showWhy(v)
   if (!(await confirmStartOver())) return
   if (session.startEvent()) session.openProjector('waiting')
