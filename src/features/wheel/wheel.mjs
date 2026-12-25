@@ -466,6 +466,14 @@ export function csvRows(log, strings) {
  */
 const NAME_HEADER_RE = /^(姓名|名字|名稱|項目|品項|獎品|獎項|選項|暱稱|帳號|name|names|item|items|prize|prizes|option|options)$/i
 const OTHER_HEADER_RE = /^(權重|比重|機率|庫存|份數|數量|座號|編號|序號|號碼|部門|單位|班級|組別|備註|weight|stock|qty|quantity|count|no\.?|id|#)$/i
+/**
+ * 金額的千分位逗號不是分隔：「現金 1,000 元」「$1,000」以前會切成「現金 1」和「000 元」（2026-12-25）。先換成別的字，切完再換回來。
+ * 前面有 $ 這種貨幣符號，或後面有「元」「塊」才算；「101,102,103」照樣是三個。CSV 引號裡的不換：引號本來就會保住逗號
+ */
+const AMOUNT_COMMA = '\uE000'
+const AMOUNT_RE = /(?:[$＄€£¥￥]\s?|\b(?:NTD?|TWD|USD)\s?)\d{1,3}(?:,\d{3})+(?!\d)|(?<!\d)\d{1,3}(?:,\d{3})+(?=\s?(?:元|塊|圓|円|dollars\b|USD\b|NTD\b|TWD\b))/gi
+/** @param {unknown} text */
+const keepAmounts = (text) => String(text ?? '').split(/((?:^|(?<=[,\n\t]))"(?:[^"]|"")*")/).map((s, i) => (i % 2 ? s : s.replace(AMOUNT_RE, (m) => m.replaceAll(',', AMOUNT_COMMA)))).join('')
 /** @param {string} c */
 const isNumCell = (c) => /^[+-]?\d+(?:\.\d+)?$/.test(c)
 
@@ -484,7 +492,7 @@ const isNumCell = (c) => /^[+-]?\d+(?:\.\d+)?$/.test(c)
  *   隨手打的「牛肉麵,水餃」好幾行跟「姓名,部門」的 CSV 長得一樣，分不出來：先只取一欄，畫面上讓人改（items.oneColumn）
  */
 export function readBulk(text) {
-  const r = parseNames(text, { header: false })
+  const r = parseNames(keepAmounts(text), { header: false })
   if (!r.count) return { rows: [], all: null, who: null }
   /** @type {string[][]} */
   let rows = r.rows.map((row) => row.map((c) => String(c == null ? '' : c).trim()))
@@ -525,7 +533,7 @@ export function readBulk(text) {
     /** @type {BulkRow[]} */
     const out = []
     for (const c of list) {
-      const name = c.trim().slice(0, MAX_NAME)
+      const name = c.replaceAll(AMOUNT_COMMA, ',').trim().slice(0, MAX_NAME)
       if (name) out.push({ name, weight: 1, stock: null })
     }
     return out
