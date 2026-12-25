@@ -124,6 +124,7 @@ defineExpose({ open, close })
             :aria-label="t('dialog.search')"
             :data-autofocus="editingId ? '' : undefined"
             autocomplete="off"
+            @keydown.enter.prevent
           >
           <div class="lt-teams-dlg__list">
             <label v-for="p in visible" :key="p.id" class="lt-check lt-teams-dlg__pick">
