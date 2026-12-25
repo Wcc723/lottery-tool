@@ -52,12 +52,21 @@ export function checkArtifacts(ctx) {
 }
 
 /**
- * J37（抽獎大師加的，範本沒有）：送出去的程式不能有往回看的正規式 (?<=、(?<!。iOS 16.3 以前的 Safari 不認得，整個檔讀不進去，
- * 寫在沒執行到的函式裡也一樣：看得到字，按什麼都沒反應（2026-12-25 全站 11 頁）。看的是 dist，套件帶進來的也擋得到
+ * J37（抽獎大師加的，範本沒有）：送出去的檔不能有 iOS 16.3 以前的 Safari 不認得的兩種寫法。看的是 dist，套件帶進來的、打包時改寫的都擋得到
+ *   - 往回看的正規式 (?<=、(?<!：整個檔讀不進去，寫在沒執行到的函式裡也一樣，看得到字、按什麼都沒反應（2026-12-25 全站 11 頁）
+ *   - @media 用 < > = 寫範圍，例如 (width<=639px)：整段不成立，手機看到電腦版。原始碼寫的是 max-width，是 Vite 縮寫的，由 vite.config.ts 的 cssTarget 管
  */
-export const checkOldSafari = ({ dist }) => [...dist]
-  .filter(([rel, text]) => text !== null && /\.(m?js|html)$/.test(rel) && /\(\?<[=!]/.test(text))
-  .map(([rel, text]) => `J37：${rel} 有往回看的正規式（${text.slice(Math.max(0, text.search(/\(\?<[=!]/) - 20)).slice(0, 60)}）：iOS 16.3 以前整站沒反應，改用 (?:^|[^…]) 或自己看前一個字`)
+export const checkOldSafari = ({ dist }) => [...dist].flatMap(([rel, text]) => {
+  if (text === null) return []
+  const out = [], at = /\.(m?js|html)$/.test(rel) ? text.search(/\(\?<[=!]/) : -1
+  if (at >= 0) out.push(`J37：${rel} 有往回看的正規式（${text.slice(Math.max(0, at - 20)).slice(0, 60)}）：iOS 16.3 以前整站沒反應，改用 (?:^|[^…]) 或自己看前一個字`)
+  const html = /\.html$/.test(rel), css = /\.css$/.test(rel) ? text : html ? [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)].map((m) => m[1]).join('\n') : ''
+  // <style media>、<link media> 也是同一種條件；註解裡的符號不算
+  const attrs = html ? [...text.matchAll(/<(?:style|link)\b(?:"[^"]*"|'[^']*'|[^>"'])*?\smedia\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => (m[1] ?? m[2]).replace(/&lt;/g, '<').replace(/&gt;/g, '>')) : []
+  const media = [...[...css.replace(/\/\*[\s\S]*?\*\//g, ' ').matchAll(/@media\b([^{};]*)\{/gi)].map((m) => m[1].trim()), ...attrs].filter((q) => /[<>=]/.test(q))
+  if (media.length) out.push(`J37：${rel} 有 ${media.length} 條 @media 用 < > = 寫範圍（${media[0].slice(0, 60)}）：iOS 16.3 以前整段不成立，手機看到電腦版，查 vite.config.ts 的 cssTarget`)
+  return out
+})
 
 /** J27：頁面所在目錄每一段都是小寫英數與單一連字號；子頁第一段不像語系代碼；所有路徑都沒有非 ASCII 字元 */
 export function checkPaths({ files, pages }) {

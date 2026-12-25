@@ -70,3 +70,13 @@ test('J37：送出去的程式不能有往回看的正規式（舊 iPhone 整站
   for (const ok of ['/(?:^|[^a-z])20(?!\\d)/', '/(?=x)y/', '/(?<year>\\d+)/']) assert.deepEqual(js(ok), [], ok)
   assert.ok(has(checkOldSafari(withFile(site, `${SLUG}/x/index.html`, '<script>/(?<!a)b/</script>')), 'J37'))
 })
+
+test('J37：樣式的 @media 不能用 < > = 寫範圍（舊 iPhone 整段不成立，看到電腦版）；舊的寫法、@container 不擋', () => {
+  const site = skeletonSite(), css = (text) => checkOldSafari(withFile(site, `${SLUG}/assets/a.css`, text))
+  for (const bad of ['@media (width<=639px){a{b:c}}', '@media screen and (width >= 960px){a{b:c}}', '@media (400px<=width<=700px){a{b:c}}', '@media /* 手機; 平板 */ (width<=639px){a{b:c}}']) assert.ok(has(css(bad), 'J37'), bad)
+  for (const ok of ['@media (max-width:639px){a{b:c}}', '@media not all and (min-width:640px){a>b{c:d}}', '@media print{a[href=x]{b:c}}', '@container (width>=30rem){a{b:c}}', '@media (max-width:639px) /* <= 639px */{a{b:c}}']) assert.deepEqual(css(ok), [], ok)
+  const page = (html) => checkOldSafari(withFile(site, `${SLUG}/x/index.html`, html))
+  assert.ok(has(page('<style media="all">@media (width<=639px){a{b:c}}</style>'), 'J37'))
+  for (const bad of ['<style media="(width<=639px)">a{b:c}</style>', '<link rel="stylesheet" href="/a.css" media="(width&lt;=639px)">']) assert.ok(has(page(bad), 'J37'), bad)
+  for (const ok of ['<p>@media (width<=639px) { 說明文字 }</p>', '<link rel="stylesheet" href="/a.css?v=1" media="(max-width: 639px)"><p title="media=(a>b)">x</p>']) assert.deepEqual(page(ok), [], ok)
+})
