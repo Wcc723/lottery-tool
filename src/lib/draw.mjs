@@ -387,7 +387,11 @@ export function canSelect(ev, prizeId) {
  * @param {string | null} prizeId
  */
 function excludedSet(ev, prizeId) {
-  const s = new Set(ev.absentIds.map((id) => String(id).replace(/#\d+$/, '')))
+  // absentIds 存的是 person key，直接比。舊存檔可能存成筆的 id（c-amy#2），名單裡沒有這個 key 才去掉結尾；
+  // 一律去掉的話，帳號本來就叫「小明 #2」的人擋不住，還會擋到「小明」（2026-12-25）
+  const ids = ev.absentIds.map(String)
+  const keys = ids.some((id) => /#\d+$/.test(id)) ? new Set(ev.people.map(personKey)) : null
+  const s = new Set(ids.map((id) => (!keys || keys.has(id) ? id : id.replace(/#\d+$/, ''))))
   for (const r of ev.records) {
     if (r.status === 'won' && ev.options.noRepeat) s.add(recordKey(r))
     if (r.status === 'absent' && prizeId != null && r.prizeId === prizeId) s.add(recordKey(r))

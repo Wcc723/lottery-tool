@@ -564,3 +564,22 @@ test('pack／unpack：退回舊程式接著抽、再換回新程式，撤銷只�
   assert.equal(back.records.length, 1, '只退掉最後那一位')
   assert.equal(back.records[0].id, ev.records[0].id)
 })
+
+test('帳號本來就叫「小明 #2」：標了不放回就抽不到，也不會誤擋「小明」；舊存檔存成筆的 id 照樣認得', () => {
+  const p = (/** @type {string} */ key, n = 1) => ({ id: n > 1 ? `${key}#${n}` : key, key, name: key.slice(2), extra: {} })
+  /** @type {import('./draw.mjs').PrizeInput[]} */
+  const prizes = [{ id: 'a', name: '一', quota: 1, color: 'cyan' }, { id: 'b', name: '二', quota: 1, color: 'cyan' }]
+  const start = (/** @type {any[]} */ people) => draw.create({ people, mode: 'comments', prizes, options: { noRepeat: true, absentExcluded: true } })
+  const left = (/** @type {import('./draw.mjs').DrawEvent} */ ev) => draw.pool(ev, null).map((x) => x.id)
+  for (const who of ['c-小明 #2', 'c-小明#2', 'c-小明']) {
+    const ev = start([p('c-小明 #2'), p('c-小明#2'), p('c-小明'), p('c-小華')])
+    ev.absentIds.push(who)
+    assert.deepEqual(left(ev), ['c-小明 #2', 'c-小明#2', 'c-小明', 'c-小華'].filter((x) => x !== who), who)
+  }
+  // 同一個人好幾筆：一起擋；舊存檔記的是「c-amy#2」這一筆，也一起擋
+  for (const who of ['c-amy', 'c-amy#2']) {
+    const ev = start([p('c-amy'), p('c-amy', 2), p('c-bob')])
+    ev.absentIds.push(who)
+    assert.deepEqual(left(ev), ['c-bob'], who)
+  }
+})
