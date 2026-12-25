@@ -84,6 +84,25 @@ test('表頭判斷：資料列不會被當成表頭', () => {
   assert.equal(isNameHeader('Grade'), false)
 })
 
+test('第一個人的部門、公司、年級不是表頭（2026-12-25：第一位永遠抽不到）', () => {
+  const who = ['王小明', '李小華', '陳大文']
+  const list = (/** @type {string[]} */ col, sep = '\t') => parse(who.map((n, i) => [n, col[i]].join(sep)).join('\n'), zh)
+  for (const col of [['總公司', '研發部', '總公司'], ['台北分公司', '高雄分公司', '台中分公司'], ['行政單位', '業務單位', '行政單位'], ['資訊部門', '行銷部門', '會計部門'],
+    ['三年級', '四年級', '三年級'], ['資訊科系', '電機科系', '機械科系'], ['不分組', '第一組', '第二組'], ['無帳號', 'lee01', 'chen02'], ['無備註', '素食', ''], ['單位', '單位', '廠區']]) {
+    assert.deepEqual(names(list(col)), who, col[0])
+    assert.deepEqual(names(list(col, ',')), who, `${col[0]}（逗號）`)
+  }
+  assert.deepEqual(names(parse('大同公司\n大眾公司\n台塑公司')), ['大同公司', '大眾公司', '台塑公司'])
+  // 整格就是「公司」，可是同一列有員編、Email：是人，不是表頭
+  assert.equal(parse('王小明\t公司\tA001\n李小華\t工廠\tA002', zh).count, 2)
+  assert.equal(parse('王小明\t公司\ta@example.com\n李小華\t工廠\tb@example.com', zh).count, 2)
+  assert.deepEqual(names(parse('Amy Lee,Student\nBob Ray,Student\nCara Diaz,Teacher')), ['Amy Lee', 'Bob Ray', 'Cara Diaz'])
+  // 真的表頭照舊認得，下面的部門是「總公司」也一樣
+  for (const head of ['姓名\t公司', '員工\t所屬部門', '同仁\t聯絡電話', '員工姓名\t服務單位', '同仁\t部門', '學生\t就讀科系', '參加者\t公司部門']) assert.deepEqual(names(parse(`${head}\n王小明\t總公司\n李小華\t分公司`)), ['王小明', '李小華'], head)
+  assert.equal(isHeaderCell('總公司'), false)
+  assert.equal(isHeaderCell('聯絡電話'), true)
+})
+
 test('介面的覆寫：header 與 nameCol', () => {
   const text = '姓名,部門\n用戶 A,部門 1'
   assert.equal(parse(text, { header: false }).count, 2)

@@ -5,6 +5,8 @@ const NAMES = Array.from({ length: 12 }, (_, i) => `真員工${i + 1}`)
 const C = (k) => `[data-lt-comments="${k}"]`
 // Facebook 複製下來的樣子：名字、留言、時間、讚、回覆
 const PASTE = ['甲同學', '乙同學', '丙同學'].map((n) => [n, '我要報名', '4天', '讚', '回覆'].join('\n')).join('\n')
+/** 直接貼一份名單，等人數變成 n */
+const paste = async (p, rows, n) => { await tab(p, 1); await p.fill('.lt-list__text', rows.map((r) => r.join('\t')).join('\n')); await p.wait((want) => document.querySelector('.lt-list .lt-pill').innerText.trim() === want, { args: [home.list.count.replace('{n}', n)] }) }
 /** 首頁的「投影模式」（電腦才有） */
 const openProjector = async (p) => { await p.click(`text=${home.draw.projector}`); await p.wait('dialog.lt-stage[open] .lt-pj') }
 /** 關掉投影，再按「結束並看結果」回設定頁 */
@@ -69,6 +71,14 @@ export default [
       await p.reload(); assert.ok((await p.text('.lt-cm')).includes(msg('comments').list?.sampleBadge ?? home.list.sampleBadge), '重新整理後框裡是範例')
       await openProjector(p); assert.ok((await p.text('.lt-pj__left')).includes('3'), '還是自己的三位')
       assert.match(await drawOnStage(p), /^[甲乙丙]同學$/)
+    },
+  },
+  {
+    name: '沒有表頭、第一個人的部門是「總公司」：三個人都在名單裡，抽完三位剛好是這三個人',
+    path: HOME, on: ['phone', 'desktop', 'safari'],
+    async run(p, assert) {
+      await paste(p, [['王小明', '總公司', 'A001'], ['李小華', '台北分公司', 'A002'], ['陳大文', '總公司', 'A003']], 3)
+      await start(p); assert.deepEqual([...await draw(p), ...await draw(p), ...await draw(p)].sort(), ['王小明', '李小華', '陳大文'].sort())
     },
   },
 ]

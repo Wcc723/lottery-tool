@@ -46,6 +46,12 @@ export const MAX_RANGE = 100000
 
 const HEADER_CJK = ['姓名', '名字', '名稱', '部門', '單位', '編號', '員編', '員工編號', '工號', '學號', '座號', '班級', '年級',
   '性別', '組別', '分組', '職稱', '電話', '手機', '信箱', '帳號', '暱稱', '備註', '公司', '科系']
+/**
+ * 也常常就是資料的字（總公司、台北分公司、資訊部門、三年級、行政單位）：整格就是它，或前面接的是表頭才會用的字（所屬部門、聯絡電話），才算表頭。
+ * 以前只看結尾，第一個人的部門是「總公司」時整列被當成標題，那個人永遠抽不到（2026-12-25）
+ */
+const ALSO_DATA = new Set(['部門', '單位', '公司', '班級', '年級', '組別', '分組', '科系', '電話', '手機', '備註'])
+const HEADER_PREFIX = /^(所屬|所在|服務|任職|就讀|目前|現職|現任|原|您的|你的|員工|學生|會員|同仁|公司|個人|聯絡|連絡|行動|其他)$/
 const HEADER_LATIN = ['name', 'names', 'first name', 'last name', 'full name', 'given name', 'family name', 'student', 'students',
   'student name', 'department', 'dept', 'team', 'gender', 'sex', 'group', 'grade', 'class', 'email', 'e-mail', 'id',
   'number', 'title', 'role', 'nickname', 'seat', 'company', 'phone', 'note', 'notes', 'period']
@@ -62,13 +68,19 @@ const cleanCell = (c) => String(c ?? '').replace(/[:：]\s*$/, '').trim()
 /** @param {string} s */
 const isCjk = (s) => /[㐀-鿿豈-﫿]/.test(s)
 
-/** 這格看起來像表頭（姓名、部門、Name、Grade…，中文也認「員工姓名」這種結尾） @param {unknown} cell */
+/** 這格看起來像表頭（姓名、部門、Name、Grade…，中文也認「員工姓名」「所屬部門」） @param {unknown} cell */
 export function isHeaderCell(cell) {
   const c = cleanCell(cell)
   if (!c) return false
   if (isCjk(c)) {
     if (c.length > 8) return false
-    return HEADER_CJK.some((w) => c === w || (c.length > w.length && c.slice(-w.length) === w))
+    return HEADER_CJK.some((w) => {
+      if (c === w) return true
+      if (c.length <= w.length || c.slice(-w.length) !== w) return false
+      const before = c.slice(0, -w.length)
+      // 「無帳號」「未分組」「不分組」是資料
+      return ALSO_DATA.has(w) ? HEADER_PREFIX.test(before) : !/^(無|沒有|未|不)$/.test(before)
+    })
   }
   return HEADER_LATIN.includes(c.toLowerCase().replace(/\s+/g, ' '))
 }
@@ -81,8 +93,20 @@ export function isNameHeader(cell) {
   return NAME_LATIN.test(c.toLowerCase().replace(/\s+/g, ' '))
 }
 
-/** @param {string[]} row */
-const looksLikeHeader = (row) => !!row?.length && row.some(isHeaderCell)
+/** 一看就是資料的格子：Email、員編、電話 */
+const DATA_RE = /@|^[a-z]{0,3}[- ]?\d{3,}$|^[\d() +-]{7,}$/i
+/**
+ * 第一列是不是表頭。有「姓名」「Name」這種欄名就是；只有「部門」「公司」「Student」這種也可能是資料的字時，
+ * 同一欄下面又出現一樣的字、或這一列還有員編、Email，就是第一個人的資料
+ * @param {string[][]} rows
+ */
+function looksLikeHeader(rows) {
+  const row = rows[0]
+  if (!row?.some(isHeaderCell)) return false
+  if (row.some((c) => isNameHeader(c) && !/^students?$/i.test(cleanCell(c)))) return true
+  if (row.some((c) => DATA_RE.test(c.trim()))) return false
+  return row.some((c, i) => isHeaderCell(c) && !rows.some((r, k) => k > 0 && cleanCell(r[i]) === cleanCell(c)))
+}
 
 /**
  * RFC 4180 的解析，分隔字可以換。引號沒關上回 null
@@ -244,7 +268,7 @@ export function parse(input, opts = {}) {
 
   let header = forcedHeader
   if (!header && rows.length) {
-    const useHeader = headerOpt === true || (headerOpt === 'auto' && looksLikeHeader(rows[0]))
+    const useHeader = headerOpt === true || (headerOpt === 'auto' && looksLikeHeader(rows))
     if (useHeader) header = /** @type {string[]} */ (rows.shift())
   }
 
