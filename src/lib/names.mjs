@@ -246,13 +246,16 @@ const whenBelow = (rows, i) => { const has = below(rows, i).filter((c) => c !== 
 const notPerson = (c) => isWhen(c) || CODE_RE.test(c) || (GROUP_RE.test(c) && !CALLED_RE.test(c))
 /** 英文的部門、公司、地點：「Human Resources」兩個字都大寫開頭，但不是人 */
 const EN_GROUP_RE = /\b(?:resources?|services?|technology|departments?|dept|teams?|office|engineering|marketing|sales|finance|accounting|support|operations|design|development|research|group|division|cent(?:er|re)|company|inc|llc|ltd|corp|school|class|grade|street|road|city|table|admin(?:istration)?|management|relations|affairs)\b/i
-/** 一格看起來是人名，兩個字的「李安」也算 @param {string} c */
-const someone = (c) => (personLike(c) && !EN_GROUP_RE.test(c)) || (SHORT_NAME_RE.test(c) && !GROUP_RE.test(c))
+/** 「王小明 Amy」「Amy 王小明」「王小明（Amy）」拿掉英文名 @param {string} c */
+const cjkPart = (c) => (c.length > 40 ? c : c.replace(/^[a-z][a-z.'’-]*(?: [a-z][a-z.'’-]*)?[ _-]*(?=[㐀-鿿])/i, '').replace(/([㐀-鿿])[ _-]*[（(]?[a-z][a-z .'’-]*[)）]?$/i, '$1'))
+/** 一格看起來是人名，兩個字的「李安」、有英文名的「王小明 Amy」、「王先生」也算 @param {string} c */
+const someone = (c) => (personLike(c) && !EN_GROUP_RE.test(c)) || (SHORT_NAME_RE.test(c) && !GROUP_RE.test(c)) || TITLED_RE.test(c) || (/[a-z]/i.test(c) && PERSON_RE.test(cjkPart(c)))
 /**
  * 欄名看不出哪一欄是姓名（沒有欄名，或「部門、誰」）時，看內容再確認一次。以前一律抽第一欄：
  * 「1、王小明、業務部」抽到 1，「業務部、王小明」抽到業務部（2026-12-26）
  *   - 現在這一欄看得出是人名：就是它
- *   - 現在這一欄是編號、部門、日期，而且剛好只有另一欄整欄是人名：換那一欄
+ *   - 現在這一欄是編號、日期、一直重複的部門，而且剛好只有另一欄整欄是人名：換那一欄
+ *   - 部門、組別、分店、桌次每一格都不一樣：可能就是要抽組別，旁邊寫的是組長、店長，先問
  *   - 分不出來（像暱稱、好幾欄都像、整欄是日期、同樣的字一直重複）：不換，unsure 讓畫面先問。
  *     重複的可能是主管或地點，也可能是同一個人登記好幾次、旁邊是推薦人，看不出來
  * 只有編號和信箱、旁邊沒有像人名的，抽編號是對的，不問
@@ -275,7 +278,9 @@ function byContent(rows, col, width) {
   const again = now.length > 1 && new Set(now).size <= now.length * 0.5
   if (now.filter(someone).length >= now.length * 0.3) return { col, unsure: again && people.length > 0 }
   const no = now.filter(notPerson).length >= now.length * 0.8
-  if (named.length === 1 && people.length === 1 && no) return { col: people[0], unsure: false }
+  /** 每一組只出現一次 */
+  const each = now.filter((c) => GROUP_RE.test(c) && !CODE_RE.test(c) && !isWhen(c)).length >= now.length * 0.5 && new Set(now).size === now.length
+  if (named.length === 1 && people.length === 1 && no && !each) return { col: people[0], unsure: false }
   return { col, unsure: people.length > 0 || whenBelow(rows, col) || (no && (named.length > 0 || others.some((i) => namesBelow(rows, i) && !cells(i).some((c) => EN_GROUP_RE.test(c))))) }
 }
 /** 欄名和它下面一定會是的內容。兩個都對得上，第一列就是標題 @type {[RegExp, (c: string) => boolean][]} */
@@ -369,6 +374,8 @@ const SURNAME_RE = new RegExp(PERSON_RE.source.replace('{2}', '{1,2}'))
 const DATA_RE = /@|^[a-z]{0,3}[- ]?\d{3,}$|^[\d() +-]{7,}$/i
 /** 常見的姓加一個字：「李安」。剛好也是地名的不算。只拿來看一整欄 */
 const SHORT_NAME_RE = new RegExp(`(?!^(?:高雄|林口|林園|石門|石碇|石岡|田中|田尾|蘇澳|蘇州|溫州|江西|江蘇|馬公|梁山)$)${PERSON_RE.source.replace('{2}$', '$')}`)
+/** 「王先生」「陳小姐」「林小明老師」 */
+const TITLED_RE = new RegExp(PERSON_RE.source.replace('[㐀-鿿]{2}$', '[㐀-鿿]{0,2}(?:先生|小姐|女士|太太|老師|同學)$'))
 /** 不是人名的字：部門、桌次、職稱的結尾，或整格是部門、男女。只看結尾會碰巧撞到人名，所以要一整欄大多是這種才算 */
 const GROUP_RE = /(部|處|課|組|班|室|科|系|隊|店|廠|桌|中心|年級|公司|門市|辦公室|經理|主任|專員|助理|秘書|總監|工程師|設計師|[部處課組科店廠]長)$|^(人資|人事|研發|行銷|財務|會計|業務|工程|客服|資訊|總務|法務|企劃|採購|行政|生產|品管|管理|男|女|葷|素|葷食|素食|hr|it|sales|marketing|finance)$/i
 /** 「張經理」「黃主任」是人，不是職稱欄 */
