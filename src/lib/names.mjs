@@ -576,19 +576,19 @@ function nameSides(header, rows) {
 }
 
 /** 旁邊寫著這種欄名，第二個「姓名」是別人：「主管編號、姓名」「眷屬、姓名」 */
-const RELATED_RE = /主管|組長|店長|導師|窗口|眷屬|家屬|親友|配偶|伴侶|子女|家長|監護|關係|稱謂|推薦|介紹|攜伴|同行|陪同|聯絡|連絡|代理|代領|保證|輔導|\b(?:manager|supervisor|spouse|partner|parent|guardian|referr\w*|emergency|contact|relation\w*|companion|plus one|guest of)\b/i
+const RELATED_RE = /主管|組長|店長|導師|窗口|眷屬|家屬|親屬|親友|配偶|伴侶|子女|家長|監護|關係|稱謂|推薦|介紹|攜伴|同行|陪同|聯絡|連絡|代理|代領|保證|輔導|\b(?:manager|supervisor|spouse|partner|parent|guardian|referr\w*|emergency|contact|relation\w*|companion|plus one|guest of)\b/i
 /** 只有一欄也看得懂的欄名，不會說旁邊是誰 */
 const PLAIN_RE = /^(編號|序號|座號|號碼|項次|no\.?|#|簽名|簽到|報到|備註|notes?|signature)$/i
 /**
- * 兩個「姓名」真的是左右兩排：旁邊的欄名也跟著重複（編號、姓名、編號、姓名），或旁邊只有編號、簽名、部門這種看不出是別人的。
+ * 兩個「姓名」真的是左右兩排：旁邊的欄名每一個都跟著重複（編號、姓名、編號、姓名）。沒有重複的只能是編號、簽名、部門這種看不出是別人的，
+ * 看不懂的欄名（「姓名、手機、姓名、手機、親屬」）就只提醒。
  * 「員工編號、姓名、主管編號、姓名」「姓名、部門、眷屬、姓名」的第二個是別人，以前自動收進來抽（2026-12-25），改成只提醒
  * @param {string[]} header @param {number[]} at 姓名在哪幾欄
  */
 function sureSides(header, at) {
   const more = header.filter((_, i) => !at.includes(i)).map(sameLabel).filter(Boolean)
   if (more.some((c) => RELATED_RE.test(c))) return false
-  const again = more.some((c, i) => more.indexOf(c) !== i)
-  return again || more.every((c) => PLAIN_RE.test(c) || SHARED_RE.test(c))
+  return more.every((c) => more.filter((x) => x === c).length === at.length || PLAIN_RE.test(c) || SHARED_RE.test(c))
 }
 
 /**
