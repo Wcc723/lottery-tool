@@ -15,7 +15,7 @@ import { useSaves } from '../../composables/use-saves'
 import { announce } from '../../composables/use-announce'
 import { csvFilename, csvStringify } from '../../lib/csv.mjs'
 import { downloadCsv } from '../../core/download'
-import { newList, toInt } from '../../lib/names.mjs'
+import { newList, sameSides, toInt } from '../../lib/names.mjs'
 import type { ToneKey } from '../../lib/palette.mjs'
 import { balanceStats, check, duplicateNames, groupSizes, labelsFor, refFor, resolveRules } from './groups.mjs'
 import type { Fix, Problem } from './groups.mjs'
@@ -199,14 +199,15 @@ export function useTeams() {
     notice.value = ''
   }
   /** 左右兩排的名冊：右邊那排算不算 */
-  function setSides(sides: 'auto' | 'all' | 'first') {
+  function setSides(sides: 'all' | 'first') {
     state.sides = sides
     changed()
     announce(t('tool.sides.live', { n: parsed.value.count }))
   }
   function setList(text: string) {
-    if (newList(state.listText, text)) state.sides = 'auto'
+    const was = parsed.value, other = newList(state.listText, text)
     state.listText = text
+    if (other || (was.sides && !sameSides(was, parsed.value))) state.sides = 'auto'
     state.sample = null
     changed()
   }

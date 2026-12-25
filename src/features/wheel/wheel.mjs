@@ -64,6 +64,7 @@ import { fmtDateTime } from '../../lib/format.mjs'
  * @property {LastResult | null} last
  * @property {number} rot 轉盤停著的角度（順時針，0 到 360）
  * @property {string | null} ghostId 剛轉到、已經離開轉盤（送完或拿掉）的項目：下次轉之前還畫成灰色扇區，指針停在它上面
+ * @property {null | { right: BulkRow[], who: string[] }} ask 貼上的名單右邊還有一欄姓名，還沒說要不要算：右邊那些項目、有誰（不重複）。回答之前不能轉
  * @property {WheelOptions} options autoRemove 抽中自動移除（攤位模式一律要長按才能離開，不是選項；站長 2026-12-03 拿掉那個開關）
  */
 
@@ -322,7 +323,7 @@ export function nextColor(items) {
 /** 空的轉盤 @returns {WheelState} */
 export function emptyState() {
   return {
-    seq: 0, items: [], log: [], last: null, rot: 0, ghostId: null,
+    seq: 0, items: [], log: [], last: null, rot: 0, ghostId: null, ask: null,
     options: { autoRemove: false },
   }
 }
@@ -478,23 +479,27 @@ const isNumCell = (c) => /^[+-]?\d+(?:\.\d+)?$/.test(c)
  *     欄數不一樣、或逗號後面有空格（「牛肉麵, 水餃」）是隨手打的清單，每一格都是項目。Excel 的欄位一律讀第一欄
  * @typedef {{ name: string, weight: number, stock: number | null }} BulkRow
  * @param {unknown} text
- * @returns {{ rows: BulkRow[], all: BulkRow[] | null }} all：rows 只取了表格的一欄時，每一格都當項目的樣子。
+ * @returns {{ rows: BulkRow[], all: BulkRow[] | null, who: string[] | null }} all：rows 只取了表格的一欄時，每一格都當項目的樣子。
+ *   who：右邊還有一欄姓名、不確定是不是另一批人時，那一欄有誰；這時 all 是兩欄的姓名（lib/names.mjs 的 sides.ask）
  *   隨手打的「牛肉麵,水餃」好幾行跟「姓名,部門」的 CSV 長得一樣，分不出來：先只取一欄，畫面上讓人改（items.oneColumn）
  */
 export function readBulk(text) {
   const r = parseNames(text, { header: false })
-  if (!r.count) return { rows: [], all: null }
+  if (!r.count) return { rows: [], all: null, who: null }
   /** @type {string[][]} */
   let rows = r.rows.map((row) => row.map((c) => String(c == null ? '' : c).trim()))
   /** @type {string[]} */
   let cells = []
   let oneColumn = false
+  /** @type {string[] | null} */
+  let who = null
   if (r.mode === 'csv' || r.mode === 'tsv') {
     let col = 0
     const head = rows[0].filter((c) => c !== '')
     const nameAt = rows[0].findIndex((c) => NAME_HEADER_RE.test(c))
     // 表單的回應：「時間戳記、請問您的姓名」。欄名和名字在哪一欄跟首頁讀得一樣，不把填表時間放上轉盤（2026-12-25）
     const form = parseNames(text)
+    if (form.sides?.ask) who = form.sides.who
     if (form.sides?.on || (nameAt < 0 && (form.nameCol > 0 || (form.header && asksName(form.header[0]))))) cells = form.people.map((p) => p.name)
     else if (nameAt >= 0 || (head.length > 0 && head.every((c) => NAME_HEADER_RE.test(c) || OTHER_HEADER_RE.test(c)))) {
       rows = rows.slice(1)
@@ -525,7 +530,13 @@ export function readBulk(text) {
     }
     return out
   }
-  return { rows: make(cells), all: oneColumn ? make(rows.flat()) : null }
+  const out = make(cells)
+  if (who) {
+    const both = make(parseNames(text, { sides: 'all' }).people.map((p) => p.name))
+    // 兩欄都已經在轉盤上的（隨手打的「王小明, 陳大文」）不用問；轉盤認的那一欄跟首頁不一樣時也不問：加進去會少了已經在轉盤上的
+    if (both.length > out.length && out.every((x) => both.some((y) => y.name === x.name))) return { rows: out, all: both, who }
+  }
+  return { rows: out, all: oneColumn ? make(rows.flat()) : null, who: null }
 }
 /** @param {unknown} text @returns {BulkRow[]} */
 export const parseBulk = (text) => readBulk(text).rows
@@ -649,7 +660,7 @@ export function restoreAll(state) {
  */
 export function toSaved(state) {
   return JSON.parse(JSON.stringify({
-    seq: state.seq, items: state.items, log: state.log, last: state.last, rot: state.rot, ghostId: state.ghostId, options: state.options,
+    seq: state.seq, items: state.items, log: state.log, last: state.last, rot: state.rot, ghostId: state.ghostId, options: state.options, ask: state.ask,
   }))
 }
 
@@ -712,6 +723,14 @@ export function sanitizeState(raw) {
   // 舊的 boothHold、adv（2026-12-03 前的開關）不讀
   s.options = { autoRemove: !!o.autoRemove }
   s.seq = Math.max(clampInt(r.seq, 0, 1e9, 0), maxSeq)
+  // 還沒加進來的不截：人數要跟剛貼上時一樣，真的要加的時候才看上限
+  if (s.items.length && r.ask && Array.isArray(r.ask.right) && Array.isArray(r.ask.who)) {
+    /** @param {any} v */
+    const name = (v) => String(v == null ? '' : v).slice(0, MAX_NAME)
+    const right = r.ask.right.filter((/** @type {any} */ x) => x && name(x.name).trim())
+      .map((/** @type {any} */ x) => ({ name: name(x.name), weight: clampInt(x.weight, 1, MAX_WEIGHT, 1), stock: x.stock == null ? null : clampInt(x.stock, 0, MAX_STOCK, null) }))
+    if (right.length) s.ask = { right, who: r.ask.who.map(name) }
+  }
   // 12-10 以前轉過範例的人，存檔裡還是範例（sample 有值，項目名稱跟範例一樣）：站長「不要預設範例」，項目拿掉，紀錄與選項留著。
   // 改過名稱的（自己的攤位）照舊讀回來
   const demo = r.sample === 'stall' || r.sample === 'food' ? LEGACY_DEMO[r.sample] : null

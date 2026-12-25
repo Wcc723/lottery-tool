@@ -158,12 +158,21 @@ async function confirmStartOver() {
     if (session.rev === at) return true // 問的時候另一個分頁又抽了：照新的人數再問一次
   }
 }
+/** 右邊還有一欄姓名、主辦人還沒說要不要算：先帶去回答，不開始（少抽、抽到別人都不行） */
+async function sidesOk() {
+  if (mode.value !== 'list' || !session.parsed.sides?.ask) return true
+  await setTab('list')
+  await nextTick()
+  await listSource.value?.askSides()
+  return false
+}
 async function onStart() {
   session.prepare()
   const v = validation.value
+  if (!(await sidesOk())) return
   if (!v.ok) return showWhy(v)
   if (!(await confirmStartOver())) return
-  if (!session.startEvent()) ui.notify(t('draw.errors.listEmpty'), 'warn')
+  if (!session.startEvent() && (await sidesOk())) ui.notify(t('draw.errors.listEmpty'), 'warn')
 }
 /** 手機底部的按鈕在還不能開始時按：先把剛打的名單整理好，其實可以了就直接開始 */
 function onWhy() {
@@ -185,9 +194,11 @@ async function onProjector() {
     session.openProjector()
     return
   }
+  if (!(await sidesOk())) return
   if (!v.ok) return showWhy(v)
   if (!(await confirmStartOver())) return
   if (session.startEvent()) session.openProjector('waiting')
+  else await sidesOk()
 }
 
 useSessionEvent('started', () => { restoredHidden.value = true })

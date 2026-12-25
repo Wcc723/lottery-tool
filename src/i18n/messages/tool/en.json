@@ -362,7 +362,7 @@
       "sides.on": {
         "by": "ai-cross",
         "at": "2026-12-25",
-        "s": "8a2caeff0f85",
+        "s": "f7965dc89bc0",
         "c": "76d9586b47b9",
         "ai": [
           "gemini",
@@ -373,7 +373,7 @@
         "by": "ai-cross",
         "at": "2026-12-25",
         "s": "54433892aab2",
-        "c": "d7d74a769989",
+        "c": "b5c246ff2abc",
         "ai": [
           "gemini",
           "claude"
@@ -383,27 +383,7 @@
         "by": "ai-cross",
         "at": "2026-12-25",
         "s": "3ebff5177a54",
-        "c": "54c7fe2ba2fe",
-        "ai": [
-          "gemini",
-          "claude"
-        ]
-      },
-      "sides.all": {
-        "by": "ai-cross",
-        "at": "2026-12-25",
-        "s": "903698a674f3",
-        "c": "8b2c5f9b985f",
-        "ai": [
-          "gemini",
-          "claude"
-        ]
-      },
-      "sides.guess": {
-        "by": "ai-cross",
-        "at": "2026-12-25",
-        "s": "9ab68149b7ed",
-        "c": "f91e81fa0c5d",
+        "c": "8c5e40de5443",
         "ai": [
           "gemini",
           "claude"
@@ -412,8 +392,8 @@
       "sides.add": {
         "by": "ai-cross",
         "at": "2026-12-25",
-        "s": "a894c1e7c03e",
-        "c": "e8b443ee8344",
+        "s": "73a23076693d",
+        "c": "d1aef73415af",
         "ai": [
           "gemini",
           "claude"
@@ -424,6 +404,66 @@
         "at": "2026-12-25",
         "s": "d1dbe83141dd",
         "c": "644818fc775a",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.ask": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "2666098726c6",
+        "c": "a632e78901f8",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.who": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "8c8cb1bc8caa",
+        "c": "7577537a17bb",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.skip": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "4902bbbbfe83",
+        "c": "5614b57e9f2c",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.must": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "05c441ae4d00",
+        "c": "596bb3a57f30",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.sep": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "b722d5c1fbf2",
+        "c": "f240463dada0",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.addAgain": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "a894c1e7c03e",
+        "c": "243ace1779fb",
         "ai": [
           "gemini",
           "claude"
@@ -514,11 +554,15 @@
   },
   "sides": {
     "on": "Name columns included: {n}",
-    "first": "First column only",
-    "off": "First column only. Other columns excluded.",
-    "all": "Include all columns",
-    "guess": "There's another name column on the right that isn't included.",
-    "add": "Add that column",
-    "live": "People on the list: {n}."
+    "first": "Use first column only",
+    "ask": "There’s another column of names. Include them?",
+    "who": "{names} ({n} on the right)",
+    "add": "Include them ({n} total)",
+    "skip": "Skip them ({n} total)",
+    "must": "Choose whether to include the names on the right before starting.",
+    "off": "First column only; names on the right aren’t included",
+    "sep": ", ",
+    "live": "People on the list: {n}.",
+    "addAgain": "Include them too"
   }
 }

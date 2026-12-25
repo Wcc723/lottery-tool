@@ -32,7 +32,7 @@
  * @property {number} count people.length
  * @property {boolean} joined joinNames 把姓與名合成一欄了
  * @property {string[]} titles 沒算進名單的標題列（表頭上面的「2026 尾牙抽獎名單」、下面又出現一次的表頭），每列第一格的字
- * @property {null | { n: number, on: boolean, guess: boolean }} sides 左右兩排：有幾欄姓名、收進來了沒、是不是沒有欄名用猜的
+ * @property {null | { n: number, on: boolean, ask: boolean, who: string[], more: number }} sides 左右兩排：有幾欄姓名、右邊收進來了沒、要不要先問主辦人、右邊有誰（不重複）、說要算會多幾個人（只有要問時才算，其他是 0）
  */
 
 /**
@@ -41,7 +41,7 @@
  * @property {'auto' | boolean} [header] 第一列是不是表頭，預設 'auto'
  * @property {(i: number) => string} [defaultLabel] 沒有表頭時第 i 欄（0 起算）的名稱；不給是 '#1'、'#2'（介面一律要傳訊息檔的字）
  * @property {boolean} [joinNames] 美式名冊：Last Name、First Name 兩欄，或每行都是「Smith, John」，合成一個名字「John Smith」
- * @property {'auto' | 'all' | 'first'} [sides] 左右兩排的名冊：auto 有一模一樣的姓名欄名就都收、沒有欄名的不收；all 都收；first 只收第一欄
+ * @property {'auto' | 'all' | 'first'} [sides] 左右兩排的名冊：auto 右邊先不收、要問；all 主辦人說要收；first 主辦人說只收第一欄
  * @property {string} [nameLabel] joinNames 合併後那一欄的名稱（例如訊息檔的「Name」）；不給沿用 First Name 那一欄的表頭
  */
 
@@ -299,6 +299,9 @@ function formHeader(rows) {
 /** 一欄都是題目（破冰問題、問題籤）：第一題是「What is your name?」也是要抽的，不是欄名 @param {string[][]} rows */
 export const isQuestionList = (rows) => { const q = rows.slice(0, 60).filter((r) => r.length === 1 && /[?？]\s*$/.test(r[0])).length; return q > 1 && q >= Math.min(rows.length, 60) * 0.4 }
 
+/** 這一欄除了第 k 列，過半是人名 @param {string[][]} rows @param {number} i @param {number} k */
+const mostlyNames = (rows, i, k) => { const c = rows.flatMap((r, j) => (j !== k && r[i] ? [r[i]] : [])); return c.length > 0 && c.filter(personLike).length * 2 > c.length }
+
 /**
  * 表頭在第幾列，沒有回 -1。Excel 的名單常在表頭上面放一兩列標題，以前只看第一列，
  * 「2026 尾牙抽獎名單」和「姓名」就變成可以抽的人（2026-12-25）
@@ -313,10 +316,10 @@ function headerRow(rows) {
   const person = rows[0].length > 1 && rows[0].some((c) => asksName(c) > 0) && hasPerson(rows) && (!rows[0].some((c) => asksName(c) === 1 && isHeaderWord(c) && !/[請您你妳?？]/.test(c)) || rows[0].some((c) => personLike(c) && !headerLike(c) && !asksName(c)))
   for (let k = 1; k < Math.min(rows.length, 5); k++) {
     const cells = filled(rows[k])
-    // 上面已經有好幾格的人了：整列都是欄名，或第一格和另一格是欄名（「班別、姓名、桌號、T恤尺寸」）才算，「林怡、學員、姓名」是備註欄寫著姓名的人
+    // 一列裡有兩格就叫「姓名」，上面只有「A組、（空）、B組」這種沒填滿的列，或那兩欄其他列大多是人名，就是欄名那一列。上面已經有好幾格的人了：整列都是欄名，或第一格和另一格是欄名（「班別、姓名、桌號、T恤尺寸」）才算，「林怡、學員、姓名」是備註欄寫著姓名的人
     const field = (/** @type {string} */ c) => isHeaderCell(c) || MORE_HEADER.test(headerText(c))
     const many = rows.slice(0, k).some((r) => filled(r).length > 1 && !isTitleRow(r, rows[k].length))
-    const sure = cells.length === 1 ? isPlainName(cells[0]) || (asksName(cells[0]) === 2 && rows.slice(0, k).every((r) => isTitleRow(r, rows[k].length))) : cells.some(isSureName) && (many ? cells.every(headerLike) || (field(cells[0]) && cells.filter(field).length >= 2) : cells.filter(headerLike).length >= 2)
+    const sure = cells.length === 1 ? isPlainName(cells[0]) || (asksName(cells[0]) === 2 && rows.slice(0, k).every((r) => isTitleRow(r, rows[k].length))) : (cells.filter(isPlainName).length > 1 && !cells.some((c) => SURNAME_RE.test(c)) && (rows.slice(0, k).every((r) => filled(r).length < cells.length) || rows[k].every((c, i) => !isPlainName(c) || mostlyNames(rows, i, k)))) || cells.some(isSureName) && (many ? cells.every(headerLike) || (field(cells[0]) && cells.filter(field).length >= 2) : cells.filter(headerLike).length >= 2)
     if (sure || (rows.slice(0, k).every((r) => isTitleRow(r, rows[k].length)) && formHeader(rows.slice(k)))) return k
   }
   return !person && looksLikeHeader(rows) ? 0 : -1
@@ -324,6 +327,8 @@ function headerRow(rows) {
 
 /** 一看就是資料的格子：常見的姓加兩個字、Email、員編、電話 */
 const PERSON_RE = /^[陳林黃張李王吳劉蔡楊許鄭謝郭洪邱曾廖賴徐周葉蘇莊呂江何羅高蕭潘簡朱鍾彭游詹胡施沈余趙盧梁顏柯翁魏孫戴范方宋鄧杜傅侯曹薛丁卓馬阮董溫唐藍石蔣田康鄒白涂尤巫韓龔嚴黎姚][㐀-鿿]{2}$/
+/** 常見的姓加一到兩個字：「李華」也算 */
+const SURNAME_RE = new RegExp(PERSON_RE.source.replace('{2}', '{1,2}'))
 const DATA_RE = /@|^[a-z]{0,3}[- ]?\d{3,}$|^[\d() +-]{7,}$/i
 /** 不是人名的字：部門、桌次、職稱的結尾，或整格是部門、男女。只看結尾會碰巧撞到人名，所以要一整欄大多是這種才算 */
 const GROUP_RE = /(部|處|課|組|班|室|科|系|隊|店|廠|桌|中心|年級|公司|門市|辦公室|經理|主任|專員|助理|秘書|總監|工程師|設計師|[部處課組科店廠]長)$|^(人資|人事|研發|行銷|財務|會計|業務|工程|客服|資訊|總務|法務|企劃|採購|行政|生產|品管|管理|男|女|葷|素|葷食|素食|hr|it|sales|marketing|finance)$/i
@@ -575,24 +580,18 @@ function nameSides(header, rows) {
   return at.length > 1 && !at.some((i) => whenBelow(rows, i)) ? at : []
 }
 
-/** 旁邊寫著這種欄名，第二個「姓名」是別人：「主管編號、姓名」「眷屬、姓名」 */
-const RELATED_RE = /主管|組長|店長|導師|窗口|眷屬|家屬|親屬|親友|配偶|伴侶|子女|家長|監護|關係|稱謂|推薦|介紹|攜伴|同行|陪同|聯絡|連絡|代理|代領|保證|輔導|\b(?:manager|supervisor|spouse|partner|parent|guardian|referr\w*|emergency|contact|relation\w*|companion|plus one|guest of)\b/i
-/** 只有一欄也看得懂的欄名，不會說旁邊是誰 */
-const PLAIN_RE = /^(編號|序號|座號|號碼|項次|no\.?|#|簽名|簽到|報到|備註|notes?|signature)$/i
 /**
- * 兩個「姓名」真的是左右兩排：旁邊的欄名每一個都跟著重複（編號、姓名、編號、姓名）。沒有重複的只能是編號、簽名、部門這種看不出是別人的，
- * 看不懂的欄名（「姓名、手機、姓名、手機、親屬」）就只提醒。
- * 「員工編號、姓名、主管編號、姓名」「姓名、部門、眷屬、姓名」的第二個是別人，以前自動收進來抽（2026-12-25），改成只提醒
- * @param {string[]} header @param {number[]} at 姓名在哪幾欄
+ * 主辦人說過右邊要不要算，名單又改了：右邊過半還是同一批人，或只差一個名字（改錯字、補一個人）才沿用。右邊只有一個人又換掉了，看不出是不是同一位，重問。換成另一份、欄名剛好一樣的名單要重問，不然會照上一份的回答把別人收進來
+ * @param {Pick<ParseResult, 'sides'>} was @param {Pick<ParseResult, 'sides'>} now
  */
-function sureSides(header, at) {
-  const more = header.filter((_, i) => !at.includes(i)).map(sameLabel).filter(Boolean)
-  if (more.some((c) => RELATED_RE.test(c))) return false
-  return more.every((c) => more.filter((x) => x === c).length === at.length || PLAIN_RE.test(c) || SHARED_RE.test(c))
+export function sameSides(was, now) {
+  const [a, b] = [was.sides?.who ?? [], new Set(now.sides?.who ?? [])]
+  const [same, most] = [a.filter((x) => b.has(x)).length, Math.max(a.length, b.size)]
+  return same > 0 && (same * 2 > most || same >= most - 1)
 }
 
 /**
- * 沒有欄名的兩排分不出來，不自動收；兩欄以上看起來都是人名、而且幾乎不重複（部門會重複）時，回那幾欄，讓畫面提醒
+ * 沒有欄名的兩排分不出來，不自動收；兩欄以上看起來都是人名、而且幾乎不重複（部門會重複）時，回那幾欄，讓畫面問
  * @param {string[][]} rows
  * @param {number} col 現在抽的那一欄
  */
@@ -754,29 +753,34 @@ export function parse(input, opts = {}) {
     else rows = rows.filter((r) => !isHeaderAgain(r) || (titles.push(filled(r)[0]), false))
   }
 
-  // 左右兩排：有欄名的直接收進來；沒有欄名的先不收，交給畫面問（opts.sides 是主辦人按的）
+  // 左右兩排：右邊先不收，交給畫面問（opts.sides 是主辦人按的）。編號接得下去（1 到 5、6 到 10）的標準簽到表也要問：
+  // 右邊可能是阿嬤、贊助廠商、同一批人的英文名，看不出來。抽到不該抽的人比多按一下嚴重（2026-12-25）
   /** @type {ParseResult['sides']} */
   let sides = null
   let guessed = 0 // 看表頭看不出來時，名字在哪一欄
   let left = -1 // 只算第一欄
   if (rows.length && mode !== 'list' && mode !== 'lines') {
     const at = header ? nameSides(header, rows) : []
-    // 英文的「Smith Jr, John Paul」是姓和名，不是兩個人
-    const guess = header || headerOpt === true || (opts.joinNames && nameParts(header, rows, mode, nonEmpty)) ? [] : guessSides(rows, 0).length ? guessSides(rows, 0) : guessSides(rows, 1)
+    // 英文的「Smith Jr, John Paul」是姓和名，不是兩個人。第一欄整欄是號碼才從第二欄找起：「客戶公司、窗口、業務」「LINE 暱稱、推薦人、店長」抽的還是第一欄（2026-12-25）
+    const guess = header || headerOpt === true || (opts.joinNames && nameParts(header, rows, mode, nonEmpty)) ? [] : guessSides(rows, rows.some((r) => r[0]) && rows.every((r) => !r[0] || /^\d{1,5}$/.test(r[0])) ? 1 : 0)
+    /** 右邊有哪些人 @param {number[]} cols */
+    const who = (cols) => [...new Set(cols.slice(1).flatMap((i) => rows.map((r) => r[i] ?? '').filter((c) => c !== '')))]
+    /** 自己選了抽別欄：照他的，不提右邊。選的是第一欄姓名還是要問，那不等於說過右邊不算 @param {number} i */
+    const other = (i) => typeof opts.nameCol === 'number' && opts.nameCol !== i
     if (at.length && header) {
       const one = stackSides(header.map(sameLabel), header, rows, at)
-      const sure = sureSides(header, at)
+      const on = opts.sides === 'all'
       // 右邊只是把同一個人再寫一次：沒有多出來的人，照原來的讀
-      if (one.rows.length > rows.length) {
+      if (one.rows.length > rows.length && (on || !other(at[0]))) {
         // 沒有人的那一排（表格印了、沒人簽）不算
-        sides = { n: at.filter((i) => rows.some((r) => (r[i] ?? '') !== '')).length, on: sure ? opts.sides !== 'first' : opts.sides === 'all', guess: !sure }
-        if (sides.on) {
+        sides = { n: at.filter((i) => rows.some((r) => (r[i] ?? '') !== '')).length, on, ask: !on && opts.sides !== 'first', who: who(at), more: 0 }
+        if (on) {
           header = one.labels
           rows = one.rows
         } else left = at[0]
       }
-    } else if (guess.length) {
-      sides = { n: guess.length, on: opts.sides === 'all', guess: true }
+    } else if (guess.length && (opts.sides === 'all' || !other(guess[0]))) {
+      sides = { n: guess.length, on: opts.sides === 'all', ask: !opts.sides?.match(/all|first/), who: who(guess), more: 0 }
       guessed = guess[0] // 「1、王小明、3、陳大文」沒有欄名：抽名字，不抽編號
       if (sides.on) {
         const step = guess[1] - guess[0]
@@ -814,7 +818,7 @@ export function parse(input, opts = {}) {
   if (typeof opts.nameCol === 'number' && opts.nameCol >= 0 && opts.nameCol < colCount) {
     nameCol = Math.floor(opts.nameCol)
   } else {
-    const hi = left >= 0 ? left : header ? nameColOf(header, rows) : -1
+    const hi = left >= 0 && !joined ? left : header ? nameColOf(header, rows) : -1 // 姓和名合成一欄之後，名字在第一欄
     if (hi >= 0) nameCol = hi
     else if (guessed) nameCol = guessed
     else if (whenBelow(rows, 0)) {
@@ -846,6 +850,8 @@ export function parse(input, opts = {}) {
   const duplicates = []
   counts.forEach((count, name) => { if (count > 1) duplicates.push({ name, count }) })
 
+  // 說要算會變成幾個人：真的照「要算」讀一次，跟按下去之後一樣
+  if (sides?.ask) sides.more = parse(input, { ...opts, sides: 'all' }).count - people.length
   return { mode, rows, header, columns: labels, nameCol, people, skippedBlank: skipped, duplicates, count: people.length, joined: !!joined, titles, sides }
 }
 

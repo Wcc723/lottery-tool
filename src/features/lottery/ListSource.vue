@@ -6,7 +6,7 @@
  */
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useI18n } from '../../i18n'
-import { parse } from '../../lib/names.mjs'
+import { parse, sameSides } from '../../lib/names.mjs'
 import { announce } from '../../composables/use-announce'
 import SidesNote from '../../components/SidesNote.vue'
 import TextDropZone from '../../components/TextDropZone.vue'
@@ -69,9 +69,12 @@ function onInput(e: Event) {
   const text = (e.target as HTMLTextAreaElement).value
   const all = whole
   whole = false
-  if (all || newList(session.setup.listText, text)) setList(text)
-  else session.setup.listText = text
+  if (all || newList(session.setup.listText, text)) return setList(text)
+  const was = session.parsed
+  session.setup.listText = text
+  if (was.sides && !sameSides(was, session.parsed)) session.setup.listOptions = { ...session.setup.listOptions, sides: 'auto' }
 }
+const sidesNote = useTemplateRef<InstanceType<typeof SidesNote>>('sidesNote')
 function focus() {
   textarea.value?.focus()
 }
@@ -105,7 +108,7 @@ async function toggleCols() {
 function onNameCol(e: Event) {
   session.setup.listOptions = { ...session.setup.listOptions, nameCol: Number((e.target as HTMLSelectElement).value), showCol: null }
 }
-function onSides(sides: 'auto' | 'all' | 'first') {
+function onSides(sides: 'all' | 'first') {
   session.setup.listOptions = { ...session.setup.listOptions, nameCol: null, showCol: null, sides }
   announce(t('tool.sides.live', { n: session.parsed.count }))
 }
@@ -152,7 +155,7 @@ async function onPaste() {
   ui.notify(t('list.live.pasted', { n: session.parsed.count }), 'ok')
 }
 
-defineExpose({ focus })
+defineExpose({ focus, askSides: () => sidesNote.value?.focus() })
 </script>
 
 <template>
@@ -197,7 +200,7 @@ defineExpose({ focus })
         <HomeIcon name="settings" :size="16" />{{ t('list.columns.toggle') }}
       </button>
     </div>
-    <SidesNote :sides="parsed.sides" @choose="onSides" />
+    <SidesNote ref="sidesNote" :sides="parsed.sides" :count="parsed.count" @choose="onSides" />
     <p v-if="skippedText" :id="ids.skipped" class="lt-list__colnote">{{ skippedText }}</p>
     <div v-if="colsOpen && canCols" :id="ids.cols" class="lt-list__cols">
       <div class="lt-field">

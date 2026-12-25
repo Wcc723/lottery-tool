@@ -11,7 +11,7 @@ import { useI18n } from '../../i18n'
 import SidesNote from '../../components/SidesNote.vue'
 import TextDropZone from '../../components/TextDropZone.vue'
 import { announce } from '../../composables/use-announce'
-import { newList } from '../../lib/names.mjs'
+import { newList, sameSides } from '../../lib/names.mjs'
 import { MAX_STUDENTS, parseRoster } from './seats.mjs'
 import SeatsDialog from './SeatsDialog.vue'
 import SeatsIcon from './SeatsIcon.vue'
@@ -20,6 +20,7 @@ import type { SeatsStore, Sides } from './use-seats'
 const props = defineProps<{ store: SeatsStore }>()
 const { t } = useI18n()
 const dlg = useTemplateRef<InstanceType<typeof SeatsDialog>>('dlg')
+const sidesNote = useTemplateRef<InstanceType<typeof SidesNote>>('sidesNote')
 const draft = ref('')
 const col = ref<number | null>(null)
 const sides = ref<Sides>('auto')
@@ -50,7 +51,7 @@ function onSides(next: Sides) {
   announce(t('tool.sides.live', { n: parsed.value.names.length }))
 }
 /** 換成另一份名單時，「只算第一欄」不沿用 */
-watch(draft, (now, was) => { if (newList(was, now)) sides.value = 'auto' })
+watch([draft, parsed], ([now, p], [was, q]) => { if (now !== was && sides.value !== 'auto' && (newList(was, now) || (q.sides && !sameSides(q, p)))) sides.value = 'auto' })
 function onText() {
   // 欄數變少時，之前選的欄可能不在了
   if (col.value != null && col.value >= parsed.value.columns.length) col.value = null
@@ -67,6 +68,7 @@ function clear() {
   document.getElementById(taId)?.focus()
 }
 function apply(close: () => void) {
+  if (parsed.value.sides?.ask) return void sidesNote.value?.focus() // 右邊還有一欄姓名：先回答要不要算
   const text = draft.value
   const chosen = parsed.value.columns.length > 1 ? col.value : null
   close()
@@ -96,7 +98,7 @@ defineExpose({ open })
       <span v-else-if="columnsText" class="lt-seats-roster__info">{{ columnsText }}</span>
       <button type="button" class="lt-seats-textbtn lt-seats-textbtn--danger" @click="clear">{{ t('roster.clear') }}</button>
     </div>
-    <SidesNote :sides="parsed.sides" @choose="onSides" />
+    <SidesNote ref="sidesNote" :sides="parsed.sides" :count="parsed.names.length" @choose="onSides" />
     <div v-if="parsed.columns.length > 1" class="lt-field">
       <label class="lt-label" :for="colId">{{ t('roster.nameCol') }}</label>
       <select :id="colId" class="lt-select" :value="parsed.nameCol" @change="onCol">

@@ -305,7 +305,7 @@ test('改項目：新增、修改、刪除、貼上（取代或加在後面）�
 
 test('一打開是空的轉盤（站長 2026-12-10 拿掉範例與預設清單）', () => {
   const s = W.emptyState()
-  assert.deepEqual(Object.keys(s).sort(), ['ghostId', 'items', 'last', 'log', 'options', 'rot', 'seq'])
+  assert.deepEqual(Object.keys(s).sort(), ['ask', 'ghostId', 'items', 'last', 'log', 'options', 'rot', 'seq'])
   assert.equal(W.canSpin(s), false)
   assert.deepEqual(W.describeWheel(W.sectors(W.wheelEntries(s)), s.rot), { kind: 'empty' })
   assert.deepEqual(W.toSaved(s), s, '存的欄位跟狀態一樣')
@@ -347,7 +347,7 @@ test('讀回來的資料逐欄驗', () => {
   assert.equal(s.last?.color, 'blue')
   assert.equal(s.rot, 0)
   assert.deepEqual(Object.keys(s.last ?? {}).sort(), ['at', 'color', 'itemId', 'left', 'name'], '12-10 以前 last 裡的 preset、n 不讀')
-  assert.deepEqual(Object.keys(s).sort(), ['ghostId', 'items', 'last', 'log', 'options', 'rot', 'seq'], '12-10 以前的 preset、numbersN、sample 不讀')
+  assert.deepEqual(Object.keys(s).sort(), ['ask', 'ghostId', 'items', 'last', 'log', 'options', 'rot', 'seq'], '12-10 以前的 preset、numbersN、sample 不讀')
   assert.equal(s.ghostId, null, '不存在的項目不當灰色扇區')
   assert.deepEqual(s.options, { autoRemove: true }, '舊的 boothHold、adv 不讀')
   assert.ok(s.seq >= 100000, '新 id 不會跟存過的撞')
@@ -381,3 +381,11 @@ test('扇區的 path 用設計稿的幾何（正上方起順時針）、減速�
   assert.equal(W.mod360(720.5), 0.5)
 })
 
+test('右邊那欄還沒回答的存得起來、讀得回來，人數不截；沒有項目就不留', () => {
+  const s = W.emptyState(), right = Array.from({ length: W.MAX_ITEMS + 1 }, (_, i) => ({ name: `R${i}`, weight: 1, stock: null }))
+  W.pasteItems(s, [{ name: '王小明', weight: 1, stock: null }], { append: false }); s.ask = { right, who: right.map((x) => x.name) }
+  assert.deepEqual(W.sanitizeState(W.toSaved(s))?.ask, s.ask)
+  assert.equal(W.sanitizeState({ ...W.toSaved(s), items: [] })?.ask, null)
+  assert.equal(W.sanitizeState({ ...W.toSaved(s), ask: { right: 1 } })?.ask, null)
+  assert.equal(W.sanitizeState({ ...W.toSaved(s), ask: undefined })?.ask, null)
+})

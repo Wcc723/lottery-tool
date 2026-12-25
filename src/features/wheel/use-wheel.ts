@@ -219,6 +219,12 @@ function createWheelStore() {
   function spin(opts: { removeLast?: boolean } = {}) {
     if (spinning.value) return
     if (opts.removeLast && !W.canSpinAgain(state)) return
+    // 右邊那欄姓名還沒說要不要算：先回答，不轉（攤位模式、全螢幕開著時外面是 inert，焦點不會動，看得到這句提醒）
+    if (askSides.value) {
+      tell(t('tool.sides.must'), 'warn')
+      sidesNote.value?.focus()
+      return
+    }
     const p = W.startSpin(state, opts)
     if (!p) {
       tell(noItemsText(), 'warn')
@@ -284,12 +290,33 @@ function createWheelStore() {
     if (r.ok) {
       curRot.value = state.rot
       // 每一格都加會超過上限的，一定是真的表格：不提
-      const all = read.all && state.items.length - r.added + read.all.length <= W.MAX_ITEMS ? read.all : null
+      const all = !read.who && read.all && state.items.length - r.added + read.all.length <= W.MAX_ITEMS ? read.all : null
       oneColumn.value = all ? { ids: state.items.slice(-r.added).map((it) => it.id), all } : null
+      // 右邊還有一欄姓名：存在 state 裡，重新整理後還在。接著貼第二份的，兩份的右邊一起問
+      const was = append ? state.ask : null
+      const right = read.who && read.all ? read.all.slice(read.rows.length) : []
+      state.ask = right.length ? { right: [...(was?.right ?? []), ...right], who: [...new Set([...(was?.who ?? []), ...(read.who ?? [])])] } : was
       // 等「貼上清單」的對話框關掉再播報：寫在關掉的對話框裡，報讀器念不到
-      void nextTick(() => announce(t('live.pasted', { n: r.added }) + (all ? ` ${t('items.oneColumn.note')}` : '')))
+      void nextTick(() => announce(t('live.pasted', { n: r.added }) + (right.length ? ` ${t('tool.sides.ask')}` : all ? ` ${t('items.oneColumn.note')}` : '')))
     }
     return r
+  }
+  /** 給 SidesNote 用的樣子；項目全部清掉就不用問了 */
+  const askSides = computed(() => (state.ask && state.items.length ? { n: 2, on: false, ask: true, who: state.ask.who, more: state.ask.right.length } : null))
+  // 清空、刪到一個都不剩：上一份的右邊不能留到下一份
+  watch(() => state.items.length, (n) => { if (!n) state.ask = null })
+  /** 提問框（WheelItems 登記），沒回答就按「轉」時帶過去 */
+  const sidesNote = shallowRef<{ focus: () => void } | null>(null)
+  function answerSides(sides: 'all' | 'first') {
+    const o = state.ask
+    if (busy() || !o) return
+    if (sides === 'all') {
+      if (state.items.length + o.right.length > W.MAX_ITEMS) { tell(t('notices.maxItems', { max: W.MAX_ITEMS }), 'warn'); return }
+      W.pasteItems(state, o.right, { append: true })
+      curRot.value = state.rot
+    }
+    state.ask = null
+    announce(t('tool.sides.live', { n: state.items.length }))
   }
   /** 「改成每格都加入」：剛加的那幾個換成每一格 */
   function useEveryCell() {
@@ -371,7 +398,7 @@ function createWheelStore() {
     itemsSummary, logSummary, ariaLabel,
     displayName, leftText, resultMetaText, pctText,
     persist, saves, tell,
-    spin, newItemColor, saveItem, removeItem, toggle, paste, oneColumnOn, useEveryCell, quickAdd, clearItems,
+    spin, newItemColor, saveItem, removeItem, toggle, paste, oneColumnOn, useEveryCell, askSides, answerSides, sidesNote, quickAdd, clearItems,
     restore, restoreAll, clearLog, exportCsv,
   }
 }

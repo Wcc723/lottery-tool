@@ -433,7 +433,8 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
     }
     function startEvent() {
       prepare()
-      if (!people.value.length) return null
+      // 右邊那欄姓名還沒說要不要算：不管從哪裡按的都不開始。畫面先問（LotteryHome 的 sidesOk），這裡是最後一道
+      if (!people.value.length || (mode.value === 'list' && parsed.value.sides?.ask)) return null
       const ev = markRaw(draw.create(eventConfig(mode.value, setup, parsed.value, commentsPeople.value)))
       eventRef.value = ev
       ui.hostOpen = true

@@ -201,7 +201,7 @@ function pick(w: PrizeGroup) {
   if (act === 'start') {
     // 卡片是用現在的設定算的預覽，開始後那一場的獎項順序一樣，照位置找同一個獎
     const e = session.startEvent()
-    if (!e) { showMsg(t(`projector.msg.empty.${session.mode}`)); return }
+    if (!e) { showMsg(cannotStart()); return }
     const id = e.prizes[w.index]?.id
     if (id) session.selectPrize(id)
   } else {
@@ -260,6 +260,9 @@ function showMsg(text: string) {
   msgTimer = setTimeout(() => { msg.value = '' }, 3600)
 }
 
+/** 開始不了的原因：右邊那欄姓名還沒說要不要算，或沒有人可以抽 */
+const cannotStart = () => t(session.mode === 'list' && session.parsed.sides?.ask ? 'tool.sides.must' : `projector.msg.empty.${session.mode}`)
+
 // ── 動作 ──────────────────────────────────────────────────────────────
 function onPrimary() {
   if (roll.value || tooSoon()) return
@@ -268,7 +271,7 @@ function onPrimary() {
     if (session.event && !session.ui.hostOpen) {
       session.openHost()
     } else if (!session.startEvent()) {
-      showMsg(t(`projector.msg.empty.${session.mode}`))
+      showMsg(cannotStart())
       return
     }
     const e = session.event

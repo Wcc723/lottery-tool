@@ -19,6 +19,7 @@ import type { WheelItem } from './wheel.mjs'
 import { tone } from '../../lib/palette.mjs'
 import { MASCOT } from '../../components/brand.mjs'
 import TextDropZone from '../../components/TextDropZone.vue'
+import SidesNote from '../../components/SidesNote.vue'
 import WheelIcon from './WheelIcon.vue'
 import WheelItemDialog from './WheelItemDialog.vue'
 import type { ItemDialogResult } from './WheelItemDialog.vue'
@@ -91,6 +92,14 @@ watch(() => w.state.items.length, (n) => {
   }
 })
 
+function setSidesNote(el: unknown) {
+  w.sidesNote.value = el as { focus: () => void } | null
+}
+async function onSides(sides: 'all' | 'first') {
+  w.answerSides(sides)
+  await nextTick()
+  if (!w.askSides.value) addButton()?.focus()
+}
 /** 按完那一列就收起來了：焦點到「新增」 */
 async function everyCell() {
   w.useEveryCell()
@@ -128,6 +137,7 @@ async function restoreAll() {
       <p>{{ t('items.oneColumn.note') }}</p>
       <button type="button" class="lt-wheel-textbtn" data-wheel-everycell @click="everyCell">{{ t('items.oneColumn.all') }}</button>
     </div>
+    <SidesNote v-if="w.askSides.value" :ref="setSidesNote" :sides="w.askSides.value" :count="w.state.items.length" @choose="onSides" />
 
     <ul v-if="shown.length" class="lt-wheel-items__list" :aria-labelledby="ids.h">
       <li v-for="it in shown" :key="it.id">

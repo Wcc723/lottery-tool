@@ -90,7 +90,15 @@ function onCommit(payload: RulePayload, id: string | null) {
 function onColumn(id: string, e: Event) {
   tm.setBalanceColumn(id, (e.target as HTMLSelectElement).value)
 }
+const sidesNote = useTemplateRef<InstanceType<typeof SidesNote>>('sidesNote')
+/** 右邊還有一欄姓名、還沒說要不要算：先回答再分 */
+function mustAsk() {
+  if (!tm.parsed.value.sides?.ask) return false
+  void sidesNote.value?.focus()
+  return true
+}
 function start() {
+  if (mustAsk()) return
   const ok = tm.run()
   fresh.value = ok
   // 分好才送（名單空的、條件排不出來時 run 回 false）
@@ -102,6 +110,7 @@ function start() {
   })
 }
 function reshuffleAll() {
+  if (mustAsk()) return
   fresh.value = tm.run()
 }
 function onRedo(i: number) {
@@ -146,7 +155,7 @@ function onPresentClose() {
           <span class="lt-teams__pill"><TeamsIcon name="users" :size="16" />{{ tm.countText.value }}</span>
           <span v-if="tm.columnsText.value" class="lt-teams__found">{{ tm.columnsText.value }}</span>
         </div>
-        <SidesNote :sides="tm.parsed.value.sides" @choose="tm.setSides" />
+        <SidesNote ref="sidesNote" :sides="tm.parsed.value.sides" :count="tm.parsed.value.count" @choose="tm.setSides" />
         <p v-if="tm.dupesText.value" class="lt-note lt-note--warn lt-teams__dupes" role="note">{{ tm.dupesText.value }}</p>
         <TextDropZone compact @text="tm.importText">
           <button type="button" class="lt-teams__textbtn" @click="onClear">{{ t('roster.clear') }}</button>

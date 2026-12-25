@@ -375,7 +375,7 @@
         "by": "ai-cross",
         "at": "2026-12-25",
         "s": null,
-        "c": "8a2caeff0f85",
+        "c": "f7965dc89bc0",
         "ai": [
           "gemini",
           "claude"
@@ -401,31 +401,11 @@
           "claude"
         ]
       },
-      "sides.all": {
-        "by": "ai-cross",
-        "at": "2026-12-25",
-        "s": null,
-        "c": "903698a674f3",
-        "ai": [
-          "gemini",
-          "claude"
-        ]
-      },
-      "sides.guess": {
-        "by": "ai-cross",
-        "at": "2026-12-25",
-        "s": null,
-        "c": "9ab68149b7ed",
-        "ai": [
-          "gemini",
-          "claude"
-        ]
-      },
       "sides.add": {
         "by": "ai-cross",
         "at": "2026-12-25",
         "s": null,
-        "c": "a894c1e7c03e",
+        "c": "73a23076693d",
         "ai": [
           "gemini",
           "claude"
@@ -436,6 +416,66 @@
         "at": "2026-12-25",
         "s": null,
         "c": "d1dbe83141dd",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.ask": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "2666098726c6",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.who": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "8c8cb1bc8caa",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.skip": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "4902bbbbfe83",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.must": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "05c441ae4d00",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.sep": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "b722d5c1fbf2",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.addAgain": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "a894c1e7c03e",
         "ai": [
           "gemini",
           "claude"
@@ -526,12 +566,16 @@
     "group": "部門 {n}"
   },
   "sides": {
-    "on": "已算進 {n} 欄姓名",
+    "on": "已算進 {n} 欄名字",
     "first": "只算第一欄",
+    "ask": "右邊還有一欄名字，也要算進名單嗎？",
+    "who": "{names}（共 {n} 人）",
+    "add": "也要算（共 {n} 人）",
+    "skip": "不算（共 {n} 人）",
+    "must": "請先決定右邊這欄要不要算，才能開始。",
     "off": "目前只算第一欄，右邊沒算",
-    "all": "改回全部都算",
-    "guess": "右邊還有一欄像人名，還沒算進去",
-    "add": "也加進名單",
-    "live": "現在名單有 {n} 人"
+    "sep": "、",
+    "live": "現在名單有 {n} 人",
+    "addAgain": "也加進名單"
   }
 }
