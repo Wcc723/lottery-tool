@@ -23,6 +23,20 @@ const LEADER = tsv([['編號', '姓名', '隊長', '姓名'], ['1', '王小明',
 const GROUPS = tsv([['報名者', '', '緊急聯絡人', ''], ['編號', '姓名', '編號', '姓名'], ...body])
 
 export default [
+  // 真的剪貼簿要系統先問過，換成假的回答（saves-own 同一個做法），不碰這台電腦的剪貼簿
+  ...['all', 'first'].map((how) => ({ name: `手機按「貼上」把另一份兩排的名單接在後面：上次說「${how === 'all' ? '也要算' : '不算'}」的不沿用，重新問`, path: HOME, on: ['phone', 'safari'], async run(p, assert) {
+    const paste = async (rows) => {
+      await p.eval((t) => { Object.defineProperty(navigator.clipboard, 'readText', { configurable: true, value: async () => t }) }, tsv(rows))
+      await p.click('.lt-list__paste')
+    }
+    const [A, B] = [[['王小明', '黃阿嬤'], ['李小華', '陳阿公']], [['張雅婷', '周小倫'], ['許志明', '鄭雅文'], ['吳承恩', '蔡依珊']]]
+    await tab(p, 1); await paste(A); await count(p, 2); await p.click(`[data-sides=${how}]`); await count(p, how === 'all' ? 4 : 2)
+    await paste(B); await count(p, 5); const said = await asked(p); assert.equal(said[0], T.ask); assert.ok(said[1].includes('周小倫'), said[1])
+    await tab(p, 1); await p.click('[data-sides=all]'); await count(p, 10)
+    // 只改一個字不重問
+    await p.eval(() => { const e = document.querySelector('.lt-list__text'); e.value = e.value.replace('王小明', '王曉明'); e.dispatchEvent(new Event('input', { bubbles: true })) })
+    await count(p, 10); assert.equal((await asked(p)).length, 0)
+  } })),
   { name: '貼上兩排的簽到表，說右邊也要算：四個人都算，抽到底各一次', path: HOME, on: ALL, reducedMotion: true, async run(p, assert) {
     await typePrizes(p, [['參加獎', 4]]); await tab(p, 1); await p.fill('.lt-list__text', SHEET); await count(p, 2); await addRight(p, assert); await count(p, 4)
     await start(p); assert.deepEqual(sorted(await drawTimes(p, 4)), sorted(WHO))

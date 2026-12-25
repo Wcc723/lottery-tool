@@ -69,7 +69,11 @@ function onInput(e: Event) {
   const text = (e.target as HTMLTextAreaElement).value
   const all = whole
   whole = false
-  if (all || newList(session.setup.listText, text)) return setList(text)
+  if (all || newList(session.setup.listText, text)) setList(text)
+  else editList(text)
+}
+/** 改原來的名單（打字、手機的「貼上」接在後面）：右邊換成另一批人就重問，不沿用上一次的回答。手機以前沒重問，接上去的那份右邊默默不算（2026-12-26） */
+function editList(text: string) {
   const was = session.parsed
   session.setup.listText = text
   if (was.sides && !sameSides(was, session.parsed)) session.setup.listOptions = { ...session.setup.listOptions, sides: 'auto' }
@@ -151,7 +155,7 @@ async function onPaste() {
     return
   }
   if (empty.value || isSample.value) setList(text)
-  else session.setup.listText = `${session.setup.listText.replace(/\s*$/, '')}\n${text}`
+  else editList(`${session.setup.listText.replace(/\s*$/, '')}\n${text}`)
   ui.notify(t('list.live.pasted', { n: session.parsed.count }), 'ok')
 }
 
