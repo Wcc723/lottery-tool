@@ -95,4 +95,11 @@ export default [
     await p.click('[data-seats-edit]'); await p.fill('dialog[open] textarea', TEN.join('\n')); await p.click('dialog[open] .b3d'); await closed(p); await p.reload()
     await p.click('.lt-seats__shuffle'); await wait(p, 300); await p.wait(() => !document.querySelector('.lt-seats-grid.is-shuffling')); assert.deepEqual(sorted(await seen()), sorted(TEN))
   } },
+  { name: '投影：點到已經抽完的獎，空白鍵和 Enter 都還抽得動', path: HOME, on: ['desktop', 'safari-desktop'], reducedMotion: true, async run(p, assert) {
+    await typeNames(p, FOUR); await typePrizes(p, [['頭獎', 1], ['二獎', 1], ['三獎', 2]]); await stage(p)
+    const won = [], next = async (key) => { await wait(p, 700); await p.key(key); await p.wait('.lt-pj__name', { timeout: 12000 }); won.push(await p.text('.lt-pj__name')) }
+    await next(' ')
+    for (const key of [' ', 'Enter']) { await wait(p, 700); await p.key(' '); await p.wait('.lt-pj__cards'); await p.click('.lt-pj__card-li:nth-child(1) .lt-pj__card'); await next(key) }
+    assert.equal(new Set(won).size, 3, `抽出 ${won.join('、')}`)
+  } },
 ]

@@ -192,9 +192,11 @@ const canPick = computed(() => { void session.rev; return canPickCards(session.e
 const pickable = computed(() => canPick.value && !!cards.value && cards.value.list.some((w) => w.selectable))
 /**
  * 點獎項卡：只換獎，停在那個獎的等待畫面，不抽（layout.mjs 的 pickAction）。還沒開始時先開始這一場、還原的進度先打開主持台，都不抽。
- * 焦點回到整個畫面，接著按空白鍵（「開始抽」）就是抽這個獎（焦點留在卡上，空白鍵會按到那張卡）
+ * 焦點一律回到整個畫面，接著按空白鍵（「開始抽」）就是抽這個獎。焦點留在卡上，空白鍵會按到那張卡：點到抽完的獎、揭曉到一半點卡片也要回來，
+ * 不然之後空白鍵、Enter 都抽不動（2026-12-26 體驗抽驗）
  */
 function pick(w: PrizeGroup) {
+  nextTick(() => screenEl.value?.focus({ preventScroll: true }))
   if (roll.value) return
   const act = pickAction(session.event, session.ui.hostOpen, w)
   if (act === 'none') return
@@ -209,7 +211,6 @@ function pick(w: PrizeGroup) {
     session.selectPrize(w.prize.id)
   }
   if (session.ui.projector !== 'waiting') session.openProjector('waiting')
-  nextTick(() => screenEl.value?.focus({ preventScroll: true }))
 }
 /** 揭曉畫面的「換獎項」：回到等待畫面，下方是可以點的獎項卡。這顆鈕在等待畫面不出現，焦點先回到整個畫面（空白鍵照樣能抽，Tab 下去就是獎項卡） */
 function showOrder() {
