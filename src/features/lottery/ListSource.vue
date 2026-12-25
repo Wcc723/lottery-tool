@@ -121,8 +121,13 @@ function onSides(sides: 'all' | 'first') {
 function onShowCol(e: Event) {
   session.setup.listOptions = { ...session.setup.listOptions, showCol: (e.target as HTMLSelectElement).value }
 }
+/**
+ * 第一列是不是欄名：右邊回答過的，改了就重新問。不勾的時候看不出左右兩排，這時換掉右邊的人，勾回來會沿用舊的回答。
+ * 抽哪一欄也一起重來（跟按下回答的時候一樣）：留著「抽編號」就不會問，右半邊默默不見
+ */
 function onHeader(e: Event) {
-  session.setup.listOptions = { ...session.setup.listOptions, header: (e.target as HTMLInputElement).checked, showCol: null }
+  const o = session.setup.listOptions
+  session.setup.listOptions = { ...o, header: (e.target as HTMLInputElement).checked, showCol: null, ...(o.sides === 'all' || o.sides === 'first' ? { sides: 'auto', nameCol: null } : {}) }
 }
 
 /** 匯入檔案（選檔或拖進來）：沒有名字就說；目前有自己的名單時先問要不要取代 */

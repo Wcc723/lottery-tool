@@ -45,8 +45,21 @@ export default [
     await open(); await p.fill(BOX, SHEET); assert.deepEqual(await asked(p), ASK); await p.click('[data-sides=first]'); assert.deepEqual([await note(p), await asked(p)], [[T.off], []])
     await col(3); assert.deepEqual([await note(p), await asked(p)], [[], []]); await more(['5', '張雅婷', '6', '周小倫']); await col(1)
     assert.deepEqual(await asked(p), [T.ask, who(['陳大文', '林志豪', '周小倫'])])
-    await p.click('[data-sides=all]'); assert.deepEqual(await note(p), [ON]); await col(0); assert.deepEqual(await note(p), [ON])
+    // 6 人都在，改抽編號也是 6 個，不是只剩左半邊的 3 個
+    const six = () => p.wait((q, n) => [...document.querySelectorAll(q)].some((e) => e.innerText.replace(/\D/g, '') === n), { args: [seats ? 'dialog[open] .lt-seats-pill' : '.lt-list .lt-pill', '6'] })
+    await p.click('[data-sides=all]'); assert.deepEqual(await note(p), [ON]); await six(); await col(0); assert.deepEqual(await note(p), [ON]); await six()
   } })),
+  { name: '取消「第一列是欄名」，換掉右邊的人再勾回來：重新問，不沿用上次的回答', path: HOME, on: ALL, reducedMotion: true, async run(p, assert) {
+    for (const how of ['first', 'all']) {
+      await tab(p, 1); await p.fill('.lt-list__text', SHEET); assert.deepEqual(await asked(p), ASK); await p.click(`[data-sides=${how}]`); assert.deepEqual(await asked(p), [])
+      if (!await p.eval(() => !!document.querySelector('.lt-list__cols'))) await p.click(`text=${home.list.columns.toggle}`)
+      // 說「也要算」之後改抽編號的，勾回來也要問
+      if (how === 'all') await p.eval(() => { const e = document.querySelector('.lt-list__cols select'); e.value = '0'; e.dispatchEvent(new Event('change', { bubbles: true })) })
+      await p.click('.lt-list__cols input[type=checkbox]')
+      await p.eval(() => { const e = document.querySelector('.lt-list__text'); e.value = e.value.replace('陳大文', '張雅婷').replace('林志豪', '周小倫'); e.dispatchEvent(new Event('input', { bubbles: true })) })
+      await p.click('.lt-list__cols input[type=checkbox]'); assert.deepEqual(await asked(p), [T.ask, who(['張雅婷', '周小倫'])])
+    }
+  } },
   { name: '貼上兩排的簽到表，說右邊也要算：四個人都算，抽到底各一次', path: HOME, on: ALL, reducedMotion: true, async run(p, assert) {
     await typePrizes(p, [['參加獎', 4]]); await tab(p, 1); await p.fill('.lt-list__text', SHEET); await count(p, 2); await addRight(p, assert); await count(p, 4)
     await start(p); assert.deepEqual(sorted(await drawTimes(p, 4)), sorted(WHO))
