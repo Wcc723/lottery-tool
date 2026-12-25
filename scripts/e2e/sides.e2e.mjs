@@ -37,6 +37,16 @@ export default [
     await p.eval(() => { const e = document.querySelector('.lt-list__text'); e.value = e.value.replace('王小明', '王曉明'); e.dispatchEvent(new Event('input', { bubbles: true })) })
     await count(p, 10); assert.equal((await asked(p)).length, 0)
   } })),
+  ...[['首頁', HOME, '.lt-list__text', '.lt-list__cols select'], ['座位表', `${HOME}seats/`, 'dialog[open] textarea', 'dialog[open] select']].map(([where, path, BOX, COL]) => ({ name: `${where}：說「不算」後改抽右邊那欄，接上新的人再切回來，要重新問；說「也要算」的改抽別欄，兩排都還在`, path, on: ALL, reducedMotion: true, async run(p, assert) {
+    const seats = where === '座位表', open = () => (seats ? p.click('[data-seats-edit]') : tab(p, 1))
+    const cols = async () => { if (!seats && !await p.eval((q) => !!document.querySelector(q), COL)) await p.click(`text=${home.list.columns.toggle}`); await p.wait(COL) }
+    const col = async (i) => { await cols(); await p.eval((q, v) => { const e = document.querySelector(q); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })) }, COL, String(i)) }
+    const more = (row) => p.eval((q, t) => { const e = document.querySelector(q); e.focus(); e.setSelectionRange(e.value.length, e.value.length); e.dispatchEvent(new Event('beforeinput', { bubbles: true })); e.value += t; e.dispatchEvent(new Event('input', { bubbles: true })) }, BOX, `\n${row.join('\t')}`)
+    await open(); await p.fill(BOX, SHEET); assert.deepEqual(await asked(p), ASK); await p.click('[data-sides=first]'); assert.deepEqual([await note(p), await asked(p)], [[T.off], []])
+    await col(3); assert.deepEqual([await note(p), await asked(p)], [[], []]); await more(['5', '張雅婷', '6', '周小倫']); await col(1)
+    assert.deepEqual(await asked(p), [T.ask, who(['陳大文', '林志豪', '周小倫'])])
+    await p.click('[data-sides=all]'); assert.deepEqual(await note(p), [ON]); await col(0); assert.deepEqual(await note(p), [ON])
+  } })),
   { name: '貼上兩排的簽到表，說右邊也要算：四個人都算，抽到底各一次', path: HOME, on: ALL, reducedMotion: true, async run(p, assert) {
     await typePrizes(p, [['參加獎', 4]]); await tab(p, 1); await p.fill('.lt-list__text', SHEET); await count(p, 2); await addRight(p, assert); await count(p, 4)
     await start(p); assert.deepEqual(sorted(await drawTimes(p, 4)), sorted(WHO))

@@ -44,6 +44,7 @@ function open() {
 }
 function onCol(e: Event) {
   col.value = Number((e.target as HTMLSelectElement).value)
+  if (sides.value === 'first') sides.value = 'auto' // 換名單後再切回來要重新問；「也要算」的兩排已經疊成一排，留著
 }
 function onSides(next: Sides) {
   sides.value = next

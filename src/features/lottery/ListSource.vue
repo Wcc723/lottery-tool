@@ -109,8 +109,10 @@ async function toggleCols() {
     nameColSelect.value?.focus()
   }
 }
+/** 改抽別欄：「右邊不算」的回答收回，不然這時換名單看不出右邊變了，切回來就默默不算。「也要算」留著，兩排已經疊成一排 */
 function onNameCol(e: Event) {
-  session.setup.listOptions = { ...session.setup.listOptions, nameCol: Number((e.target as HTMLSelectElement).value), showCol: null }
+  const o = session.setup.listOptions
+  session.setup.listOptions = { ...o, nameCol: Number((e.target as HTMLSelectElement).value), showCol: null, sides: o.sides === 'first' ? 'auto' : o.sides }
 }
 function onSides(sides: 'all' | 'first') {
   session.setup.listOptions = { ...session.setup.listOptions, nameCol: null, showCol: null, sides }
