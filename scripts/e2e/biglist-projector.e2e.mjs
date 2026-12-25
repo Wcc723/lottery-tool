@@ -38,6 +38,7 @@ export default async ({ browser, assert, log }) => {
   await s.key(' ')
   await s.waitFor('.lt-pj.is-waiting')
   await shot(s, '6-projector-waiting')
+  await sleep(550) // 剛換獎的半秒內不收（連按兩下不會多抽）
   await s.key(' ')
   await s.waitFor('.lt-pj .lt-reel')
   await sleep(900)

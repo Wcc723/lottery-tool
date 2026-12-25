@@ -103,4 +103,14 @@ export default [
       const [second] = await draw(p); assert.ok(NAMES.includes(second) && second !== first)
     },
   },
+  {
+    name: '上一份名單改成抽第二欄，再貼一份全新的：重新看哪一欄是名字，不會抽到部門',
+    path: HOME, on: ['desktop'],
+    async run(p, assert) {
+      await paste(p, [['1001', '張三'], ['1002', '李四']], 2)
+      await p.click(`text=${home.list.columns.toggle}`); await p.eval(() => { const s = document.querySelector('.lt-list__cols select'); s.value = '1'; s.dispatchEvent(new Event('change', { bubbles: true })) })
+      await paste(p, [['姓名', '部門'], ['王小明', '業務部'], ['李小華', '研發部'], ['陳大文', '人資部']], 3)
+      await start(p); assert.ok(['王小明', '李小華', '陳大文'].includes((await draw(p))[0]))
+    },
+  },
 ]

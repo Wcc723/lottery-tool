@@ -43,6 +43,7 @@ export default async ({ browser, assert, log }) => {
   await shot(p, '2-desktop-200')
   await p.key(' ') // 這個獎滿了：換下一個
   await p.waitFor(() => /第 2 項/.test(document.querySelector('.lt-host__summary')?.textContent ?? ''))
+  await sleep(550) // 剛換獎的半秒內不收（連按兩下不會多抽）
   await p.key(' ')
   await p.waitFor(() => document.querySelectorAll('.lt-host__winlist .lt-host__win').length === 50)
   await waitSaved(p, 250)
@@ -57,7 +58,7 @@ export default async ({ browser, assert, log }) => {
   assert.match(await text(p, '.lt-host__summary'), /第 2 項.*50／50.*4,750/s, '還原後的獎項、名額、剩下人數')
   for (const n of quotas.slice(2)) {
     await p.key(' ')
-    await sleep(80)
+    await sleep(550)
     await p.key(' ')
     await p.waitFor((want) => document.querySelectorAll('.lt-host__winlist .lt-host__win').length === want, { args: [n] })
   }
@@ -98,6 +99,7 @@ export default async ({ browser, assert, log }) => {
     if (i < 5) {
       await p.key(' ')
       await p.waitFor((want) => (document.querySelector('.lt-host__summary')?.textContent ?? '').includes(`第 ${want} 項`), { args: [i + 1] })
+      await sleep(550)
     }
   }
   await waitSaved(p, 4995)

@@ -104,7 +104,7 @@ export default async ({ browser, assert, log }) => {
   // 在投影裡一路抽到「全部抽完」（主持台的最後一下是結束並看結果，不會停在這個畫面）
   await p.key('p')
   await p.waitFor('dialog.lt-stage[open] .lt-pj')
-  for (let i = 0; i < 80 && !(await p.evaluate(() => !!document.querySelector('.lt-host__finished'))); i++) { await p.key(' '); await sleep(20) }
+  for (let i = 0; i < 200 && !(await p.evaluate(() => !!document.querySelector('.lt-host__finished'))); i++) { await p.key(' '); await sleep(60) }
   await p.key('Escape')
   await p.waitFor(() => !document.querySelector('dialog.lt-stage[open]') && !!document.querySelector('.lt-host__finished'))
   assert.ok(await mark(p, '.lt-host', '撤銷'))

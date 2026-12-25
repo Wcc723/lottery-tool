@@ -12,7 +12,7 @@ import TextDropZone from '../../components/TextDropZone.vue'
 import { MASCOT } from '../../components/brand.mjs'
 import { useSession } from './use-session'
 import { useHomeUi } from './home-ui'
-import { canAdjustColumns, columnNote, sameName, skippedRows } from './setup.mjs'
+import { canAdjustColumns, columnNote, newList, sameName, skippedRows } from './setup.mjs'
 import HomeIcon from './HomeIcon.vue'
 
 const { t } = useI18n()
@@ -59,7 +59,9 @@ function setList(text: string) {
   colsOpen.value = false
 }
 function onInput(e: Event) {
-  session.setup.listText = (e.target as HTMLTextAreaElement).value
+  const text = (e.target as HTMLTextAreaElement).value
+  if (newList(session.setup.listText, text)) setList(text)
+  else session.setup.listText = text
 }
 function focus() {
   textarea.value?.focus()

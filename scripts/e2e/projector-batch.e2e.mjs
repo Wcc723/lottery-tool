@@ -87,6 +87,7 @@ export default async ({ browser, assert, log }) => {
       }
       await p.key(' ')
       await p.waitFor(() => !document.querySelector('.lt-pj.is-reveal'))
+      await new Promise((r) => setTimeout(r, 550)) // 剛換獎的半秒內不收（連按兩下不會多抽）
     }
     assert.deepEqual(p.problems(), [])
     log(`${tag}：${fonts.join('、')}`)

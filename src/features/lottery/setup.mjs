@@ -92,6 +92,19 @@ export function skippedRows(parsed) {
   return { titles: p.shown.length ? { n: parsed.titles.length, names: p.shown, more: p.more } : null, header: h ?? null }
 }
 
+/**
+ * 整份換掉了，不是在改原來的名單：清空，或第一行和最後一行都不一樣。這時「抽哪一欄」要重新判斷：
+ * 沿用上一份的欄位，新名單會抽到部門那一欄（2026-12-25）
+ * @param {string} before
+ * @param {string} after
+ */
+export function newList(before, after) {
+  /** @param {string} s */
+  const ends = (s) => { const l = s.split(/\r\n|\r|\n/).filter((x) => x.trim()); return [l[0] ?? '', l[l.length - 1] ?? ''] }
+  const [a, b] = [ends(before), ends(after)]
+  return !after.trim() || (a[0] !== b[0] && a[1] !== b[1])
+}
+
 /** 名單可以「調整欄位」：有名字、而且有兩欄以上或有表頭 @param {ParseResult | null | undefined} parsed */
 export const canAdjustColumns = (parsed) => !!parsed && parsed.count > 0 && (parsed.columns.length > 1 || !!parsed.header)
 
