@@ -12,7 +12,7 @@ const { t } = useI18n()
 const session = useSession()
 const fromInput = useTemplateRef<HTMLInputElement>('fromInput')
 const toInput = useTemplateRef<HTMLInputElement>('toInput')
-const ids = { from: useId(), to: useId(), err: useId(), skip: useId(), skipHint: useId() }
+const ids = { from: useId(), to: useId(), err: useId(), skip: useId(), skipHint: useId(), unread: useId() }
 
 const info = computed(() => rangeInfo(session.setup.range))
 const errorText = computed(() => (info.value.error ? t(`numbers.errors.${info.value.error}`, { max: info.value.max }) : ''))
@@ -20,7 +20,7 @@ const fromBad = computed(() => Number.isNaN(info.value.from))
 const toBad = computed(() => Number.isNaN(info.value.to) || info.value.error === 'order')
 const skipParts = computed(() => {
   const i = info.value
-  if (!i.skipped.length && !i.outside) return [t('numbers.skipHint')]
+  if (!i.skipped.length && !i.outside) return i.unread.length ? [] : [t('numbers.skipHint')]
   const out: string[] = []
   if (i.skipped.length) {
     const p = preview(i.skipped, SKIP_LIMIT)
@@ -29,6 +29,12 @@ const skipParts = computed(() => {
   }
   if (i.outside) out.push(t('numbers.outside', { n: i.outside }))
   return out
+})
+/** 看不懂的字一定要講：不講的話，以為跳過了的號碼照樣抽得到 */
+const unreadText = computed(() => {
+  const p = preview(info.value.unread.map((x) => (x.length > 12 ? `${x.slice(0, 12)}…` : x)), 5)
+  const list = p.shown.join(t('numbers.listSeparator'))
+  return p.shown.length ? t('numbers.unread', { list: p.more ? t('numbers.listMore', { list }) : list }) : ''
 })
 
 const set = (k: 'from' | 'to' | 'excludeText') => (e: Event) => {
@@ -91,12 +97,13 @@ defineExpose({ focus })
         autocomplete="off"
         :placeholder="t('numbers.skipPlaceholder')"
         :value="session.setup.range.excludeText"
-        :aria-describedby="ids.skipHint"
+        :aria-describedby="unreadText ? `${ids.skipHint} ${ids.unread}` : ids.skipHint"
         @input="set('excludeText')($event)"
       >
       <span :id="ids.skipHint" class="lt-hint lt-nums__hint">
         <span v-for="(s, i) in skipParts" :key="i">{{ s }}</span>
       </span>
+      <p v-if="unreadText" :id="ids.unread" class="lt-note lt-note--warn">{{ unreadText }}</p>
     </div>
   </div>
 </template>

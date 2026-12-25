@@ -2965,6 +2965,16 @@
           "gemini",
           "claude"
         ]
+      },
+      "numbers.unread": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "8fb373812e8a",
+        "c": "a108a8cb1808",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -3094,6 +3104,7 @@
         "other": "{n} are outside your range, so they’re ignored."
       }
     },
+    "unread": "Ignored: {list}. Enter numbers only, separated by commas.",
     "listSeparator": ", ",
     "listMore": "{list}…",
     "errors": {

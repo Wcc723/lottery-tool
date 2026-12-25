@@ -134,6 +134,7 @@ export function sameName(dups, show) {
  * @property {RangeProblem | null} error
  * @property {number[]} skipped 範圍裡會跳過的號碼
  * @property {number} outside 跳過清單裡不在範圍內、不算的個數
+ * @property {string[]} unread 跳過清單裡看不懂、沒算進去的字
  * @property {number} max 號碼最多幾個（names.mjs 的 MAX_RANGE）
  */
 
@@ -147,13 +148,14 @@ export function rangeInfo(range) {
   const from = toInt(r.from)
   const to = toInt(r.to)
   /** @type {RangeInfo} */
-  const res = { from, to, count: 0, valid: false, error: null, skipped: [], outside: 0, max: MAX_RANGE }
+  const res = { from, to, count: 0, valid: false, error: null, skipped: [], outside: 0, unread: [], max: MAX_RANGE }
   if (Number.isNaN(from) || Number.isNaN(to)) return { ...res, error: 'missing' }
   if (from > to) return { ...res, error: 'order' }
   if (to - from + 1 > MAX_RANGE) return { ...res, error: 'tooMany' }
   const ex = excludeIn(r.excludeText, from, to)
   res.skipped = ex.inside
   res.outside = ex.outside
+  res.unread = ex.unread
   res.count = to - from + 1 - res.skipped.length
   if (res.count <= 0) return { ...res, count: 0, error: 'allSkipped' }
   res.valid = true

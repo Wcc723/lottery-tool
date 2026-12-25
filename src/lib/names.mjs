@@ -9,7 +9,7 @@
 //     → { mode, rows, header, columns, nameCol, people: [{ id: 'r1', name, extra: { 部門: '部門 1' } }], skippedBlank, duplicates, count, joined, titles, sides }
 //   fromRange(1, 40, [7, 23])   → [{ id: 'n1', name: '1', extra: {} }, …]；不合法回 []，超過 MAX_RANGE 丟 RangeError
 //   rangeCount(1, 40, [7, 23])  → 38（不合法回 -1）
-//   excludeSpans('3、7，10～12') → [[3, 3], [7, 7], [10, 12]]；excludeIn('3、7，10～12', 5, 11) → { inside: [7, 10, 11], outside: 2 }
+//   excludeSpans('3、7，10～12') → [[3, 3], [7, 7], [10, 12]]；excludeIn('3、7，10～12', 5, 11) → { inside: [7, 10, 11], outside: 2, unread: [] }
 
 /**
  * @typedef {object} Person 名單上的一筆
@@ -935,22 +935,29 @@ export function toInt(v) {
 }
 
 /**
- * 「3, 7, 10-12」→ [[3, 3], [7, 7], [10, 12]]：由小到大、重疊與相連的合在一起。收「、，；」、全形數字、~ ～ － 到 至；看不懂的片段略過。
+ * 要跳過的號碼怎麼讀：「3, 7, 10-12」→ [[3, 3], [7, 7], [10, 12]]，由小到大、重疊與相連的合在一起。
+ * 收「、，；」、全形數字、~ ～ － 到 至，也收大家順手會寫的「7號」「#7」「第 7 號」「No.7」「7/23」「7 和 23」「20-」。
+ * 看不懂的放進 unread，畫面要講：以前默默略過，寫「7號」的人以為跳過了，7 號照樣抽得到（2026-12-25）
  * 只算到區間，不攤開：以前攤開時合計只算前 10 萬個，「1-155000」後面的不聲不響不算，該排除的還抽得到（2026-12-24）
  * @param {unknown} text
- * @returns {[number, number][]}
+ * @returns {{ spans: [number, number][], unread: string[] }}
  */
-export function excludeSpans(text) {
+export function readExclude(text) {
   // 先把連續空白併成一個：直接用 \s* 夾著找連接符號，貼到幾萬個空白時每打一個字都會卡
-  const s = normalizeDigits(text ?? '').replace(/\s+/g, ' ').replace(/ ?(?:-|－|–|~|～|到|至) ?/g, '-')
+  const s = normalizeDigits(text ?? '').replace(/\s+/g, ' ')
+    .replace(/(\d) ?(?:號碼?|号|番)/g, '$1 ').replace(/(?:第|[#＃№]|座號|編號|號碼|\bno\.?) ?(?=\d)/gi, ' ').replace(/ {2,}/g, ' ')
+    .replace(/(\d) ?(?:[/／&＆+＋和跟與及]|and\b) ?(?=\d)/gi, '$1 ').replace(/(\d) ?(?:to|through) ?(?=\d)/gi, '$1-')
+    .replace(/ {2,}/g, ' ').replace(/ ?(?:[-－–—~～〜]|到|至) ?/g, '-')
   const num = (/** @type {string} */ v) => Math.min(parseInt(v, 10), Number.MAX_VALUE)
   /** @type {[number, number][]} */
   const all = []
+  /** @type {Set<string>} */
+  const unread = new Set()
   for (const p of s.split(/[,，、;；\s]+/)) {
-    const m = /^(\d+)(?:-(\d+))?$/.exec(p)
-    if (!m) continue
+    const m = /^(\d+)(?:-(\d*))?$/.exec(p)
+    if (!m) { if (p) unread.add(p); continue }
     const a = num(m[1])
-    const b = m[2] === undefined ? a : num(m[2])
+    const b = m[2] ? num(m[2]) : a // 「20-」還沒打完：先算 20
     all.push(a <= b ? [a, b] : [b, a])
   }
   all.sort((x, y) => x[0] - y[0])
@@ -961,27 +968,30 @@ export function excludeSpans(text) {
     if (last && a <= last[1] + 1) last[1] = Math.max(last[1], b)
     else out.push([a, b])
   }
-  return out
+  return { spans: out, unread: [...unread] }
 }
+/** @param {unknown} text @returns {[number, number][]} */
+export const excludeSpans = (text) => readExclude(text).spans
 
 /**
  * 排除的號碼有哪些落在 from 到 to（含）、範圍外有幾個。from 到 to 最多 MAX_RANGE 個，呼叫端先檢查
  * @param {unknown} text
  * @param {number} from
  * @param {number} to
- * @returns {{ inside: number[], outside: number }}
+ * @returns {{ inside: number[], outside: number, unread: string[] }}
  */
 export function excludeIn(text, from, to) {
   /** @type {number[]} */
   const inside = []
   let total = 0
-  for (const [a, b] of excludeSpans(text)) {
+  const { spans, unread } = readExclude(text)
+  for (const [a, b] of spans) {
     total += b - a + 1
     const lo = Math.max(a, from)
     const n = Math.min(b, to) - lo + 1
     for (let i = 0; i < n; i++) inside.push(lo + i)
   }
-  return { inside, outside: Math.min(total - inside.length, Number.MAX_SAFE_INTEGER) }
+  return { inside, outside: Math.min(total - inside.length, Number.MAX_SAFE_INTEGER), unread }
 }
 
 /**

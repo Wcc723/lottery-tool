@@ -199,13 +199,26 @@ test('excludeSpans 很寬容：重疊、相連的合在一起', () => {
   same(null, [])
 })
 
+test('要跳過的號碼：順手的寫法都算，看不懂的要說出來，不能默默還抽得到', () => {
+  const hit = (/** @type {string} */ text) => excludeIn(text, 1, 40)
+  for (const text of ['7號,23號', '7號、23號', '7號23號', '#7 #23', '＃7、＃23', '第7號，第 23 號', 'No.7, no 23', '7/23', '7和23', '7 跟 23', '7與23', '7及23', '7 & 23', '7 and 23', '７號 ２３號', '座號7、座號23', '7号 23番', '號碼7,號碼23', '7號 和 23號', '7 號 跟 第 23 號', '#7 & #23', '7號 / 23號', '座號 7 和 座號 23']) {
+    assert.deepEqual([hit(text).inside, hit(text).unread], [[7, 23], []], text)
+  }
+  for (const text of ['7號到9號', '7號-9號', '7～9號', '第7號至第9號', '7 to 9', '7 through 9', '#7-#9', '7—9']) assert.deepEqual([hit(text).inside, hit(text).unread], [[7, 8, 9], []], text)
+  assert.deepEqual([hit('20-').inside, hit('20-').unread], [[20], []], '打到一半')
+  assert.deepEqual([hit('7, A7, 七號, 王小明, 1.5, -3, A7').inside, hit('7, A7, 七號, 王小明, 1.5, -3, A7').unread], [[7], ['A7', '七號', '王小明', '1.5', '-3']])
+  assert.deepEqual([hit('7號王小明').inside, hit('7號王小明').unread], [[7], ['王小明']])
+  assert.deepEqual(hit('  ,、 ').unread, [])
+  const t = performance.now(); hit('7號 '.repeat(50_000)); assert.ok(performance.now() - t < 500, `${Math.round(performance.now() - t)} ms`)
+})
+
 test('excludeIn：範圍裡的一個不少，合計超過 10 萬個也一樣', () => {
-  assert.deepEqual(excludeIn('3, 7, 10-12, 99', 5, 11), { inside: [7, 10, 11], outside: 3 })
+  assert.deepEqual(excludeIn('3, 7, 10-12, 99', 5, 11), { inside: [7, 10, 11], outside: 3, unread: [] })
   const r = excludeIn('1-155000', 150000, 160000)
   assert.deepEqual([r.inside.length, r.inside[0], r.inside.at(-1), r.outside], [5001, 150000, 155000, 149999])
   assert.deepEqual(excludeIn('100001-200000, 1-2', 1, 100).inside, [1, 2], '前面那段很大，後面的照算')
   assert.deepEqual(excludeIn(`1-${'9'.repeat(400)}`, 7, 9).inside, [7, 8, 9], '再大的數字也算得完')
-  assert.deepEqual(excludeIn('9007199254740992', 9007199254740990, 9007199254740991), { inside: [], outside: 1 }, '太大的號碼不會算成別的號碼')
+  assert.deepEqual(excludeIn('9007199254740992', 9007199254740990, 9007199254740991), { inside: [], outside: 1, unread: [] }, '太大的號碼不會算成別的號碼')
   assert.equal(excludeIn('9007199254740992,9007199254740994', 1, 40).outside, 2)
   const t0 = performance.now()
   assert.deepEqual(excludeIn(`1${' '.repeat(200_000)}2`, 1, 40).inside, [1, 2])

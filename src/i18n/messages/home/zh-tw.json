@@ -2975,6 +2975,16 @@
           "gemini",
           "claude"
         ]
+      },
+      "numbers.unread": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "8fb373812e8a",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -3054,6 +3064,7 @@
     "skipHint": "請假或缺號可填在這裡，連續號碼可寫成 20-25。",
     "skipped": "會跳過 {n} 個：{list}。",
     "outside": "範圍外的 {n} 個不算。",
+    "unread": "沒算進去：{list}。請輸入數字，用逗號隔開。",
     "listSeparator": "、",
     "listMore": "{list}…",
     "errors": {
