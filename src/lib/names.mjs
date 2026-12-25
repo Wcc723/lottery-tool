@@ -250,16 +250,16 @@ const EN_GROUP_RE = /\b(?:resources?|services?|technology|departments?|dept|team
 const cjkPart = (c) => (c.length > 40 ? c : c.replace(/^[a-z][a-z.'’-]*(?: [a-z][a-z.'’-]*)?[ _-]*(?=[㐀-鿿])/i, '').replace(/([㐀-鿿])[ _-]*[（(]?[a-z][a-z .'’-]*[)）]?$/i, '$1'))
 /** 一格看起來是人名，兩個字的「李安」、有英文名的「王小明 Amy」、「王先生」也算 @param {string} c */
 const someone = (c) => (personLike(c) && !EN_GROUP_RE.test(c)) || (SHORT_NAME_RE.test(c) && !GROUP_RE.test(c)) || TITLED_RE.test(c) || (/[a-z]/i.test(c) && !GROUP_RE.test(c) && PERSON_RE.test(cjkPart(c)) && !GROUP_RE.test(cjkPart(c)))
-/** 職稱結尾的：前面可能是姓，也可能是部門 */
-const POST_RE = /(經理|協理|副理|主任|專員|助理|秘書|總監|工程師|設計師|老師|長)$/
+/** 「Amy1」「ben7057」：英文暱稱、帳號加數字，不是編號。員編是一個字母或全部大寫的「A01」「EMP001」 */
+const NICK_RE = /^(?=.*[a-z])[A-Za-z]{2,3}\d+$/
 /** 「高雄店」「陳文科」：姓開頭、又像分店或科別，單看一格分不出來 @param {string} c */
 const either = (c) => PERSON_RE.test(c) && GROUP_RE.test(c) && !CALLED_RE.test(c)
 /**
  * 欄名看不出哪一欄是姓名（沒有欄名，或「部門、誰」）時，看內容再確認一次。以前一律抽第一欄：
- * 「1、王小明、業務部」抽到 1，「業務部、王小明」抽到業務部（2026-12-26）
+ * 「1、王小明、業務部」抽到 1，「業務部、王小明」抽到業務部，都沒說（2026-12-26）
  *   - 現在這一欄看得出是人名：就是它
- *   - 現在這一欄是編號、日期、一直重複的部門，而且剛好只有另一欄整欄是人名：換那一欄
- *   - 部門、組別、分店、桌次每一格都不一樣：可能就是要抽組別，旁邊寫的是組長、店長，先問
+ *   - 現在這一欄是編號、日期，而且剛好只有另一欄整欄是人名：換那一欄
+ *   - 部門、組別、分店、桌次：可能就是要抽組別，也可能真的有人叫這個名字，先問，不自己換
  *   - 分不出來（像暱稱、好幾欄都像、整欄是日期、同樣的字一直重複）：不換，unsure 讓畫面先問。
  *     重複的可能是主管或地點，也可能是同一個人登記好幾次、旁邊是推薦人，看不出來
  * 只有編號和信箱、旁邊沒有像人名的，抽編號是對的，不問
@@ -284,10 +284,8 @@ function byContent(rows, col, width) {
   // 有「業務部」「台北店」這種一定不是人的，才當成分組往下看；沒有的話可能真的有人叫陳文科，先問
   if (now.filter(someone).length >= now.length * 0.3 && !now.some((c) => notPerson(c) && !either(c))) return { col, unsure: named.length > 0 }
   const no = now.filter(notPerson).length >= now.length * 0.8
-  /** 每一組只出現一次 */
-  const each = now.filter((c) => GROUP_RE.test(c) && !CODE_RE.test(c) && !isWhen(c)).length >= now.length * 0.5 && new Set(now).size === now.length
-  // 「歐陽經理、歐陽經理」是人，「業務經理、業務經理」是職務，字面上分不出來：先問，不自己換
-  if (named.length === 1 && people.length === 1 && no && !each && !now.some((c) => POST_RE.test(c))) return { col: people[0], unsure: false }
+  // 每一格（不只前 60 列）都是編號、日期才自己換，混一格別的就先問：可能是人名（「王小明、台北店」漏了編號），「歐陽經理」「尚文科」「業務部」字面上也分不出來
+  if (named.length === 1 && people.length === 1 && rows.every((r) => !r[col] || isWhen(r[col]) || (CODE_RE.test(r[col]) && !NICK_RE.test(r[col])))) return { col: people[0], unsure: false }
   return { col, unsure: people.length > 0 || whenBelow(rows, col) || (no && (named.length > 0 || others.some((i) => namesBelow(rows, i) && !cells(i).some((c) => EN_GROUP_RE.test(c))))) }
 }
 /** 欄名和它下面一定會是的內容。兩個都對得上，第一列就是標題 @type {[RegExp, (c: string) => boolean][]} */
