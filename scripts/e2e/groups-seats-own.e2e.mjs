@@ -4,7 +4,7 @@ const TEN = ['王小明', '李美華', '陳大文', '林佳蓉', '張志豪', '�
 const groups = (p) => p.eval(() => [...document.querySelectorAll('.lt-teams-results .lt-teams-gcard')].map((c) => [...c.querySelectorAll('li')].map((li) => li.innerText.trim())))
 const seats = (p, q = '.lt-seats-seat__name') => p.eval((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).map((e) => e.innerText.trim()).filter(Boolean), q)
 export default [
-  { name: '自己的十個人分三組：每人剛好在一組、人數平均，複製的跟畫面一樣，重新整理還在', path: `${HOME}teams/`, on: ['phone', 'desktop', 'safari'], async run(p, assert) {
+  { name: '自己的十個人分三組：每人剛好在一組、人數平均，複製的跟畫面一樣，重新整理還在', path: `${HOME}teams/`, on: ['phone', 'desktop', 'safari'], reducedMotion: true, async run(p, assert) { // 按開始會平滑捲到結果，捲到一半按「複製」會按空
     await p.fill('#lt-teams-list', TEN.join('\n')); await p.fill('#lt-teams-n', '3'); await p.click('.lt-teams__start')
     await p.wait((n) => document.querySelectorAll('.lt-teams-results .lt-teams-gcard').length === 3 && document.querySelectorAll('.lt-teams-results .lt-teams-gcard li').length === n, { args: [TEN.length] })
     const g = await groups(p); assert.deepEqual(sorted(g.flat()), sorted(TEN), '有人不見或同時在兩組'); assert.deepEqual(g.map((x) => x.length).sort(), [3, 3, 4])
