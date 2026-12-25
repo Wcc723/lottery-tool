@@ -22,6 +22,7 @@ import { useHotkeys } from '../../composables/use-hotkeys'
 import { announce } from '../../composables/use-announce'
 import { prefersReducedMotion, useReducedMotion } from '../../composables/use-reduced-motion'
 import { useSession, useSessionEvent, type ChangedPayload } from '../lottery/use-session'
+import { holdPress, tooSoon } from '../lottery/press.mjs'
 import { useHomeUi } from '../lottery/home-ui'
 import {
   HOST_ROLL, canGoNext, lastBatch, poolKind, primaryState, progressInfo, reelStrip, rollPlan, shortNotice, skippedSlots, unitOf,
@@ -176,10 +177,10 @@ function showNotice(text: string) {
 const openAbsentId = ref<string | null>(null)
 
 function onPrimary() {
-  if (busy.value || !session.event || !st.value) return
+  if (busy.value || !session.event || !st.value || tooSoon()) return
   const kind = st.value.kind
   if (kind === 'draw') session.drawNext()
-  else if (kind === 'next') doNext()
+  else if (kind === 'next') { holdPress(); doNext() }
   else if (kind === 'finish') session.endEvent()
 }
 function doNext() {

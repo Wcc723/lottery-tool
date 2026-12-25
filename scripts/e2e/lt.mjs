@@ -30,6 +30,8 @@ export async function start(p) { await p.click(p.phone ? '.lt-bar__btn' : '.lt-h
 /** 抽一次，回畫面上抽出來的名字（一次抽很多位就是很多個） */
 export async function draw(p) {
   const seen = () => p.eval(() => document.querySelector('.lt-host__summary').innerText + document.querySelectorAll('.lt-host__win').length)
+  // 剛換獎的半秒內大按鈕不收（連按兩下不會多抽），人不會按這麼快
+  const prize = await p.eval(() => document.querySelector('.lt-host__prize-name')?.innerText ?? ''); if (p.lastPrize !== undefined && p.lastPrize !== prize) await p.eval(() => new Promise((r) => setTimeout(r, 550))); p.lastPrize = prize
   const before = await seen(); await p.click('.lt-host__draw')
   await p.wait((b) => document.querySelector('.lt-host__summary').innerText + document.querySelectorAll('.lt-host__win').length !== b && !document.querySelector('.lt-host .lt-reel'), { args: [before], timeout: 12000 })
   return texts(p, '.lt-host__name, .lt-host__multi-name')

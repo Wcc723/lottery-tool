@@ -1,5 +1,5 @@
 // 抽的一定是畫面上那份名單（2026-12-25 走查：正式站會抽到別人）。只看使用者看得到的：人數、提醒、投影上的名字。
-import { HOME, draw, finish, home, msg, start, tab, texts, typeNames } from './lt.mjs'
+import { HOME, draw, finish, home, msg, start, tab, texts, typeNames, typePrizes } from './lt.mjs'
 
 const NAMES = Array.from({ length: 12 }, (_, i) => `真員工${i + 1}`)
 const C = (k) => `[data-lt-comments="${k}"]`
@@ -89,6 +89,18 @@ export default [
       const note = home.list.colNote.titles.replace('{n}', 1).replace('{names}', '2026 尾牙抽獎名單')
       assert.ok((await texts(p, '.lt-list__colnote')).includes(note), '寫出略過的標題')
       await start(p); assert.deepEqual([...await draw(p), ...await draw(p)].sort(), ['王小明', '李小華'].sort())
+    },
+  },
+  {
+    name: '獎抽滿了連按兩下：只換到下一個獎，不會順便抽掉；停一下再按才抽',
+    path: HOME, on: ['phone', 'desktop'], reducedMotion: true,
+    async run(p, assert) {
+      const prize = () => p.text('.lt-host__prize-name'), pause = () => p.eval(() => new Promise((r) => setTimeout(r, 600)))
+      await typeNames(p, NAMES); await typePrizes(p, [['小獎', 1], ['大獎', 1]]); await start(p)
+      const [first] = await draw(p); const before = await prize()
+      await p.eval(() => { const b = document.querySelector('.lt-host__draw'); b.click(); b.click() }); await pause()
+      assert.deepEqual(await texts(p, '.lt-host__win'), [], '下一個獎還沒有人得獎'); assert.notEqual(await prize(), before, '換到下一個獎了')
+      const [second] = await draw(p); assert.ok(NAMES.includes(second) && second !== first)
     },
   },
 ]

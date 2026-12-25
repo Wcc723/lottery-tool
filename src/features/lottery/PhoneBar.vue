@@ -11,6 +11,7 @@ import { useI18n } from '../../i18n'
 import { toneStyle } from '../../lib/palette.mjs'
 import type { DrawEvent, Prize } from '../../lib/draw.mjs'
 import { useSession } from './use-session'
+import { holdPress, tooSoon } from './press.mjs'
 import type { SetupPrize } from './session.mjs'
 import { phoneBar, type Validation } from './setup.mjs'
 import HomeIcon from './HomeIcon.vue'
@@ -44,14 +45,14 @@ const note = computed(() => (model.value.why ? t(model.value.why) : model.value.
 
 function onPress() {
   const m = model.value
-  if (busy.value) return
+  if (busy.value || tooSoon()) return
   if (m.disabled) {
     emit('why')
     return
   }
   switch (m.action) {
     case 'draw': session.drawNext(); break
-    case 'next': session.nextPrize(); break
+    case 'next': holdPress(); session.nextPrize(); break
     case 'end': session.endEvent(); break
     case 'continue': emit('continue'); break
     default: emit('start')

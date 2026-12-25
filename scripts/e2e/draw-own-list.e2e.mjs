@@ -36,7 +36,7 @@ export default [
     assert.deepEqual(await draw(p), ['王小明']); await p.click('.lt-host__draw'); await says(p, home.host.short.finish.person.split('{n}')[1].slice(0, 8), '.lt-host__short')
     await finish(p); assert.deepEqual(await results(p), [['咖啡券', ['王小明']]])
     await p.click('.lt-opts input[type=checkbox]'); await p.click('.lt-home__start')
-    await p.click('dialog.lt-confirm[open] .lt-confirm__danger'); await p.wait('.lt-host__draw')
+    await p.click('dialog.lt-confirm[open] .lt-confirm__danger'); await p.wait('.lt-host__draw'); p.lastPrize = '' // 剛按過換獎，等半秒再抽
     assert.deepEqual(await draw(p), ['王小明']); await p.click('.lt-host__draw'); await p.wait(() => document.querySelector('.lt-host__prize-name').innerText.trim() === '掃地機')
     assert.deepEqual(await draw(p), ['王小明'], '關掉不重複，同一個人應該還抽得到')
   } },

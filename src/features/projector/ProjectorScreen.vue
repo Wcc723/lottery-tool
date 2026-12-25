@@ -25,6 +25,7 @@ import { useHotkeys } from '../../composables/use-hotkeys'
 import { announce } from '../../composables/use-announce'
 import { prefersReducedMotion, useReducedMotion } from '../../composables/use-reduced-motion'
 import { useSession, useSessionEvent, type ChangedPayload } from '../lottery/use-session'
+import { holdPress, tooSoon } from '../lottery/press.mjs'
 import type { ConfirmOptions } from '../lottery/home-ui'
 import { eventConfig } from '../lottery/session.mjs'
 import { lastBatch, reelStrip, rollPlan, unitOf } from '../host/reel.mjs'
@@ -261,7 +262,7 @@ function showMsg(text: string) {
 
 // ── 動作 ──────────────────────────────────────────────────────────────
 function onPrimary() {
-  if (roll.value) return
+  if (roll.value || tooSoon()) return
   const pr = primary.value
   if (pr.kind === 'start') {
     if (session.event && !session.ui.hostOpen) {
@@ -278,6 +279,7 @@ function onPrimary() {
   } else if (pr.kind === 'draw') {
     session.drawNext()
   } else if (pr.kind === 'next' || pr.kind === 'finish') {
+    holdPress()
     session.nextPrize()
   }
 }
