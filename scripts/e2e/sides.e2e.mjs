@@ -34,7 +34,7 @@ export default [
   { name: '姓名和推薦人姓名：只抽姓名，也不提醒', path: HOME, on: ['phone', 'desktop'], async run(p, assert) {
     await tab(p, 1); await p.fill('.lt-list__text', tsv([['姓名', '推薦人姓名'], ['王小明', '陳大文'], ['李小華', '林志豪']])); await count(p, 2); assert.deepEqual(await note(p), [])
   } },
-  { name: '分組：兩排的人都分到，按「只算第一欄」剩兩位', path: `${HOME}teams/`, on: ALL, async run(p, assert) {
+  { name: '分組：兩排的人都分到，按「只算第一欄」剩兩位', path: `${HOME}teams/`, on: ALL, reducedMotion: true, async run(p, assert) {
     await p.fill('#lt-teams-list', SHEET); assert.deepEqual(await note(p), [ON]); await p.fill('#lt-teams-n', '2'); await p.click('.lt-teams__start')
     await p.wait(() => document.querySelectorAll('.lt-teams-results .lt-teams-gcard li').length === 4)
     const got = await texts(p, '.lt-teams-results .lt-teams-gcard li'); assert.deepEqual(WHO.filter((x) => got.filter((t) => t.includes(x)).length !== 1), [])
