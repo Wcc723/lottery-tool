@@ -6,7 +6,7 @@
 //
 // 用法：
 //   parse(text, { nameCol, header: 'auto' | true | false, defaultLabel: (i) => t('session.column', { n: i + 1 }) })
-//     → { mode, rows, header, columns, nameCol, people: [{ id: 'r1', name, extra: { 部門: '部門 1' } }], skippedBlank, duplicates, count, joined }
+//     → { mode, rows, header, columns, nameCol, people: [{ id: 'r1', name, extra: { 部門: '部門 1' } }], skippedBlank, duplicates, count, joined, titles }
 //   fromRange(1, 40, [7, 23])   → [{ id: 'n1', name: '1', extra: {} }, …]；不合法回 []，超過 MAX_RANGE 丟 RangeError
 //   rangeCount(1, 40, [7, 23])  → 38（不合法回 -1）
 //   parseExclude('3、7，10～12') → [3, 7, 10, 11, 12]
@@ -31,6 +31,7 @@
  * @property {{ name: string, count: number }[]} duplicates 出現超過一次的名字
  * @property {number} count people.length
  * @property {boolean} joined joinNames 把姓與名合成一欄了
+ * @property {string[]} titles 沒算進名單的標題列（表頭上面的「2026 尾牙抽獎名單」、下面又出現一次的表頭），每列第一格的字
  */
 
 /**
@@ -56,7 +57,7 @@ const HEADER_LATIN = ['name', 'names', 'first name', 'last name', 'full name', '
   'student name', 'department', 'dept', 'team', 'gender', 'sex', 'group', 'grade', 'class', 'email', 'e-mail', 'id',
   'number', 'title', 'role', 'nickname', 'seat', 'company', 'phone', 'note', 'notes', 'period']
 const NAME_CJK = ['姓名', '名字', '名稱', '暱稱', '帳號']
-const NAME_LATIN = /^(first |last |full |given |student |display |user ?)?names?$|^students?$|^nickname$|^username$/
+const NAME_LATIN = /^((first|last|full|given|student|display|employee|staff|member|guest|participant|attendee|your) |user ?)?names?$|^students?$|^nickname$|^username$/
 
 /** 全形數字換成半形 @param {unknown} s @returns {string} */
 export function normalizeDigits(s) {
@@ -67,10 +68,22 @@ export function normalizeDigits(s) {
 const cleanCell = (c) => String(c ?? '').replace(/[:：]\s*$/, '').trim()
 /** @param {string} s */
 const isCjk = (s) => /[㐀-鿿豈-﫿]/.test(s)
+/**
+ * 比對欄名用的字：去掉前後的必填星號、中文字中間的空格（「姓　名」「部 門」是 Excel 常見的排法）、
+ * 「姓名（必填）」的括號、「姓名 Name」的另一種語言。括號和雙語只認「姓名」「Name」，「公司（台北）」是資料
+ * @param {unknown} cell
+ */
+function headerText(cell) {
+  let c = cleanCell(cell).replace(/^[*＊※\s]+|[*＊\s]+$/g, '')
+  if (isCjk(c) && !/[a-z\d]/i.test(c)) c = c.replace(/\s+/g, '')
+  c = c.replace(/^((?:.*姓\s*名)|名字|(?:[a-z]+ )?names?)\s*[（(［[][^）)］\]]*[）)］\]]$/i, '$1').replace(/\s+$/, '')
+  c = c.replace(/^(.*姓\s*名|名字)\s*[/／|｜]?\s*(?:[a-z]+ )?names?$/i, '$1').replace(/^(?:[a-z]+ )?names?\s*[/／|｜]?\s*(姓\s*名|名字)$/i, '$1')
+  return isCjk(c) ? c.replace(/\s+/g, '') : c.toLowerCase().replace(/\s+/g, ' ')
+}
 
 /** 這格看起來像表頭（姓名、部門、Name、Grade…，中文也認「員工姓名」「所屬部門」） @param {unknown} cell */
 export function isHeaderCell(cell) {
-  const c = cleanCell(cell)
+  const c = headerText(cell)
   if (!c) return false
   if (isCjk(c)) {
     if (c.length > 8) return false
@@ -82,29 +95,78 @@ export function isHeaderCell(cell) {
       return ALSO_DATA.has(w) ? HEADER_PREFIX.test(before) : !/^(無|沒有|未|不)$/.test(before)
     })
   }
-  return HEADER_LATIN.includes(c.toLowerCase().replace(/\s+/g, ' '))
+  return HEADER_LATIN.includes(c) || NAME_LATIN.test(c)
 }
 
 /** 這格表頭是名字那一欄 @param {unknown} cell */
 export function isNameHeader(cell) {
-  const c = cleanCell(cell)
-  if (!c) return false
-  if (isCjk(c)) return NAME_CJK.some((w) => c === w || (c.length > w.length && c.length <= 8 && c.slice(-w.length) === w))
-  return NAME_LATIN.test(c.toLowerCase().replace(/\s+/g, ' '))
+  const c = headerText(cell)
+  if (!c || !isHeaderCell(cell)) return false
+  return isCjk(c) ? NAME_CJK.some((w) => c.endsWith(w)) : NAME_LATIN.test(c)
 }
 
-/** 一看就是資料的格子：Email、員編、電話 */
+/** 只可能是欄名、不會是資料的名字欄（Student 也常是身分欄的資料） @param {unknown} cell */
+const isSureName = (cell) => isNameHeader(cell) && !/^students?$/.test(headerText(cell))
+/** 整格就是「姓名」「Name」：放在哪一列都不會是人 @param {unknown} cell */
+const isPlainName = (cell) => /^(姓名|名字|中文姓名|英文姓名|員工姓名|學生姓名|(full |employee |student )?names?)$/.test(headerText(cell))
+
+/** 活動、名單的標題才會有的字。公司名稱要寫到「有限公司」：只寫「大同」分不出是標題還是人 */
+const TITLE_RE = /名單|名冊|名條|清單|總表|一覽|抽獎|摸彩|尾牙|春酒|晚會|活動|聚餐|年會|大會|旅遊|報名|簽到|出席|參加|製表|日期|時間|人數|有限公司|年度|學年|20\d\d|\b(raffle|roster|list|party|giveaway|drawing|attendees|participants|employees|entries|sign[- ]?(up|in)|date)\b/i
+/** 合併儲存格的標題：單位的名字，或比人名長 */
+const ORG_RE = /(集團|公司|企業|醫院|診所|學校|大學|國小|國中|高中|工會|協會|基金會|委員會|福委會|中心)$|\b(inc|corp|llc|ltd|company|school|church|club)\.?$|^[㐀-鿿\s]{6,}$|(\S+\s+){3}\S/i
+/** @param {string[]} r */
+const filled = (r) => r.filter((c) => c !== '')
+/**
+ * 表頭上面的這一列是標題，不是人。寧可認不出來：認錯會有人抽不到，沒認出來的留在名單裡
+ *   - 只有一格有字：寫著名單、尾牙、年份，或是從表格複製的合併儲存格（後面跟著空的格子）而且是單位的名字
+ *   - 「部門　業務部」「日期：1/16」這種說明列
+ * @param {string[]} r
+ * @param {number} width 表頭有幾格
+ */
+function isTitleRow(r, width) {
+  const cells = filled(r)
+  if (cells.length === 1) return TITLE_RE.test(cells[0]) || (width > 1 && r.length >= width && ORG_RE.test(cells[0])) || /^(部門|單位|公司|班級|地點|主辦)[^:：]{0,4}[:：]/.test(cells[0])
+  return isHeaderCell(cells[0]) || TITLE_RE.test(cells[0])
+}
+
+/**
+ * 表頭在第幾列，沒有回 -1。Excel 的名單常在表頭上面放一兩列標題，以前只看第一列，
+ * 「2026 尾牙抽獎名單」和「姓名」就變成可以抽的人（2026-12-25）
+ * @param {string[][]} rows 去掉空白列之後
+ */
+function headerRow(rows) {
+  if (rows[0]?.some(isSureName)) return 0
+  for (let k = 1; k < Math.min(rows.length, 5); k++) {
+    const cells = filled(rows[k])
+    const sure = cells.length === 1 ? isPlainName(cells[0]) : cells.some(isSureName) && cells.filter(isHeaderCell).length >= 2
+    if (sure) return k
+  }
+  return looksLikeHeader(rows) ? 0 : -1
+}
+
+/** 已經知道這列是表頭、又沒有「姓名」時，名字在這一欄。單獨看不算表頭：「員工」「會員」也是身分欄的資料 @param {unknown} cell */
+const isPersonHeader = (cell) => /^(學生|員工|同仁|會員|人員|參加者|參加人|participants?|employees?|members?|guests?|attendees?)$/.test(headerText(cell))
+/**
+ * 名字在表頭的哪一欄；看不出來回 -1
+ * @param {string[]} header
+ */
+export const nameColOf = (header) => { const i = header.findIndex(isNameHeader); return i >= 0 ? i : header.findIndex(isPersonHeader) }
+
+/** 一看就是資料的格子：常見的姓加兩個字、Email、員編、電話 */
+const PERSON_RE = /^[陳林黃張李王吳劉蔡楊許鄭謝郭洪邱曾廖賴徐周葉蘇莊呂江何羅高蕭潘簡朱鍾彭游詹胡施沈余趙盧梁顏柯翁魏孫戴范方宋鄧杜傅侯曹薛丁卓馬阮董溫唐藍石蔣田康鄒白涂尤巫韓龔嚴黎姚][㐀-鿿]{2}$/
 const DATA_RE = /@|^[a-z]{0,3}[- ]?\d{3,}$|^[\d() +-]{7,}$/i
 /**
  * 第一列是不是表頭。有「姓名」「Name」這種欄名就是；只有「部門」「公司」「Student」這種也可能是資料的字時，
- * 同一欄下面又出現一樣的字、或這一列還有員編、Email，就是第一個人的資料
+ * 同一欄下面又出現一樣的字、或這一列還有姓名、員編、Email，就是第一個人的資料
  * @param {string[][]} rows
  */
 function looksLikeHeader(rows) {
   const row = rows[0]
+  // 只有一欄、第一行是「參加者」「員工」
+  if (row?.length === 1 && isPersonHeader(row[0])) return !rows.some((r, k) => k > 0 && headerText(r[0]) === headerText(row[0]))
   if (!row?.some(isHeaderCell)) return false
-  if (row.some((c) => isNameHeader(c) && !/^students?$/i.test(cleanCell(c)))) return true
-  if (row.some((c) => DATA_RE.test(c.trim()))) return false
+  if (row.some(isSureName)) return true
+  if (row.some((c) => DATA_RE.test(c) || (PERSON_RE.test(c) && !isHeaderCell(c)))) return false
   return row.some((c, i) => isHeaderCell(c) && !rows.some((r, k) => k > 0 && cleanCell(r[i]) === cleanCell(c)))
 }
 
@@ -212,7 +274,7 @@ export function parse(input, opts = {}) {
   const lines = text.split(/\r\n|\r|\n/)
   const nonEmpty = lines.filter((l) => l.trim() !== '')
   /** @type {ParseResult} */
-  const result = { mode: 'empty', rows: [], header: null, columns: [], nameCol: 0, people: [], skippedBlank: 0, duplicates: [], count: 0, joined: false }
+  const result = { mode: 'empty', rows: [], header: null, columns: [], nameCol: 0, people: [], skippedBlank: 0, duplicates: [], count: 0, joined: false, titles: [] }
   if (!nonEmpty.length) return result
   while (lines.length && lines[lines.length - 1].trim() === '') lines.pop()
 
@@ -267,9 +329,27 @@ export function parse(input, opts = {}) {
   })
 
   let header = forcedHeader
-  if (!header && rows.length) {
-    const useHeader = headerOpt === true || (headerOpt === 'auto' && looksLikeHeader(rows))
-    if (useHeader) header = /** @type {string[]} */ (rows.shift())
+  /** @type {string[]} */
+  const titles = []
+  if (!header && rows.length && headerOpt !== false) {
+    const at = headerRow(rows)
+    if (at >= 0 || headerOpt === true) {
+      const above = rows.splice(0, Math.max(at, 0) + 1)
+      const head = /** @type {string[]} */ (above.pop())
+      const col = Math.max(nameColOf(head), 0)
+      header = head
+      // 表頭上面看起來是人的（自己先打幾個人、下面再貼表格）留在名單裡；只有一格有字就是名字，放到名字那一欄
+      const own = above.filter((r) => !isTitleRow(r, head.length) || (titles.push(filled(r)[0]), false))
+      rows.unshift(...own.map((r) => (filled(r).length > 1 ? r : head.map((_, i) => (i === col ? filled(r)[0] : '')))))
+    }
+    // 兩張表接著貼，中間又有一次「姓名、部門」：整列都是欄名，不會是人
+    const same = header && header.some(isSureName) ? header.map(headerText).join('\t') : null
+    rows = rows.filter((r) => {
+      const cells = filled(r)
+      const again = r.map(headerText).join('\t') === same || (cells.length > 1 && cells.every(isHeaderCell) && cells.some(isPlainName))
+      if (again) titles.push(cells[0])
+      return !again
+    })
   }
 
   const joined = opts.joinNames && typeof opts.nameCol !== 'number' ? nameParts(header, rows, mode, nonEmpty) : null
@@ -295,7 +375,7 @@ export function parse(input, opts = {}) {
   if (typeof opts.nameCol === 'number' && opts.nameCol >= 0 && opts.nameCol < colCount) {
     nameCol = Math.floor(opts.nameCol)
   } else if (header) {
-    const hi = header.findIndex(isNameHeader)
+    const hi = nameColOf(header)
     if (hi >= 0) nameCol = hi
   }
 
@@ -320,7 +400,7 @@ export function parse(input, opts = {}) {
   const duplicates = []
   counts.forEach((count, name) => { if (count > 1) duplicates.push({ name, count }) })
 
-  return { mode, rows, header, columns: labels, nameCol, people, skippedBlank: skipped, duplicates, count: people.length, joined: !!joined }
+  return { mode, rows, header, columns: labels, nameCol, people, skippedBlank: skipped, duplicates, count: people.length, joined: !!joined, titles }
 }
 
 /**

@@ -2860,6 +2860,17 @@
         "at": "2026-12-07",
         "s": null,
         "c": "5ca2d07292ef"
+      },
+      "list.colNote.titles": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "c3f7f616e441",
+        "ai": [
+          "claude",
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],
@@ -2882,6 +2893,7 @@
     "count": "{n} 人",
     "colNote": {
       "header": "第一行「{name}」當作標題，不算在名單裡",
+      "titles": "有 {n} 行當作標題，不算在名單裡：{names}",
       "columns": "偵測到 {n} 欄：抽「{name}」，投影時只顯示名字",
       "columnsShow": "偵測到 {n} 欄：抽「{name}」，投影時加上「{show}」"
     },

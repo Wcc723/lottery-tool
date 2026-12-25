@@ -81,4 +81,14 @@ export default [
       await start(p); assert.deepEqual([...await draw(p), ...await draw(p), ...await draw(p)].sort(), ['王小明', '李小華', '陳大文'].sort())
     },
   },
+  {
+    name: '上面有一列標題、欄名寫成「姓　名」：標題和欄名都不會被抽到，畫面寫出略過了哪一行',
+    path: HOME, on: ['phone', 'desktop', 'safari'],
+    async run(p, assert) {
+      await paste(p, [['2026 尾牙抽獎名單', '', ''], ['姓　名', '部　門', '員編'], ['王小明', '業務部', 'A001'], ['李小華', '研發部', 'A002']], 2)
+      const note = home.list.colNote.titles.replace('{n}', 1).replace('{names}', '2026 尾牙抽獎名單')
+      assert.ok((await texts(p, '.lt-list__colnote')).includes(note), '寫出略過的標題')
+      await start(p); assert.deepEqual([...await draw(p), ...await draw(p)].sort(), ['王小明', '李小華'].sort())
+    },
+  },
 ]

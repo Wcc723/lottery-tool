@@ -2854,6 +2854,17 @@
         "at": "2026-12-07",
         "s": "8ca3738527a8",
         "c": "99fea8118610"
+      },
+      "list.colNote.titles": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "c3f7f616e441",
+        "c": "6318eff8c862",
+        "ai": [
+          "claude",
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],
@@ -2881,6 +2892,12 @@
     },
     "colNote": {
       "header": "“{name}” is used as the header row, not an entry.",
+      "titles": {
+        "$plural": {
+          "one": "Skipped {n} header row: {names}",
+          "other": "Skipped {n} header rows: {names}"
+        }
+      },
       "columns": "Found {n} columns. Drawing from “{name}”, with names only in projector mode.",
       "columnsShow": "Found {n} columns. Drawing from “{name}”, with “{show}” also shown in projector mode."
     },

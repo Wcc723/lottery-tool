@@ -8,7 +8,7 @@ import { defaults, parseList, showLabelFor } from './session.mjs'
 import {
   DUP_LIMIT, MAX_PICK, canAdjustColumns, clampInt, columnNote, commentsSamplePrizes, dropIndex,
   eventLive, groupsWithRecords, isSamplePrizes, oldEvent, phoneBar, preview, prizeSummary, quotaTotal, rangeInfo, reorder, resultMeta,
-  sameName, setupStale, shiftOf, tileStatus, validate,
+  sameName, setupStale, shiftOf, skippedRows, tileStatus, validate,
 } from './setup.mjs'
 
 /** @type {import('./session.mjs').SampleText} */
@@ -128,6 +128,15 @@ test('範例獎項：留言抽獎頁是得獎者 3、備取 2；isSamplePrizes �
   const mine = sample.map((p, i) => (i === 0 ? { ...p, quota: 21 } : p))
   assert.equal(isSamplePrizes(mine, sample), false)
   assert.equal(isSamplePrizes([], sample), false)
+})
+
+test('skippedRows：沒算進名單的列要讓人看得到', () => {
+  const s = (/** @type {string} */ text) => skippedRows(parse(text))
+  assert.deepEqual(skippedRows(null), { titles: null, header: null })
+  assert.deepEqual(s('姓名\t部門\n王小明\t業務部'), { titles: null, header: null })
+  assert.deepEqual(s('員工\t所屬部門\n王小明\t業務部'), { titles: null, header: null })
+  assert.deepEqual(s('2026 尾牙名單\t\n姓名\t部門\n王小明\t業務部').titles, { n: 1, names: ['2026 尾牙名單'], more: false })
+  assert.equal(s('張淑\t單位\n李小華\t工廠').header, '張淑', '第一列當成標題、可是沒有名字欄：寫出來讓人看')
 })
 
 test('setupStale：名稱、名額、不重複、名單上的人改了才算', () => {

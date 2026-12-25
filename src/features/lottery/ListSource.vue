@@ -12,7 +12,7 @@ import TextDropZone from '../../components/TextDropZone.vue'
 import { MASCOT } from '../../components/brand.mjs'
 import { useSession } from './use-session'
 import { useHomeUi } from './home-ui'
-import { canAdjustColumns, columnNote, sameName } from './setup.mjs'
+import { canAdjustColumns, columnNote, sameName, skippedRows } from './setup.mjs'
 import HomeIcon from './HomeIcon.vue'
 
 const { t } = useI18n()
@@ -21,7 +21,7 @@ const ui = useHomeUi()
 const textarea = useTemplateRef<HTMLTextAreaElement>('textarea')
 const nameColSelect = useTemplateRef<HTMLSelectElement>('nameColSelect')
 const colsOpen = ref(false)
-const ids = { text: useId(), empty: useId(), colnote: useId(), cols: useId(), nameCol: useId(), showCol: useId(), dup: useId() }
+const ids = { text: useId(), empty: useId(), colnote: useId(), skipped: useId(), cols: useId(), nameCol: useId(), showCol: useId(), dup: useId() }
 
 const parsed = computed(() => session.parsed)
 const empty = computed(() => !session.setup.listText.trim())
@@ -35,6 +35,12 @@ const colNoteText = computed(() => {
   if (c.kind === 'header') return t('list.colNote.header', { name: c.name })
   return c.show ? t('list.colNote.columnsShow', { n: c.cols, name: c.name, show: c.show }) : t('list.colNote.columns', { n: c.cols, name: c.name })
 })
+/** 沒算進名單的標題列，寫出是哪幾列 */
+const skippedText = computed(() => {
+  const { titles, header } = skippedRows(parsed.value)
+  const names = titles ? titles.names.join(t('list.dup.separator')) + (titles.more ? t('list.dup.more') : '') : ''
+  return [titles && t('list.colNote.titles', { n: titles.n, names }), header && t('list.colNote.header', { name: header })].filter(Boolean).join(' ')
+})
 const dupText = computed(() => {
   const d = sameName(parsed.value.duplicates, session.showLabel)
   if (!d) return ''
@@ -44,7 +50,7 @@ const dupText = computed(() => {
 /** 只描述畫面上看得到的說明（藏起來的字被 aria-describedby 指到一樣會念） */
 const describedBy = computed(() => {
   if (empty.value) return ids.empty
-  return [colNoteText.value && ids.colnote, dupText.value && ids.dup].filter(Boolean).join(' ') || undefined
+  return [colNoteText.value && ids.colnote, skippedText.value && ids.skipped, dupText.value && ids.dup].filter(Boolean).join(' ') || undefined
 })
 
 function setList(text: string) {
@@ -175,6 +181,7 @@ defineExpose({ focus })
         <HomeIcon name="settings" :size="16" />{{ t('list.columns.toggle') }}
       </button>
     </div>
+    <p v-if="skippedText" :id="ids.skipped" class="lt-list__colnote">{{ skippedText }}</p>
     <div v-if="colsOpen && canCols" :id="ids.cols" class="lt-list__cols">
       <div class="lt-field">
         <label class="lt-label" :for="ids.nameCol">{{ t('list.columns.nameCol') }}</label>

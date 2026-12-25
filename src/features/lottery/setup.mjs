@@ -3,7 +3,7 @@
 // 桌機一打開時的範例得獎名單拿掉了（站長 2026-12-03「得獎名單的範例預設先移除」）：沒開獎前得獎名單是空的。
 // 這裡不放顯示用的字：回傳結構（種類加數字），元件照種類選 messages/home 的 key（list、numbers、prizes、draw、results）。
 // 不碰 Vue、DOM、localStorage；src/features/lottery/setup.test.mjs。
-import { MAX_RANGE, parseExclude, toInt } from '../../lib/names.mjs'
+import { MAX_RANGE, nameColOf, parseExclude, toInt } from '../../lib/names.mjs'
 import * as draw from '../../lib/draw.mjs'
 import { LIMITS } from './session.mjs'
 
@@ -76,6 +76,20 @@ export function columnNote(parsed, show) {
   const name = parsed.columns[parsed.nameCol] || ''
   if (parsed.columns.length < 2) return parsed.header ? { kind: 'header', name } : null
   return { kind: 'columns', cols: parsed.columns.length, name, show: show || null }
+}
+
+/**
+ * 沒算進名單的列，要讓人看得到：萬一把人當成標題，主辦人才發現得了。
+ *   - titles：表頭上面的「2026 尾牙抽獎名單」、下面又出現一次的表頭
+ *   - header：有兩欄以上，但是當成標題的那一列看不出哪一欄是名字（「小組、部門」），可能其實是第一個人
+ * @param {ParseResult | null | undefined} parsed
+ * @returns {{ titles: { n: number, names: string[], more: boolean } | null, header: string | null }}
+ */
+export function skippedRows(parsed) {
+  if (!parsed) return { titles: null, header: null }
+  const p = preview(parsed.titles, 2)
+  const h = parsed.header && parsed.columns.length > 1 && !parsed.joined && nameColOf(parsed.header) < 0 ? parsed.header.find((c) => c !== '') : null
+  return { titles: p.shown.length ? { n: parsed.titles.length, names: p.shown, more: p.more } : null, header: h ?? null }
 }
 
 /** 名單可以「調整欄位」：有名字、而且有兩欄以上或有表頭 @param {ParseResult | null | undefined} parsed */
