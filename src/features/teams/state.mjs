@@ -201,6 +201,7 @@ export function toSaved(state) {
     rules: state.rules.map((r) => (r.kind === 'balance' ? { kind: 'balance', column: r.column, col: r.col } : { kind: r.kind, names: r.names.map((x) => ({ name: x.name, nth: x.nth })) })),
     sample: state.sample,
     result: state.result,
+    stale: state.stale,
   }
 }
 
@@ -298,6 +299,8 @@ export function fromSaved(data, locale) {
     rules: [], seq: 0, sample,
     result: savedResult(o.result), error: null, stale: false,
   }
+  // 名單改過、還沒重分：重新整理後提醒要還在
+  state.stale = o.stale === true && state.result !== null
   for (const r of (Array.isArray(o.rules) ? o.rules : []).slice(0, LIMITS.rules)) {
     const ok = savedRule(r)
     if (ok) state.rules.push(/** @type {TeamsRule} */ ({ id: nextRuleId(state), ...ok }))

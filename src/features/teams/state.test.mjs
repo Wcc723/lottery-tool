@@ -137,6 +137,12 @@ describe('保存與讀回', () => {
     assert.deepEqual(back.rules, s.rules)
     assert.deepEqual(back.result, s.result)
     assert.equal(back.stale, false)
+    // 名單改過、還沒重分：重新整理後「設定改過了」的提醒要還在；以前的存檔沒有這一格，當沒改過
+    const again = (/** @type {object} */ more) => { const x = fromSaved({ ...JSON.parse(JSON.stringify(toSaved(s))), ...more }, 'zh-tw'); return x && typeof x === 'object' ? x.stale : null }
+    s.stale = true
+    assert.equal(again({}), true)
+    assert.equal(again({ result: null }), false, '沒有結果就沒有過期')
+    assert.equal(again({ stale: undefined }), false)
   })
 
   test('另一個語系原封不動的範例不帶過來；壞掉的資料回 null', () => {
