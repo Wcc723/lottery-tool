@@ -70,30 +70,113 @@ export function normalizeDigits(s) {
 const cleanCell = (c) => String(c ?? '').replace(/[:：]\s*$/, '').trim()
 /** @param {string} s */
 const isCjk = (s) => /[㐀-鿿豈-﫿]/.test(s)
+/** 「暱稱（未填）」「本名（不確定？）」：括號裡是主辦人的註記，這格是資料 */
+const NOTED = /[（(［[](?:未填寫?|沒填寫?|沒寫|待補|待確認|待查|空白|漏填|不確定|不詳|不明|要補|需補)[?？!！]?[）)］\]]\s*$/
 /**
  * 比對欄名用的字：去掉前後的必填星號、中文字中間的空格（「姓　名」「部 門」是 Excel 常見的排法）、
  * 「姓名（必填）」的括號、「姓名 Name」的另一種語言。括號和雙語只認「姓名」「Name」，「公司（台北）」是資料
  * @param {unknown} cell
  */
 function headerText(cell) {
-  let c = cleanCell(cell).replace(/^[*＊※\s]+|[*＊\s]+$/g, '')
+  let c = cleanCell(cell)
+  if (c.length <= 400) c = c.replace(/^[*＊※\s]+|[*＊\s]+$/g, '')
+  if (c.length > 400 || NOTED.test(c)) return c // 貼進來的文章不會是欄名
   if (isCjk(c) && !/[a-z\d]/i.test(c)) c = c.replace(/\s+/g, '')
-  c = c.replace(/^((?:.*姓\s*名)|名字|(?:[a-z]+ )?names?)\s*[（(［[][^）)］\]]*[）)］\]]$/i, '$1').replace(/\s+$/, '')
+  c = c.replace(/^((?:.*姓\s*名)|名字|(?:.*[a-z] ?)?(?:帳號|暱稱)|(?:[a-z]+ )?names?)\s*[（(［[][^）)］\]]*[）)］\]]$/i, '$1').replace(/\s+$/, '')
   c = c.replace(/^(.*姓\s*名|名字)\s*[/／|｜]?\s*(?:[a-z]+ )?names?$/i, '$1').replace(/^(?:[a-z]+ )?names?\s*[/／|｜]?\s*(姓\s*名|名字)$/i, '$1')
   return isCjk(c) ? c.replace(/\s+/g, '') : c.toLowerCase().replace(/\s+/g, ' ')
 }
 
-/** 這格看起來像表頭（姓名、部門、Name、Grade…，中文也認「員工姓名」「所屬部門」） @param {unknown} cell */
+/** 問的不是這個人的名字：公司、寵物、隊伍… */
+const NOT_PERSON_CJK = /公司|企業|廠商|部門|單位|處室|科系|系所|班級|組別|小組|團隊|團體|隊伍|隊名|社團|學校|店|品牌|商品|產品|活動|課程|獎品|寵物|毛孩|群組|檔案|銀行|戶名(?![稱字])|專案|機構|機關|計畫|作品/
+/** 題目後面的說明 */
+const EXPLAINS = /不會|不得|僅供|只供|供|請|以便|以利|用於|必填|中獎|核對|抽獎|公開|真實|證件|需|勿|若|如有|\b(?:as|for|so|we|must|this|required|please|only|will|used?)\b/i
+/** 只有題目會這樣寫，備註不會 @param {unknown} cell */
+const isAsked = (cell) => asksName(cell) === 2 && /請問|請教|[您你妳貴]|^\s*(?:q|第)?\s*\d{1,2}\s*題?\s*[.、:：)）]|\b(?:your?|what|who|how)\b/i.test(String(cell))
+/** 「品牌名稱」「寵物的名字」。「客戶名稱」「店員名字」是人 */
+const ORG_NAME = new RegExp(`(?:${NOT_PERSON_CJK.source})的?(?:名稱|名字)$`)
+/** 要改、要補的註記，不是在問名字 */
+const REMARK_CJK = /[無沒未缺漏補改換錯誤勿待不]|更正|同名|同上|重複|共用|核對|是否|能否|可否|願意|同意|還是|希望/
+/**
+ * 表單的題目在問名字：剝掉題號、星號、括號說明、客氣話、問號之後看剩下什麼。
+ *   2 一看就是題目：「請問您的姓名？」「1. 大名」「What is your full name?」
+ *   1 題目和註記都可能：「請填姓名」「確認姓名」「要參加抽獎的姓名」，要看那一欄下面是不是一整欄人名（namesBelow）
+ *   0 不是。「請補姓名」「未填姓名」是備註欄的資料
+ * 以前「請、需、要、確認」開頭的一律當資料，Google 表單的「請問您的姓名」就認不得，抽出來的是時間戳記（2026-12-25）
+ * @param {unknown} cell
+ * @returns {0 | 1 | 2}
+ */
+export function asksName(cell) {
+  if (String(cell ?? '').length > 200) return 0 // 題目不會這麼長，貼進來的文章不用逐字比
+  const raw = String(cell ?? '').normalize('NFKC').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200B}-\u{200D}\u{FEFF}]/gu, '').trim()
+  if (!raw || raw.length > 80 || raw[0] === '@') return 0
+  if (NOTED.test(raw)) return 0
+  const open = raw.replace(/\([^()]*\)|\[[^[\]]*\]|[【〔{][^】〕}]*[】〕}]/g, ' ').trim()
+  // 整題都在括號裡：「【姓名】」「【姓名】（僅供抽獎使用）」
+  const inside = raw.match(/[([【〔{][^)\]】〕}]*/g)?.find((x) => /姓名|名字|大名|暱稱|name/i.test(x)) ?? raw
+  let c = (open.replace(/[^\p{L}]/gu, '') ? open : inside.replace(/[()[\]【】〔〕{}]/g, ' ')).replace(/^[\s*※★☆●◆■•·_\-—~#>]+/, '')
+  const plain = c
+  c = c.replace(/^(?:第\s*)?q?\s*\d{1,2}\s*(?:題\s*[.、:]?|[.、:)\-]|(?=\s))\s*/i, '').replace(/^[一二三四五六七八九十]{1,2}\s*[、.]\s*/, '')
+  const numbered = c !== plain && c !== ''
+  const end = c.replace(/[\s*※★☆●◆■•·_\-—~:。.!,，、]+$/, '')
+  c = end.replace(/[\s?!~:。.*]+$/, '')
+  const question = /\?/.test(open.slice(open.indexOf(c) + c.length)) || /\?[\s*]*$/.test(end)
+  // 「您的姓名，不會公開，僅供抽獎」：後面是說明
+  c = c.replace(/[,，;；。].*$/, (t) => (EXPLAINS.test(t) ? '' : t)).trim()
+  if (!c) return 0
+  // 「full_name」是資料庫匯出的欄名，「the_name」是帳號：看下面的內容
+  if (!isCjk(c)) { const n = asksNameLatin(c, numbered || question); return n && /_/.test(c) ? 1 : n }
+  // 「中文姓名 Name」「姓名/Name」：另一種語言拿掉
+  c = c.replace(/\s+/g, '').replace(/[/|]?(?:your|full|chinese|english)*names?$/i, '').replace(/^(?:your|full)*names?[/|]?(?=[㐀-鿿])/i, '')
+  // 「請問參加本次活動的姓名」「LINE 群組暱稱」問的還是這個人
+  c = c.replace(/(?:要|欲)?(?:參加|報名|出席)(?:本次|這次|此次|本屆|今年)?(?:的)?(?:活動|課程|抽獎|尾牙|聚餐|團隊)(?:者|人員|人)?的?(?=姓名|名字|大名|暱稱)/, '').replace(/^(.*[a-z].*)(?:群組|社團|社群)(?=.?暱稱$)/i, '$1')
+  if (NOT_PERSON_CJK.test(c) || c.length > 24) return 0
+  const polite = /^(?:請問|請教|敬請|麻煩|煩請|勞煩|請)?(?:您|你|妳|貴)?(?:先|再)?(?:填寫|填入|填上|填|輸入|留下|留|提供|寫下|寫上|寫|告知|告訴我們|告訴我|登記|註明|簽)?(?:一下|以下|下)?(?:您們?|你們?|妳|貴(?!姓)|本人|個人|自己|參加[者人]?|報名[者人]?)?的?/
+  const ask = /** @type {RegExpExecArray} */ (polite.exec(c))[0]
+  const rest = c.slice(ask.length).replace(/(姓名|大名|名字|暱稱)(?:以[便利]|僅?供|俾利|方便|參加|作為|即可).*$/, '$1').replace(/(?:是|叫|為)?(?:什麼|甚麼|哪位|誰|何)?(?:呢|哦|喔|唷|啊)?$/, '')
+  if (/^(?:請問)?(?:要|該|應該)?(?:如何|怎麼|怎樣)稱呼/.test(c) || /^(?:請問)?(?:您|你|妳)(?:的名字)?(?:是|叫)(?:什麼名字|誰|哪位)$/.test(c)) return 2
+  if (/(?:貴姓|尊姓)大名$/.test(c)) return 2
+  const sure = /請問|請教|您|你|妳/.test(ask) || numbered || question
+  if (REMARK_CJK.test(ask + rest) || /[只僅][填寫有留給]/.test(c)) return 0
+  // 「大名」「全名」「稱呼」：「陳大名」是人，單獨寫也可能是暱稱，看下面的內容
+  if (/^(?:貴?姓|尊姓)?大名$|^(?:中文|英文)?(?:全名|本名|真名)$|^稱呼$|^貴?姓$/.test(rest)) return sure || ask.length > 1 ? 2 : 1
+  if (/^(?:人名|綽號)$|^[㐀-鿿]{0,8}名單$/.test(rest)) return 1
+  if (/^[㐀-鿿]{1,5}(?:大名|全名|稱呼)$/.test(rest) && !PERSON_RE.test(rest)) return sure ? 2 : 1
+  if (!/(?:姓名|名字|暱稱)欄?位?(?:(?:或|與|和|及|[/、,|&+])[㐀-鿿a-z]{1,6})?$/i.test(rest)) return 0
+  return sure && !/確認|需要?|^要/.test(rest) ? 2 : 1
+}
+/** 英文的題目，先把「Please enter your」這種開頭剝掉 @param {string} text @param {boolean} marked 有題號或問號 @returns {0 | 1 | 2} */
+function asksNameLatin(text, marked) {
+  let c = text.toLowerCase().replace(/[’`]/g, "'").replace(/_/g, ' ').replace(/\s+/g, ' ')
+  if (/\b(no|not|needs?|check|missing|confirm|wrong|add|fix|update|verify|unknown|same|duplicate|changed?|company|business|organi[sz]ation|department|dept|team|school|group|event|product|item|pet|dog|cat|file|store|brand|project|street|user(?! ?name)|class|course|domain|host|manager|supervisor|emergency|referr\w*|sponsor|teacher|coach|companion|plus one)\b/.test(c)) return 0
+  const lead = /^(?:(?:please|kindly|can you|could you|may (?:we|i) have|can (?:we|i) (?:get|have)|we need|tell us|let us know|enter|provide|type|write|fill in|list|give us|share|submit|print|sign|what is|what's|whats|what are) )*(?:(?:your|you|the|ur) )*/.exec(c)?.[0] ?? ''
+  if (/^who (?:are|is) (?:you|this|entering|attending)$|^what (?:should|do|can|may) (?:we|i|people) call you$|^how (?:should|would|can|may) (?:we|you like us to) (?:address|call) you$/.test(c)) return 2
+  c = c.slice(lead.length).replace(/ (?:please|here|below)$/, '').replace(/ (?:exactly )?as (?:shown|it appears|written|printed|on)\b.*$/, '').replace(/ (?:for|in|to enter|to join) (?:the |this |our )?(?:prize |lucky |holiday |christmas )?(?:draw|raffle|giveaway|drawing|contest|lottery|entry|list|record|records)$/, '')
+  if (/^(?:first (?:and|&|\/|\+) last|first,? last|full|full legal|legal|preferred|real|given|chinese|english|complete)(?: names?)?$/.test(c)) return /name/.test(c) || lead ? 2 : 0
+  if (/^names? (?:of|for) (?:the |each |every |this )?(?:participants?|attendees?|employees?|students?|guests?|persons?|entrants?|winners?|members?|child|kids?|people|players?|raffle(?: entry)?|drawing)(?: (?:entering|attending))?$/.test(c)) return 2
+  if (/^first names? ?(?:[\/&+]|and|,) ?last names?$/.test(c)) return 2
+  if (/^(?:[a-z']+ (?:[\/&] )?){0,4}(?:nick ?name|alias|handle|user ?name|gamertag|(?:screen|display) name)(?: ?[\/&] ?[a-z ]{2,16})?$/.test(c)) return marked || lead ? 2 : 1
+  if (!/^(?:[a-z']+ (?:[\/&] )?){0,3}names?(?:,? (?:and|&|or|\/) (?:nickname|surname|initials?))?$/.test(c) || /^(?:first|last|given|family|middle|nick) names?$/.test(c)) return 0
+  return marked || lead ? 2 : /^names?$|'s? names?$|^(?:employee|staff|student|member|guest|participant|attendee|entrant|contestant|winner|player|child|kid|volunteer|customer|client|person|raffle|entry) names?$/.test(c) ? 2 : 1
+}
+
+/** 這格看起來像表頭（姓名、部門、Name、Grade…，中文也認「員工姓名」「所屬部門」「請問您的姓名？」） @param {unknown} cell */
 export function isHeaderCell(cell) {
+  return asksName(cell) === 2 ? headerText(cell)[0] !== '@' : isHeaderWord(cell)
+}
+/** 結尾就是欄名的字，不看是不是問句 @param {unknown} cell */
+function isHeaderWord(cell) {
   const c = headerText(cell)
   if (!c || c[0] === '@') return false
   if (isCjk(c)) {
-    if (c.length > 8) return false
+    // 「請問您的部門」「您的部門？」：客氣話先拿掉；「Threads 帳號」的英文算一個字
+    const t = c.replace(/^(?:請問)?(?:您|你|妳)(?:的|所屬的?|所在的?)?(?=.)|^請問(?=.)|[?？]$/g, '')
+    if (t.replace(/[a-z]+/gi, 'a').length > 8) return false
     return HEADER_CJK.some((w) => {
-      if (c === w) return true
-      if (c.length <= w.length || c.slice(-w.length) !== w) return false
-      const before = c.slice(0, -w.length)
-      return ALSO_DATA.has(w) ? HEADER_PREFIX.test(before) : !NOT_HEADER.test(before)
+      if (t === w) return true
+      if (t.length <= w.length || t.slice(-w.length) !== w) return false
+      const before = t.slice(0, -w.length)
+      return ALSO_DATA.has(w) ? HEADER_PREFIX.test(before) : !NOT_HEADER.test(before) && !/[未勿無]|同上|是否|願意/.test(before)
     })
   }
   return HEADER_LATIN.includes(c) || NAME_LATIN.test(c)
@@ -103,13 +186,16 @@ export function isHeaderCell(cell) {
 export function isNameHeader(cell) {
   const c = headerText(cell)
   if (!c || !isHeaderCell(cell)) return false
-  return isCjk(c) ? NAME_CJK.some((w) => c.endsWith(w)) : NAME_LATIN.test(c)
+  if (asksName(cell) === 2) return true
+  return isCjk(c) ? NAME_CJK.some((w) => c.replace(/[?？]$/, '').endsWith(w)) : NAME_LATIN.test(c)
 }
 
 /** 人的姓名欄：「姓名」「學生姓名」「Full Name」。「公司名稱」「員工帳號」不算 @param {unknown} cell */
-const isRealName = (cell) => { const c = headerText(cell); return isNameHeader(cell) && (isCjk(c) ? /(姓名|名字|英文名|中文名)$/.test(c) : /names?$/.test(c) && !/^(user ?|display )/.test(c)) }
+const isRealName = (cell) => { if (asksName(cell) === 2) return true; const c = headerText(cell); return isNameHeader(cell) && (isCjk(c) ? /(姓名|名字|英文名|中文名)$/.test(c) : /names?$/.test(c) && !/^(user ?|display )/.test(c)) }
 /** 只可能是欄名、不會是資料的名字欄（Student 也常是身分欄的資料，「共用帳號」也是） @param {unknown} cell */
 const isSureName = (cell) => isRealName(cell) || /^(名稱|暱稱|帳號|(user|display) ?name|nickname)$/.test(isNameHeader(cell) ? headerText(cell) : '')
+/** 不用看旁邊就知道是欄名：「姓名」「學生姓名」「暱稱」「Full name」 @param {unknown} cell */
+const isPlainSure = (cell) => { const c = headerText(cell); return isCjk(c) ? /^(?!請|需|要|確認|補|麻煩|煩請|敬請|勞煩|填[寫入上]|輸入|留下)[㐀-鿿]{0,6}(姓名|名字)$|^(英文名|中文名|名稱|暱稱|帳號)$/.test(c) && !REMARK_CJK.test(c) : NAME_LATIN.test(c) && /name/.test(c) }
 /** 整格就是「姓名」「Name」：放在哪一列都不會是人 @param {unknown} cell */
 const isPlainName = (cell) => /^(姓名|名字|中文姓名|英文姓名|員工姓名|學生姓名|(full |employee |student )?names?)$/.test(headerText(cell))
 
@@ -133,22 +219,105 @@ function isTitleRow(r, width) {
   return isHeaderCell(cells[0]) || TITLE_RE.test(cells[0])
 }
 
+/** 日期時間：表單的時間戳記「2026/12/25 下午 2:15:03」，Excel 沒設格式時是 46381.594 @param {string} c */
+const isWhen = (c) => /^\d{1,4}\s*[/.\-年]\s*\d{1,2}\s*[/.\-月]\s*\d{1,4}\s*日?(?:[\sT,]*(?:上午|下午|凌晨|早上|中午|晚上|[ap]\.?m\.?)?\s*\d{1,2}[:：]\d{2}(?:[:：]\d{2}(?:\.\d+)?)?.{0,12})?$|^(?:上午|下午)?\s*\d{1,2}[:：]\d{2}(?:[:：]\d{2})?\s*(?:[ap]\.?m\.?)?$|^4\d{4}\.\d+$/i.test(c)
+/** 這一欄前 60 列的內容 @param {string[][]} rows 不含表頭 @param {number} i */
+const below = (rows, i) => rows.slice(0, 60).map((r) => r[i] ?? '')
+/** 備註、報到狀態、餐點：不是人名 */
+const STATUS_RE = /[?？]|姓名|名字|全名|暱稱|\bname\b|^[已未待不沒無晚早]|確認|報到|出席|攜伴|葷|素|^(?:ok|yes|no|n\/a|vip|paid|unpaid|pending|done|confirmed|vegetarian|vegan|checked in|attending|absent)\b|\bno\b/i
+/** 一看就是人名：常見的姓加兩個字，或兩個大寫開頭的英文字 @param {string} c */
+const personLike = (c) => PERSON_RE.test(c) || CALLED_RE.test(c) || /^\p{Lu}[\p{Ll}'’-]+(?: \p{Lu}[\p{L}.'’-]*)+$/u.test(c)
+/** 題目，不是人名：「最想抽到的獎」「Favorite prize」 */
+const QUESTION_RE = /[?？]|獎|禮|最|想|喜歡|希望|哪|幾|嗎|多少|時間|日期|\b(?:favou?rite|prize|gift|which|how|would|will|are|do|size|preference|choice|time|date|address|number|title|team|answer)\b/i
+/** 像人名、暱稱的字，不是部門、代號、日期 @param {string} c */
+const nameish = (c) => PERSON_RE.test(c) || CALLED_RE.test(c) || /^[a-z]{2,}\d{1,3}$/i.test(c) || (!STATUS_RE.test(c) && /^@?[\p{L}][\p{L}\p{M}\p{N}\s.'’·．_-]{1,29}$/u.test(c) && !GROUP_RE.test(c) && !CODE_RE.test(c))
+/** 整欄大多是人名：有填、像名字、不是「是／否」那種一直重複的 @param {string[][]} rows 不含表頭 @param {number} i @param {boolean} [loose] 欄名已經在問名字了，同一個人留好幾次也算 */
+function namesBelow(rows, i, loose) {
+  const all = below(rows, i)
+  const has = all.filter((c) => c !== '')
+  return has.length > 0 && has.length >= all.length * 0.7 && has.filter(nameish).length >= has.length * 0.7 && (new Set(has).size * 2 > has.length || (!!loose && (has.length < 3 || new Set(has).size > 1 || personLike(has[0]))))
+}
+/** 整欄都是日期時間 @param {string[][]} rows 不含表頭 @param {number} i */
+const whenBelow = (rows, i) => { const has = below(rows, i).filter((c) => c !== ''); return has.length > 0 && has.filter(isWhen).length >= has.length * 0.9 }
+/** 欄名和它下面一定會是的內容。兩個都對得上，第一列就是標題 @type {[RegExp, (c: string) => boolean][]} */
+const TYPED = [
+  [/(時間|日期|時間戳記?|生日|出生年月日)$|\b(time|date|timestamp|birthday|submitted(?: at)?)$/i, isWhen],
+  [/(郵件|信箱|郵件地址|郵件信箱)$|\be-?mail(?: address)?$/i, (c) => /^[^\s@]+@[^\s@]+$/.test(c)],
+  [/(電話|手機|電話號碼|手機號碼)$|\b(phone|mobile|cell)(?: number)?$/i, (c) => /^[\d() +-]{7,}$/.test(c)],
+]
+/**
+ * 第一列已經有一個人的資料：「王小明、請填寫您的姓名」是第一個人和他的備註，不是標題。
+ * 認錯他就永遠抽不到，還會改抽備註那一欄（2026-12-25）
+ * @param {string[][]} rows
+ */
+function hasPerson(rows) {
+  const row = rows[0]
+  const rest = rows.slice(1, 120).filter((r) => r.join('\t') !== row.join('\t'))
+  /** 這一欄下面有幾成一看就是人名 @param {number} i */
+  const share = (i) => { const has = below(rest, i).filter((c) => c !== ''); return has.filter(personLike).length / Math.max(below(rest, i).length, 1) }
+  const asked = row.map((c, i) => (asksName(c) ? i : -1)).filter((i) => i >= 0)
+  return row.some((c, j) => {
+    if (c === '' || headerLike(c) || asksName(c) || isSomeoneElse(c) || QUESTION_RE.test(c)) return false
+    if (isWhen(c) || DATA_RE.test(c) || (personLike(c) && (!rest.length || share(j) >= 0.5))) return true
+    if (!nameish(c) || !namesBelow(rest, j, true)) return false
+    // 兩欄都像名字：哪一欄比較像人，另一欄就是備註；分不出來時只信「請問您的姓名」這種問句
+    const best = Math.max(0, ...asked.map(share))
+    return share(j) === best ? !asked.some((i) => (isAsked(row[i]) || isHeaderWord(row[i])) && namesBelow(rest, i, true)) : share(j) > best
+  })
+}
+/** 表單自己的欄名：沒有人會在備註寫「時間戳記」 */
+const FORM_LABEL = /^(?:時間戳記?|填表時間|填答時間|提交時間|送出時間|作答時間|回覆時間|開始時間|完成時間|電子郵件地址|timestamp|submitted(?: at)?|submission (?:date|time)|start time|completion time|email address)$/i
+/** 欄名去掉括號、星號、問號 @param {string} c */
+const labelOf = (c) => cleanCell(c.slice(0, 200)).replace(/[(（[【].*$|[?？*＊\s]+$/g, '')
+/** 「時間戳記」下面真的是日期時間 @param {string[]} row @param {string[][]} rest */
+const isFormRow = (row, rest) => row.some((c, i) => FORM_LABEL.test(labelOf(c)) && TYPED.some(([name, is]) => { const has = below(rest, i).filter((x) => x !== ''); return name.test(labelOf(c)) && has.length > 0 && (is(has[0]) || has.filter(is).length >= has.length * 0.8) }))
+/**
+ * 第一列是表單、表格的標題，但是單看字認不準的：
+ *   - 「請填姓名」「確認姓名」：下面整欄是人名
+ *   - 「時間戳記」「電子郵件地址」：下面整欄是日期時間、信箱
+ * 同一列已經有別人的資料（人名、日期、信箱、員編、部門）就是第一個人，不是標題
+ * @param {string[][]} rows
+ */
+function formHeader(rows) {
+  const row = rows[0]
+  const rest = rows.slice(1, 120).filter((r) => r.join('\t') !== row.join('\t')) // 同一張表貼兩次
+  if (!rest.length) return false
+  if (isFormRow(row, rest)) return true
+  if (row.some((c) => isWhen(c) || (!headerLike(c) && !asksName(c) && (DATA_RE.test(c) || PERSON_RE.test(c) || CALLED_RE.test(c) || GROUP_RE.test(c))))) return false
+  const person = hasPerson(rows)
+  return row.some((c, i) => {
+    if (row.length === 1 && /^(全名|本名|真名)$|^(?!(full|employee|student|member|guest|participant|attendee|customer)_name$).*_/.test(headerText(c))) return false // 只有一欄時也可能是暱稱、帳號
+    if (asksName(c)) return !person && namesBelow(rest, i, true)
+    const has = below(rest, i).filter((x) => x !== '')
+    const label = labelOf(c)
+    return !person && !REMARK_CJK.test(label) && !/^(no|without|missing|needs?|wrong|same|check|bad|invalid)\b/i.test(label) && TYPED.some(([name, is]) => name.test(label) && has.length > 0 && has.filter(is).length >= has.length * 0.8)
+  })
+}
+
+/** 一欄都是題目（破冰問題、問題籤）：第一題是「What is your name?」也是要抽的，不是欄名 @param {string[][]} rows */
+export const isQuestionList = (rows) => { const q = rows.slice(0, 60).filter((r) => r.length === 1 && /[?？]\s*$/.test(r[0])).length; return q > 1 && q >= Math.min(rows.length, 60) * 0.4 }
+
 /**
  * 表頭在第幾列，沒有回 -1。Excel 的名單常在表頭上面放一兩列標題，以前只看第一列，
  * 「2026 尾牙抽獎名單」和「姓名」就變成可以抽的人（2026-12-25）
  * @param {string[][]} rows 去掉空白列之後
  */
 function headerRow(rows) {
-  if (rows[0]?.some(isSureName)) return 0
+  if (!rows[0]) return -1
+  if (isQuestionList(rows)) return -1
+  if (rows[0].some((c) => isSureName(c) && (rows[0].length === 1 || asksName(c) === 0 || isPlainSure(c)))) return 0
+  if (formHeader(rows)) return 0
+  // 「Player、LINE 暱稱」：有一格本來就認得是欄名時，旁邊要真的一看就是人名才算
+  const person = rows[0].length > 1 && rows[0].some((c) => asksName(c) > 0) && hasPerson(rows) && (!rows[0].some((c) => asksName(c) === 1 && isHeaderWord(c) && !/[請您你妳?？]/.test(c)) || rows[0].some((c) => personLike(c) && !headerLike(c) && !asksName(c)))
   for (let k = 1; k < Math.min(rows.length, 5); k++) {
     const cells = filled(rows[k])
     // 上面已經有好幾格的人了：整列都是欄名，或第一格和另一格是欄名（「班別、姓名、桌號、T恤尺寸」）才算，「林怡、學員、姓名」是備註欄寫著姓名的人
     const field = (/** @type {string} */ c) => isHeaderCell(c) || MORE_HEADER.test(headerText(c))
     const many = rows.slice(0, k).some((r) => filled(r).length > 1 && !isTitleRow(r, rows[k].length))
-    const sure = cells.length === 1 ? isPlainName(cells[0]) : cells.some(isSureName) && (many ? cells.every(headerLike) || (field(cells[0]) && cells.filter(field).length >= 2) : cells.filter(headerLike).length >= 2)
-    if (sure) return k
+    const sure = cells.length === 1 ? isPlainName(cells[0]) || (asksName(cells[0]) === 2 && rows.slice(0, k).every((r) => isTitleRow(r, rows[k].length))) : cells.some(isSureName) && (many ? cells.every(headerLike) || (field(cells[0]) && cells.filter(field).length >= 2) : cells.filter(headerLike).length >= 2)
+    if (sure || (rows.slice(0, k).every((r) => isTitleRow(r, rows[k].length)) && formHeader(rows.slice(k)))) return k
   }
-  return looksLikeHeader(rows) ? 0 : -1
+  return !person && looksLikeHeader(rows) ? 0 : -1
 }
 
 /** 一看就是資料的格子：常見的姓加兩個字、Email、員編、電話 */
@@ -161,7 +330,7 @@ const CALLED_RE = /^[陳林黃張李王吳劉蔡楊許鄭謝郭洪邱曾廖賴�
 /** 員編、電話、Email */
 const CODE_RE = /^[a-z]{0,3}[- ]?\d+$|^[\d() +-]{7,}$|^[^@\s]+@[^@\s]+$/i
 /** 指人的欄名。單獨看不算表頭：「員工」「會員」也是身分欄的資料 @param {unknown} cell */
-const isPersonHeader = (cell) => /^(本名|中文|花名|學員|夥伴|玩家|代表|校友|學生|員工|同仁|同學|會員|人員|成員|組員|隊員|來賓|貴賓|聯絡人|參加者|參加人|與會者|出席者|出席人|報名者|報名人|得獎者|得獎人|中獎人|participants?|employees?|members?|guests?|attendees?|students?)$/.test(headerText(cell))
+const isPersonHeader = (cell) => /^(本名|中文|花名|學員|夥伴|玩家|代表|校友|學生|員工|同仁|同學|會員|人員|成員|組員|隊員|來賓|貴賓|聯絡人|參加者|參加人|與會者|出席者|出席人|報名者|報名人|參賽者|得獎者|得獎人|中獎人|participants?|employees?|members?|guests?|attendees?|students?)$/.test(headerText(cell))
 /** 旁邊還有別的欄時，「提名者」「領獎人」「社員」也是指人的欄名；只有一欄時不算，「抽獎達人」是暱稱 @param {string} cell */
 const isPersonColumn = (cell) => { const c = headerText(cell); return isPersonHeader(c) || (/^[㐀-鿿]{1,3}(者|人|員|對象)$/.test(c) && !PERSON_RE.test(c)) }
 /** 別的欄名：單獨出現看不出是表頭，整列都是欄名時才算數 */
@@ -169,29 +338,50 @@ const MORE_HEADER = /^(班別|桌次|桌號|隊名|處別|科別|社團|名次|�
 /** @param {string} cell */
 const headerLike = (cell) => isHeaderCell(cell) || isPersonColumn(cell) || MORE_HEADER.test(headerText(cell))
 /** 寫著「名稱」「帳號」但不是人：部門名稱、公司名稱、員工帳號 @param {string} cell */
-const isOrgName = (cell) => /^(公司|廠商|部門|單位|班級|組別|分組|科系|學校|課程|活動|獎品|商品|產品|門市|店|隊伍|社團)名稱$|^員工帳號$/.test(headerText(cell))
+const isOrgName = (cell) => /^(公司|廠商|部門|單位|班級|組別|分組|科系|學校|課程|活動|獎品|商品|產品|門市|店|隊伍|社團)名稱$|^員工帳號$/.test(headerText(cell)) || ORG_NAME.test(headerText(cell))
 /** 名單是廠商、公司時，這幾欄只是窗口：「廠商名稱、聯絡人」抽的是廠商 @param {string} cell */
 const isContact = (cell) => /^(聯絡人|連絡人|聯絡窗口|代表|代表人|負責人|承辦人|窗口)$/.test(headerText(cell))
 /** 表單匯出的「請填寫姓名」。備註欄也會這樣寫，所以只在單欄的第一行、或已經確定是表頭時看 @param {string} cell */
-const isPrompt = (cell) => /^請(填寫|輸入|填入|留下)(您的|你的)?(中文|真實)?(姓名|名字|暱稱|帳號|名稱)$/.test(headerText(cell))
+const isPrompt = (cell) => /^請(填|填寫|輸入|填入|留下)(您的|你的)?(中文|真實)?(姓名|名字|暱稱|帳號|名稱)$/.test(headerText(cell))
+/** 題目問的是別人：「推薦人姓名」「緊急聯絡人姓名」，有自己的姓名欄時不抽這一欄 @param {string} cell */
+const isSomeoneElse = (cell) => /(推薦|推荐|介紹|攜伴|同桌|親友|伴侶|聯絡|連絡|家長|監護|主管|同行|陪同|眷屬|配偶|代填|填表|代理|代領)(人|者|友人|親友|朋友|同事)?的?(中文|英文|真實)?(姓名|名字|大名|全名)/.test(headerText(cell)) || /\b(referr\w*|emergency|manager|supervisor|parent|guardian|spouse|contact|companion|plus one)\b/i.test(String(cell))
 /** @param {string} cell */
 const isOtherName = (cell) => /(英文名|中文名)$/.test(headerText(cell))
 /**
  * 名字在表頭的哪一欄；看不出來回 -1。由左到右第一個像人名的欄（姓名、暱稱、帳號），再來是「員工」「參加者」、「英文名」，
- * 最後才是「部門名稱」：「部門名稱、姓名」以前抽到部門（2026-12-25）
+ * 最後才是「部門名稱」：「部門名稱、姓名」以前抽到部門（2026-12-25）。
+ * 給了 rows 會先略過下面整欄空白、整欄都一樣（Microsoft Forms 的「名稱」全是 anonymous）、或整欄是日期時間的
  * @param {string[]} header
+ * @param {string[][]} [rows] 表頭以外的列
  */
-export function nameColOf(header) {
+export function nameColOf(header, rows = []) {
   const vendor = header.some((c) => /^(公司|廠商|店家|商家|攤商)名稱$/.test(headerText(c)))
-  for (const is of [(/** @type {string} */ c) => (isNameHeader(c) && !isOrgName(c) && !isOtherName(c)) || isPrompt(c), (/** @type {string} */ c) => isPersonColumn(c) && !isContact(c), isOtherName, vendor ? isNameHeader : isPersonColumn, isNameHeader, isPersonColumn]) {
-    const i = header.findIndex(is)
-    if (i >= 0) return i
+  /** @param {string} c */
+  const own = (c) => (isNameHeader(c) && !isOrgName(c) && !isOtherName(c)) || isPrompt(c) || (asksName(c) > 0 && /^\s*(?:中文|真實)?(?:姓名|名字)\s*[,，;；。]/.test(c)) // 「姓名，請勿填暱稱」
+  const data = rows.slice(0, 120).filter((r) => r.join('\t') !== header.join('\t'))
+  const has = header.map((_, i) => below(data, i).filter((c) => c !== ''))
+  const useful = header.map((_, i) => has[i].length > 0 && has[i].filter((c) => /^(anonymous|匿名)$/i.test(c)).length * 2 < has[i].length && !whenBelow(data, i))
+  const real = (/** @type {string} */ c) => own(c) && (isRealName(c) || isPrompt(c)) && !isSomeoneElse(c)
+  const asks = (/** @type {string} */ c, /** @type {number} */ i) => asksName(c) > 0 && namesBelow(data, i, true)
+  const order = [own, (/** @type {string} */ c, /** @type {number} */ i) => asks(c, i) && !isSomeoneElse(c), asks,
+    (/** @type {string} */ c) => isPersonColumn(c) && !isContact(c), isOtherName, vendor ? isNameHeader : isPersonColumn, isNameHeader, isPersonColumn]
+  for (const ok of rows.length ? [(/** @type {number} */ i) => useful[i], () => true] : [() => true]) {
+    for (const is of order) {
+      const i = header.findIndex((c, k) => ok(k) && is(c, k))
+      if (i < 0) continue
+      // 「推薦人姓名、請問您的姓名」：先看到的是別人的名字，旁邊有自己的就換過去
+      const mine = isSomeoneElse(header[i]) ? header.findIndex((c, k) => ok(k) && !/暱稱|綽號|nick/i.test(c) && (real(c) || (asks(c, k) && !isSomeoneElse(c)))) : -1
+      if (mine >= 0) return mine
+      // Microsoft Forms 的「名稱」大多空白，旁邊「請問您的姓名」才有填
+      const fuller = has[i].length * 2 < data.length ? header.findIndex((c, k) => k !== i && ok(k) && isAsked(c) && !isSomeoneElse(c) && !/暱稱|帳號|nick|user ?name|account/i.test(c) && has[k].length * 2 >= data.length) : -1
+      return fuller >= 0 ? fuller : i
+    }
   }
   return -1
 }
 
-/** 資料中間又出現一次的表頭：每一格都是欄名，而且有「姓名」「Name」。備註欄寫著「姓名」的那一列是人 @param {string[]} r */
-const isHeaderAgain = (r) => /[姓名]|name/i.test(r.join()) && r.some(isPlainName) && filled(r).every(headerLike)
+/** 資料中間又出現一次的表頭：每一格都是欄名，而且有「姓名」「Name」。備註欄寫著「姓名」的那一列是人 @param {string[]} r @param {string[]} [next] 下一列 */
+const isHeaderAgain = (r, next) => (/[姓名]|name/i.test(r.join()) && r.some(isPlainName) && filled(r).every(headerLike)) || (!!next && /[名稱]|name/i.test(r.join()) && r.some((c) => asksName(c) > 0 || isPlainName(c)) && isFormRow(r, [next]))
 /**
  * 兩張表接著貼：中間的表頭、表頭上面那一列「…名單」都不是人；第二張表欄位順序不一樣時，照它自己的表頭把每一欄搬到第一張表的位置，
  * 第一張表沒有的欄接在後面
@@ -201,14 +391,14 @@ const isHeaderAgain = (r) => /[姓名]|name/i.test(r.join()) && r.some(isPlainNa
  */
 function dropRepeated(rows, header, titles) {
   const raw = header.join('\t')
-  const col = Math.max(nameColOf(header), 0)
-  const named = header.some(isSureName) || header.some(isPersonHeader)
+  const col = Math.max(nameColOf(header, rows), 0)
+  const named = header.some((c) => isSureName(c) || isPersonHeader(c) || asksName(c) > 0)
   /** @type {number[] | null} */
   let from = null
   /** @type {string[][]} */
   const out = []
-  for (const r of rows) {
-    if ((named && r.join('\t') === raw) || isHeaderAgain(r)) {
+  for (const [k, r] of rows.entries()) {
+    if ((named && r.join('\t') === raw) || isHeaderAgain(r, rows[k + 1])) {
       const last = out[out.length - 1]
       if (last && filled(last).length === 1 && /名單|名冊|名條|清單|總表|一覽/.test(filled(last)[0])) titles.push(filled(/** @type {string[]} */ (out.pop()))[0])
       titles.push(filled(r)[0])
@@ -246,7 +436,7 @@ function looksLikeHeader(rows) {
   if (row.length === 1 && isPrompt(row[0])) return true
   const again = (/** @type {number} */ i) => rows.some((r, k) => k > 0 && cleanCell(r[i]) === cleanCell(row[i]) && r.join('\t') !== twice)
   // 只有一欄、第一行是「參加者」「員工」，下面大多是人名。「老師、學生、家長」是抽身分，不是表頭
-  if (row.length === 1 && isPersonHeader(row[0])) return !again(0) && (/^(參加|與會|出席|報名|得獎|中獎|participant|attendee|guest)/.test(headerText(row[0])) || rows.filter((r) => PERSON_RE.test(r[0])).length * 2 >= rows.length - 1)
+  if (row.length === 1 && isPersonHeader(row[0])) return !again(0) && (/^(參加|參賽|與會|出席|報名|得獎|中獎|participant|attendee|guest)/.test(headerText(row[0])) || rows.filter((r) => PERSON_RE.test(r[0])).length * 2 >= rows.length - 1)
   // 「員工、工作單位」「學生、家長電話」：第一格指人、其他格的結尾是欄名
   if (row.length > 1 && isPersonColumn(row[0]) && !again(0) && row.slice(1).some((c) => HEADER_CJK.some((w) => headerText(c).endsWith(w)))) return true
   // 「名次、得獎者、獎金」「社團、隊員」
@@ -255,7 +445,7 @@ function looksLikeHeader(rows) {
   if (row.some(isSureName)) return true
   if (row.some((c) => DATA_RE.test(c) || (PERSON_RE.test(c) && !isHeaderCell(c)))) return false
   // 「Alex, Student」：身分欄的資料
-  if (/^students?$/.test(headerText(row[1] ?? '')) && row.filter(isHeaderCell).length === 1) return false
+  if (row.slice(1).some((c) => /^students?$/.test(headerText(c))) && row.filter(isHeaderCell).length === 1) return false
   return row.some((c, i) => isHeaderCell(c) && !again(i))
 }
 
@@ -427,7 +617,8 @@ export function parse(input, opts = {}) {
       mode = 'lines'
       rows = []
       for (const l of lines) {
-        if (/[、，]/.test(l)) for (const t of l.split(/[、，]/)) rows.push([t])
+        // 第一行是題目：「1、姓名」「您的姓名（不會公開，僅供抽獎）」不拆成好幾個人
+        if (/[、，]/.test(l) && !(nonEmpty.indexOf(l) < 3 && asksName(l))) for (const t of l.split(/[、，]/)) rows.push([t])
         else rows.push([l])
       }
     }
@@ -448,7 +639,7 @@ export function parse(input, opts = {}) {
     if (at >= 0 || headerOpt === true) {
       const above = rows.splice(0, Math.max(at, 0) + 1)
       const head = /** @type {string[]} */ (above.pop())
-      const col = Math.max(nameColOf(head), 0)
+      const col = Math.max(nameColOf(head, rows), 0)
       header = head
       // 表頭上面看起來是人的（自己先打幾個人、下面再貼表格）留在名單裡；只有一格有字就是名字，放到名字那一欄
       const own = above.filter((r) => !isTitleRow(r, head.length) || (titles.push(filled(r)[0]), false))
@@ -486,9 +677,15 @@ export function parse(input, opts = {}) {
   let nameCol = 0
   if (typeof opts.nameCol === 'number' && opts.nameCol >= 0 && opts.nameCol < colCount) {
     nameCol = Math.floor(opts.nameCol)
-  } else if (header) {
-    const hi = nameColOf(header)
+  } else {
+    const hi = header ? nameColOf(header, rows) : -1
     if (hi >= 0) nameCol = hi
+    else if (whenBelow(rows, 0)) {
+      // 看不出名字在哪一欄，第一欄又整欄是日期時間（表單的時間戳記）：那不會是人，換成像人名的那一欄
+      const cols = Array.from({ length: colCount }, (_, i) => i)
+      const i = cols.findIndex((k) => namesBelow(rows, k))
+      nameCol = Math.max(i >= 0 ? i : cols.findIndex((k) => !whenBelow(rows, k) && below(rows, k).some((c) => c !== '')), 0)
+    }
   }
 
   /** @type {Person[]} */

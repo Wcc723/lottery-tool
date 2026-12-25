@@ -19,7 +19,7 @@
 //   …動畫從 plan.from 轉到 plan.to，花 plan.duration 毫秒…
 //   const entry = finishSpin(state, plan, new Date())
 import { float, int, pickWeighted } from '../../lib/rng.mjs'
-import { parse as parseNames, toInt } from '../../lib/names.mjs'
+import { asksName, isQuestionList, parse as parseNames, toInt } from '../../lib/names.mjs'
 import { PALETTE_ORDER, isToneKey } from '../../lib/palette.mjs'
 import { fmtDateTime } from '../../lib/format.mjs'
 
@@ -493,7 +493,10 @@ export function readBulk(text) {
     let col = 0
     const head = rows[0].filter((c) => c !== '')
     const nameAt = rows[0].findIndex((c) => NAME_HEADER_RE.test(c))
-    if (nameAt >= 0 || (head.length > 0 && head.every((c) => NAME_HEADER_RE.test(c) || OTHER_HEADER_RE.test(c)))) {
+    // 表單的回應：「時間戳記、請問您的姓名」。欄名和名字在哪一欄跟首頁讀得一樣，不把填表時間放上轉盤（2026-12-25）
+    const form = parseNames(text)
+    if (nameAt < 0 && (form.nameCol > 0 || (form.header && asksName(form.header[0])))) cells = form.people.map((p) => p.name)
+    else if (nameAt >= 0 || (head.length > 0 && head.every((c) => NAME_HEADER_RE.test(c) || OTHER_HEADER_RE.test(c)))) {
       rows = rows.slice(1)
       col = Math.max(0, nameAt)
       cells = rows.map((row) => row[col] ?? '')
@@ -509,6 +512,8 @@ export function readBulk(text) {
       }
     }
   } else {
+    // 只有一欄、第一行就是「請問您的姓名？」這種題目：不放上轉盤。「姓名、興趣、家鄉」是拿來轉的題目，照舊都放
+    if (r.mode === 'lines' && rows.length > 1 && asksName(rows[0][0]) === 2 && !isQuestionList(rows)) rows = rows.slice(1)
     for (const row of rows) for (const c of row) cells.push(...(r.mode === 'lines' ? c.split(',') : [c]))
   }
   const make = (/** @type {string[]} */ list) => {

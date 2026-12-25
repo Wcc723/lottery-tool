@@ -88,7 +88,7 @@ export function columnNote(parsed, show) {
 export function skippedRows(parsed) {
   if (!parsed) return { titles: null, header: null }
   const p = preview(parsed.titles, 2)
-  const h = parsed.header && parsed.columns.length > 1 && !parsed.joined && nameColOf(parsed.header) < 0 ? parsed.header.find((c) => c !== '') : null
+  const h = parsed.header && parsed.columns.length > 1 && !parsed.joined && nameColOf(parsed.header, parsed.rows) < 0 ? parsed.header.find((c) => c !== '') : null
   return { titles: p.shown.length ? { n: parsed.titles.length, names: p.shown, more: p.more } : null, header: h ?? null }
 }
 
