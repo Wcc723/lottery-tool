@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { CHECKS, runAudit } from './index.mjs'
 import { liveSite, previewSite, rootEnSite, skeletonSite } from './fixture.mjs'
 
-test('J1 到 J34 加 J36 每條剛好登記一次（J35 是 src-scan.test.mjs）', () => {
+test('J1 到 J34 加 J36、J37 每條剛好登記一次（J35 是 src-scan.test.mjs）', () => {
   const ids = CHECKS.map((c) => c.id)
-  assert.deepEqual(ids, [...Array.from({ length: 34 }, (_, i) => `J${i + 1}`), 'J36'])
+  assert.deepEqual(ids, [...Array.from({ length: 34 }, (_, i) => `J${i + 1}`), 'J36', 'J37'])
 })
 
 test('三個 stage 的基準網站全部通過', () => {

@@ -1,7 +1,8 @@
 // audit 的檢查清單（多語版型規格 J 節）。每條是 { id, stages, run(ctx) }，run 回錯誤訊息陣列，或 { errors, warnings }。
 // stages 是這條要跑的 stage；J35 是單元測試（scripts/audit/src-scan.test.mjs），不在這裡。J36 是頁尾工具組（主站首頁規格 J.2）。
+// J37 是這支工具加的：舊 iPhone 讀不進去的寫法。
 import { checkDemo, checkPreviewGuard, checkRoute, checkSuperset } from './config-checks.mjs'
-import { checkArtifacts, checkMachineFiles, checkPaths } from './files-checks.mjs'
+import { checkArtifacts, checkMachineFiles, checkOldSafari, checkPaths } from './files-checks.mjs'
 import { checkForeign, checkLangDir, checkScriptOfPages } from './lang-checks.mjs'
 import { checkCanonical, checkJsonLd, checkOg, checkRobots, checkTitles } from './head-checks.mjs'
 import { checkHreflangReciprocity, checkHreflangTargets, checkHreflangValues } from './hreflang-checks.mjs'
@@ -50,6 +51,7 @@ export const CHECKS = [
   { id: 'J33', stages: ALL, run: checkReviewedNote },
   { id: 'J34', stages: ALL, run: checkPreviewGuard },
   { id: 'J36', stages: ALL, run: checkSiteTools },
+  { id: 'J37', stages: ALL, run: checkOldSafari },
 ]
 
 /** 跑這個 stage 該跑的每一條；某條自己丟錯也算失敗，不讓它默默跳過 */

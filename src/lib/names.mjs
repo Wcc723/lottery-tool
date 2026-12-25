@@ -202,7 +202,7 @@ const isPlainSure = (cell) => { const c = headerText(cell); return isCjk(c) ? /^
 const isPlainName = (cell) => /^(姓名|名字|中文姓名|英文姓名|員工姓名|學生姓名|(full |employee |student )?names?)$/.test(headerText(cell))
 
 /** 活動、名單的標題才會有的字。公司名稱要寫到「有限公司」：只寫「大同」分不出是標題還是人 */
-const TITLE_RE = /名單|名冊|名條|清單|總表|一覽|抽獎|摸彩|尾牙|春酒|晚會|活動|聚餐|餐敘|年會|大會|旅遊|報名|簽到|出席|參加|製表|日期|時間|人數|有限公司|年度|學年|(?<![a-z\d_])20\d\d(?!\d)|\b(raffle|roster|list|party|giveaway|drawing|attendees|participants|employees|entries|sign[- ]?(up|in)|date)\b/i
+const TITLE_RE = /名單|名冊|名條|清單|總表|一覽|抽獎|摸彩|尾牙|春酒|晚會|活動|聚餐|餐敘|年會|大會|旅遊|報名|簽到|出席|參加|製表|日期|時間|人數|有限公司|年度|學年|(?:^|[^a-z\d_])20\d\d(?!\d)|\b(raffle|roster|list|party|giveaway|drawing|attendees|participants|employees|entries|sign[- ]?(up|in)|date)\b/i
 /** 合併儲存格的標題：單位的名字 */
 const ORG_RE = /(集團|公司|企業|醫院|診所|學校|大學|國小|國中|高中|工會|協會|基金會|委員會|福委會|中心)$|\b(inc|corp|llc|ltd|company|school|church|club)\.?$/i
 /** @param {string[]} r */

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { checkArtifacts, checkMachineFiles, checkPaths } from './files-checks.mjs'
+import { checkArtifacts, checkMachineFiles, checkOldSafari, checkPaths } from './files-checks.mjs'
 import { SLUG, liveSite, mutate, previewSite, rootEnSite, skeletonSite } from './fixture.mjs'
 
 const has = (list, id) => list.some((m) => m.startsWith(`${id}：`))
@@ -61,4 +61,12 @@ test('J3：根語系是 en 時，/<slug>/en/ 是別名，不能有資料夾也�
   assert.ok(checkArtifacts(withFile(site, `${SLUG}/en/index.html`, site.dist.get(`${SLUG}/index.html`))).some((m) => m.includes(`${SLUG}/en/`)))
   const alias = mutate(site, `${SLUG}/de/index.html`, (h) => h.replace('</main>', `<a href="https://www.casper.tw/${SLUG}/en/about/">x</a></main>`))
   assert.ok(checkArtifacts(alias).some((m) => m.includes('根語系別名')))
+})
+
+test('J37：送出去的程式不能有往回看的正規式（舊 iPhone 整站沒反應）；別的正規式不擋', () => {
+  const site = skeletonSite(), js = (text) => checkOldSafari(withFile(site, `${SLUG}/assets/a.js`, text))
+  assert.deepEqual(checkOldSafari(site.ctx), [])
+  for (const bad of ['const a=/(?<!\\d)20/', 'new RegExp("(?<=[a-z])x")', 'function f(){return /(?<![a-z])ue/g}']) assert.ok(has(js(bad), 'J37'), bad)
+  for (const ok of ['/(?:^|[^a-z])20(?!\\d)/', '/(?=x)y/', '/(?<year>\\d+)/']) assert.deepEqual(js(ok), [], ok)
+  assert.ok(has(checkOldSafari(withFile(site, `${SLUG}/x/index.html`, '<script>/(?<!a)b/</script>')), 'J37'))
 })

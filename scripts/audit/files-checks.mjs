@@ -1,4 +1,4 @@
-// 檔案類的檢查：J2 機器檔、J3 產物對 plan 與未發布的不留痕跡、J27 路徑格式。
+// 檔案類的檢查：J2 機器檔、J3 產物對 plan 與未發布的不留痕跡、J27 路徑格式、J37 舊 iPhone 讀不進去的寫法。
 import { LOCALES } from '../../src/shared/shell/i18n/locales.mjs'
 import { isLocaleLikeSegment } from '../../src/shared/shell/i18n/urls.mjs'
 import { MESSAGES_DIR } from '../i18n/plan.mjs'
@@ -50,6 +50,14 @@ export function checkArtifacts(ctx) {
   }
   return out
 }
+
+/**
+ * J37（抽獎大師加的，範本沒有）：送出去的程式不能有往回看的正規式 (?<=、(?<!。iOS 16.3 以前的 Safari 不認得，整個檔讀不進去，
+ * 寫在沒執行到的函式裡也一樣：看得到字，按什麼都沒反應（2026-12-25 全站 11 頁）。看的是 dist，套件帶進來的也擋得到
+ */
+export const checkOldSafari = ({ dist }) => [...dist]
+  .filter(([rel, text]) => text !== null && /\.(m?js|html)$/.test(rel) && /\(\?<[=!]/.test(text))
+  .map(([rel, text]) => `J37：${rel} 有往回看的正規式（${text.slice(Math.max(0, text.search(/\(\?<[=!]/) - 20)).slice(0, 60)}）：iOS 16.3 以前整站沒反應，改用 (?:^|[^…]) 或自己看前一個字`)
 
 /** J27：頁面所在目錄每一段都是小寫英數與單一連字號；子頁第一段不像語系代碼；所有路徑都沒有非 ASCII 字元 */
 export function checkPaths({ files, pages }) {
