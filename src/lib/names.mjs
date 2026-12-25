@@ -260,6 +260,26 @@ function looksLikeHeader(rows) {
 }
 
 /**
+ * 每行用全形逗號隔開、看得出是「姓名，部門」的表格 → 一行一位；看不出來回 null（每一段都當名字，照舊）。
+ * 以前每個部門都變成參加者（2026-12-25）。只收有把握的：有一欄大多是部門，其他欄是部門或編號；
+ * 「王小明，李小華」是兩個人，「阿傑，Mia88」也是
+ * @param {string[]} lines 有字的行
+ * @returns {string[][] | null}
+ */
+function commaTable(lines) {
+  if (lines.length < 2 || lines.some((l) => /[、\t]/.test(l))) return null
+  const rows = lines.map((l) => l.split('，').map((c) => c.trim()))
+  const width = Math.max(...rows.map((r) => r.length))
+  if (width < 2 || rows.filter((r) => r.length === width).length < rows.length * 0.8) return null
+  if (rows[0].length > 1 && rows[0].every(headerLike) && nameColOf(rows[0]) >= 0) return rows
+  /** 這一欄大多是這種 @param {number} i @param {(c: string) => boolean} is */
+  const mostly = (i, is) => rows.filter((r) => is(r[i] ?? '')).length >= rows.length * 0.8
+  const group = (/** @type {string} */ c) => GROUP_RE.test(c) && !CALLED_RE.test(c)
+  const rest = Array.from({ length: width - 1 }, (_, i) => i + 1)
+  return !mostly(0, group) && rest.some((i) => mostly(i, group)) && rest.every((i) => mostly(i, (c) => c === '' || group(c) || CODE_RE.test(c))) ? rows : null
+}
+
+/**
  * RFC 4180 的解析，分隔字可以換。引號沒關上回 null
  * @param {string} text
  * @param {string} delim
@@ -400,6 +420,9 @@ export function parse(input, opts = {}) {
     if (withComma >= Math.ceil(nonEmpty.length / 2)) {
       mode = 'csv'
       rows = delimited(text, ',', true) || delimited(text, ',', false) || []
+    } else if (commaTable(nonEmpty)) {
+      mode = 'csv'
+      rows = /** @type {string[][]} */ (commaTable(nonEmpty))
     } else {
       mode = 'lines'
       rows = []
