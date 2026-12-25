@@ -38,6 +38,7 @@
  */
 
 /** @typedef {{ account: string, text: string, time: string, reply: boolean }} RawRecord */
+/** @typedef {{ records: RawRecord[], posts: RawRecord[] }} Parsed 留言，和略過的貼文原文 */
 /** @typedef {{ ok: boolean, time?: string | null, reply?: boolean, count?: number, likeOnly?: boolean }} MetaScan */
 /** @typedef {{ re: RegExp, kind: string }} Token */
 
@@ -249,12 +250,17 @@ const IG_NOISE_RE = [
 ]
 const TH_NOISE = setOf(['翻譯', 'translate', '查看翻譯', 'see translation', '已編輯', 'edited', '已轉發', 'reposted', '釘選', 'pinned', '追蹤', 'follow', '讚', 'like', '轉發', 'repost', '分享', 'share'])
 const TH_HEADER = setOf(['回覆', 'replies', '查看動態', 'view activity', '活動', 'activity', '熱門', 'top', '最新', 'recent', '相關串文', 'related threads'])
+const TH_NAV = setOf(['首頁', '搜尋', '通知', '建立', '個人檔案', 'home', 'search', 'notifications', 'create', 'profile'])
 const TH_BADGE = setOf(['作者', 'author', '創作者', 'creator'])
 const FB_NOISE = setOf([
   '留言', 'comment', 'comments', '查看更多', 'see more', '影片', 'video', '群組', 'groups', '遊戲', 'gaming', '選單', 'menu',
   '你的捷徑', 'your shortcuts', '搜尋 facebook', 'search facebook', '查看翻譯', 'see translation', '隱藏', 'hide', '所有心情：', 'all reactions:',
 ])
 const FB_SORT = setOf(['最相關', '所有留言', '最新', '最熱門留言', 'most relevant', 'all comments', 'newest', 'top comments'])
+/** 貼文和留言中間那一段才有的字 */
+const FB_POST_RES = [/^(?:讚\s*)?留言(?:\s*分享)?$|^(?:like\s*)?comment(?:\s*share)?$/, /^(?:所有心情|all reactions)/, /則留言$|^[\d,.]+ ?[km]? comments?$/, /次分享$|^[\d,.]+ ?[km]? shares?$|^(?:分享|share)$/]
+/** 這一段是貼文下面那一排：至少有兩種（一則留言裡可能剛好有一行「留言」或「12 則留言」） @param {Line[]} part */
+const isFbPost = (part) => FB_POST_RES.filter((re) => part.some((x) => re.test(x.n))).length >= 2
 const FB_SORT_DESC = [/^優先顯示/, /^顯示所有留言/, /^show (?:friends'|all|comments)/]
 const FB_BADGE = setOf([
   '頭號粉絲', 'top fan', '作者', 'author', '管理員', 'admin', '版主', 'moderator', '新成員', 'new member',
@@ -297,7 +303,7 @@ function igRecord(seg) {
   return { account, text: textLines.join('\n').trim(), time: '', reply: false }
 }
 
-/** @param {Line[]} lines @returns {{ records: RawRecord[], skippedPost: number }} */
+/** @param {Line[]} lines @returns {Parsed} */
 function parseIg(lines) {
   const n = lines.length
   /** @type {IgClass[]} */
@@ -316,17 +322,23 @@ function parseIg(lines) {
     }
     cls[i] = { t: 'text' }
   }
-  // 貼文的作者：帳號後面接「追蹤」「Follow」
+  // 貼文的作者：帳號後面接「追蹤」「Follow」。分幾次貼時每一份都會再出現一次
+  /** @type {{ i: number, h: string }[]} */
+  const hosts = []
   for (let i = 0; i < n; i++) {
     if (cls[i].t !== 'handle') continue
     let j = i + 1
     while (j < n && (lines[j].n === '·' || lines[j].n === '•' || lines[j].n === '已驗證' || lines[j].n === 'verified')) j++
-    if (j < n && FOLLOW_WORDS[lines[j].n]) cls[i] = { t: 'header' }
+    if (j < n && FOLLOW_WORDS[lines[j].n]) { hosts.push({ i, h: /** @type {string} */ (cls[i].h) }); cls[i] = { t: 'header' } }
   }
   // 兩種版型：留言在前（帳號 / 留言 / 3 週 讚 2 個 回覆），時間在前（帳號 / 3 週，或「帳號 • 3 週」/ 留言 / 讚 2 個 / 回覆）。
   // tf 是時間在前那種的時間
   /** @type {RawRecord[]} */
   let recs = []
+  /** @type {Map<RawRecord, number>} 每一則從第幾行開始 */
+  const from = new Map()
+  /** @type {Set<RawRecord>} 同一則裡帳號出現兩次：自己的貼文（沒有「追蹤」）、共創貼文。「@自己」是標記，不算 */
+  const named = new Set()
   /** @type {IgItem[]} */
   let seg = []
   /** @type {RawRecord | null} */
@@ -345,6 +357,10 @@ function parseIg(lines) {
   /** @param {MetaScan | null} meta */
   const close = (meta) => {
     const rec = seg.length ? igRecord(seg) : null
+    if (rec) {
+      from.set(rec, lines.indexOf((seg.find((x) => x.c.t === 'handle') ?? seg[0]).line))
+      if (seg.filter((x) => x.c.t === 'handle' && x.c.h === rec.account && !/^[@＠]/.test(x.line.raw.trim())).length > 1) named.add(rec)
+    }
     seg = []
     if (rec) {
       if (tf && tf.time) rec.time = normTime(tf.time)
@@ -381,24 +397,60 @@ function parseIg(lines) {
   if (tf && seg.length > 1) close(null)
   // 貼文的說明文字：第一則有「回覆」的之前、自己沒有「回覆」的那幾段
   const first = recs.findIndex((r) => r.reply)
-  let post = 0
-  if (first > 0) {
-    recs = recs.filter((r, k) => {
-      if (k < first && !r.reply) { post++; return false }
-      return true
-    })
-  }
-  return { records: recs, skippedPost: post }
+  /** @type {RawRecord[]} */
+  const posts = []
+  /** @type {RawRecord[]} */
+  const same = []
+  // 每個「追蹤」後面第一則、同一個帳號的才是貼文；再後面的是主辦自己的回覆
+  const at0 = recs.map((r) => from.get(r) ?? 0)
+  const owned = new Set(hosts.map((x) => { const k = at0.findIndex((a) => a > x.i); return k >= 0 && at0[k] - x.i <= 8 && recs[k].account === x.h ? recs[k] : null }))
+  recs = recs.filter((r, k) => {
+    const at = at0[k]
+    const mine = !r.reply && (owned.has(r) || (first >= 0 && named.has(r)))
+    if (!mine && !(k < first && !r.reply)) return true
+    posts.push(r)
+    // 在貼文前面的，可能是第一次複製時少選到最後的「回覆」：這裡略過，後面再出現時要算
+    if (mine || !hosts.length || at >= hosts[0].i) same.push(r)
+    return false
+  })
+  return { records: recs, posts, same: same.filter((r) => r.text) }
 }
 
 // ── Threads ──────────────────────────────────────────────────────────
 
 const INLINE_TIME_RE = /^@?([a-z0-9._]{1,30})(?:\s*(?:已驗證|verified|作者|author))?(?:\s*[·•]\s*|\s+)(\S.*)$/
 
-/** @param {Line[]} lines @returns {{ records: RawRecord[], skippedPost: number }} */
+/** a 比 b 早：「3 天」比「2 小時」早、「12月20日」比「12月21日」早。看不懂的回 false @param {string} a @param {string} b */
+function older(a, b) {
+  const [x, y] = [ageOf(a), ageOf(b)]
+  if (x !== DATE || y !== DATE) return x !== null && y !== null && x > y
+  const [p, q] = [dayOf(a), dayOf(b)]
+  // 沒寫年份的跨年：「12月30日」比「1月2日」早
+  const noYear = p < 400 || q < 400
+  return p < q ? !noYear || q - p < 200 : noYear && p - q >= 200
+}
+const DATE = 6e8
+/** @type {[RegExp, number][]} 一單位是幾分鐘 */
+const UNITS = [[/^(秒|s)/i, 0], [/^(個月|月(?!\d)|mo)/i, 43200], [/^(分|m)/i, 1], [/^(小時|時|h)/i, 60], [/^(天|日|d)/i, 1440], [/^(週|周|星期|禮拜|w)/i, 10080], [/^(年(?!\d)|y)/i, 525600]]
+/** 「3 天」是幾分鐘以前；日期（12月20日、11/28/24）比「幾天前」早；看不懂的回 null @param {string} time */
+function ageOf(time) {
+  const m = /^(\d+)(.*)$/.exec(time)
+  if (!m) return null
+  if (/^\d{1,4}[-/.年月]\d/.test(time)) return DATE
+  const unit = UNITS.find(([re]) => re.test(m[2]))
+  return unit ? Number(m[1]) * unit[1] : null
+}
+/** 日期排先後用的數字；沒有年份當第 0 年 @param {string} time */
+function dayOf(time) {
+  const n = (time.match(/\d+/g) ?? []).map(Number)
+  const [y, mo, d] = n[0] > 31 ? n : n.length > 2 ? [n[2] % 100 + 2000, n[0], n[1]] : [0, n[0], n[1]]
+  return y * 400 + (mo - 1) * 31 + (d ?? 1)
+}
+
+/** @param {Line[]} lines @returns {Parsed} */
 function parseThreads(lines) {
   const n = lines.length
-  /** @type {{ t: string, h?: string, time?: string }[]} */
+  /** @type {{ t: string, h?: string, time?: string, author?: boolean }[]} */
   const cls = new Array(n)
   for (let i = 0; i < n; i++) {
     const l = lines[i]
@@ -411,7 +463,7 @@ function parseThreads(lines) {
       if (m.ok && m.time) cls[i] = { t: 'time', time: m.time }
       else {
         const h = handleInfo(l.n)
-        cls[i] = h ? { t: 'handle', h: h.handle } : { t: 'text' }
+        cls[i] = h ? { t: 'handle', h: h.handle, author: h.author } : { t: 'text' }
       }
     }
   }
@@ -437,9 +489,34 @@ function parseThreads(lines) {
   if (anchors.length) {
     for (let i = anchors[0].i + 1; i < n; i++) if (cls[i].t === 'header') { header = i; break }
   }
+  // 「回覆／查看動態」前面最後一則是貼文，再前面是上一層的貼文，都不算留言。
+  // 但是第一次只複製到回覆、第二次才整頁複製時，前面那些是真的回覆：以前整批都當成貼文略過，人就不見了（2026-12-25）
+  let op = -1
+  for (let k = 0; k < anchors.length; k++) if (anchors[k].i < header) op = k
+  /** @param {number} a @param {number} b 中間有整排的導覽列 */
+  const nav = (a, b) => lines.slice(a, b).some((l, i, all) => TH_NAV[l.n] && TH_NAV[all[i + 1]?.n])
+  const page = op >= 0 && lines.slice(0, anchors[0].i).some((l) => TH_NAV[l.n])
+  /** @param {number} k */
+  const textOf = (k) => lines.slice(anchors[k].t + 1, k + 1 < anchors.length ? anchors[k + 1].i : n).filter((_, j) => cls[anchors[k].t + 1 + j].t === 'text').map((l) => l.n).join('\n')
+  /** 貼文後面又出現一次一模一樣的 @param {number} k */
+  const twice = (k) => anchors.some((a, j) => j > op && a.account === anchors[k].account && textOf(j) === textOf(k))
+  // 上一層的貼文一定比貼文舊，回覆一定比貼文新。分不出來的（都寫「2 天」）看有沒有別的證據：中間有導覽列、前面的人後面又出現而貼文沒有、有兩個以上的人
+  const early = anchors.slice(0, Math.max(op, 0)).map((_, k) => k)
+  const newer = (/** @type {number} */ k) => older(anchors[op].time, anchors[k].time)
+  const maybe = early.filter((k) => anchors[k].account !== anchors[op].account && !older(anchors[k].time, anchors[op].time))
+  const again = maybe.length > 0 && (nav(anchors[0].i, anchors[op].i) || maybe.some(newer) || (maybe.some(twice) && !twice(op)) || (!page && maybe.length > 1))
+  /** 「作者」標記只出現在主辦的回覆上，不會是貼文 @param {number} k */
+  const isAuthor = (k) => { const a = anchors[k]; return a.i === a.t ? /\s(作者|創作者|author|creator)(\s|$)/.test(lines[a.i].n) : !!cls[a.i].author || cls.slice(a.i + 1, a.t).some((c, j) => c.t === 'badge' && AUTHOR_WORDS[lines[a.i + 1 + j].n]) }
+  /** 第幾則是貼文，不是留言 @param {number} k */
+  const isPost = (k) => k === op || (k < op && !newer(k) && !isAuthor(k) && !(again && maybe.includes(k)))
   /** @type {RawRecord[]} */
   const recs = []
-  let post = 0
+  /** @type {RawRecord[]} */
+  const posts = []
+  /** @type {RawRecord[]} */
+  const same = []
+  /** @type {Set<RawRecord>} 後面又有「回覆／查看動態」的：第二份的貼文 */
+  const copies = new Set()
   for (let k = 0; k < anchors.length; k++) {
     const a = anchors[k]
     const end = k + 1 < anchors.length ? anchors[k + 1].i : n
@@ -451,10 +528,12 @@ function parseThreads(lines) {
       body.push({ raw: lines[j].raw, t: c.t })
     }
     while (body.length && body[body.length - 1].t === 'count') body.pop()
-    if (header >= 0 && a.i < header) { post++; continue }
-    recs.push({ account: a.account, text: body.map((b) => b.raw).join('\n').trim(), time: normTime(a.time), reply: true })
+    const rec = { account: a.account, text: body.map((b) => b.raw).join('\n').trim(), time: normTime(a.time), reply: isAuthor(k) }
+    if (isPost(k)) { posts.push(rec); if (rec.text || k === op) same.push(rec); continue }
+    recs.push(rec)
+    if (cls.slice(a.t, end).some((c) => c.t === 'header')) copies.add(rec)
   }
-  return { records: recs, skippedPost: post }
+  return { records: recs, posts, same, copies }
 }
 
 // ── Facebook ─────────────────────────────────────────────────────────
@@ -479,11 +558,13 @@ function fbRecord(seg) {
   return { account: name, text: rest.map((x) => x.raw).join('\n').trim(), time: '', reply: false }
 }
 
-/** @param {Line[]} lines @returns {{ records: RawRecord[], skippedPost: number }} */
+/** @param {Line[]} lines @returns {Parsed} */
 function parseFb(lines) {
   const n = lines.length
   let start = 0
   for (let i = 0; i < n; i++) if (FB_SORT[lines[i].n]) { start = i + 1; break }
+  // 「最相關」前面已經有按鈕寫著「回覆」的留言：第一次只複製到留言，後面才接著整頁複製。以前前面那批人整批不見（2026-12-25）
+  if (lines.slice(0, start).some((l) => scanTokens(l.n, FB_TOKENS).reply)) start = 0
   while (start < n && (FB_SORT[lines[start].n] || matchAny(FB_SORT_DESC, lines[start].n))) start++
   /** @type {RawRecord[]} */
   const recs = []
@@ -492,18 +573,32 @@ function parseFb(lines) {
   /** @type {RawRecord | null} */
   let open = null
   const hasText = () => seg.some((x) => x.t === 'text')
+  let closed = start // 上一則留言結束在哪一行
   for (let i = start; i < n; i++) {
     const l = lines[i]
-    if (NOISE_COMMON[l.n] || FB_NOISE[l.n] || matchAny(NOISE_RE, l.n) || FB_SORT[l.n]) continue
+    // 分幾次接著貼：又看到「最相關」，而且跟上一則留言中間有貼文的「所有心情」「12 則留言」「留言」按鈕，這一段是第二份的貼文，不是留言。
+    // 以前貼文內文變成可以中獎的人，還把第二份的第一個人蓋掉（2026-12-25）
+    if (FB_SORT[l.n] && isFbPost(lines.slice(closed, i))) {
+      seg = []
+      // 粉專名稱和貼文的時間：沒有「回覆」、沒有字。社團貼文多一行發文的人：貼文一定比每一則留言早，才不會丟掉少選到「回覆」的人
+      while (recs.length && !recs[recs.length - 1].reply && !recs[recs.length - 1].time) recs.pop()
+      const post = recs[recs.length - 1]
+      if (post && !post.reply && (!post.text || recs.every((r) => r === post || older(post.time, r.time)))) recs.pop()
+      open = null
+      closed = i + 1
+      continue
+    }
+    if (NOISE_COMMON[l.n] || FB_NOISE[l.n] || matchAny(NOISE_RE, l.n) || FB_SORT[l.n] || matchAny(FB_SORT_DESC, l.n)) continue
     if (FB_BADGE[l.n]) { seg.push({ raw: l.raw, t: 'badge' }); continue }
     const m = scanTokens(l.n, FB_TOKENS)
     if (m.ok && (m.time || m.reply)) {
       if (hasText()) {
         const rec = fbRecord(seg)
         seg = []
-        if (rec) { applyMeta(rec, m); recs.push(rec); open = rec } else open = null
+        if (rec) { applyMeta(rec, m); recs.push(rec); open = rec; if (rec.text || m.reply) closed = i + 1 } else open = null
       } else if (open) {
         applyMeta(open, m)
+        if (m.reply) closed = i + 1
         seg = []
       }
       continue
@@ -516,7 +611,7 @@ function parseFb(lines) {
     }
     seg.push({ raw: l.raw, t: COUNT_RE.test(l.n) ? 'count' : 'text' })
   }
-  return { records: recs, skippedPost: 0 }
+  return { records: recs, posts: [], same: [] }
 }
 
 // ── 共用 ─────────────────────────────────────────────────────────────
@@ -546,8 +641,24 @@ function dedupe(recs) {
   return { records: out, merged }
 }
 
-/** @param {Line[]} lines @param {Platform} platform */
-const rawParse = (lines, platform) => (platform === 'fb' ? parseFb(lines) : platform === 'threads' ? parseThreads(lines) : parseIg(lines))
+/** 比對貼文用：去掉空白和「… 更多」 @param {string} s */
+const postText = (s) => norm(s).replace(/(?:…|\.{3})\s*(?:更多|more)?$/, '').replace(/\s+/g, '')
+/**
+ * 分幾次接著貼，每一份都是整頁複製：第二份的貼文長得跟一則留言一樣。
+ * 跟略過的貼文同一個帳號、同樣的字才不算留言（可能一份有按「更多」、一份沒有，所以開頭一樣也算），不靠位置猜
+ * @param {Line[]} lines @param {Platform} platform @returns {Parsed}
+ */
+function rawParse(lines, platform) {
+  const raw = platform === 'fb' ? parseFb(lines) : platform === 'threads' ? parseThreads(lines) : parseIg(lines)
+  const copies = 'copies' in raw ? /** @type {Set<RawRecord>} */ (raw.copies) : null
+  const posts = raw.same.map((p) => ({ who: accountKey(p.account), text: postText(p.text), time: p.time }))
+  if (!posts.length) return raw
+  return { posts: raw.posts, records: raw.records.filter((r) => {
+    const t = postText(r.text)
+    // 有「回覆」、比貼文新的是主辦自己的留言，就算跟貼文同樣的字也算
+    return r.reply || !posts.some((p) => p.who === accountKey(r.account) && !older(p.time, r.time) && (t === p.text || (!(copies && !copies.has(r)) && Math.min(t.length, p.text.length) >= 12 && (t.startsWith(p.text) || p.text.startsWith(t)))))
+  }) }
+}
 
 /**
  * 解析貼上的文字
@@ -567,7 +678,7 @@ export function analyze(text, platform) {
       return { account, display: displayOf(account, p), text: r.text, time: r.time || '' }
     }),
     merged: d.merged,
-    skippedPost: raw.skippedPost || 0,
+    skippedPost: new Set(raw.posts.map((p) => accountKey(p.account) + postText(p.text))).size, // 分幾次貼是同一篇貼文，不重複數
     lines: lines.length,
   }
 }
