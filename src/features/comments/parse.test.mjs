@@ -171,3 +171,12 @@ describe('平台判斷與小工具', () => {
     assert.deepEqual(analyze('', 'fb'), { platform: 'fb', records: [], merged: 0, skippedPost: 0, lines: 0 })
   })
 })
+
+test('留言猜數字：整則只寫一個數字，內容不能當成按讚數拿掉', () => {
+  const fb = recs('王小明\n599\n3天\n讚\n回覆\n李小華\n600\n3天\n讚\n回覆\n張大同\n我猜599\n3天\n讚\n回覆', 'fb')
+  assert.deepEqual(fb, [['王小明', '599'], ['李小華', '600'], ['張大同', '我猜599']])
+  const th = recs('user_a\n3天\n599\nuser_b\n3天\n600\n12\nuser_c\n3天\n我猜599\n4', 'threads')
+  assert.deepEqual(th, [['user_a', '599'], ['user_b', '600'], ['user_c', '我猜599']], '後面的才是按讚數')
+  assert.deepEqual(recs('user_a\n3天\n讚\n599\nuser_b\n3天\n600\n讚\n12', 'threads'), [['user_a', ''], ['user_b', '600']], '只貼圖的留言，「讚」後面的是按讚數')
+  assert.deepEqual(recs('王小明\n3天\n讚\n回覆\n12\n李小華\n600\n3天\n讚\n回覆\n3', 'fb'), [['王小明', ''], ['李小華', '600']])
+})

@@ -520,14 +520,17 @@ function parseThreads(lines) {
   for (let k = 0; k < anchors.length; k++) {
     const a = anchors[k]
     const end = k + 1 < anchors.length ? anchors[k + 1].i : n
-    /** @type {{ raw: string, t: string }[]} */
+    /** @type {{ raw: string, t: string, likes: boolean }[]} */
     const body = []
+    let button = false
     for (let j = a.t + 1; j < end; j++) {
       const c = cls[j]
+      if (/^(讚|like)$/i.test(lines[j].n)) button = true
       if (c.t === 'noise' || c.t === 'header' || c.t === 'badge') continue
-      body.push({ raw: lines[j].raw, t: c.t })
+      body.push({ raw: lines[j].raw, t: c.t, likes: button })
     }
-    while (body.length && body[body.length - 1].t === 'count') body.pop()
+    // 最後的數字行是按讚數；整則只寫一個數字（留言猜數字）就留著。「讚」後面的一定是按讚數：只貼圖的留言，不能把 12 個讚當成留言寫 12
+    while (body.length && body[body.length - 1].t === 'count' && (body.length > 1 || body[0].likes)) body.pop()
     const rec = { account: a.account, text: body.map((b) => b.raw).join('\n').trim(), time: normTime(a.time), reply: isAuthor(k) }
     if (isPost(k)) { posts.push(rec); if (rec.text || k === op) same.push(rec); continue }
     recs.push(rec)
@@ -555,6 +558,8 @@ function fbRecord(seg) {
   while (rest.length && (rest[rest.length - 1].t === 'count' || rest[rest.length - 1].t === 'metaLite')) stripped.unshift(/** @type {FbItem} */ (rest.pop()))
   // 整則只有「讚」這個字的留言
   if (!rest.length && stripped.length && stripped[0].t === 'metaLite' && stripped[0].like) rest.push(stripped[0])
+  // 整則只寫一個數字的留言（留言猜數字）：第一個數字是內容，後面的才是按讚數
+  else if (!rest.length && stripped.length && stripped[0].t === 'count') rest.push(stripped[0])
   return { account: name, text: rest.map((x) => x.raw).join('\n').trim(), time: '', reply: false }
 }
 
