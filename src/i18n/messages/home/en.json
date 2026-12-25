@@ -2915,6 +2915,56 @@
           "gemini",
           "claude"
         ]
+      },
+      "list.column.note": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "4e83a4a58284",
+        "c": "b1210ca187ad",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "list.column.title": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "aef3c801f8b2",
+        "c": "b2d06ec7b79a",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "list.column.message": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "9b152a27062a",
+        "c": "f9a281a1a2a4",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "list.column.pick": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "1cecc7164a1b",
+        "c": "f62f6d795c58",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "list.column.keep": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "94bd5973c2d7",
+        "c": "9115a5090e83",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -3009,6 +3059,13 @@
           "other": "Pasted. Your entry list now has {n} names."
         }
       }
+    },
+    "column": {
+      "note": "Not sure which column has names. Currently set to “{name}” (like “{sample}”). Please pick the right column.",
+      "title": "Which column should we draw?",
+      "message": "Winners will look like “{sample}”. If that's not a name, pick the name column first.",
+      "pick": "Pick a column",
+      "keep": "Draw this column"
     }
   },
   "numbers": {

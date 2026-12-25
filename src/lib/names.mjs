@@ -33,6 +33,7 @@
  * @property {boolean} joined joinNames 把姓與名合成一欄了
  * @property {string[]} titles 沒算進名單的標題列（表頭上面的「2026 尾牙抽獎名單」、下面又出現一次的表頭），每列第一格的字
  * @property {null | { n: number, on: boolean, ask: boolean, who: string[], more: number }} sides 左右兩排：有幾欄姓名、右邊收進來了沒、要不要先問主辦人、右邊有誰（不重複）、說要算會多幾個人（只有要問時才算，其他是 0）
+ * @property {boolean} unsure 看不準哪一欄是姓名：開抽前先問主辦人，不要默默抽錯欄
  */
 
 /**
@@ -241,6 +242,42 @@ function namesBelow(rows, i, loose) {
 }
 /** 整欄都是日期時間 @param {string[][]} rows 不含表頭 @param {number} i */
 const whenBelow = (rows, i) => { const has = below(rows, i).filter((c) => c !== ''); return has.length > 0 && has.filter(isWhen).length >= has.length * 0.9 }
+/** 編號、日期、部門那種一看就不是人的字 @param {string} c */
+const notPerson = (c) => isWhen(c) || CODE_RE.test(c) || (GROUP_RE.test(c) && !CALLED_RE.test(c))
+/** 英文的部門、公司、地點：「Human Resources」兩個字都大寫開頭，但不是人 */
+const EN_GROUP_RE = /\b(?:resources?|services?|technology|departments?|dept|teams?|office|engineering|marketing|sales|finance|accounting|support|operations|design|development|research|group|division|cent(?:er|re)|company|inc|llc|ltd|corp|school|class|grade|street|road|city|table|admin(?:istration)?|management|relations|affairs)\b/i
+/** 一格看起來是人名，兩個字的「李安」也算 @param {string} c */
+const someone = (c) => (personLike(c) && !EN_GROUP_RE.test(c)) || (SHORT_NAME_RE.test(c) && !GROUP_RE.test(c))
+/**
+ * 欄名看不出哪一欄是姓名（沒有欄名，或「部門、誰」）時，看內容再確認一次。以前一律抽第一欄：
+ * 「1、王小明、業務部」抽到 1，「業務部、王小明」抽到業務部（2026-12-26）
+ *   - 現在這一欄看得出是人名：就是它
+ *   - 現在這一欄是編號、部門、日期，而且剛好只有另一欄整欄是人名：換那一欄
+ *   - 分不出來（像暱稱、好幾欄都像、整欄是日期、同樣的字一直重複）：不換，unsure 讓畫面先問。
+ *     重複的可能是主管或地點，也可能是同一個人登記好幾次、旁邊是推薦人，看不出來
+ * 只有編號和信箱、旁邊沒有像人名的，抽編號是對的，不問
+ * @param {string[][]} rows 不含表頭 @param {number} col 現在這一欄 @param {number} width
+ * @returns {{ col: number, unsure: boolean }}
+ */
+function byContent(rows, col, width) {
+  /** @param {number} i */
+  const cells = (i) => below(rows, i).filter((c) => c !== '')
+  const now = cells(col)
+  if (width < 2 || !now.length) return { col, unsure: false }
+  const others = Array.from({ length: width }, (_, i) => i).filter((i) => i !== col)
+  /** 整欄大多是人名的 */
+  const named = others.filter((i) => {
+    const has = cells(i)
+    return has.length >= Math.min(rows.length, 60) * 0.7 && has.filter(someone).length >= has.length * 0.6 && !has.some((c) => isWhen(c) || CODE_RE.test(c))
+  })
+  /** 而且幾乎不重複：一直重複的可能是主管 */
+  const people = named.filter((i) => new Set(cells(i)).size >= cells(i).length * 0.9)
+  const again = now.length > 1 && new Set(now).size <= now.length * 0.5
+  if (now.filter(someone).length >= now.length * 0.3) return { col, unsure: again && people.length > 0 }
+  const no = now.filter(notPerson).length >= now.length * 0.8
+  if (named.length === 1 && people.length === 1 && no) return { col: people[0], unsure: false }
+  return { col, unsure: people.length > 0 || whenBelow(rows, col) || (no && (named.length > 0 || others.some((i) => namesBelow(rows, i) && !cells(i).some((c) => EN_GROUP_RE.test(c))))) }
+}
 /** 欄名和它下面一定會是的內容。兩個都對得上，第一列就是標題 @type {[RegExp, (c: string) => boolean][]} */
 const TYPED = [
   [/(時間|日期|時間戳記?|生日|出生年月日)$|\b(time|date|timestamp|birthday|submitted(?: at)?)$/i, isWhen],
@@ -330,6 +367,8 @@ const PERSON_RE = /^[陳林黃張李王吳劉蔡楊許鄭謝郭洪邱曾廖賴�
 /** 常見的姓加一到兩個字：「李華」也算 */
 const SURNAME_RE = new RegExp(PERSON_RE.source.replace('{2}', '{1,2}'))
 const DATA_RE = /@|^[a-z]{0,3}[- ]?\d{3,}$|^[\d() +-]{7,}$/i
+/** 常見的姓加一個字：「李安」。剛好也是地名的不算。只拿來看一整欄 */
+const SHORT_NAME_RE = new RegExp(`(?!^(?:高雄|林口|林園|石門|石碇|石岡|田中|田尾|蘇澳|蘇州|溫州|江西|江蘇|馬公|梁山)$)${PERSON_RE.source.replace('{2}$', '$')}`)
 /** 不是人名的字：部門、桌次、職稱的結尾，或整格是部門、男女。只看結尾會碰巧撞到人名，所以要一整欄大多是這種才算 */
 const GROUP_RE = /(部|處|課|組|班|室|科|系|隊|店|廠|桌|中心|年級|公司|門市|辦公室|經理|主任|專員|助理|秘書|總監|工程師|設計師|[部處課組科店廠]長)$|^(人資|人事|研發|行銷|財務|會計|業務|工程|客服|資訊|總務|法務|企劃|採購|行政|生產|品管|管理|男|女|葷|素|葷食|素食|hr|it|sales|marketing|finance)$/i
 /** 「張經理」「黃主任」是人，不是職稱欄 */
@@ -671,7 +710,7 @@ export function parse(input, opts = {}) {
   const lines = text.split(/\r\n|\r|\n/)
   const nonEmpty = lines.filter((l) => l.trim() !== '')
   /** @type {ParseResult} */
-  const result = { mode: 'empty', rows: [], header: null, columns: [], nameCol: 0, people: [], skippedBlank: 0, duplicates: [], count: 0, joined: false, titles: [], sides: null }
+  const result = { mode: 'empty', rows: [], header: null, columns: [], nameCol: 0, people: [], skippedBlank: 0, duplicates: [], count: 0, joined: false, titles: [], unsure: false, sides: null }
   if (!nonEmpty.length) return result
   while (lines.length && lines[lines.length - 1].trim() === '') lines.pop()
 
@@ -815,6 +854,7 @@ export function parse(input, opts = {}) {
   }))
 
   let nameCol = 0
+  let unsure = false
   if (typeof opts.nameCol === 'number' && opts.nameCol >= 0 && opts.nameCol < colCount) {
     nameCol = Math.floor(opts.nameCol)
   } else {
@@ -827,6 +867,7 @@ export function parse(input, opts = {}) {
       const i = cols.findIndex((k) => namesBelow(rows, k))
       nameCol = Math.max(i >= 0 ? i : cols.findIndex((k) => !whenBelow(rows, k) && below(rows, k).some((c) => c !== '')), 0)
     }
+    if (hi < 0 && !sides && !joined) ({ col: nameCol, unsure } = byContent(rows, nameCol, colCount))
   }
 
   /** @type {Person[]} */
@@ -852,7 +893,7 @@ export function parse(input, opts = {}) {
 
   // 說要算會變成幾個人：真的照「要算」讀一次，跟按下去之後一樣
   if (sides?.ask) sides.more = parse(input, { ...opts, sides: 'all' }).count - people.length
-  return { mode, rows, header, columns: labels, nameCol, people, skippedBlank: skipped, duplicates, count: people.length, joined: !!joined, titles, sides }
+  return { mode, rows, header, columns: labels, nameCol, people, skippedBlank: skipped, duplicates, count: people.length, joined: !!joined, titles, unsure, sides }
 }
 
 /**

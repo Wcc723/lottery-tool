@@ -4,7 +4,7 @@
  * 清空與載入範例，手機多一個「貼上」鈕。名單文字直接寫進 session.setup.listText，解析結果看 session.parsed。
  * 匯入或拖進檔案時如果在號碼模式，換回名單模式（改 location.hash，跟點分頁一樣）
  */
-import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from '../../i18n'
 import { parse, sameSides } from '../../lib/names.mjs'
 import { overSample } from '../../lib/over-sample.mjs'
@@ -14,7 +14,7 @@ import TextDropZone from '../../components/TextDropZone.vue'
 import { MASCOT } from '../../components/brand.mjs'
 import { useSession } from './use-session'
 import { useHomeUi } from './home-ui'
-import { canAdjustColumns, columnNote, newList, sameName, skippedRows } from './setup.mjs'
+import { canAdjustColumns, columnNote, newList, sameName, sampleOf, skippedRows } from './setup.mjs'
 import HomeIcon from './HomeIcon.vue'
 
 const { t } = useI18n()
@@ -30,6 +30,13 @@ const empty = computed(() => !session.setup.listText.trim())
 const isSample = computed(() => session.setup.listText === ui.samples.listText)
 const canCols = computed(() => canAdjustColumns(parsed.value))
 const extras = computed(() => parsed.value.columns.filter((_, i) => i !== parsed.value.nameCol))
+
+/** 看不準哪一欄是姓名：寫清楚現在會抽到什麼，欄位選單直接打開 */
+const unsureText = computed(() => {
+  const p = parsed.value
+  return p.unsure ? t('list.column.note', { name: p.columns[p.nameCol] ?? '', sample: sampleOf(p) }) : ''
+})
+watch(parsed, (p) => { if (p.unsure) colsOpen.value = true }, { immediate: true })
 
 const colNoteText = computed(() => {
   const c = columnNote(parsed.value, session.showLabel)
@@ -52,7 +59,7 @@ const dupText = computed(() => {
 /** 只描述畫面上看得到的說明（藏起來的字被 aria-describedby 指到一樣會念） */
 const describedBy = computed(() => {
   if (empty.value) return ids.empty
-  return [colNoteText.value && ids.colnote, skippedText.value && ids.skipped, dupText.value && ids.dup].filter(Boolean).join(' ') || undefined
+  return [(unsureText.value || colNoteText.value) && ids.colnote, skippedText.value && ids.skipped, dupText.value && ids.dup].filter(Boolean).join(' ') || undefined
 })
 
 function setList(text: string) {
@@ -173,7 +180,15 @@ async function onPaste() {
   ui.notify(t('list.live.pasted', { n: session.parsed.count }), 'ok')
 }
 
-defineExpose({ focus, askSides: () => sidesNote.value?.focus() })
+/** 「去選欄位」：打開欄位選單，焦點放在「抽哪一欄」 */
+async function pickColumn() {
+  colsOpen.value = true
+  await nextTick()
+  nameColSelect.value?.scrollIntoView({ block: 'center' })
+  nameColSelect.value?.focus({ preventScroll: true })
+}
+
+defineExpose({ focus, pickColumn, askSides: () => sidesNote.value?.focus() })
 </script>
 
 <template>
@@ -208,7 +223,7 @@ defineExpose({ focus, askSides: () => sidesNote.value?.focus() })
     </div>
     <div class="lt-list__countrow">
       <span class="lt-pill"><HomeIcon name="users" :size="16" />{{ t('list.count', { n: parsed.count }) }}</span>
-      <span v-if="colNoteText" :id="ids.colnote" class="lt-list__colnote">{{ colNoteText }}</span>
+      <span v-if="colNoteText && !unsureText" :id="ids.colnote" class="lt-list__colnote">{{ colNoteText }}</span>
       <button
         v-if="canCols"
         type="button"
@@ -220,6 +235,10 @@ defineExpose({ focus, askSides: () => sidesNote.value?.focus() })
         <HomeIcon name="settings" :size="16" />{{ t('list.columns.toggle') }}
       </button>
     </div>
+    <p v-if="unsureText" :id="ids.colnote" class="lt-note lt-note--warn lt-list__dup lt-list__unsure">
+      <HomeIcon name="warning" />
+      <span>{{ unsureText }}</span>
+    </p>
     <SidesNote ref="sidesNote" :sides="parsed.sides" :count="parsed.count" @choose="onSides" />
     <p v-if="skippedText" :id="ids.skipped" class="lt-list__colnote">{{ skippedText }}</p>
     <div v-if="colsOpen && canCols" :id="ids.cols" class="lt-list__cols">

@@ -23,7 +23,7 @@ import { useSession, useSessionEvent } from './use-session'
 import type { HomeMode } from './session.mjs'
 import type { Person } from '../../lib/names.mjs'
 import { HOME_UI, homeSamples, usePhoneQuery, type ChooseOptions, type ConfirmOptions, type HomeUi, type PhoneTab, type ToastKind } from './home-ui'
-import { eventLive, listSwapped, oldEvent, rangeInfo, samePeople, setupStale, validate, type Validation } from './setup.mjs'
+import { eventLive, listSwapped, oldEvent, rangeInfo, samePeople, sampleOf, setupStale, validate, type Validation } from './setup.mjs'
 import ListSource from './ListSource.vue'
 import NumbersSource from './NumbersSource.vue'
 import PrizeEditor from './PrizeEditor.vue'
@@ -186,6 +186,18 @@ async function commentsOk(): Promise<(() => void) | null> {
   box?.scrollIntoView({ block: 'center' })
   return null
 }
+/** 看不準哪一欄是姓名時，開始前先問：默默抽下去，抽出來的可能是編號或部門。要去選欄位、取消都回 false */
+async function columnOk() {
+  for (;;) {
+    const p = session.parsed
+    if (mode.value !== 'list' || !p.unsure) return true
+    const r = await ui.choose({ title: t('list.column.title'), message: t('list.column.message', { sample: sampleOf(p) }), confirm: t('list.column.pick'), other: t('list.column.keep') })
+    if (r === 'yes') { await setTab('list'); await nextTick(); await listSource.value?.pickColumn() }
+    if (r !== 'other') return false
+    // 問的時候另一個分頁又改了名單：照新的再看一次
+    if (session.parsed.nameCol === p.nameCol && sampleOf(session.parsed) === sampleOf(p)) session.setup.listOptions = { ...session.setup.listOptions, nameCol: p.nameCol }
+  }
+}
 async function onStart(): Promise<void> {
   session.prepare()
   const go = await commentsOk()
@@ -193,6 +205,7 @@ async function onStart(): Promise<void> {
   const v = validation.value
   if (!(await sidesOk())) return
   if (!v.ok) return showWhy(v)
+  if (!(await columnOk())) return
   if (!(await confirmStartOver())) return
   go()
   if (session.startEvent()) return
@@ -234,6 +247,7 @@ async function startNew(): Promise<unknown> {
   const go = await commentsOk()
   if (!go || !(await sidesOk())) return null
   if (!validation.value.ok) return void showWhy(validation.value)
+  if (!(await columnOk())) return null
   go()
   return session.startEvent() ?? (session.needComments ? startNew() : null)
 }
@@ -268,7 +282,7 @@ async function onProjector(): Promise<void> {
   if (!go) return
   if (!(await sidesOk())) return
   if (!v.ok) return showWhy(v)
-  if (!(await confirmStartOver())) return
+  if (!(await columnOk()) || !(await confirmStartOver())) return
   go()
   if (session.startEvent()) session.openProjector('waiting')
   else if (session.needComments) return onProjector()

@@ -2925,6 +2925,56 @@
           "gemini",
           "claude"
         ]
+      },
+      "list.column.note": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "4e83a4a58284",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "list.column.title": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "aef3c801f8b2",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "list.column.message": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "9b152a27062a",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "list.column.pick": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "1cecc7164a1b",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "list.column.keep": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "94bd5973c2d7",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -2984,6 +3034,13 @@
       "cleared": "已清空名單",
       "sampleLoaded": "已載入範例名單，{n} 人",
       "pasted": "已貼上名單，目前 {n} 人"
+    },
+    "column": {
+      "note": "看不出哪一欄是姓名，目前會抽「{name}」（例如「{sample}」），請先選對欄位",
+      "title": "要抽哪一欄？",
+      "message": "抽出來會像「{sample}」這樣。如果不是人名，先改選姓名欄。",
+      "pick": "去選欄位",
+      "keep": "就抽這一欄"
     }
   },
   "numbers": {

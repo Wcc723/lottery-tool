@@ -80,6 +80,9 @@ export function columnNote(parsed, show) {
   return { kind: 'columns', cols: parsed.columns.length, name, show: show || null }
 }
 
+/** 名單第一位的字，太長的剪短：「抽出來會像「A1001」這樣」 @param {ParseResult} parsed */
+export const sampleOf = (parsed) => { const c = [...(parsed.people[0]?.name ?? '')]; return c.length > 24 ? `${c.slice(0, 23).join('')}…` : c.join('') }
+
 /**
  * 沒算進名單的列，要讓人看得到：萬一把人當成標題，主辦人才發現得了。
  *   - titles：表頭上面的「2026 尾牙抽獎名單」、下面又出現一次的表頭
