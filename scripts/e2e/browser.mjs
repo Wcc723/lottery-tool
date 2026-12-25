@@ -55,9 +55,9 @@ export async function openBrowser({ dist = join(ROOT, 'dist'), env = process.env
   await client.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir, eventsEnabled: false })
   await client.send('Browser.grantPermissions', { origin: base, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] }).catch(() => {})
 
-  /** isolated：自己一份儲存空間（像無痕視窗），好幾頁同時跑時才不會互相蓋掉自動保存的進度 */
-  async function newPage({ width = 1280, height = 900, mobile = false, scale = 1, reducedMotion = false, isolated = false } = {}) {
-    const context = isolated ? await client.send('Target.createBrowserContext', { disposeOnDetach: true }) : {}
+  /** isolated：自己一份儲存空間（像無痕視窗），好幾頁同時跑時才不會互相蓋掉自動保存的進度。beside 給另一頁：跟那一頁同一個瀏覽器視窗的第二個分頁，共用儲存空間 */
+  async function newPage({ width = 1280, height = 900, mobile = false, scale = 1, reducedMotion = false, isolated = false, beside } = {}) {
+    const context = beside ? beside.context : isolated ? await client.send('Target.createBrowserContext', { disposeOnDetach: true }) : {}
     const { targetId } = await client.send('Target.createTarget', { url: 'about:blank', ...context })
     const { sessionId } = await client.send('Target.attachToTarget', { targetId, flatten: true })
     const send = (m, p = {}) => client.send(m, p, sessionId)
@@ -113,7 +113,7 @@ export async function openBrowser({ dist = join(ROOT, 'dist'), env = process.env
       return { x: r.x + (at?.x ?? r.width / 2), y: r.y + (at?.y ?? r.height / 2) }
     }
     return {
-      send, evaluate, waitFor, viewport, rectOf, mouse, logs,
+      context, send, evaluate, waitFor, viewport, rectOf, mouse, logs,
       async goto(path, { wait = true } = {}) {
         current = path
         const loaded = client.once('Page.loadEventFired', sessionId)

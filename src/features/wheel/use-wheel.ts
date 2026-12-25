@@ -165,6 +165,8 @@ function createWheelStore() {
     version: 1,
     save,
     load,
+    // 大輸入框裡有還沒加進去的字：先不換，換了框會收起來，打的字就沒了
+    busy: () => spinning.value || !!(quickField.value as HTMLTextAreaElement | null)?.value?.trim(),
     watch: () => state,
     onError: () => tell(t('notices.saveFailed'), 'warn'),
     onClear: reset,
@@ -304,7 +306,11 @@ function createWheelStore() {
   }
   /** 項目欄空的時候的大輸入框：照「貼上清單」的規則（一律權重 1），空的轉盤直接加進來 */
   function quickAdd(text: string) {
-    return paste(text, true)
+    persist.catchUp(true) // 剛才沒換的現在補，加在最新的後面
+    const r = paste(text, true)
+    // 補進來之後放不下：大輸入框已經收起來，原因寫在提示裡
+    if (!r.ok && r.reason === 'tooMany' && state.items.length) tell(t('notices.maxItems', { max: W.MAX_ITEMS }), 'warn')
+    return r
   }
   function clearItems() {
     if (busy()) return

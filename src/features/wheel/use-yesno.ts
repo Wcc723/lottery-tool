@@ -68,6 +68,7 @@ export function useYesNo(resultEl: Readonly<Ref<HTMLElement | null>>) {
       curRot.value = s.rot
       return true
     },
+    busy: () => spinning.value,
     watch: () => state,
   })
 

@@ -102,7 +102,7 @@ import { usePersist } from '../../composables/use-persist'
 import type { ConfirmOptions } from './home-ui'
 import { useSaves, type Saves } from '../../composables/use-saves'
 import {
-  SESSION_VERSION, defaults, drawCount as perPressOf, eventConfig, fromSaved, newPrize as makePrize, parseList, peopleFor, poolInfo,
+  SESSION_VERSION, defaults, drawCount as perPressOf, eventConfig, fromSaved, mergeSaved, newPrize as makePrize, parseList, peopleFor, poolInfo,
   shortAfterDraw, showLabelFor, toSaved,
   type HomeMode, type PoolInfo, type SampleText, type SetupPrize, type SetupState,
 } from './session.mjs'
@@ -125,7 +125,7 @@ export interface SessionExtra {
   settle?(): void
   /** 使用者動了活動名稱（貼上一模一樣的字也算） */
   titleEdited?(): void
-  /** 畫面上的名單是範例 */
+  /** 框裡是自動放的範例，使用者還沒動過（留言不存檔，重新整理後會變回範例） */
   isSample?(): boolean
 }
 
@@ -138,7 +138,8 @@ export interface SessionUi {
   rolling: boolean
 }
 
-export type DrawAction = 'draw' | 'markAbsent' | 'insertBonus' | 'nextPrize' | 'selectPrize' | 'undo'
+/** sync：另一個分頁抽了、撤了，這裡跟著換成最新的 */
+export type DrawAction = 'draw' | 'markAbsent' | 'insertBonus' | 'nextPrize' | 'selectPrize' | 'undo' | 'sync'
 
 export interface ChangedPayload {
   action: DrawAction
@@ -170,7 +171,7 @@ export interface Session {
   mode: HomeMode
   readonly setup: SetupState
   commentsPeople: Person[]
-  /** 留言抽獎：框裡是範例留言（attachExtra 的 isSample） */
+  /** 留言抽獎：框裡是自動放的範例留言，還沒動過（attachExtra 的 isSample） */
   readonly commentsSample: boolean
   readonly event: DrawEvent | null
   readonly rev: number
@@ -364,6 +365,28 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       bump()
     }
 
+    /** 另一個分頁存了新的進度：合成一份（mergeSaved），只換真的不一樣的。主持台、投影開著的不關，直接停在最新的結果 */
+    function merge(theirs: unknown, was: unknown): boolean {
+      if (!fromSaved(theirs, base())) return false
+      type Saved = ReturnType<typeof mergeSaved>
+      const mine = JSON.parse(JSON.stringify(snapshot())) as Saved
+      const out = mergeSaved(mine, theirs as Saved, was as Saved)
+      const r = fromSaved(out, base())
+      if (!r) return false
+      const differs = (a: unknown, b: unknown) => JSON.stringify(a) !== JSON.stringify(b)
+      for (const k of Object.keys(r.setup) as (keyof typeof r.setup)[]) if (differs(r.setup[k], mine.setup[k])) Object.assign(setup, { [k]: r.setup[k] })
+      if (extra.value && differs(out.extra, mine.extra)) extra.value.load(out.extra)
+      if (!differs(out.event, mine.event)) return true
+      eventRef.value = r.event ? markRaw(r.event) : null
+      if (!eventRef.value) Object.assign(ui, { hostOpen: false, projector: 'closed', rolling: false })
+      bump()
+      if (eventRef.value) emit('changed', { action: 'sync', records: [], short: false, absent: null, prize: null, undone: null, event: eventRef.value })
+      else emit('reset', {})
+      return true
+    }
+    /** 動這一場之前先看另一個分頁有沒有動過：有的話換成最新的、這一下不算，不會兩邊各抽一位只留一位 */
+    const upToDate = () => { const at = rev.value; persist.catchUp(); return rev.value === at }
+
     const persist = usePersist(page, {
       locale,
       version: SESSION_VERSION,
@@ -375,12 +398,16 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
         emit('restored', { event: eventRef.value })
         return true
       },
+      merge,
+      busy: () => ui.rolling,
+      inUse: () => ui.hostOpen || ui.projector !== 'closed',
       onClear: resetAll,
       onError: () => emit('saveFailed', {}),
     })
     /** 載入「儲存」的一份 */
     function applySnapshot(data: unknown): boolean {
       if (!apply(data)) return false
+      persist.saveNow()
       emit('loaded', { event: eventRef.value })
       return true
     }
@@ -393,7 +420,8 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
 
     /** 動作做完：事件有變才換 rev（觸發保存與 computed），一律送 changed */
     function changed(ev: DrawEvent, did: boolean, payload: Partial<ChangedPayload> & { action: DrawAction }) {
-      if (did) bump()
+      // 馬上存，不等 400 毫秒：另一個分頁這時也抽的話，兩邊才接得起來
+      if (did) { bump(); persist.saveNow() }
       emit('changed', { records: [], short: false, absent: null, prize: null, undone: null, event: ev, ...payload })
     }
 
@@ -410,12 +438,14 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       eventRef.value = ev
       ui.hostOpen = true
       bump()
+      persist.saveNow()
       emit('started', { event: ev })
       return ev
     }
     function drawNext(count?: number) {
+      const fresh = upToDate()
       const ev = eventRef.value
-      if (!ev) return []
+      if (!ev || !fresh) return []
       const n = count ?? perPressOf(ev, setup)
       const records = draw.drawNext(ev, n)
       // GA 的 lottery_draw：真的抽出人才送。主持台、投影、手機底部列、空白鍵都經過這裡，一次只送一筆；
@@ -427,8 +457,9 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       return records
     }
     function markAbsent(drawId: string, opts: { putBack?: boolean; redraw?: boolean } = {}) {
+      const fresh = upToDate()
       const ev = eventRef.value
-      if (!ev) return null
+      if (!ev || !fresh) return null
       const res = draw.markAbsent(ev, drawId, opts)
       if (!res) return null
       changed(ev, true, {
@@ -438,30 +469,34 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       return res
     }
     function insertBonus(cfg: { name?: string; quota?: number | string | null; color?: string } = {}) {
+      const fresh = upToDate()
       const ev = eventRef.value
-      if (!ev) return null
+      if (!ev || !fresh) return null
       const prize = draw.insertBonus(ev, cfg)
       changed(ev, true, { action: 'insertBonus', prize })
       return prize
     }
     function nextPrize() {
+      const fresh = upToDate()
       const ev = eventRef.value
-      if (!ev) return null
+      if (!ev || !fresh) return null
       const before = ev.index
       const prize = draw.nextPrize(ev)
       changed(ev, ev.index !== before, { action: 'nextPrize', prize })
       return prize
     }
     function selectPrize(prizeId: string) {
+      const fresh = upToDate()
       const ev = eventRef.value
-      if (!ev) return null
+      if (!ev || !fresh) return null
       const prize = draw.selectPrize(ev, prizeId)
       if (prize) changed(ev, true, { action: 'selectPrize', prize })
       return prize
     }
     function undo() {
+      const fresh = upToDate()
       const ev = eventRef.value
-      if (!ev) return null
+      if (!ev || !fresh) return null
       const info = draw.undo(ev)
       if (info) changed(ev, true, { action: 'undo', undone: info })
       return info
@@ -572,7 +607,11 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       resetResults,
       openProjector,
       closeProjector,
-      setRolling: (on: boolean) => { ui.rolling = on },
+      setRolling: (on: boolean) => {
+        const done = ui.rolling && !on
+        ui.rolling = on
+        if (done) persist.catchUp() // 揭曉到一半時沒換的，現在補
+      },
       newPrize: (name?: string, quota?: number) => makePrize(setup.prizes, { name: name ?? t('session.prize.new'), quota }),
       resetSetup: () => {
         Object.assign(setup, base())

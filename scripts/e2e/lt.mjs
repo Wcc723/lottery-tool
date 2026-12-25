@@ -26,7 +26,11 @@ export async function typePrizes(p, prizes) {
   }
 }
 /** 按「開始抽獎」（或「繼續開獎」），等開獎台出來 */
-export async function start(p) { await p.click(p.phone ? '.lt-bar__btn' : '.lt-home__start'); await p.wait('.lt-host__draw') }
+export async function start(p) {
+  await p.click(p.phone ? '.lt-bar__btn' : '.lt-home__start'); await p.wait('.lt-host__draw')
+  // 開獎台打開時畫面會自動捲過去：還在捲就按，會按到旁邊（2026-12-25）。連續 200 毫秒沒動才算停
+  await p.eval(async () => { const top = () => document.querySelector('.lt-host__draw').getBoundingClientRect().top; for (let at = performance.now(), was = top(), end = at + 4000; performance.now() - at < 200 && performance.now() < end;) { await new Promise((r) => setTimeout(r, 30)); if (top() !== was) { was = top(); at = performance.now() } } })
+}
 /** 抽一次，回畫面上抽出來的名字（一次抽很多位就是很多個） */
 export async function draw(p) {
   const seen = () => p.eval(() => document.querySelector('.lt-host__summary').innerText + document.querySelectorAll('.lt-host__win').length)

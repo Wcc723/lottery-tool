@@ -119,6 +119,7 @@ export function useSeats(focus: (target: FocusTarget) => void) {
     save,
     load,
     watch: () => [state.value, rosterText.value, nameCol.value, className.value, example.value],
+    busy: () => drag.value != null,
     onClear: reset,
   })
   const saves = useSaves('seats', { locale: i18n.locale, version: SAVE_VERSION, save, load })

@@ -80,7 +80,7 @@ import { sampleGroup, sampleNames } from '../../lib/sample.mjs'
  * @property {boolean} valid false：號碼範圍不合法或超過 MAX_RANGE
  */
 
-/** @typedef {{ setup: SetupState, event: DrawEvent | null }} SavedSession localStorage 裡 data 的形狀（外面包 { v, savedAt }）；event 是 lib/draw.mjs 的 pack 存的 */
+/** @typedef {{ setup: SetupState, event: DrawEvent | null, tabs?: 1 }} SavedSession localStorage 裡 data 的形狀（外面包 { v, savedAt }）；event 是 lib/draw.mjs 的 pack 存的；tabs 是會看另一個分頁的版本存的（mergeSaved） */
 
 export const SESSION_VERSION = 1
 export const HOME_MODES = /** @type {const} */ (['list', 'numbers', 'comments'])
@@ -268,6 +268,62 @@ export function newPrize(prizes, cfg) {
 // ── 保存與還原 ───────────────────────────────────────────────────────
 
 /**
+ * 兩個分頁都改過時，另一個分頁的那一場要不要留：抽出過人，而且這裡沒有、還沒抽、同一場但抽得比較少，或那邊是後來才重開的
+ * @param {DrawEvent | null | undefined} theirs
+ * @param {DrawEvent | null | undefined} mine
+ */
+export function aheadOf(theirs, mine) {
+  if (!theirs?.records.length) return false
+  if (!mine?.records.length) return true
+  return theirs.createdAt === mine.createdAt ? theirs.records.length > mine.records.length : theirs.createdAt > mine.createdAt
+}
+
+/** @param {unknown} a @param {unknown} b */
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+/**
+ * 一格一格比：這裡改過的用這裡的，沒改過的用那邊的。物件（號碼範圍、選項）往裡面再比一層：一邊改上限、一邊改排除號碼，兩個都要留
+ * @param {unknown} mine
+ * @param {unknown} theirs
+ * @param {unknown} base
+ * @param {string[][]} [groups] 要一起拿的欄位
+ * @returns {any}
+ */
+function mergeFields(mine, theirs, base, groups = []) {
+  if (!isObj(mine) || !isObj(theirs) || !isObj(base)) return same(mine, base) ? theirs : mine
+  /** @type {Record<string, unknown>} */
+  const out = { ...theirs }
+  for (const k of Object.keys(mine)) {
+    const g = groups.find((x) => x.includes(k))
+    if (!g) out[k] = mergeFields(mine[k], theirs[k], base[k])
+    else out[k] = g.some((x) => !same(mine[x], base[x])) ? mine[k] : theirs[k]
+  }
+  return out
+}
+/**
+ * 同一頁開兩個分頁，另一個分頁也存過時合成一份。base 是兩邊上次一樣的時候：只有一邊改過的，用改過的那一邊
+ * （撤銷、不在場、加碼獎都算，不能只比得獎人多寡）；設定兩邊都改過用這裡的，這一場兩邊都改過看 aheadOf
+ * @param {SavedSession & { extra?: unknown }} mine
+ * @param {SavedSession & { extra?: unknown }} theirs
+ * @param {SavedSession & { extra?: unknown }} base
+ * @returns {SavedSession & { extra?: unknown }}
+ */
+export function mergeSaved(mine, theirs, base) {
+  // 名單和「抽哪一欄」、關鍵字和它是不是範例填的：是一組，不能一邊拿一個。「投影時加上哪一欄」只是顯示，自己一格
+  const flat = (/** @type {SetupState} */ s) => { const { showCol, ...listOptions } = s.listOptions ?? {}; return { ...s, listOptions, showCol } }
+  const { showCol, ...setup } = mergeFields(flat(mine.setup), flat(theirs.setup), flat(base.setup), [['listText', 'listOptions']])
+  setup.listOptions = { ...setup.listOptions, showCol }
+  // 換版前就開著的舊分頁（沒有 tabs）不會先看別人存了什麼，寫進來的一定是它自己的舊內容：得獎人比較少就不收
+  const old = !theirs.tabs && aheadOf(mine.event, theirs.event)
+  const mineOnly = !same(mine.event, base.event) && (same(theirs.event, base.event) || !aheadOf(theirs.event, mine.event))
+  return {
+    setup,
+    event: old || mineOnly ? mine.event : theirs.event,
+    tabs: 1,
+    ...('extra' in mine ? { extra: mergeFields(mine.extra, theirs.extra, base.extra, [['keywords', 'keywordsAuto']]) } : {}),
+  }
+}
+
+/**
  * localStorage 要存的東西（usePersist 外面會包 { v, savedAt }）
  * @param {SetupState} setup
  * @param {DrawEvent | null} event
@@ -277,6 +333,7 @@ export function toSaved(setup, event) {
   return {
     setup: JSON.parse(JSON.stringify(setup)),
     event: event ? pack(event, { undoLimit: SAVED_UNDO_LIMIT }) : null,
+    tabs: 1,
   }
 }
 

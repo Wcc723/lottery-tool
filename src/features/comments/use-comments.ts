@@ -169,6 +169,8 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       }
     }
     const state = reactive<CommentsState>(initial())
+    /** 使用者動過框裡的留言或平台（自己按「範例」也算）。重新整理後自動放回來的範例不算 */
+    const touched = ref(false)
     /** 真正拿去整理的文字（打字時晚 220 ms 跟上） */
     const parsedText = ref(state.text)
     let timer: ReturnType<typeof setTimeout> | null = null
@@ -273,6 +275,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     }
     function setPlatform(p: Platform) {
       if (!isPlatform(p) || p === state.platform) return
+      touched.value = true
       state.platform = p
       if (state.isSample) applySample(p)
       flush()
@@ -290,12 +293,14 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       if (state.titleAuto && session.setup.title === sampleTitle) session.setup.title = ''
     }
     function input(text: string) {
+      touched.value = true
       state.text = text
       leaveSample()
       if (timer) clearTimeout(timer)
       timer = setTimeout(flush, PARSE_DELAY)
     }
     function replaceWith(text: string) {
+      touched.value = true
       state.text = String(text)
       // 範例還在時先填好的總數是這篇貼文的，留著；已經是自己的留言又換一篇，上一篇的總數就清掉
       if (!state.isSample) state.total = ''
@@ -304,6 +309,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       flush()
     }
     function loadSample() {
+      touched.value = true
       state.isSample = true
       if (!state.keywords.trim()) { state.keywords = SAMPLE_KEYWORD; state.keywordsAuto = true }
       if (!session.setup.title.trim()) { session.setup.title = sampleTitle; state.titleAuto = true }
@@ -311,6 +317,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       flush()
     }
     function clear() {
+      touched.value = true
       state.text = ''
       leaveSample()
       state.total = ''
@@ -330,6 +337,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
     /** 「清除進度」之後：畫面回到一開始（範例留言、預設規則）。貼上的留言本來就不存，這裡一起清掉 */
     function resetAll() {
       Object.assign(state, initial())
+      touched.value = false
       flush()
     }
 
@@ -366,7 +374,7 @@ function createStore(session: Session, t: T, tm: TM): Internal {
       dropSampleKeyword()
       session.commentsPeople = people.value
     }
-    session.attachExtra({ save: () => toSettings(state), load: loadRules, reset: resetAll, settle, titleEdited: () => { state.titleAuto = false }, isSample: () => state.isSample })
+    session.attachExtra({ save: () => toSettings(state), load: loadRules, reset: resetAll, settle, titleEdited: () => { state.titleAuto = false }, isSample: () => state.isSample && !touched.value })
     // 範例整理出來的帳號建立時就交給抽獎（SSR 與 hydration 算出來的一樣），一開始就看得到「抽獎名單 235 人」
     session.commentsPeople = people.value
 

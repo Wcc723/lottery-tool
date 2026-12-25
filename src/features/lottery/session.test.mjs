@@ -7,7 +7,7 @@ import * as draw from '../../lib/draw.mjs'
 import { parse } from '../../lib/names.mjs'
 import { seeded, withSource } from '../../lib/rng.mjs'
 import {
-  LIMITS, SAMPLE_SIZE, defaults, drawCount, eventConfig, fromSaved, isHomeMode, newPrize, parseList, peopleFor, poolInfo,
+  LIMITS, SAMPLE_SIZE, aheadOf, defaults, drawCount, eventConfig, fromSaved, isHomeMode, mergeSaved, newPrize, parseList, peopleFor, poolInfo,
   sampleList, samplePrizes, shortAfterDraw, showLabelFor, toSaved,
 } from './session.mjs'
 
@@ -213,4 +213,39 @@ test('範例名單也能整份照原型流程抽：一場、撤銷、名字都�
   })
   assert.ok(ev.records.every((r) => /^用戶 [A-Z]+$/.test(r.name)))
   assert.equal(parse(sampleList(ZH)).count, 128)
+})
+
+test('兩個分頁都改過：得獎人多的、後來重開的那一場留著，沒抽過的不蓋掉抽過的', () => {
+  const ev = (/** @type {number} */ n, at = '2026-12-25T10:00:00.000Z') => /** @type {any} */ ({ createdAt: at, records: Array(n).fill({}) })
+  const later = '2026-12-25T11:00:00.000Z'
+  assert.equal(aheadOf(ev(2), ev(1)), true); assert.equal(aheadOf(ev(1), ev(1)), false); assert.equal(aheadOf(ev(1), ev(2)), false)
+  assert.equal(aheadOf(ev(1), null), true); assert.equal(aheadOf(ev(1), ev(0, later)), true); assert.equal(aheadOf(null, ev(1)), false); assert.equal(aheadOf(ev(0, later), ev(1)), false)
+  assert.equal(aheadOf(ev(1, later), ev(3)), true, '那邊是後來重開的'); assert.equal(aheadOf(ev(3), ev(1, later)), false, '這裡是後來重開的')
+})
+
+test('兩個分頁合成一份：只有一邊改過的用改過的那一邊，撤銷、不在場、換獎也算', () => {
+  const at = '2026-12-25T10:00:00.000Z'
+  /** @param {number} n @param {Record<string, unknown>} [more] */
+  const ev = (n, more = {}) => ({ createdAt: at, records: Array.from({ length: n }, (_, i) => ({ id: `d${i}`, status: 'won' })), index: 0, ...more })
+  /** @param {unknown} event @param {Record<string, unknown>} [setup] */
+  const one = (event, setup = {}) => /** @type {any} */ ({ setup: { title: '尾牙', listText: '甲\n乙', listOptions: { nameCol: null }, prizes: [1], ...setup }, event, tabs: 1 })
+  const base = one(ev(2))
+  const merged = (/** @type {any} */ mine, /** @type {any} */ theirs) => mergeSaved(mine, theirs, base)
+  assert.equal(merged(one(ev(2), { title: '春酒' }), one(ev(1))).event?.records.length, 1, '那邊撤銷了：這裡只改標題，不把撤掉的人寫回去')
+  assert.equal(merged(one(ev(2), { title: '春酒' }), one(ev(1))).setup.title, '春酒')
+  assert.equal(merged(one(ev(2)), one(ev(2, { index: 1 }))).event?.index, 1, '那邊換獎了，筆數一樣也要跟')
+  assert.equal(merged(one(ev(1)), one(ev(2), { title: '春酒' })).event?.records.length, 1, '這裡撤銷、那邊只改標題')
+  assert.equal(merged(one(ev(2)), one(null)).event, null, '那邊清掉了')
+  assert.equal(merged(one(ev(3)), one(ev(4))).event?.records.length, 4, '兩邊都抽了：留人多的')
+  const both = merged(one(ev(2), { title: '春酒' }), one(ev(2), { listText: '丙\t1', listOptions: { nameCol: 1 } })).setup
+  assert.deepEqual([both.title, both.listText, both.listOptions.nameCol], ['春酒', '丙\t1', 1], '改的不是同一格：兩邊都留')
+  const list = merged(one(ev(2), { listText: '丁' }), one(ev(2), { listOptions: { nameCol: 1 } })).setup
+  assert.deepEqual([list.listText, list.listOptions.nameCol], ['丁', null], '名單和抽哪一欄是一組')
+  const show = merged(one(ev(2), { listOptions: { nameCol: null, showCol: -1 } }), one(ev(2), { listText: '甲\n乙\n丙' })).setup
+  assert.deepEqual([show.listText, show.listOptions.showCol], ['甲\n乙\n丙', -1], '這裡只改投影顯示哪一欄：那邊新加的人要在')
+  const r = (/** @type {Record<string, unknown>} */ x) => one(ev(2), { range: { from: 1, to: 40, skip: '', ...x } })
+  assert.deepEqual(mergeSaved(r({ to: 100 }), r({ skip: '5' }), r({})).setup.range, { from: 1, to: 100, skip: '5' }, '一邊改上限、一邊填排除號碼：排除的不能又抽得到')
+  const old = one(ev(1)); delete old.tabs
+  assert.equal(merged(one(ev(2)), old).event?.records.length, 2, '換版前就開著的分頁寫進舊的：不收')
+  assert.deepEqual(mergeSaved({ ...one(ev(2)), extra: { a: 1 } }, { ...one(ev(2)), extra: { a: 2 } }, { ...base, extra: { a: 1 } }).extra, { a: 2 })
 })

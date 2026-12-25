@@ -83,10 +83,12 @@ function toggle(g: PrizeGroup) {
   expanded[k] = !expanded[k]
 }
 async function clearResults() {
+  const at = session.rev
   const ok = await ui.confirm({
     title: t('results.clearConfirm.title'), message: t('results.clearConfirm.message'), confirm: t('results.clearConfirm.confirm'), danger: true,
   })
   if (!ok) return
+  if (session.rev !== at) return clearResults() // 問的時候另一個分頁又抽了：再問一次
   session.resetResults()
   ui.notify(t('results.live.cleared'))
   focusHeading()

@@ -133,7 +133,7 @@ export function kindAfter(p, ev) {
   const g = draw.progress(ev)
   if ((p.action === 'draw' || p.action === 'markAbsent') && p.records && p.records.length) return 'reveal'
   if (p.action === 'nextPrize' || p.action === 'selectPrize') return 'waiting'
-  if (p.action === 'undo' || p.action === 'insertBonus') return !g.done && g.won > 0 ? 'reveal' : 'waiting'
+  if (p.action === 'undo' || p.action === 'insertBonus' || p.action === 'sync') return !g.done && g.won > 0 ? 'reveal' : 'waiting'
   return null
 }
 

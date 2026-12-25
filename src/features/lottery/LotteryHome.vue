@@ -67,8 +67,13 @@ const mode = computed<HomeMode>(() => (props.mode === 'numbers' || props.mode ==
 const validation = computed<Validation>(() => validate({
   mode: mode.value, count: session.pool.count, rangeError: mode.value === 'numbers' ? rangeInfo(session.setup.range).error : null, prizes: session.setup.prizes,
 }))
-const changed = computed(() => { void session.rev; return !session.ui.hostOpen && setupStale(session.event, session.setup, mode.value, session.people) })
-const sampleShown = computed(() => (mode.value === 'comments' ? session.commentsSample : mode.value === 'list' && session.setup.listText === samples.listText))
+/** 留言抽獎：貼的留言不存檔，重新整理後框裡是自動放回的範例。這時的名單不算數，不能拿來比、也不能拿來蓋掉自己那一場 */
+const sampleShown = computed(() => mode.value === 'comments' && session.commentsSample && session.restored)
+const changed = computed(() => {
+  void session.rev
+  const ev = session.event
+  return !!ev && !session.ui.hostOpen && setupStale(ev, session.setup, mode.value, sampleShown.value ? ev.people : session.people)
+})
 /** 之前開的那一場（還沒抽完）怎麼辦：接著開、照畫面上的設定重開、先問 */
 const old = computed(() => { void session.rev; return oldEvent(session.event, changed.value, sampleShown.value, session.people) })
 // 要重開的那一場當成沒開過：不出現「繼續開獎」和「改過的設定不會套用到這一場」
@@ -143,12 +148,15 @@ async function showWhy(v: Validation) {
 }
 /** 上一場有結果時先問（結果會被清掉） */
 async function confirmStartOver() {
-  const ev = session.event
-  if (!ev || !ev.records.length) return true
-  const won = ev.records.filter((r) => r.status === 'won').length
-  return ui.confirm({
-    title: t('draw.restart.title'), message: t('draw.restart.message', { n: won }), confirm: t('draw.restart.confirm'), danger: true,
-  })
+  for (;;) {
+    const ev = session.event, at = session.rev
+    if (!ev || !ev.records.length) return true
+    const won = ev.records.filter((r) => r.status === 'won').length
+    if (!(await ui.confirm({
+      title: t('draw.restart.title'), message: t('draw.restart.message', { n: won }), confirm: t('draw.restart.confirm'), danger: true,
+    }))) return false
+    if (session.rev === at) return true // 問的時候另一個分頁又抽了：照新的人數再問一次
+  }
 }
 async function onStart() {
   session.prepare()

@@ -274,7 +274,7 @@ useSessionEvent('changed', (p: ChangedPayload) => {
   if (!session.ui.hostOpen) return
   stopRoll()
   landed.value = false
-  if (p.action === 'undo' || p.action === 'nextPrize' || p.action === 'selectPrize') openAbsentId.value = null
+  if (p.action === 'undo' || p.action === 'nextPrize' || p.action === 'selectPrize' || p.action === 'sync') openAbsentId.value = null
   if (projectorOpen.value) return // 投影開著：投影自己播動畫、自己播報
   const drew = (p.action === 'draw' || p.action === 'markAbsent') && p.records.length > 0
   const replacementOf = p.action === 'markAbsent' && p.absent ? p.absent.name : null

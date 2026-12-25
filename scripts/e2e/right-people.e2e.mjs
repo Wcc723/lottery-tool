@@ -113,4 +113,31 @@ export default [
       await start(p); assert.ok(['王小明', '李小華', '陳大文'].includes((await draw(p))[0]))
     },
   },
+  {
+    name: '改成抽另一欄之後：在名單裡加一個人不會跳回來；全選貼上另一份，就算第一行一樣也重新看',
+    path: HOME, on: ['desktop', 'safari'],
+    async run(p, assert) {
+      const col = () => p.eval(() => document.querySelector('.lt-list__cols select')?.value ?? '')
+      await paste(p, [['部門', '人員'], ['業務部', '張三'], ['研發部', '李四']], 2)
+      await p.click(`text=${home.list.columns.toggle}`); await p.eval(() => { const s = document.querySelector('.lt-list__cols select'); s.value = '0'; s.dispatchEvent(new Event('change', { bubbles: true })) })
+      await p.eval(() => { const t = document.querySelector('.lt-list__text'); t.focus(); t.setSelectionRange(t.value.length, t.value.length) }); await p.type('\n人資部\t王五')
+      await p.wait((want) => document.querySelector('.lt-list .lt-pill').innerText.trim() === want, { args: [home.list.count.replace('{n}', 3)] }); assert.equal(await col(), '0', '加一個人，選好的欄位不變')
+      await paste(p, [['部門', '人員'], ['財務部', '王小明'], ['工程部', '李小華']], 2)
+      await start(p); assert.deepEqual([...await draw(p), ...await draw(p)].sort(), ['王小明', '李小華'].sort())
+    },
+  },
+  ...[['每行寫「姓名，部門」（全形逗號）', [['王小明，業務部'], ['李小華，工程部']]], ['表頭寫「部門名稱、姓名」', [['部門名稱', '姓名'], ['業務部', '王小明'], ['工程部', '李小華']]]].map(([what, rows]) => ({
+    name: `${what}：抽的都是人，不是部門`,
+    path: HOME, on: ['phone', 'desktop'],
+    async run(p, assert) { await paste(p, rows, 2); await start(p); assert.deepEqual([...await draw(p), ...await draw(p)].sort(), ['王小明', '李小華'].sort()) },
+  })),
+  {
+    name: '抽過自己的名單，再自己按「範例」按投影模式：先問，不會投影出舊的那一場',
+    path: HOME, on: ['desktop'],
+    async run(p, assert) {
+      await typeNames(p, NAMES); await start(p); await draw(p); await finish(p)
+      await p.fill('.lt-list__text', ''); await p.click(`text=${home.list.loadSample}`); await p.wait('.lt-home__stale')
+      await p.click(`text=${home.draw.projector}`); await p.wait('dialog.lt-confirm[open]')
+    },
+  },
 ]
