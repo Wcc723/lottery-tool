@@ -8,6 +8,7 @@
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import SegControl from '../../components/SegControl.vue'
 import CopyButton from '../../components/CopyButton.vue'
+import SidesNote from '../../components/SidesNote.vue'
 import TextDropZone from '../../components/TextDropZone.vue'
 import StageDialog from '../../components/StageDialog.vue'
 import SaveBar from '../../components/SaveBar.vue'
@@ -145,6 +146,7 @@ function onPresentClose() {
           <span class="lt-teams__pill"><TeamsIcon name="users" :size="16" />{{ tm.countText.value }}</span>
           <span v-if="tm.columnsText.value" class="lt-teams__found">{{ tm.columnsText.value }}</span>
         </div>
+        <SidesNote :sides="tm.parsed.value.sides" @choose="tm.setSides" />
         <p v-if="tm.dupesText.value" class="lt-note lt-note--warn lt-teams__dupes" role="note">{{ tm.dupesText.value }}</p>
         <TextDropZone compact @text="tm.importText">
           <button type="button" class="lt-teams__textbtn" @click="onClear">{{ t('roster.clear') }}</button>

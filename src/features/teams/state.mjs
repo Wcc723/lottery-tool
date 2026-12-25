@@ -41,6 +41,7 @@ import { check, labelsFor, redraw, resolveRules, split } from './groups.mjs'
 /**
  * @typedef {object} TeamsState
  * @property {string} listText
+ * @property {'auto' | 'all' | 'first'} [sides] 左右兩排的名冊收不收右邊那排（lib/names.mjs）
  * @property {'count' | 'size'} split
  * @property {number} count 分幾組
  * @property {number} size 每組幾人
@@ -53,7 +54,7 @@ import { check, labelsFor, redraw, resolveRules, split } from './groups.mjs'
  */
 
 /** @typedef {{ person: string, nameHeader: string, column: string, values: [string, string] }} SampleText 範例的字（訊息檔） */
-/** @typedef {{ defaultLabel: (i: number) => string, joinNames?: boolean, nameLabel?: string }} ParseText 解析名單用的字 */
+/** @typedef {{ defaultLabel: (i: number) => string, joinNames?: boolean, nameLabel?: string, sides?: 'auto' | 'all' | 'first' }} ParseText 解析名單用的字 */
 
 export const TEAMS_VERSION = 1
 export const DEFAULT_COUNT = 6
@@ -85,7 +86,7 @@ export function sampleList(text, count) {
 export const placeholderText = (text) => sampleNames(3, text.person, { repeat: [] }).join('\n')
 
 /** 解析名單（en 的美式名冊「Last, First」合成一個名字，由呼叫端開 joinNames） @param {string} listText @param {ParseText} opts @returns {ParseResult} */
-export const parseRoster = (listText, opts) => parse(listText || '', { defaultLabel: opts.defaultLabel, joinNames: !!opts.joinNames, nameLabel: opts.nameLabel })
+export const parseRoster = (listText, opts) => parse(listText || '', { defaultLabel: opts.defaultLabel, joinNames: !!opts.joinNames, nameLabel: opts.nameLabel, sides: opts.sides })
 
 /** 名單除了名字以外的欄 @param {ParseResult} parsed */
 export const otherColumns = (parsed) => parsed.columns.filter((_, i) => i !== parsed.nameCol)
@@ -179,7 +180,7 @@ export function sampleState(locale, text, parseText, dupLabel) {
   const parsed = parseRoster(listText, parseText)
   /** @type {TeamsState} */
   const state = {
-    listText, split: 'count', count: plan.groups, size: DEFAULT_SIZE, rules: [], seq: 0,
+    listText, sides: 'auto', split: 'count', count: plan.groups, size: DEFAULT_SIZE, rules: [], seq: 0,
     sample: locale, result: null, error: null, stale: false,
   }
   const run = withSource(seeded(SAMPLE_SEED), () => runSplit({ parsed, rules: [], split: 'count', count: plan.groups, size: DEFAULT_SIZE, sample: true, dupLabel }))
@@ -193,6 +194,7 @@ export function sampleState(locale, text, parseText, dupLabel) {
 export function toSaved(state) {
   return {
     listText: state.listText,
+    sides: state.sides ?? 'auto',
     split: state.split,
     count: state.count,
     size: state.size,
@@ -289,6 +291,7 @@ export function fromSaved(data, locale) {
   /** @type {TeamsState} */
   const state = {
     listText: /** @type {string} */ (o.listText),
+    sides: o.sides === 'all' || o.sides === 'first' ? o.sides : 'auto',
     split: o.split === 'size' ? 'size' : 'count',
     count: stepValue(o.count, DEFAULT_COUNT),
     size: stepValue(o.size, DEFAULT_SIZE),

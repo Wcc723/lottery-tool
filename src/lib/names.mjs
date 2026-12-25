@@ -6,7 +6,7 @@
 //
 // 用法：
 //   parse(text, { nameCol, header: 'auto' | true | false, defaultLabel: (i) => t('session.column', { n: i + 1 }) })
-//     → { mode, rows, header, columns, nameCol, people: [{ id: 'r1', name, extra: { 部門: '部門 1' } }], skippedBlank, duplicates, count, joined, titles }
+//     → { mode, rows, header, columns, nameCol, people: [{ id: 'r1', name, extra: { 部門: '部門 1' } }], skippedBlank, duplicates, count, joined, titles, sides }
 //   fromRange(1, 40, [7, 23])   → [{ id: 'n1', name: '1', extra: {} }, …]；不合法回 []，超過 MAX_RANGE 丟 RangeError
 //   rangeCount(1, 40, [7, 23])  → 38（不合法回 -1）
 //   excludeSpans('3、7，10～12') → [[3, 3], [7, 7], [10, 12]]；excludeIn('3、7，10～12', 5, 11) → { inside: [7, 10, 11], outside: 2 }
@@ -32,6 +32,7 @@
  * @property {number} count people.length
  * @property {boolean} joined joinNames 把姓與名合成一欄了
  * @property {string[]} titles 沒算進名單的標題列（表頭上面的「2026 尾牙抽獎名單」、下面又出現一次的表頭），每列第一格的字
+ * @property {null | { n: number, on: boolean, guess: boolean }} sides 左右兩排：有幾欄姓名、收進來了沒、是不是沒有欄名用猜的
  */
 
 /**
@@ -40,6 +41,7 @@
  * @property {'auto' | boolean} [header] 第一列是不是表頭，預設 'auto'
  * @property {(i: number) => string} [defaultLabel] 沒有表頭時第 i 欄（0 起算）的名稱；不給是 '#1'、'#2'（介面一律要傳訊息檔的字）
  * @property {boolean} [joinNames] 美式名冊：Last Name、First Name 兩欄，或每行都是「Smith, John」，合成一個名字「John Smith」
+ * @property {'auto' | 'all' | 'first'} [sides] 左右兩排的名冊：auto 有一模一樣的姓名欄名就都收、沒有欄名的不收；all 都收；first 只收第一欄
  * @property {string} [nameLabel] joinNames 合併後那一欄的名稱（例如訊息檔的「Name」）；不給沿用 First Name 那一欄的表頭
  */
 
@@ -400,7 +402,7 @@ function dropRepeated(rows, header, titles) {
   for (const [k, r] of rows.entries()) {
     if ((named && r.join('\t') === raw) || isHeaderAgain(r, rows[k + 1])) {
       const last = out[out.length - 1]
-      if (last && filled(last).length === 1 && /名單|名冊|名條|清單|總表|一覽/.test(filled(last)[0])) titles.push(filled(/** @type {string[]} */ (out.pop()))[0])
+      if (last && filled(last).length === 1 && /名單|名冊|名條|清單|總表|一覽|簽到表|報到表/.test(filled(last)[0])) titles.push(filled(/** @type {string[]} */ (out.pop()))[0])
       titles.push(filled(r)[0])
       if (r.join('\t') === raw) { from = null; continue }
       const mine = r.map(headerText)
@@ -508,15 +510,96 @@ function delimited(text, delim, quotes) {
   return rows
 }
 
+/** 兩格欄名一模一樣才算同一種欄：「姓名（中文）」「姓名（英文）」不是 @param {string} c */
+const sameLabel = (c) => cleanCell(c).replace(/\s+/g, ' ').toLowerCase()
+/** 只有一欄、放在姓名前面時，整列共用的：桌次、組別、日期。編號、電話是某一個人的，不共用 */
+const SHARED_RE = /桌|組|隊|班|年級|科|部門|單位|梯次|場次|區|車|房|日期|時間|戳記|table|team|group|class|room|session|date|time|dep/i
+
+/**
+ * 簽到表左右兩排（編號、姓名、編號、姓名）：每一排接到前一排下面，旁邊的編號、部門跟著同一個人走。
+ * 以前只收第一個姓名欄，右邊那排的人永遠抽不到（2026-12-25）
+ * @param {string[]} keys 每一欄的名稱；沒有表頭時自己編（一排一組）
+ * @param {string[]} labels 顯示用的欄名
+ * @param {string[][]} rows
+ * @param {number[]} at 姓名在哪幾欄
+ * @returns {{ labels: string[], rows: string[][], name: number }}
+ */
+function stackSides(keys, labels, rows, at) {
+  const width = Math.max(labels.length, ...rows.map((r) => r.length))
+  /** @param {number} i */
+  const empty = (i) => !(keys[i] ?? '') && rows.every((r) => !(r[i] ?? ''))
+  /** 只出現一次的欄跟著左邊最近的姓名欄；中間隔著整欄空白的，是右邊那一排的 @param {number} i */
+  const near = (i) => {
+    const g = Math.max(at.findLastIndex((a) => a <= i), 0)
+    for (let b = at[g] + 1; b < i; b++) if (empty(b) && g + 1 < at.length) return g + 1
+    return g
+  }
+  /** @type {{ key: string, label: string, from: number[] }[]} 合併後的每一欄：各排從哪一欄拿（-1 沒有） */
+  const cols = []
+  for (let i = 0; i < width; i++) {
+    const key = keys[i] ?? ''
+    const same = key ? keys.flatMap((k, j) => (k === key ? [j] : [])) : [i]
+    // 兩排中間空的那一欄
+    if (empty(i)) continue
+    const label = labels[i] ?? ''
+    if (same.length === at.length) { if (same[0] === i) cols.push({ key, label, from: same }) }
+    else if (same.length === 1 && i < at[0] && SHARED_RE.test(label)) cols.push({ key, label, from: at.map(() => i) })
+    else {
+      const side = near(i)
+      const old = cols.find((c) => c.key === key && c.from[side] === -1 && c.from.some((f) => f >= 0) && !c.from.includes(i))
+      if (old) old.from[side] = i
+      else cols.push({ key, label, from: at.map((_, g) => (g === side ? i : -1)) })
+    }
+  }
+  const name = cols.findIndex((c) => c.from[0] === at[0])
+  /** @type {string[][]} */
+  const out = []
+  /** @param {string[]} r @param {number} g */
+  const side = (r, g) => cols.map((c) => (c.from[g] >= 0 ? r[c.from[g]] ?? '' : ''))
+  at.forEach((_, g) => {
+    if (!g) { out.push(...rows.map((r) => side(r, 0))); return }
+    const mine = rows.filter((r) => r[at[g]])
+    // 整排都跟左邊一模一樣：右邊又列一次姓名方便對，不是另一批人
+    if (mine.every((r) => { const [a, b] = [side(r, 0), side(r, g)]; return a[name] === b[name] && cols.every((c, k) => c.from[g] < 0 || c.from[0] < 0 || !a[k] || !b[k] || a[k] === b[k]) })) return
+    out.push(...mine.map((r) => side(r, g)))
+  })
+  return { labels: cols.map((c) => c.label), rows: out, name }
+}
+
+/** 一模一樣的姓名欄名在哪幾欄；只有一欄時回空的 @param {string[]} header @param {string[][]} rows */
+function nameSides(header, rows) {
+  const col = nameColOf(header, rows)
+  if (col < 0) return []
+  const key = sameLabel(header[col])
+  const at = header.flatMap((h, i) => (sameLabel(h) === key ? [i] : []))
+  return at.length > 1 && !at.some((i) => whenBelow(rows, i)) ? at : []
+}
+
+/**
+ * 沒有欄名的兩排分不出來，不自動收；兩欄以上看起來都是人名、而且幾乎不重複（部門會重複）時，回那幾欄，讓畫面提醒
+ * @param {string[][]} rows
+ * @param {number} col 現在抽的那一欄
+ */
+function guessSides(rows, col) {
+  if (rows.length < 2) return []
+  /** 左邊那一欄全是號碼：「1、王小明、3、陳大文」的右排只寫了一位也算一排 @param {number} i */
+  const numbered = (i) => i > 0 && rows.some((r) => r[i - 1]) && rows.every((r) => !r[i - 1] || /^\d{1,5}$/.test(r[i - 1]))
+  const at = Array.from({ length: Math.max(...rows.map((r) => r.length)) }, (_, i) => i).filter((i) => {
+    const has = rows.map((r) => r[i] ?? '').filter((c) => c !== '')
+    return (has.length >= 2 || (has.length === 1 && numbered(i))) && has.length >= rows.length / 3 && has.filter(personLike).length >= has.length * 0.6 && !has.some((c) => isWhen(c) || CODE_RE.test(c)) && new Set(has).size >= has.length * 0.9
+  })
+  return at.length > 1 && at[0] === col ? at : []
+}
+
 /**
  * 原始的 RFC 4180 列（不判斷表頭、不去空白）；引號沒關上回 null
  * @param {unknown} text
  * @param {string} [delim] 預設 ','
  * @returns {string[][] | null}
+
  */
 export const parseDelimited = (text, delim = ',') => delimited(String(text ?? ''), delim, true)
 
-/** @param {string[]} labels */
 function uniqueLabels(labels) {
   /** @type {Record<string, boolean>} */
   const seen = Object.create(null)
@@ -573,7 +656,7 @@ export function parse(input, opts = {}) {
   const lines = text.split(/\r\n|\r|\n/)
   const nonEmpty = lines.filter((l) => l.trim() !== '')
   /** @type {ParseResult} */
-  const result = { mode: 'empty', rows: [], header: null, columns: [], nameCol: 0, people: [], skippedBlank: 0, duplicates: [], count: 0, joined: false, titles: [] }
+  const result = { mode: 'empty', rows: [], header: null, columns: [], nameCol: 0, people: [], skippedBlank: 0, duplicates: [], count: 0, joined: false, titles: [], sides: null }
   if (!nonEmpty.length) return result
   while (lines.length && lines[lines.length - 1].trim() === '') lines.pop()
 
@@ -655,6 +738,42 @@ export function parse(input, opts = {}) {
     else rows = rows.filter((r) => !isHeaderAgain(r) || (titles.push(filled(r)[0]), false))
   }
 
+  // 左右兩排：有欄名的直接收進來；沒有欄名的先不收，交給畫面問（opts.sides 是主辦人按的）
+  /** @type {ParseResult['sides']} */
+  let sides = null
+  let guessed = 0 // 看表頭看不出來時，名字在哪一欄
+  let left = -1 // 只算第一欄
+  if (rows.length && mode !== 'list' && mode !== 'lines') {
+    const at = header ? nameSides(header, rows) : []
+    // 英文的「Smith Jr, John Paul」是姓和名，不是兩個人
+    const guess = header || headerOpt === true || (opts.joinNames && nameParts(header, rows, mode, nonEmpty)) ? [] : guessSides(rows, 0).length ? guessSides(rows, 0) : guessSides(rows, 1)
+    if (at.length && header) {
+      const one = stackSides(header.map(sameLabel), header, rows, at)
+      // 右邊只是把同一個人再寫一次：沒有多出來的人，照原來的讀
+      if (one.rows.length > rows.length) {
+        // 沒有人的那一排（表格印了、沒人簽）不算
+        sides = { n: at.filter((i) => rows.some((r) => (r[i] ?? '') !== '')).length, on: opts.sides !== 'first', guess: false }
+        if (sides.on) {
+          header = one.labels
+          rows = one.rows
+        } else left = at[0]
+      }
+    } else if (guess.length) {
+      sides = { n: guess.length, on: opts.sides === 'all', guess: true }
+      guessed = guess[0] // 「1、王小明、3、陳大文」沒有欄名：抽名字，不抽編號
+      if (sides.on) {
+        const step = guess[1] - guess[0]
+        const width = Math.max(...rows.map((r) => r.length))
+        // 每一排一樣寬時照位置對；不一樣寬的只收名字
+        const even = guess.every((g, k) => g === guess[0] + k * step) && guess[0] < step
+        const keys = Array.from({ length: width }, (_, i) => (even ? `c${i % step}` : guess.includes(i) ? 'name' : `x${i}`))
+        const one = stackSides(keys, keys, rows, guess)
+        rows = one.rows
+        guessed = one.name
+      }
+    }
+  }
+
   const joined = opts.joinNames && typeof opts.nameCol !== 'number' ? nameParts(header, rows, mode, nonEmpty) : null
   if (joined) {
     const { first: jf, last: jl } = joined
@@ -678,8 +797,9 @@ export function parse(input, opts = {}) {
   if (typeof opts.nameCol === 'number' && opts.nameCol >= 0 && opts.nameCol < colCount) {
     nameCol = Math.floor(opts.nameCol)
   } else {
-    const hi = header ? nameColOf(header, rows) : -1
+    const hi = left >= 0 ? left : header ? nameColOf(header, rows) : -1
     if (hi >= 0) nameCol = hi
+    else if (guessed) nameCol = guessed
     else if (whenBelow(rows, 0)) {
       // 看不出名字在哪一欄，第一欄又整欄是日期時間（表單的時間戳記）：那不會是人，換成像人名的那一欄
       const cols = Array.from({ length: colCount }, (_, i) => i)
@@ -709,7 +829,21 @@ export function parse(input, opts = {}) {
   const duplicates = []
   counts.forEach((count, name) => { if (count > 1) duplicates.push({ name, count }) })
 
-  return { mode, rows, header, columns: labels, nameCol, people, skippedBlank: skipped, duplicates, count: people.length, joined: !!joined, titles }
+  return { mode, rows, header, columns: labels, nameCol, people, skippedBlank: skipped, duplicates, count: people.length, joined: !!joined, titles, sides }
+}
+
+/**
+ * 整份換掉了，不是在改原來的名單：清空，或第一行和最後一行都不一樣。這時「抽哪一欄」要重新判斷：
+ * 沿用上一份的欄位，新名單會抽到部門那一欄（2026-12-25）。只有一行時改一個字首尾就都變了，看不出來，不算；
+ * 全選再貼上的由 ListSource 的 beforeinput 看選取範圍
+ * @param {string} before
+ * @param {string} after
+ */
+export function newList(before, after) {
+  /** @param {string} s */
+  const ends = (s) => { const l = s.split(/\r\n|\r|\n/).filter((x) => x.trim()); return [l[0] ?? '', l[l.length - 1] ?? ''] }
+  const [a, b] = [ends(before), ends(after)]
+  return !after.trim() || (/\S\s*[\r\n]\s*\S/.test(before) && a[0] !== b[0] && a[1] !== b[1])
 }
 
 /**

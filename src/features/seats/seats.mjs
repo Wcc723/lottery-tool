@@ -134,6 +134,7 @@ function maxIdNum(students) {
  * @property {boolean} [joinNames] 美式名冊：「Smith, John」或 Last Name、First Name 兩欄合成「John Smith」（text.mjs 的 conventions）
  * @property {string} [nameLabel] joinNames 合併後那一欄的名稱
  * @property {number | null} [nameCol] 指定名字在哪一欄（0 起算）；不給就看表頭
+ * @property {'auto' | 'all' | 'first'} [sides] 左右兩排的名冊收不收右邊那排（lib/names.mjs）
  */
 
 /**
@@ -144,6 +145,7 @@ function maxIdNum(students) {
  * @property {string[] | null} header
  * @property {{ name: string, count: number }[]} duplicates
  * @property {boolean} joined
+ * @property {import('../../lib/names.mjs').ParseResult['sides']} sides
  * @property {number} dropped 超過 MAX_STUDENTS 沒收的人數
  */
 
@@ -159,6 +161,7 @@ export function parseRoster(text, opts = {}) {
     joinNames: !!opts.joinNames,
     nameLabel: opts.nameLabel,
     nameCol: typeof opts.nameCol === 'number' ? opts.nameCol : null,
+    sides: opts.sides,
   })
   const all = r.people.map((p) => p.name.slice(0, MAX_NAME))
   return {
@@ -168,6 +171,7 @@ export function parseRoster(text, opts = {}) {
     header: r.header,
     duplicates: r.duplicates,
     joined: r.joined,
+    sides: r.sides,
     dropped: Math.max(0, all.length - MAX_STUDENTS),
   }
 }
@@ -483,6 +487,7 @@ export function isValid(value) {
  * @property {SeatState} state
  * @property {string} text 名單原文（編輯名單時放回輸入框）
  * @property {number | null} nameCol 使用者選的名字欄
+ * @property {'auto' | 'all' | 'first'} sides 左右兩排的名冊收不收右邊那排
  * @property {string} className 列印標題的班級名稱
  * @property {boolean} example 存的還是範例
  */
@@ -490,7 +495,7 @@ export function isValid(value) {
 /**
  * 要存的資料（純 JSON）
  * @param {SeatState} state
- * @param {{ text?: string, nameCol?: number | null, className?: string, example?: boolean }} [extra]
+ * @param {{ text?: string, nameCol?: number | null, sides?: 'auto' | 'all' | 'first', className?: string, example?: boolean }} [extra]
  * @returns {SeatsSaved}
  */
 export function toSaved(state, extra = {}) {
@@ -502,6 +507,7 @@ export function toSaved(state, extra = {}) {
     },
     text: String(extra.text ?? '').slice(0, MAX_TEXT),
     nameCol: typeof extra.nameCol === 'number' ? extra.nameCol : null,
+    sides: extra.sides ?? 'auto',
     className: String(extra.className ?? '').slice(0, MAX_CLASS_NAME),
     example: !!extra.example,
   }
@@ -532,6 +538,7 @@ export function fromSaved(data) {
     state,
     text: typeof d.text === 'string' ? d.text.slice(0, MAX_TEXT) : state.students.map((s) => s.name).join('\n'),
     nameCol,
+    sides: d.sides === 'all' || d.sides === 'first' ? d.sides : 'auto',
     className: typeof d.className === 'string' ? d.className.slice(0, MAX_CLASS_NAME) : '',
     example: d.example === true,
   }

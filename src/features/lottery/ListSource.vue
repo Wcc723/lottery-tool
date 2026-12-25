@@ -8,6 +8,7 @@ import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useI18n } from '../../i18n'
 import { parse } from '../../lib/names.mjs'
 import { announce } from '../../composables/use-announce'
+import SidesNote from '../../components/SidesNote.vue'
 import TextDropZone from '../../components/TextDropZone.vue'
 import { MASCOT } from '../../components/brand.mjs'
 import { useSession } from './use-session'
@@ -55,7 +56,7 @@ const describedBy = computed(() => {
 
 function setList(text: string) {
   session.setup.listText = text
-  session.setup.listOptions = { nameCol: null, header: 'auto', showCol: null }
+  session.setup.listOptions = { nameCol: null, header: 'auto', showCol: null, sides: 'auto' }
   colsOpen.value = false
 }
 /** 這一下之前選取了整份名單：貼上、打字都是換一份。input 的時候已經看不出剛才選了什麼 */
@@ -103,6 +104,10 @@ async function toggleCols() {
 }
 function onNameCol(e: Event) {
   session.setup.listOptions = { ...session.setup.listOptions, nameCol: Number((e.target as HTMLSelectElement).value), showCol: null }
+}
+function onSides(sides: 'auto' | 'all' | 'first') {
+  session.setup.listOptions = { ...session.setup.listOptions, nameCol: null, showCol: null, sides }
+  announce(t('tool.sides.live', { n: session.parsed.count }))
 }
 function onShowCol(e: Event) {
   session.setup.listOptions = { ...session.setup.listOptions, showCol: (e.target as HTMLSelectElement).value }
@@ -192,6 +197,7 @@ defineExpose({ focus })
         <HomeIcon name="settings" :size="16" />{{ t('list.columns.toggle') }}
       </button>
     </div>
+    <SidesNote :sides="parsed.sides" @choose="onSides" />
     <p v-if="skippedText" :id="ids.skipped" class="lt-list__colnote">{{ skippedText }}</p>
     <div v-if="colsOpen && canCols" :id="ids.cols" class="lt-list__cols">
       <div class="lt-field">

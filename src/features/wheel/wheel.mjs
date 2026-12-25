@@ -495,7 +495,7 @@ export function readBulk(text) {
     const nameAt = rows[0].findIndex((c) => NAME_HEADER_RE.test(c))
     // 表單的回應：「時間戳記、請問您的姓名」。欄名和名字在哪一欄跟首頁讀得一樣，不把填表時間放上轉盤（2026-12-25）
     const form = parseNames(text)
-    if (nameAt < 0 && (form.nameCol > 0 || (form.header && asksName(form.header[0])))) cells = form.people.map((p) => p.name)
+    if (form.sides?.on || (nameAt < 0 && (form.nameCol > 0 || (form.header && asksName(form.header[0]))))) cells = form.people.map((p) => p.name)
     else if (nameAt >= 0 || (head.length > 0 && head.every((c) => NAME_HEADER_RE.test(c) || OTHER_HEADER_RE.test(c)))) {
       rows = rows.slice(1)
       col = Math.max(0, nameAt)

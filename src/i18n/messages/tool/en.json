@@ -358,6 +358,76 @@
           "gemini",
           "codex"
         ]
+      },
+      "sides.on": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "8a2caeff0f85",
+        "c": "76d9586b47b9",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.first": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "54433892aab2",
+        "c": "d7d74a769989",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.off": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "3ebff5177a54",
+        "c": "54c7fe2ba2fe",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.all": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "903698a674f3",
+        "c": "8b2c5f9b985f",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.guess": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "9ab68149b7ed",
+        "c": "f91e81fa0c5d",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.add": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "a894c1e7c03e",
+        "c": "e8b443ee8344",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "sides.live": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "d1dbe83141dd",
+        "c": "644818fc775a",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -441,5 +511,14 @@
     "person": "User {x}",
     "student": "Student {x}",
     "group": "Department {n}"
+  },
+  "sides": {
+    "on": "Name columns included: {n}",
+    "first": "First column only",
+    "off": "First column only. Other columns excluded.",
+    "all": "Include all columns",
+    "guess": "There's another name column on the right that isn't included.",
+    "add": "Add that column",
+    "live": "People on the list: {n}."
   }
 }

@@ -35,6 +35,7 @@ import { sampleGroup, sampleNames } from '../../lib/sample.mjs'
  * @property {number | null} nameCol 名字在哪一欄；null 看表頭
  * @property {'auto' | boolean} header 第一列是不是表頭
  * @property {string | null} showCol 名字旁邊顯示哪一欄；null 是第一個其他欄、'' 是不顯示
+ * @property {'auto' | 'all' | 'first'} [sides] 左右兩排的名冊收不收右邊那排（lib/names.mjs）；沒有就是 auto
  */
 
 /**
@@ -123,7 +124,7 @@ export function defaults(s) {
   return {
     title: s.title,
     listText: sampleList(s),
-    listOptions: { nameCol: null, header: 'auto', showCol: null },
+    listOptions: { nameCol: null, header: 'auto', showCol: null, sides: 'auto' },
     range: { from: 1, to: 40, excludeText: '' },
     prizes: samplePrizes(s.prizes),
     quickCount: 1,
@@ -141,7 +142,7 @@ export function defaults(s) {
  */
 export function parseList(setup, defaultLabel) {
   const o = setup.listOptions
-  return parse(setup.listText, { nameCol: o.nameCol, header: o.header ?? 'auto', defaultLabel })
+  return parse(setup.listText, { nameCol: o.nameCol, header: o.header ?? 'auto', sides: o.sides ?? 'auto', defaultLabel })
 }
 
 /** 範圍裡要跳過的號碼；範圍不對或太大回 []（那時本來就不能抽） @param {SetupState} setup */
@@ -376,6 +377,7 @@ export function fromSaved(data, base) {
     const o = s.listOptions
     if (o.nameCol === null || (Number.isInteger(o.nameCol) && /** @type {number} */ (o.nameCol) >= 0 && /** @type {number} */ (o.nameCol) < 1000)) setup.listOptions.nameCol = /** @type {number | null} */ (o.nameCol)
     if (o.header === 'auto' || o.header === true || o.header === false) setup.listOptions.header = o.header
+    if (o.sides === 'all' || o.sides === 'first') setup.listOptions.sides = o.sides
     if (o.showCol === null || str(o.showCol, LIMITS.prizeName) !== null) setup.listOptions.showCol = /** @type {string | null} */ (o.showCol)
   }
   if (isObj(s.range)) {

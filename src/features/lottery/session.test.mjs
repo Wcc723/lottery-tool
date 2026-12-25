@@ -172,7 +172,7 @@ test('還原時不合的欄位用預設值，不是物件回 null，壞掉的事
   const r = fromSaved({
     setup: {
       title: 42, listText: 'x'.repeat(LIMITS.listText + 1), quickCount: 'abc',
-      listOptions: { nameCol: -1, header: 'maybe', showCol: '' },
+      listOptions: { nameCol: -1, header: 'maybe', showCol: '', sides: 'left' },
       range: { from: { bad: 1 }, to: '５０', excludeText: 7 },
       prizes: [{ id: 'a', name: '頭獎', quota: 0, color: 'gold' }, null, { name: 3 }, { id: 'a', name: '二獎', quota: '2', color: 'red' }],
       options: { noRepeat: 'no', absentExcluded: true, batch: 'many' },
@@ -183,7 +183,7 @@ test('還原時不合的欄位用預設值，不是物件回 null，壞掉的事
   assert.equal(r.setup.title, '年終抽獎')
   assert.equal(r.setup.listText, base.listText)
   assert.equal(r.setup.quickCount, 1)
-  assert.deepEqual(r.setup.listOptions, { nameCol: null, header: 'auto', showCol: '' })
+  assert.deepEqual(r.setup.listOptions, { nameCol: null, header: 'auto', showCol: '', sides: 'auto' })
   assert.deepEqual(r.setup.range, { from: 1, to: '５０', excludeText: '' })
   assert.deepEqual(r.setup.prizes, [{ id: 'a', name: '頭獎', quota: 1, color: 'green' }, { id: 'a-2', name: '二獎', quota: 2, color: 'red' }])
   assert.deepEqual(r.setup.options, { noRepeat: true, absentExcluded: true, batch: 'one' })

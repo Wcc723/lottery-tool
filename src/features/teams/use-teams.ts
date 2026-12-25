@@ -15,7 +15,7 @@ import { useSaves } from '../../composables/use-saves'
 import { announce } from '../../composables/use-announce'
 import { csvFilename, csvStringify } from '../../lib/csv.mjs'
 import { downloadCsv } from '../../core/download'
-import { toInt } from '../../lib/names.mjs'
+import { newList, toInt } from '../../lib/names.mjs'
 import type { ToneKey } from '../../lib/palette.mjs'
 import { balanceStats, check, duplicateNames, groupSizes, labelsFor, refFor, resolveRules } from './groups.mjs'
 import type { Fix, Problem } from './groups.mjs'
@@ -88,7 +88,7 @@ export function useTeams() {
   /** 結果下面的一句提醒（只重分一組卻換不了人時） */
   const notice = ref('')
 
-  const parsed = computed(() => parseRoster(state.listText, parseText))
+  const parsed = computed(() => parseRoster(state.listText, { ...parseText, sides: state.sides }))
   const people = computed(() => parsed.value.people)
   const columns = computed(() => otherColumns(parsed.value))
   const labels = computed(() => labelsFor(people.value, dupLabel))
@@ -185,7 +185,7 @@ export function useTeams() {
     version: TEAMS_VERSION,
     save,
     load,
-    watch: () => [state.listText, state.split, state.count, state.size, state.rules, state.result, state.sample],
+    watch: () => [state.listText, state.sides, state.split, state.count, state.size, state.rules, state.result, state.sample],
     onClear: reset,
   })
   const saves = useSaves('teams', { locale, version: TEAMS_VERSION, save, load })
@@ -198,7 +198,14 @@ export function useTeams() {
     dynamic.value = {}
     notice.value = ''
   }
+  /** 左右兩排的名冊：右邊那排算不算 */
+  function setSides(sides: 'auto' | 'all' | 'first') {
+    state.sides = sides
+    changed()
+    announce(t('tool.sides.live', { n: parsed.value.count }))
+  }
   function setList(text: string) {
+    if (newList(state.listText, text)) state.sides = 'auto'
     state.listText = text
     state.sample = null
     changed()
@@ -209,6 +216,7 @@ export function useTeams() {
   }
   function clearList() {
     state.listText = ''
+    state.sides = 'auto'
     state.sample = null
     state.result = null
     state.error = null
@@ -348,7 +356,7 @@ export function useTeams() {
     t, locale, state, persist, saves, hasData, placeholder, notice, resultSeq,
     parsed, people, columns, labels, countText, columnsText, dupesText, summary, summaryBad, stepValue, stepMax,
     ruleRows, hasBalance, view, errorText,
-    setList, importText, clearList, setSplit, stepBy, setStep, applyFix,
+    setList, setSides, importText, clearList, setSplit, stepBy, setStep, applyFix,
     addRule, updateRule, deleteRule, setBalanceColumn, ruleSelection, run, redrawGroup, copyText, exportCsv,
   }
 }

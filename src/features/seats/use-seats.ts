@@ -27,6 +27,8 @@ import { conventions, csvRows, joinList, linePos, toText } from './text.mjs'
 
 export type Selection = { kind: 'seat'; index: number } | { kind: 'student'; id: string }
 export type DragSource = { kind: 'seat'; index: number } | { kind: 'student'; id: string }
+/** 左右兩排的名冊收不收右邊那排（lib/names.mjs） */
+export type Sides = 'auto' | 'all' | 'first'
 export type FocusTarget = { seat: number } | { unpin: number } | 'add' | 'edit' | 'pinned'
 
 /** 換座位的動畫多久（毫秒）；減少動態效果時不播 */
@@ -44,6 +46,7 @@ export function useSeats(focus: (target: FocusTarget) => void) {
   const example = ref(true)
   const rosterText = ref(sampleNames(pattern).join('\n'))
   const nameCol = ref<number | null>(null)
+  const sides = ref<Sides>('auto')
   const className = ref('')
   const sel = ref<Selection | null>(null)
   const drag = ref<DragSource | null>(null)
@@ -86,7 +89,7 @@ export function useSeats(focus: (target: FocusTarget) => void) {
   const refreshDate = () => { today.value = formatDate(new Date(), i18n.locale) }
 
   // ── 保存 ────────────────────────────────────────────────────────────────
-  const save = () => toSaved(state.value, { text: rosterText.value, nameCol: nameCol.value, className: className.value, example: example.value })
+  const save = () => toSaved(state.value, { text: rosterText.value, nameCol: nameCol.value, sides: sides.value, className: className.value, example: example.value })
   /** 讀回的資料套上畫面（自動保存與「儲存」共用） */
   function load(data: unknown): boolean {
     const saved = fromSaved(data)
@@ -94,6 +97,7 @@ export function useSeats(focus: (target: FocusTarget) => void) {
     state.value = saved.state
     rosterText.value = saved.text
     nameCol.value = saved.nameCol
+    sides.value = saved.sides
     className.value = saved.className
     example.value = saved.example
     sel.value = null
@@ -107,6 +111,7 @@ export function useSeats(focus: (target: FocusTarget) => void) {
     example.value = true
     rosterText.value = sampleNames(pattern).join('\n')
     nameCol.value = null
+    sides.value = 'auto'
     className.value = ''
     sel.value = null
     drag.value = null
@@ -118,7 +123,7 @@ export function useSeats(focus: (target: FocusTarget) => void) {
     version: SAVE_VERSION,
     save,
     load,
-    watch: () => [state.value, rosterText.value, nameCol.value, className.value, example.value],
+    watch: () => [state.value, rosterText.value, nameCol.value, sides.value, className.value, example.value],
     busy: () => drag.value != null,
     onClear: reset,
   })
@@ -291,13 +296,14 @@ export function useSeats(focus: (target: FocusTarget) => void) {
   }
 
   /** 名單對話框的「使用這份名單」 */
-  function applyList(text: string, col: number | null) {
-    const r = parseRoster(text, rosterOptions(col))
+  function applyList(text: string, col: number | null, side: Sides = 'auto') {
+    const r = parseRoster(text, rosterOptions(col, side))
     const wasEmpty = !state.value.students.length
     const res = applyRoster(state.value, r.names)
     example.value = false
     rosterText.value = text
     nameCol.value = col
+    sides.value = side
     sel.value = null
     commit(res.state)
     const c = countsOf(res.state)
@@ -314,18 +320,20 @@ export function useSeats(focus: (target: FocusTarget) => void) {
     example.value = false
     rosterText.value = ''
     nameCol.value = null
+    sides.value = 'auto'
     sel.value = null
     commit(clearRoster(state.value))
     say(t('live.listEmpty'))
     focus('add')
   }
 
-  function rosterOptions(col: number | null) {
+  function rosterOptions(col: number | null, side: Sides = 'auto') {
     return {
       defaultLabel: (i: number) => t('roster.column', { n: i + 1 }),
       joinNames: conv.joinNames,
       nameLabel: t('roster.nameHeader'),
       nameCol: col,
+      sides: side,
     }
   }
 
@@ -378,7 +386,7 @@ export function useSeats(focus: (target: FocusTarget) => void) {
   }
 
   return {
-    conv, state, example, rosterText, nameCol, className, sel, drag, focusIdx, shuffling, flash, today,
+    conv, state, example, rosterText, nameCol, sides, className, sel, drag, focusIdx, shuffling, flash, today,
     names, counts, order, pins, pinnedSet, title, persist, saves, hasData,
     where, at, nameOf, seatLabel, rosterOptions,
     activateSeat, pickStudent, cancelSelection, doShuffle, setDims, changeFront, togglePinAt, unpin, dropOn,

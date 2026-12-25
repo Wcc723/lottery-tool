@@ -6,23 +6,27 @@
  *   - 「使用這份名單」才改座位表：還在名單上的人留在原位，新名字從講台前面的空位坐起
  * 名單只在瀏覽器裡，不上傳、不放進網址
  */
-import { computed, ref, useId, useTemplateRef } from 'vue'
+import { computed, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from '../../i18n'
+import SidesNote from '../../components/SidesNote.vue'
 import TextDropZone from '../../components/TextDropZone.vue'
+import { announce } from '../../composables/use-announce'
+import { newList } from '../../lib/names.mjs'
 import { MAX_STUDENTS, parseRoster } from './seats.mjs'
 import SeatsDialog from './SeatsDialog.vue'
 import SeatsIcon from './SeatsIcon.vue'
-import type { SeatsStore } from './use-seats'
+import type { SeatsStore, Sides } from './use-seats'
 
 const props = defineProps<{ store: SeatsStore }>()
 const { t } = useI18n()
 const dlg = useTemplateRef<InstanceType<typeof SeatsDialog>>('dlg')
 const draft = ref('')
 const col = ref<number | null>(null)
+const sides = ref<Sides>('auto')
 const taId = useId()
 const colId = useId()
 
-const parsed = computed(() => parseRoster(draft.value, props.store.rosterOptions(col.value)))
+const parsed = computed(() => parseRoster(draft.value, props.store.rosterOptions(col.value, sides.value)))
 const count = computed(() => (parsed.value.names.length ? t('roster.count', { n: parsed.value.names.length }) : t('roster.none')))
 const columnsText = computed(() => (parsed.value.columns.length > 1 ? t('roster.columns', { n: parsed.value.columns.length }) : ''))
 const dupText = computed(() => {
@@ -34,11 +38,19 @@ const dupText = computed(() => {
 function open() {
   draft.value = props.store.rosterText.value
   col.value = props.store.nameCol.value
+  sides.value = props.store.sides.value
   void dlg.value?.open()
 }
 function onCol(e: Event) {
   col.value = Number((e.target as HTMLSelectElement).value)
 }
+function onSides(next: Sides) {
+  sides.value = next
+  col.value = null
+  announce(t('tool.sides.live', { n: parsed.value.names.length }))
+}
+/** 換成另一份名單時，「只算第一欄」不沿用 */
+watch(draft, (now, was) => { if (newList(was, now)) sides.value = 'auto' })
 function onText() {
   // 欄數變少時，之前選的欄可能不在了
   if (col.value != null && col.value >= parsed.value.columns.length) col.value = null
@@ -46,17 +58,19 @@ function onText() {
 function onFile(text: string) {
   draft.value = text
   col.value = null
+  sides.value = 'auto'
 }
 function clear() {
   draft.value = ''
   col.value = null
+  sides.value = 'auto'
   document.getElementById(taId)?.focus()
 }
 function apply(close: () => void) {
   const text = draft.value
   const chosen = parsed.value.columns.length > 1 ? col.value : null
   close()
-  props.store.applyList(text, chosen)
+  props.store.applyList(text, chosen, sides.value)
 }
 defineExpose({ open })
 </script>
@@ -82,6 +96,7 @@ defineExpose({ open })
       <span v-else-if="columnsText" class="lt-seats-roster__info">{{ columnsText }}</span>
       <button type="button" class="lt-seats-textbtn lt-seats-textbtn--danger" @click="clear">{{ t('roster.clear') }}</button>
     </div>
+    <SidesNote :sides="parsed.sides" @choose="onSides" />
     <div v-if="parsed.columns.length > 1" class="lt-field">
       <label class="lt-label" :for="colId">{{ t('roster.nameCol') }}</label>
       <select :id="colId" class="lt-select" :value="parsed.nameCol" @change="onCol">
