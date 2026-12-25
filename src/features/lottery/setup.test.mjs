@@ -139,7 +139,7 @@ test('newList：整份換掉才重新判斷欄位，改一行、加一行、刪�
   assert.equal(newList(list, list.replace('李小華', '李曉華')), false, '改中間')
   assert.equal(newList(list, list.replace('王小明', '王曉明')), false, '改第一行')
   assert.equal(newList(list, `${list}\n`), false, '結尾多一個換行')
-  assert.equal(newList('王小明', '王小明 '), true, '只有一行時改它：沒有欄位可以留')
+  assert.equal(newList('101\t王小明', '101\t王小美'), false, '只有一行：改一個字不能把選好的欄位清掉')
 })
 
 test('skippedRows：沒算進名單的列要讓人看得到', () => {

@@ -94,7 +94,8 @@ export function skippedRows(parsed) {
 
 /**
  * 整份換掉了，不是在改原來的名單：清空，或第一行和最後一行都不一樣。這時「抽哪一欄」要重新判斷：
- * 沿用上一份的欄位，新名單會抽到部門那一欄（2026-12-25）
+ * 沿用上一份的欄位，新名單會抽到部門那一欄（2026-12-25）。只有一行時改一個字首尾就都變了，看不出來，不算；
+ * 全選再貼上的由 ListSource 的 beforeinput 看選取範圍
  * @param {string} before
  * @param {string} after
  */
@@ -102,7 +103,7 @@ export function newList(before, after) {
   /** @param {string} s */
   const ends = (s) => { const l = s.split(/\r\n|\r|\n/).filter((x) => x.trim()); return [l[0] ?? '', l[l.length - 1] ?? ''] }
   const [a, b] = [ends(before), ends(after)]
-  return !after.trim() || (a[0] !== b[0] && a[1] !== b[1])
+  return !after.trim() || (/\S\s*[\r\n]\s*\S/.test(before) && a[0] !== b[0] && a[1] !== b[1])
 }
 
 /** 名單可以「調整欄位」：有名字、而且有兩欄以上或有表頭 @param {ParseResult | null | undefined} parsed */

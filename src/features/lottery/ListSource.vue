@@ -58,9 +58,17 @@ function setList(text: string) {
   session.setup.listOptions = { nameCol: null, header: 'auto', showCol: null }
   colsOpen.value = false
 }
+/** 這一下之前選取了整份名單：貼上、打字都是換一份。input 的時候已經看不出剛才選了什麼 */
+let whole = false
+function onBeforeInput(e: Event) {
+  const el = e.target as HTMLTextAreaElement
+  whole = !!el.value.trim() && !el.value.slice(0, el.selectionStart).trim() && !el.value.slice(el.selectionEnd).trim()
+}
 function onInput(e: Event) {
   const text = (e.target as HTMLTextAreaElement).value
-  if (newList(session.setup.listText, text)) setList(text)
+  const all = whole
+  whole = false
+  if (all || newList(session.setup.listText, text)) setList(text)
   else session.setup.listText = text
 }
 function focus() {
@@ -166,6 +174,7 @@ defineExpose({ focus })
         autocomplete="off"
         :value="session.setup.listText"
         :aria-describedby="describedBy"
+        @beforeinput="onBeforeInput"
         @input="onInput"
       />
     </div>
