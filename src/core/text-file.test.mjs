@@ -57,3 +57,8 @@ test('英文頁：歐美 Windows 的 Excel 存的 CSV（windows-1252），有重
   assert.equal(encodingOf('zh-tw'), 'big5')
   assert.equal(decodeBytes(new Uint8Array([0xa5, 0xce, 0xa4, 0xe1]), encodingOf('zh-tw')), '用戶', '中文頁照舊')
 })
+
+test('讀不到的檔案（只在雲端、選好後被移走）：回原因，不是沒反應', async () => {
+  const gone = { name: 'a.csv', type: 'text/csv', size: 10, arrayBuffer: async () => { throw new DOMException('x', 'NotReadableError') } }
+  assert.deepEqual(await readTextFile(gone), { ok: false, reason: 'unreadable' })
+})

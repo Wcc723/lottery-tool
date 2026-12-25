@@ -53,10 +53,10 @@ export const MAX_BYTES = 5 * 1024 * 1024
 
 /**
  * 讀一個 File（或 Blob 加 name）：回 { ok: true, text } 或 { ok: false, reason }，
- * reason 是 'excel'、'type'、'empty'、'tooBig'，對到 messages/tool 的 file.errors.<reason>
+ * reason 是 'excel'、'type'、'empty'、'tooBig'、'unreadable'，對到 messages/tool 的 file.errors.<reason>
  * @param {{ name?: string, type?: string, size: number, arrayBuffer(): Promise<ArrayBuffer> }} file
  * @param {string} [fallback] 不是 UTF-8 時用的編碼，見 decodeBytes
- * @returns {Promise<{ ok: true, text: string } | { ok: false, reason: 'excel' | 'type' | 'empty' | 'tooBig' }>}
+ * @returns {Promise<{ ok: true, text: string } | { ok: false, reason: 'excel' | 'type' | 'empty' | 'tooBig' | 'unreadable' }>}
  */
 export async function readTextFile(file, fallback) {
   const kind = fileKind(file?.name, file?.type)
@@ -64,7 +64,10 @@ export async function readTextFile(file, fallback) {
   if (kind !== 'text') return { ok: false, reason: 'type' }
   if (!file.size) return { ok: false, reason: 'empty' }
   if (file.size > MAX_BYTES) return { ok: false, reason: 'tooBig' }
-  const bytes = await file.arrayBuffer()
+  /** @type {ArrayBuffer} */
+  let bytes
+  // 只存在雲端、選好後被移走或改過的檔案：瀏覽器讀不到，會丟例外
+  try { bytes = await file.arrayBuffer() } catch { return { ok: false, reason: 'unreadable' } }
   const text = decodeBytes(new Uint8Array(bytes), fallback)
   if (!text.trim()) return { ok: false, reason: 'empty' }
   return { ok: true, text }

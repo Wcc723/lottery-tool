@@ -480,6 +480,16 @@
           "gemini",
           "claude"
         ]
+      },
+      "file.errors.unreadable": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "b2bbc7f8ad2e",
+        "ai": [
+          "claude",
+          "gemini"
+        ]
       }
     },
     "rebases": [],
@@ -515,7 +525,8 @@
       "excel": "無法直接匯入 Excel 檔，請先另存成 CSV 再試。",
       "type": "這不是名單檔，請選 CSV、TSV 或 TXT。",
       "empty": "檔案裡沒有名單，請換個檔案試試。",
-      "tooBig": "檔案超過 5 MB，請確認選的是名單檔。"
+      "tooBig": "檔案超過 5 MB，請確認選的是名單檔。",
+      "unreadable": "無法讀取這個檔案，請確認已經下載好再重選。"
     }
   },
   "storage": {

@@ -468,6 +468,16 @@
           "gemini",
           "claude"
         ]
+      },
+      "file.errors.unreadable": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "b2bbc7f8ad2e",
+        "c": "dc5a5ded9183",
+        "ai": [
+          "claude",
+          "gemini"
+        ]
       }
     },
     "rebases": [],
@@ -502,7 +512,8 @@
       "excel": "Spreadsheet files (Excel, Numbers, and ODS) can’t be imported directly. Save as CSV first, or copy and paste the cells here.",
       "type": "This file type isn’t supported. Choose a CSV, TSV, or TXT file.",
       "empty": "This file has no names to import. Choose another file.",
-      "tooBig": "This file is over the 5 MB limit. Choose a smaller file."
+      "tooBig": "This file is over the 5 MB limit. Choose a smaller file.",
+      "unreadable": "Couldn’t read this file. Make sure it’s downloaded to your device, then choose it again."
     }
   },
   "storage": {
