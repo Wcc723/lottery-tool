@@ -1,7 +1,7 @@
 // node --test src/core/text-file.test.mjs：名單檔的種類判斷與解碼
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { ACCEPT, decodeBytes, fileKind, firstFileOf, readTextFile } from './text-file.mjs'
+import { ACCEPT, decodeBytes, encodingOf, fileKind, firstFileOf, readTextFile } from './text-file.mjs'
 
 test('fileKind：副檔名優先，沒有副檔名才看 MIME', () => {
   assert.equal(fileKind('名單.csv', ''), 'text')
@@ -47,4 +47,13 @@ test('readTextFile：讀得到文字；Excel、圖片、空檔、太大都回原
   assert.deepEqual(await readTextFile(file(['  \n'], 'a.txt')), { ok: false, reason: 'empty' })
   const big = { name: 'a.csv', type: '', size: 6 * 1024 * 1024, arrayBuffer: async () => new ArrayBuffer(0) }
   assert.deepEqual(await readTextFile(big), { ok: false, reason: 'tooBig' })
+})
+
+test('英文頁：歐美 Windows 的 Excel 存的 CSV（windows-1252），有重音符號的名字不會變亂碼', async () => {
+  const names = ['Sofía Muñoz', 'Zoë Peña', 'José Núñez', 'Jürgen Müller']
+  const bytes = Uint8Array.from(names.join('\n'), (c) => c.charCodeAt(0)) // 這幾個字在 windows-1252 跟 Latin-1 一樣，一字一位元組
+  const file = Object.assign(new Blob([bytes]), { name: 'staff.csv' })
+  assert.deepEqual(await readTextFile(file, encodingOf('en')), { ok: true, text: names.join('\n') })
+  assert.equal(encodingOf('zh-tw'), 'big5')
+  assert.equal(decodeBytes(new Uint8Array([0xa5, 0xce, 0xa4, 0xe1]), encodingOf('zh-tw')), '用戶', '中文頁照舊')
 })

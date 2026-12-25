@@ -19,14 +19,16 @@ export const ACCEPT = [...TEXT_EXT, ...EXCEL_EXT].map((e) => `.${e}`).join(',') 
 
 /**
  * 位元組 → 文字：有 BOM 的 UTF-16，再試嚴格的 UTF-8（UTF-8 的 BOM 由 TextDecoder 拿掉），
- * 再試 Big5（繁中 Windows 的 Excel 存 CSV 是 Big5），最後退回寬鬆的 UTF-8
+ * 再試 fallback（預設 Big5：繁中 Windows 的 Excel 存 CSV 是 Big5；英文頁傳 windows-1252），最後退回寬鬆的 UTF-8
+ * @param {Uint8Array | ArrayBuffer} bytes
+ * @param {string} [fallback] TextDecoder 認得的編碼名稱
  */
-export function decodeBytes(bytes) {
+export function decodeBytes(bytes, fallback = 'big5') {
   const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)
   if (u8.length >= 2 && u8[0] === 0xff && u8[1] === 0xfe) return new TextDecoder('utf-16le').decode(u8.subarray(2))
   if (u8.length >= 2 && u8[0] === 0xfe && u8[1] === 0xff) return new TextDecoder('utf-16be').decode(u8.subarray(2))
   try { return new TextDecoder('utf-8', { fatal: true }).decode(u8) } catch { /* 不是 UTF-8 */ }
-  try { return new TextDecoder('big5').decode(u8) } catch { /* 沒有 Big5 解碼器 */ }
+  try { return new TextDecoder(fallback).decode(u8) } catch { /* 沒有這個解碼器 */ }
   return new TextDecoder('utf-8').decode(u8)
 }
 
@@ -43,6 +45,9 @@ export function firstFileOf(data) {
   return null
 }
 
+/** 不是 UTF-8 時用哪個編碼讀：英文頁多半是歐美 Windows 的 Excel（Muñoz、Zoë 用 Big5 解會變亂碼），其他是 Big5 @param {string} locale */
+export const encodingOf = (locale) => (/^en\b/i.test(locale) ? 'windows-1252' : 'big5')
+
 /** 上限：名單檔超過 5 MB 多半選錯檔了，也避免手機記憶體不夠 */
 export const MAX_BYTES = 5 * 1024 * 1024
 
@@ -50,15 +55,17 @@ export const MAX_BYTES = 5 * 1024 * 1024
  * 讀一個 File（或 Blob 加 name）：回 { ok: true, text } 或 { ok: false, reason }，
  * reason 是 'excel'、'type'、'empty'、'tooBig'，對到 messages/tool 的 file.errors.<reason>
  * @param {{ name?: string, type?: string, size: number, arrayBuffer(): Promise<ArrayBuffer> }} file
+ * @param {string} [fallback] 不是 UTF-8 時用的編碼，見 decodeBytes
  * @returns {Promise<{ ok: true, text: string } | { ok: false, reason: 'excel' | 'type' | 'empty' | 'tooBig' }>}
  */
-export async function readTextFile(file) {
+export async function readTextFile(file, fallback) {
   const kind = fileKind(file?.name, file?.type)
   if (kind === 'excel') return { ok: false, reason: 'excel' }
   if (kind !== 'text') return { ok: false, reason: 'type' }
   if (!file.size) return { ok: false, reason: 'empty' }
   if (file.size > MAX_BYTES) return { ok: false, reason: 'tooBig' }
-  const text = decodeBytes(new Uint8Array(await file.arrayBuffer()))
+  const bytes = await file.arrayBuffer()
+  const text = decodeBytes(new Uint8Array(bytes), fallback)
   if (!text.trim()) return { ok: false, reason: 'empty' }
   return { ok: true, text }
 }
