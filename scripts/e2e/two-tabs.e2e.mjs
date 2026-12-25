@@ -86,6 +86,18 @@ export default async ({ browser, assert, log }) => {
     log('撤銷、改名單各在一個分頁：都留著')
   }
   {
+    // 換過名單、正在問「要抽哪一份」時，另一個分頁又換了一份：照新的再問一次，不能直接放行
+    const [a, b] = await pair(), more = (x) => Array.from({ length: 6 }, (_, i) => `${x}${i + 1}`).join('\n')
+    await clickText(a, '.lt-card', '開始抽獎'); await a.waitFor('.lt-host__draw'); await drawOne(a, 1); await clickText(a, '.lt-host', '結束')
+    await setValue(a, LIST, more('新同事')); await b.waitFor((s) => document.querySelector(s).value.includes('新同事6'), { args: [LIST] })
+    await clickText(a, '.lt-home__actrow', '繼續開獎'); await a.waitFor('dialog.lt-confirm[open]')
+    await setValue(b, LIST, more('再換')); await a.waitFor((s) => document.querySelector(s).value.includes('再換6'), { args: [LIST] })
+    await clickText(a, 'dialog.lt-confirm', '接著抽舊名單'); await a.waitFor('dialog.lt-confirm[open]'); assert.equal(await a.evaluate(() => !!document.querySelector('.lt-host__draw')), false, '還沒開始抽')
+    await clickText(a, 'dialog.lt-confirm', '用新名單重新開始'); await a.waitFor('.lt-host__draw'); await drawOne(a, 1); assert.match((await winners(a))[0], /^再換/)
+    await a.close(); await b.close()
+    log('正在問要抽哪一份時，另一個分頁又換名單：再問一次')
+  }
+  {
     // 分組投影開著，另一個分頁清掉：不能剩一片空白出不去
     const a = await browser.newPage({ ...size, isolated: true }); await a.goto(`${HOME}teams/`)
     await setValue(a, '#lt-teams-list', NAMES); await a.click('.lt-teams__start'); await a.waitFor('.lt-teams-results .lt-teams-gcard'); await a.waitFor(() => (localStorage.getItem('cs-lottery-tool-teams') ?? '').includes('同事20'))

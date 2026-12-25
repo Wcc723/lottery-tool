@@ -7,7 +7,7 @@ import { MAX_RANGE, parse } from '../../lib/names.mjs'
 import { defaults, parseList, showLabelFor } from './session.mjs'
 import {
   DUP_LIMIT, MAX_PICK, canAdjustColumns, clampInt, columnNote, commentsSamplePrizes, dropIndex,
-  eventLive, groupsWithRecords, isSamplePrizes, newList, oldEvent, phoneBar, preview, prizeSummary, quotaTotal, rangeInfo, reorder, resultMeta,
+  eventLive, groupsWithRecords, isSamplePrizes, listSwapped, newList, oldEvent, phoneBar, preview, prizeSummary, quotaTotal, rangeInfo, reorder, resultMeta,
   sameName, setupStale, shiftOf, skippedRows, tileStatus, validate,
 } from './setup.mjs'
 
@@ -192,6 +192,18 @@ test('oldEvent：舊的那一場接著開、重開、先問', () => {
   assert.equal(oldEvent(mine, true, true, parsed.people), 'keep', '自己的留言不存檔，重新整理後框裡是範例：不能拿範例蓋掉自己的')
   draw.drawNext(mine, 1)
   assert.equal(oldEvent(mine, true, true, parsed.people), 'keep')
+})
+
+test('listSwapped：整份換成另一批人才算，加人、拿掉人、改錯字不算', () => {
+  const of = (/** @type {string} */ s) => s.split(' ').filter(Boolean).map((name) => ({ name }))
+  const old = of('甲 乙 丙 丁 戊 己')
+  for (const [now, want, why] of /** @type {[string, boolean, string][]} */ ([
+    ['子 丑 寅 卯', true, '全部換掉'], ['甲 子 丑 寅 卯 辰', true, '只有一個人剛好也在'], ['甲 乙 丙 丁 戊 己', false, '沒改'], ['己 戊 丁 丙 乙 甲', false, '只換順序'],
+    ['甲 乙 丙 丁 戊 己 庚 辛 壬 癸 子 丑 寅 卯', false, '加了很多人'], ['甲 乙', false, '拿掉四個人'], ['甲 乙 丙丙 丁 戊 己', false, '改一個錯字'], ['甲 乙 丙 子 丑 寅', false, '換掉一半：不確定，照舊不問'], ['', false, '清空了'],
+  ])) assert.equal(listSwapped(old, of(now)), want, why)
+  assert.equal(listSwapped(of('甲 甲 甲 甲'), of('甲 乙 丙 丁')), true, '同名的一個只對一個')
+  const big = Array.from({ length: 100000 }, (_, i) => ({ name: `員工${i}` }))
+  assert.equal(listSwapped(big, big.map((p) => ({ name: `來賓${p.name}` }))), true)
 })
 
 /** @param {Partial<Parameters<typeof phoneBar>[0]>} over */

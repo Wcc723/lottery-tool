@@ -2875,6 +2875,56 @@
           "gemini",
           "codex"
         ]
+      },
+      "draw.swap.title": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "babfc0927a77",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "draw.swap.message": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "63d80e32ae8a",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "draw.swap.fresh": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "42bab290d63b",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "draw.swap.keep": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "d965a5dd3826",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "draw.swap.export": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "3c1f74180bb1",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -3161,6 +3211,13 @@
       "reduced": "裝置已開啟「減少動態效果」，示範會直接顯示結果，不播動畫。",
       "prize": "{prize}　第 {n}／{total} 名",
       "pop": "{name}　{group}"
+    },
+    "swap": {
+      "title": "名單換過了",
+      "message": "這場已從舊名單抽出 {n} 位。用新名單重新開始會清空紀錄，要留請先匯出。",
+      "fresh": "用新名單重新開始",
+      "keep": "接著抽舊名單",
+      "export": "先匯出得獎名單"
     }
   },
   "results": {

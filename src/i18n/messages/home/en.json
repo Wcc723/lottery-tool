@@ -2865,6 +2865,56 @@
           "gemini",
           "codex"
         ]
+      },
+      "draw.swap.title": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "babfc0927a77",
+        "c": "899839f73047",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "draw.swap.message": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "63d80e32ae8a",
+        "c": "8a125f48e16a",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "draw.swap.fresh": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "42bab290d63b",
+        "c": "0f3e4df7c8d3",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "draw.swap.keep": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "d965a5dd3826",
+        "c": "8c3cdbbe19da",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
+      },
+      "draw.swap.export": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "3c1f74180bb1",
+        "c": "84a25f01ad2c",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -3286,6 +3336,13 @@
       "reduced": "Motion is reduced on your device, so the demo skips the animation and shows the result.",
       "prize": "{prize} · {n} of {total}",
       "pop": "{name}, {group}"
+    },
+    "swap": {
+      "title": "Your list changed",
+      "message": "Already drawn from the old list: {n}. Restarting with the new list clears what you've drawn so far. Export first to save a copy.",
+      "fresh": "Restart with new list",
+      "keep": "Continue with old list",
+      "export": "Export winners first"
     }
   },
   "results": {

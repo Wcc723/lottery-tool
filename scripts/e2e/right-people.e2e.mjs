@@ -47,7 +47,7 @@ export default [
       const ask = async () => { await p.click(`text=${home.draw.projector}`); await p.wait('dialog.lt-confirm[open]') }
       await ask(); await p.key('Escape'); await p.wait(() => !document.querySelector('dialog.lt-confirm[open]'))
       assert.equal(await p.eval(() => !!document.querySelector('.lt-pj')), false); assert.ok((await texts(p, '.lt-res__name, .lt-res__chip')).join().includes(sample), '取消之後得獎名單還在')
-      await ask(); await p.click(`text=${home.draw.restart.confirm}`); await p.wait('dialog.lt-stage[open] .lt-pj')
+      await ask(); await p.click(`text=${home.draw.swap.fresh}`); await p.wait('dialog.lt-stage[open] .lt-pj')
       assert.ok(NAMES.includes(await drawOnStage(p)))
     },
   },

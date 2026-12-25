@@ -2,6 +2,7 @@
  * 首頁工具卡裡各元件共用的介面狀態（不是抽獎狀態；抽獎狀態在 use-session.ts）：
  *   - notify(text, kind)：畫面上方的短提示（HomeToast，同時給報讀器念）
  *   - confirm({ title, message, confirm, danger })：確認框（ConfirmDialog），回 Promise<boolean>
+ *   - choose({ title, message, confirm, other, first })：兩條路選一條，回 'yes'、'other' 或 null（取消）
  *   - isPhone：寬度 639px 以下（掛載前一律 false，SSR 與 hydration 畫的一樣）；版面用 CSS 切，這個只給行為用（新增獎項開編輯面板…）
  *   - phoneTab：手機的「名單、獎項、結果」分頁
  *   - samples：範例的字（名單、這一頁的範例獎項），訊息檔來的
@@ -24,6 +25,14 @@ export interface ConfirmOptions {
   danger?: boolean
 }
 
+/** 兩條路讓使用者選，都不是「取消」：主要的放前面 */
+export interface ChooseOptions extends ConfirmOptions {
+  /** 另一條路的鈕（「接著抽舊名單」） */
+  other: string
+  /** 選之前可以先做的事，按了不關掉（「先匯出得獎名單」） */
+  first?: { label: string; run: () => void }
+}
+
 export interface HomeSamples {
   text: SampleText
   /** 範例名單的文字（128 人，姓名與部門） */
@@ -35,6 +44,8 @@ export interface HomeSamples {
 export interface HomeUi {
   notify(text: string, kind?: ToastKind): void
   confirm(o: ConfirmOptions): Promise<boolean>
+  /** 主要的回 'yes'、另一條路回 'other'、取消回 null */
+  choose(o: ChooseOptions): Promise<'yes' | 'other' | null>
   isPhone: Readonly<Ref<boolean>>
   phoneTab: Ref<PhoneTab>
   samples: HomeSamples

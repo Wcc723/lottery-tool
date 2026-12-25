@@ -21,8 +21,9 @@ import { announce } from '../../composables/use-announce'
 import { prefersReducedMotion } from '../../composables/use-reduced-motion'
 import { useSession, useSessionEvent } from './use-session'
 import type { HomeMode } from './session.mjs'
-import { HOME_UI, homeSamples, usePhoneQuery, type ConfirmOptions, type HomeUi, type PhoneTab, type ToastKind } from './home-ui'
-import { eventLive, oldEvent, rangeInfo, setupStale, validate, type Validation } from './setup.mjs'
+import type { Person } from '../../lib/names.mjs'
+import { HOME_UI, homeSamples, usePhoneQuery, type ChooseOptions, type ConfirmOptions, type HomeUi, type PhoneTab, type ToastKind } from './home-ui'
+import { eventLive, listSwapped, oldEvent, rangeInfo, samePeople, setupStale, validate, type Validation } from './setup.mjs'
 import ListSource from './ListSource.vue'
 import NumbersSource from './NumbersSource.vue'
 import PrizeEditor from './PrizeEditor.vue'
@@ -51,6 +52,7 @@ const samples = homeSamples(t, session.page)
 const ui: HomeUi = {
   notify: (text: string, kind?: ToastKind) => toast.value?.show(text, kind),
   confirm: (o: ConfirmOptions) => confirmDlg.value?.ask(o) ?? Promise.resolve(false),
+  choose: (o: ChooseOptions) => confirmDlg.value?.choose(o) ?? Promise.resolve(null),
   isPhone,
   phoneTab,
   samples,
@@ -180,18 +182,56 @@ function onWhy() {
   session.prepare()
   return !was && validation.value.ok ? onStart() : showWhy(validation.value)
 }
-function onContinue() {
+/** 選過「接著抽舊名單」的是哪一場、哪一份新名單：兩樣都沒變就不重複問 */
+let keptOld: { event: string, people: readonly Person[] } | null = null
+/** 要接著抽的那一場，名單已經整份換成另一批人 */
+const swapped = () => !!session.event && old.value === 'ask' && listSwapped(session.event.people, session.people)
+/**
+ * 要接著抽舊的那一場之前：名單整份換過就先問要抽哪一份。以前手機的「繼續開獎」不問，抽到的是舊名單的人（2026-12-25）。
+ * 只加人、改錯字、改獎項的不問，照舊接著抽。所有會接著抽的按鈕都要先走這裡。
+ * 回 'old' 接著抽舊的、'new' 用新名單重開、null 取消
+ */
+async function whichList(): Promise<'old' | 'new' | null> {
+  for (;;) {
+    const ev = session.event, at = session.rev, people = session.people
+    if (!ev || !swapped() || (keptOld?.event === ev.createdAt && samePeople(keptOld.people, people))) return 'old'
+    const r = await ui.choose({
+      title: t('draw.swap.title'), message: t('draw.swap.message', { n: ev.records.filter((x) => x.status === 'won').length }),
+      confirm: t('draw.swap.fresh'), other: t('draw.swap.keep'), first: { label: t('draw.swap.export'), run: () => { session.exportCsv() } },
+    })
+    if (r === null) return null
+    if (session.rev !== at || !samePeople(people, session.people)) continue // 問的時候另一個分頁又抽了、又換了名單：照新的再問一次
+    if (r === 'yes') return 'new'
+    keptOld = { event: ev.createdAt, people }
+    return 'old'
+  }
+}
+/** 選了「用新名單重新開始」：獎項名額沒填好就先帶去改，舊的那一場不動 */
+async function startNew() {
+  if (!(await sidesOk())) return null
+  if (!validation.value.ok) return void showWhy(validation.value)
+  return session.startEvent()
+}
+async function onContinue() {
+  session.prepare()
   // 「得獎名單」那區的「繼續開獎」還在：要重開的那一場一樣照畫面上的設定
   if (old.value === 'replace') return onStart()
-  session.openHost()
+  const which = await whichList()
+  if (which === 'new') await startNew()
+  else if (which) session.openHost()
 }
 async function onProjector() {
   session.prepare()
   const v = validation.value
   // 抽過人、設定又改過：先問。名單是空的、號碼範圍不對時沒有新的可以開，照舊接著開
-  if (live.value && (old.value === 'keep' || !v.ok)) {
+  if (live.value && !swapped() && (old.value === 'keep' || !v.ok)) {
     if (!session.ui.hostOpen) session.openHost()
     session.openProjector()
+    return
+  }
+  if (live.value && swapped()) {
+    const which = await whichList()
+    if (which === 'old') { session.openHost(); session.openProjector() } else if (which && await startNew()) session.openProjector('waiting')
     return
   }
   if (!(await sidesOk())) return

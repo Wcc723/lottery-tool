@@ -311,6 +311,25 @@ export function oldEvent(ev, stale, sample, people) {
   return ev.records.length ? 'ask' : 'replace'
 }
 
+/**
+ * 整份名單換成另一批人了，不是加幾個人、拿掉幾個人或改錯字：人比較少的那一份，有一半以上的名字在另一份找不到。
+ * 按「繼續開獎」前用來決定要不要問（2026-12-25：手機換了整份名單再按「繼續開獎」，抽到的是舊名單的人）
+ * @param {readonly { name: string }[]} before 這一場的名單
+ * @param {readonly { name: string }[]} after 現在的名單
+ */
+export function listSwapped(before, after) {
+  if (!before.length || !after.length) return false
+  /** @type {Map<string, number>} */
+  const left = new Map()
+  for (const p of before) left.set(p.name, (left.get(p.name) ?? 0) + 1)
+  let same = 0
+  for (const p of after) {
+    const n = left.get(p.name) ?? 0
+    if (n) { same++; left.set(p.name, n - 1) }
+  }
+  return same * 2 < Math.min(before.length, after.length)
+}
+
 /** 事件還沒抽完 @param {DrawEvent | null | undefined} ev */
 export const eventLive = (ev) => !!ev && !draw.progress(ev).done
 
