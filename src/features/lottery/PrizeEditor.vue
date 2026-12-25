@@ -418,5 +418,11 @@ defineExpose({ focusPrize })
     .lt-prize__nametext { min-width: 0; overflow-wrap: anywhere; }
     .lt-stepper__input { inline-size: 2.6em; }
   }
+  /* 320 px 寬：把手和名額按鈕占滿一列，名稱只剩一個字寬。名稱自己一列，名額放下面 */
+  @media (max-width: 359px) {
+    .lt-prize { flex-wrap: wrap; }
+    .lt-prize__namebtn { flex: 1 1 calc(100% - 60px); }
+    .lt-prize__stepper { margin-inline-start: auto; }
+  }
 }
 </style>
