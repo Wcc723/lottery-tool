@@ -45,6 +45,8 @@ const hint = ref('')
 let holdTimer: ReturnType<typeof setTimeout> | undefined
 let hintTimer: ReturnType<typeof setTimeout> | undefined
 let holdDone = false
+/** 用哪個鍵按住的；滑鼠、手指是空字串 */
+let holdKey = ''
 let opener: HTMLElement | null = null
 
 /* ---------- 項目與紀錄要確認的事 ---------- */
@@ -108,13 +110,16 @@ function showHint(text: string) {
   hintTimer = setTimeout(() => { hint.value = '' }, HINT_MS)
 }
 const needsHold = () => stageKind.value === 'booth'
-function holdStart() {
-  if (!needsHold() || holdTimer) return
+/** key：鍵盤按住的，時間到了等放開才離開。馬上關掉的話焦點回到「攤位模式」按鈕，還按著的 Enter 會再打開、再轉一次 */
+function holdStart(key = '') {
+  if (!needsHold() || holding.value) return
   holdDone = false
+  holdKey = key
   holding.value = true
   holdTimer = setTimeout(() => {
     holdTimer = undefined
     holdDone = true
+    if (key) return
     holding.value = false
     stage.value?.close()
   }, HOLD_MS)
@@ -122,6 +127,7 @@ function holdStart() {
 function holdCancel() {
   clearTimeout(holdTimer)
   holdTimer = undefined
+  holdKey = ''
   holding.value = false
 }
 function onExitClick(e: MouseEvent) {
@@ -134,12 +140,15 @@ function onExitClick(e: MouseEvent) {
 function onExitKeydown(e: KeyboardEvent) {
   if ((e.key !== 'Enter' && e.key !== ' ') || !needsHold()) return
   e.preventDefault()
-  if (!e.repeat) holdStart()
+  if (!e.repeat) holdStart(e.key)
 }
 function onExitKeyup(e: KeyboardEvent) {
   if ((e.key !== 'Enter' && e.key !== ' ') || !needsHold()) return
   e.preventDefault()
+  if (e.key !== holdKey) return // 兩個鍵一起按：只看開始計時的那個
+  const leave = holding.value && holdDone
   holdCancel()
+  if (leave) stage.value?.close()
 }
 const exitLabel = () => {
   if (stageKind.value === 'present') return t('booth.exitPresent')
@@ -241,6 +250,7 @@ onBeforeUnmount(() => {
             @contextmenu="(e: Event) => { if (needsHold()) e.preventDefault() }"
             @keydown="onExitKeydown"
             @keyup="onExitKeyup"
+            @blur="holdCancel"
             @click="onExitClick"
           >
             <span class="lt-wheel-booth__hold" aria-hidden="true" />
