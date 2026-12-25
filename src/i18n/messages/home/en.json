@@ -274,10 +274,14 @@
         "c": "fb8d93a0108f"
       },
       "numbers.skipHint": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "24a3042f684d",
-        "c": "e19349c083ce"
+        "c": "4344f44c79df",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "numbers.skipped": {
         "by": "casper",
@@ -286,10 +290,14 @@
         "c": "18046ce810bb"
       },
       "numbers.outside": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "8889f82bfef5",
-        "c": "6764d1701ab8"
+        "c": "0636da4ec268",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "numbers.listSeparator": {
         "by": "casper",
@@ -760,10 +768,14 @@
         "c": "68233b2b0535"
       },
       "draw.restored": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "17732865b2cb",
-        "c": "24ba238100ae"
+        "c": "5ac5f2637fac",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "draw.stale": {
         "by": "casper",
@@ -1246,10 +1258,14 @@
         "c": "0f2f0b4fac1f"
       },
       "results.redraw": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "02fec593945f",
-        "c": "401e8cdf0393"
+        "c": "d065eb006ced",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "results.bonus": {
         "by": "casper",
@@ -1548,16 +1564,24 @@
         "c": "6e6c2618ab31"
       },
       "host.card.fullNext": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "658e01f6a47a",
-        "c": "ac721d294bd2"
+        "c": "9bdc672c4f60",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "host.card.fullLast": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "be89b1b17395",
-        "c": "bd10543bcb43"
+        "c": "766ff496c5fb",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "host.reveal.ready": {
         "by": "casper",
@@ -1622,10 +1646,14 @@
         "c": "3d9dd1b323ee"
       },
       "host.reveal.slot.number": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "028d2b98559c",
-        "c": "3892b8a82db8"
+        "c": "3d9dd1b323ee",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "host.reveal.many.person": {
         "by": "casper",
@@ -1640,10 +1668,14 @@
         "c": "0c2df093559e"
       },
       "host.reveal.replaced": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "8ef2be9b0779",
-        "c": "61f202758d36"
+        "c": "d065eb006ced",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "host.draw.person": {
         "by": "casper",
@@ -1754,10 +1786,14 @@
         "c": "81a27afa210f"
       },
       "host.stepper.label": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "c5256e463b92",
-        "c": "95dd33788e47"
+        "c": "ee16c67d1f0f",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "host.stepper.less.person": {
         "by": "casper",
@@ -1808,10 +1844,14 @@
         "c": "0f2f0b4fac1f"
       },
       "host.winners.redrawn": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "02fec593945f",
-        "c": "401e8cdf0393"
+        "c": "d065eb006ced",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "host.winners.note.putBackReplaced": {
         "by": "casper",
@@ -2066,10 +2106,14 @@
         "c": "b321109a9504"
       },
       "host.live.one.number": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "6a5f91c7d1b9",
-        "c": "349d35644123"
+        "c": "b321109a9504",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "host.live.quick": {
         "by": "casper",
@@ -2210,10 +2254,14 @@
         "c": "b1a626c36699"
       },
       "projector.reveal.congratsReplaced": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "154d1a69ffa2",
-        "c": "c76a61a98bde"
+        "c": "d75827cc1037",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "projector.reveal.rolling": {
         "by": "casper",
@@ -2816,10 +2864,14 @@
         "c": "5ea014d2f916"
       },
       "sections.party.body.0": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "b2dd36de006c",
-        "c": "56c5e6d9799c"
+        "c": "4b009b2ca7d2",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "sections.class.h2": {
         "by": "casper",
@@ -2828,10 +2880,14 @@
         "c": "b132ba5a4a9b"
       },
       "sections.class.body.0": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "7806ab76d04a",
-        "c": "dddfc0b5bd0c"
+        "c": "260c83ce9b4a",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "sections.fair.h2": {
         "by": "casper",
@@ -3109,7 +3165,7 @@
     },
     "skip": "Numbers to skip (optional)",
     "skipPlaceholder": "Example: 7, 20-25",
-    "skipHint": "Exclude absent students or missing tickets. Separate numbers with commas, or type a range like 20-25.",
+    "skipHint": "Skip absent students or unsold tickets. Separate numbers with commas, or type a range like 20-25.",
     "skipped": {
       "$plural": {
         "one": "{n} number skipped: {list}",
@@ -3118,8 +3174,8 @@
     },
     "outside": {
       "$plural": {
-        "one": "{n} is outside your range, so it’s ignored.",
-        "other": "{n} are outside your range, so they’re ignored."
+        "one": "Ignored {n} number outside your range.",
+        "other": "Ignored {n} numbers outside your range."
       }
     },
     "unread": "Ignored: {list}. Enter numbers only, separated by commas.",
@@ -3269,7 +3325,7 @@
     "continue": "Resume draw",
     "projector": "Projector mode",
     "hint": "Press Space to draw the next winner. Use projector mode to fill the screen, and press Esc to return to the draw controls.",
-    "restored": "Restored progress auto-saved on this device.",
+    "restored": "We restored your draw from the progress auto-saved on this device.",
     "stale": "Edits won’t affect the current draw. Finish this draw and start a new one to use them.",
     "restart": {
       "title": "Start a new draw?",
@@ -3458,7 +3514,7 @@
       "short": "{n} of {quota}, incomplete"
     },
     "absent": "Not present",
-    "redraw": "Redrawn",
+    "redraw": "Replacement",
     "bonus": "Bonus prize",
     "chipTitle": "#{n}, {time}",
     "more": {
@@ -3630,14 +3686,14 @@
       "full": "All drawn",
       "fullNext": {
         "$plural": {
-          "one": "The winner for {prize} is drawn. Up next: {next}. Select “Next prize” or press Space.",
-          "other": "All {n} winners for {prize} are drawn. Up next: {next}. Select “Next prize” or press Space."
+          "one": "The winner for {prize} has been drawn. Up next: {next}. Select “Next prize” or press Space.",
+          "other": "All {n} winners for {prize} have been drawn. Up next: {next}. Select “Next prize” or press Space."
         }
       },
       "fullLast": {
         "$plural": {
-          "one": "The winner for {prize} is drawn. That was the last prize. Select “Finish draw” or press Space.",
-          "other": "All {n} winners for {prize} are drawn. That was the last prize. Select “Finish draw” or press Space."
+          "one": "The winner for {prize} has been drawn. That was the last prize. Select “Finish draw” or press Space.",
+          "other": "All {n} winners for {prize} have been drawn. That was the last prize. Select “Finish draw” or press Space."
         }
       }
     },
@@ -3656,13 +3712,13 @@
       "direct": "Shown right away",
       "slot": {
         "person": "Winner {n}",
-        "number": "Number {n}"
+        "number": "Winner {n}"
       },
       "many": {
         "person": "{n} winners drawn",
         "number": "{n} numbers drawn"
       },
-      "replaced": "Redraw"
+      "replaced": "Replacement"
     },
     "draw": {
       "person": "Draw next",
@@ -3693,7 +3749,7 @@
       "hint": "Keyboard shortcuts: press {space} or {enter} to draw, {n} for the next prize, {z} to undo, {p} to open projector mode, and {esc} to close it."
     },
     "stepper": {
-      "label": "Count per draw",
+      "label": "Each draw picks",
       "less": {
         "person": "Draw 1 fewer name",
         "number": "Draw 1 fewer number"
@@ -3720,7 +3776,7 @@
     "winners": {
       "titleQuick": "Drawn so far",
       "absent": "Not present",
-      "redrawn": "Redrawn",
+      "redrawn": "Replacement",
       "note": {
         "putBackReplaced": "Put back in list, redrawn",
         "putBackAlone": "Put back in list, none left to redraw",
@@ -3798,7 +3854,7 @@
     "live": {
       "one": {
         "person": "Winner {slot} for {prize}: {who}.",
-        "number": "Number {slot} for {prize}: {who}."
+        "number": "Winner {slot} for {prize}: {who}."
       },
       "quick": "Drawn: {who}.",
       "many": {
@@ -3842,7 +3898,7 @@
     "reveal": {
       "label": "Winner reveal",
       "congrats": "Congratulations",
-      "congratsReplaced": "Redraw winner",
+      "congratsReplaced": "New winner",
       "rolling": "Drawing",
       "rollingReplaced": "Redrawing",
       "rollingMany": {
@@ -4028,13 +4084,13 @@
     "party": {
       "h2": "How to run a raffle with multiple prizes",
       "body": [
-        "List up to 100 prizes in your prize order, and leave no repeat winners on so nobody wins twice. If a winner is not present, mark them to redraw and either put them back in the list or leave them out. Afterward, export a CSV record with timestamps and redraw notes."
+        "List your prizes in the order you’ll draw them, and keep “No repeat winners” on so nobody wins twice. If a winner isn’t present, select “Mark not present” and choose whether to put them back on the list, then draw again. Afterward, export a CSV record with timestamps and redraw notes."
       ]
     },
     "class": {
       "h2": "Picking students or numbers in the classroom",
       "body": [
-        "To draw without prizes, clear the sample prizes first, then call on students or pick an order one name at a time. Switch to Number Draw to pick from a range such as 1 to 40 and skip absent numbers. Open projector mode to display each pick in large type."
+        "To draw without prizes, clear the sample prizes first. Draw one name at a time to call on students or decide who goes first, second, and so on. Switch to Number Draw to pick from a range such as 1 to 40 and skip any numbers assigned to absent students. Open projector mode to display each pick in large type."
       ]
     },
     "fair": {

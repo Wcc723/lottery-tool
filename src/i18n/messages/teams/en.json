@@ -220,10 +220,14 @@
         "c": "607ded6e9f9a"
       },
       "split.summary.sizeJoin": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "603c1cc27663",
-        "c": "b8e3521b4899"
+        "c": "2bad97b921d3",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "split.summary.sizeExtra": {
         "by": "casper",
@@ -1022,10 +1026,14 @@
         "c": "818739eae1b8"
       },
       "sections.present.body.0": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "e51b8549bf9e",
-        "c": "74e3bbb2899f"
+        "c": "1e8269b571ef",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "sections.privacy.h2": {
         "by": "casper",
@@ -1099,7 +1107,7 @@
       "countUneven": "{n} students split into {g} groups: {small} and {big}.",
       "sizeExact": "{n} students split into {g} groups of {size}, with no one left over.",
       "sizeJoinOne": "{n} students split into {g} groups of {size}. The extra student joins Group 1.",
-      "sizeJoin": "{n} students split into {g} groups of {size}. The {r} extra students join Groups 1 to {r}.",
+      "sizeJoin": "{n} students split into {g} groups of {size}. The first {r} groups each get 1 extra student.",
       "sizeExtra": "{n} students split into {g} groups of up to {size}. The last group has {r}."
     }
   },
@@ -1319,7 +1327,7 @@
     "present": {
       "h2": "Showing groups to the class and reshuffling",
       "body": [
-        "Press “Present” to show all groups full screen in the same tab with large text for your classroom board, then press Esc to return. Need to change one group without resetting the rest? Reshuffle a single group while students tied by a rule stay put, or copy text and export CSV."
+        "Press “Present” to show all groups full screen in the same tab with large text for your classroom board, then press Esc to return. Need to change one group without resetting the rest? Reshuffle just that group, and anyone who can’t move without breaking a rule stays put. When you’re done, copy the text or export a CSV."
       ]
     },
     "privacy": {

@@ -160,10 +160,14 @@
         "c": "d7cf5045c01b"
       },
       "saves.name": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "8785d2d7e932",
-        "c": "93387e80de7a"
+        "c": "6cc5df35f033",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "saves.add": {
         "by": "casper",
@@ -523,7 +527,7 @@
     "open": "Save copy",
     "title": "Saved copies",
     "close": "Close",
-    "name": "Copy name",
+    "name": "Name",
     "add": "Save new copy",
     "full": "You can keep up to {n} saved copies. Delete one to save another.",
     "count": {

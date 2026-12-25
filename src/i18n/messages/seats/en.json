@@ -94,16 +94,24 @@
         "c": "340657590412"
       },
       "toolbar.colsLess": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "81263aba90fa",
-        "c": "2457ff13c238"
+        "c": "57d11fe9af5d",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "toolbar.colsMore": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "cba5a02b839a",
-        "c": "6d30a47b24a0"
+        "c": "9ecb6462c58b",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "toolbar.front": {
         "by": "casper",
@@ -346,10 +354,14 @@
         "c": "c0774c185060"
       },
       "unseated.text": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "3426cd4e53d2",
-        "c": "0858e48cf99f"
+        "c": "e65d0e59a187",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "unseated.label": {
         "by": "casper",
@@ -484,10 +496,14 @@
         "c": "4db32e4691ea"
       },
       "roster.dropped": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "89ee56bcee4b",
-        "c": "93372e4be256"
+        "c": "6e4748497c72",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "roster.keep": {
         "by": "casper",
@@ -508,10 +524,14 @@
         "c": "c0774c185060"
       },
       "roster.apply": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "7f67e7a8a69e",
-        "c": "ef468d2609fc"
+        "c": "6ba3c8cde56c",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "roster.column": {
         "by": "casper",
@@ -850,10 +870,14 @@
         "c": "1a23454a7dd0"
       },
       "sections.print.body.0": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "fc821540e4f6",
-        "c": "6136e6239d03"
+        "c": "c086bbf1684e",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "sections.privacy.h2": {
         "by": "casper",
@@ -894,8 +918,8 @@
     "cols": "Seats per row",
     "rowsLess": "Remove a row",
     "rowsMore": "Add a row",
-    "colsLess": "Remove a seat per row",
-    "colsMore": "Add a seat per row",
+    "colsLess": "Remove a seat from each row",
+    "colsMore": "Add a seat to each row",
     "front": "Front of room",
     "frontTop": "Top",
     "frontBottom": "Bottom",
@@ -962,7 +986,7 @@
   "unseated": {
     "text": {
       "$plural": {
-        "one": "{n} student doesn’t have a seat. Add a row or a seat per row, or select their name and then a seat.",
+        "one": "{n} student doesn’t have a seat. Add a row, add a seat to each row, or select their name and then a seat.",
         "other": "{n} students don’t have a seat. Add more rows or seats per row, or select a name and then a seat."
       }
     },
@@ -1004,11 +1028,11 @@
     "joined": "First and last name columns are combined.",
     "dupOne": "“{name}” is listed {n} times. The chart adds numbers so you can tell them apart.",
     "dupMany": "{n} names are listed more than once. The chart adds numbers so you can tell them apart.",
-    "dropped": "Class lists hold up to {max} students, with {n} skipped at the end.",
+    "dropped": "Class lists hold up to {max} students. The last {n} on your list won’t be added.",
     "keep": "Seated students stay in their seats. New students fill open seats from the front.",
     "clear": "Clear",
     "cancel": "Cancel",
-    "apply": "Apply class list",
+    "apply": "Use this list",
     "column": "Column {n}",
     "nameHeader": "Name"
   },
@@ -1117,7 +1141,7 @@
     "print": {
       "h2": "Printing or exporting a seating chart",
       "body": [
-        "Add an optional class name as a title and print directly from your browser for a substitute teacher or binder. Only the seating chart prints, with no page header, text, or ads, and your print dialog controls paper size and orientation. You can also copy text or export CSV."
+        "Add an optional class name as a title and print directly from your browser for a substitute teacher or binder. Only the seating chart prints, with no page header, instructions, or ads, and your print dialog controls paper size and orientation. You can also copy the chart as text or export a CSV."
       ]
     },
     "privacy": {

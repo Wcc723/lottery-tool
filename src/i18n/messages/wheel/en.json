@@ -114,10 +114,14 @@
         "c": "f240463dada0"
       },
       "stage.fair": {
-        "by": "casper",
-        "at": "2026-12-10",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "19863abbaa16",
-        "c": "b356b076b44c"
+        "c": "84090d80a10f",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "result.label": {
         "by": "casper",
@@ -910,10 +914,14 @@
         "c": "c5888624707b"
       },
       "sections.booth.body.0": {
-        "by": "casper",
-        "at": "2026-12-10",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": "e542619abf2e",
-        "c": "194161590553"
+        "c": "9e451212b234",
+        "ai": [
+          "claude",
+          "codex"
+        ]
       },
       "items.oneColumn.note": {
         "by": "ai-cross",
@@ -986,7 +994,7 @@
       }
     },
     "separator": ", ",
-    "fair": "The result is chosen first with cryptographic randomness. The wheel only reveals it."
+    "fair": "A secure random number generator picks the result first. The wheel just reveals it."
   },
   "result": {
     "label": "Landed on",
@@ -1238,7 +1246,7 @@
     "booth": {
       "h2": "How do I run a prize wheel at an event booth?",
       "body": [
-        "Click any entry to set a prize count. Each win subtracts 1, and the entry leaves the wheel at 0. Booth mode hides all settings for a tablet at your table, and progress is auto-saved on this device. Every spin is logged in spin history, and you can use Export CSV after the event."
+        "Click any entry to set how many prizes are available. Each win reduces that count by 1, and when it reaches 0, the entry leaves the wheel. Booth mode hides all the settings so visitors can spin on a tablet at your table, and progress is auto-saved on this device. You can review every spin in the history and export a CSV after the event."
       ]
     }
   }
