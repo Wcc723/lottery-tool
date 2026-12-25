@@ -2993,6 +2993,16 @@
           "gemini",
           "claude"
         ]
+      },
+      "draw.staleDrawn": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": null,
+        "c": "a2b512c1e6c8",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -3294,7 +3304,8 @@
       "fresh": "用新名單重新開始",
       "keep": "接著抽舊名單",
       "export": "先匯出得獎名單"
-    }
+    },
+    "staleDrawn": "改過的設定不會套用到這一場。重新開始會清掉已抽出的 {n} 個得獎結果，要保留請先複製或匯出 CSV。"
   },
   "results": {
     "h2": "得獎名單",

@@ -2983,6 +2983,16 @@
           "gemini",
           "claude"
         ]
+      },
+      "draw.staleDrawn": {
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "a2b512c1e6c8",
+        "c": "c96db2252c1d",
+        "ai": [
+          "gemini",
+          "claude"
+        ]
       }
     },
     "rebases": [],
@@ -3419,6 +3429,12 @@
       "fresh": "Restart with new list",
       "keep": "Continue with old list",
       "export": "Export winners first"
+    },
+    "staleDrawn": {
+      "$plural": {
+        "one": "Changes won’t apply to the current draw. Starting over clears {n} winner already drawn, so use Copy or Export CSV first to keep a record.",
+        "other": "Changes won’t apply to the current draw. Starting over clears {n} winners already drawn, so use Copy or Export CSV first to keep a record."
+      }
     }
   },
   "results": {

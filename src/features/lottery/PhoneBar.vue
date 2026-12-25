@@ -16,7 +16,7 @@ import type { SetupPrize } from './session.mjs'
 import { phoneBar, type Validation } from './setup.mjs'
 import HomeIcon from './HomeIcon.vue'
 
-const props = defineProps<{ validation: Validation; stale: boolean }>()
+const props = defineProps<{ validation: Validation; /** 設定改過了的提醒；沒改過是空字串 */ stale: string }>()
 const emit = defineEmits<{ start: []; continue: []; why: [] }>()
 const i18n = useI18n()
 const { t } = i18n
@@ -28,7 +28,7 @@ const model = computed(() => {
   void session.rev
   return phoneBar({
     event: session.event as DrawEvent | null, hostOpen: session.ui.hostOpen, prizes: session.setup.prizes, quickCount: session.setup.quickCount,
-    count: session.pool.count, mode: session.mode, validation: props.validation, batch: session.setup.options.batch, stale: props.stale,
+    count: session.pool.count, mode: session.mode, validation: props.validation, batch: session.setup.options.batch, stale: !!props.stale,
   }, nameOf)
 })
 const text = (x: { key: string; params?: Record<string, string | number> } | null) => (x ? t(`draw.bar.${x.key}`, x.params) : '')
@@ -41,7 +41,7 @@ const count = computed(() => {
   return at < 0 ? { pre: full, num: '', post: '' } : { pre: full.slice(0, at), num, post: full.slice(at + num.length) }
 })
 const busy = computed(() => session.ui.rolling && session.ui.hostOpen)
-const note = computed(() => (model.value.why ? t(model.value.why) : model.value.stale ? t('draw.stale') : ''))
+const note = computed(() => (model.value.why ? t(model.value.why) : model.value.stale ? props.stale : ''))
 
 function onPress() {
   const m = model.value

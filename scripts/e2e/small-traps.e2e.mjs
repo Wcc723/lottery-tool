@@ -1,5 +1,5 @@
 // 2026-12-25 抓錯清單裡的小陷阱（docs/research/2026-12-25-bug-hunt/lottery-tool.md）：每一項改回去就會失敗
-import { HOME, home, msg, start, tab, typeNames, typePrizes } from './lt.mjs'
+import { HOME, draw, home, msg, start, tab, typeNames, typePrizes } from './lt.mjs'
 const teams = msg('teams'), wheel = msg('wheel')
 const TEN = ['王小明', '李美華', '陳大文', '林佳蓉', '張志豪', '黃怡君', '吳建宏', '周雅婷', '蔡宗翰', '許淑芬']
 /** 鍵盤按住 ms 毫秒再放開，中間照作業系統送自動重複 */
@@ -12,7 +12,9 @@ async function hold(p, key, ms) {
 export default [
   ...['Enter', '空白鍵'].map((name) => ({ name: `轉盤攤位模式：按住${name} 2 秒離開，放開後不會又進去、也不會多轉`, path: `${HOME}wheel/`, on: ['desktop'], reducedMotion: true, async run(p, assert) {
     await p.fill('[data-wheel-quick]', '甲\n乙\n丙'); await p.click('[data-wheel-quick-submit]'); await p.wait(() => document.querySelectorAll('.lt-wheel-items__row').length === 3)
-    await p.click('button[data-wheel-booth]'); await p.wait('dialog.lt-stage[open] [data-wheel-booth-exit]')
+    // 瀏覽器不給全螢幕（或先退出了全螢幕）、又是用鍵盤打開的：離開時焦點回到「攤位模式」那顆，還按著的鍵會再按到它
+    await p.eval(() => Object.defineProperty(document, 'fullscreenEnabled', { value: false }))
+    await p.eval(() => document.querySelector('button[data-wheel-booth]').focus()); await p.key('Enter'); await p.wait('dialog.lt-stage[open] [data-wheel-booth-exit]')
     await p.eval(() => document.querySelector('[data-wheel-booth-exit]').focus()); await hold(p, name === 'Enter' ? 'Enter' : ' ', 2600)
     await p.wait(() => !document.querySelector('dialog.lt-stage[open]')); await new Promise((r) => setTimeout(r, 700))
     assert.equal(await p.eval(() => !!document.querySelector('dialog.lt-stage[open]')), false, '放開之後又進去了')
@@ -42,5 +44,17 @@ export default [
     const rows = await p.eval(() => [...document.querySelectorAll('.lt-prize__nametext')].map((e) => [e.innerText.trim(), e.getClientRects().length, e.getBoundingClientRect().height, parseFloat(getComputedStyle(e).lineHeight)]))
     for (const [name, , h, line] of rows) assert.ok(h < line * 1.6, `「${name}」折成 ${Math.round(h / line)} 行`)
     assert.ok(await p.eval(() => document.documentElement.scrollWidth <= 320), '頁面變寬了')
+  } },
+  { name: '不在場：上一位選了不放回，下一位打開就是不放回；改名單的提醒寫清楚重新開始會清掉幾位', path: HOME, on: ['desktop', 'phone'], reducedMotion: true, async run(p, assert) {
+    await typeNames(p, TEN); await typePrizes(p, [['三獎', 3]]); await start(p); await draw(p)
+    const open = async () => { await p.click('.lt-host__win:not(.is-absent) .lt-host__absent-btn'); await p.wait('.lt-host__absent-menu'); return p.eval(() => [...document.querySelectorAll('.lt-host__absent-menu input[type=radio]')].map((e) => e.checked)) }
+    assert.deepEqual(await open(), [true, false], '第一次預設放回名單')
+    await p.click('.lt-host__absent-menu label:has(input):nth-of-type(2)'); await p.click('.lt-host__absent-actions button'); await p.wait('.lt-host__win.is-absent')
+    assert.deepEqual(await open(), [false, true], '同一場要記住上次選的')
+    // 改選了又取消：不算數，再打開還是上一次真的用過的
+    await p.click('.lt-host__absent-menu label:has(input):nth-of-type(1)'); await p.click('.lt-host__absent-actions .lt-host__textbtn'); await p.wait(() => !document.querySelector('.lt-host__absent-menu'))
+    assert.deepEqual(await open(), [false, true], '取消的選擇不能留著')
+    await p.reload(); await tab(p, 1); await p.fill('.lt-list__text', [...TEN, '晚到的人'].join('\n')); const at = p.phone ? '.lt-bar__why' : '.lt-home__stale'; await p.wait(at)
+    assert.equal((await p.text(at)).trim(), home.draw.staleDrawn.replace('{n}', '1'))
   } },
 ]

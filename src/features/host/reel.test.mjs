@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import * as draw from '../../lib/draw.mjs'
 import { resetSource, seeded, setSource } from '../../lib/rng.mjs'
 import {
-  absentNoteKey, bonusQuota, bumpQuota, canGoNext, HOST_ROLL, lastBatch, poolKind, primaryState,
+  absentNoteKey, bonusQuota, bumpQuota, canGoNext, HOST_ROLL, lastBatch, lastPutBack, poolKind, primaryState,
   progressInfo, reelStrip, revealInfo, rollPlan, shortNotice, skippedSlots, unitOf, visualLength,
 } from './reel.mjs'
 
@@ -177,4 +177,12 @@ test('bonusQuota、bumpQuota：1 到 999 的整數', () => {
   assert.equal(bumpQuota('1', -1), 1)
   assert.equal(bumpQuota('998', 5), 999)
   assert.equal(bumpQuota('x', 1), 2)
+})
+
+test('不在場的預設：同一場照上一次選的，第一次照設定；看操作順序，不看時間', () => {
+  const ev = (/** @type {any[]} */ log, absentExcluded = false) => /** @type {any} */ ({ log, options: { absentExcluded } })
+  assert.equal(lastPutBack(ev([])), true); assert.equal(lastPutBack(ev([], true)), false)
+  const out = { type: 'absent', at: '2026-12-25T10:05:00.000Z', putBack: false }, back = { type: 'absent', at: '2026-12-25T10:00:00.000Z', putBack: true }
+  assert.equal(lastPutBack(ev([out, { type: 'draw' }])), false, '上一位選了不放回')
+  assert.equal(lastPutBack(ev([out, back, { type: 'next' }])), true, '電腦時鐘往回調過，還是照最後一次操作')
 })

@@ -19,7 +19,7 @@ export default [
     name: '抽過之後名單換掉一個人、人數沒變：一樣提醒這一場還是舊名單',
     path: HOME,
     async run(p, assert) {
-      const note = async () => { await tab(p, 1); return (await texts(p, '.lt-home__stale, .lt-bar__why')).filter((x) => x.includes(home.draw.stale)).length }
+      const note = async () => { await tab(p, 1); return (await texts(p, '.lt-home__stale, .lt-bar__why')).filter((x) => x.includes('改過的設定不會套用到這一場')).length }
       await typeNames(p, NAMES); await start(p); await draw(p); await finish(p)
       assert.equal(await note(), 0, '名單沒動，不提醒')
       await typeNames(p, ['新來的人', ...NAMES.slice(1)])

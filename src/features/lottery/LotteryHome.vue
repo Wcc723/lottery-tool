@@ -148,6 +148,10 @@ async function showWhy(v: Validation) {
   else if (v.field === 'range') numbersSource.value?.focus()
   else if (v.field === 'prizes' && v.prize != null) prizeEditor.value?.focusPrize(v.prize)
 }
+/** 這一場已經抽出幾位（不算不在場的） */
+const wonCount = computed(() => { void session.rev; return session.event?.records.filter((r) => r.status === 'won').length ?? 0 })
+/** 設定改過了，舊的那一場還在：抽出過人的，講清楚重新開始會清掉幾位 */
+const staleText = computed(() => (!stale.value ? '' : wonCount.value ? t('draw.staleDrawn', { n: wonCount.value }) : t('draw.stale')))
 /** 上一場有結果時先問（結果會被清掉） */
 async function confirmStartOver() {
   for (;;) {
@@ -371,7 +375,7 @@ useSessionEvent('ended', async () => {
           <span :id="ids.hint" class="lt-home__acthint">{{ actHint }}</span>
         </div>
         <p v-if="whyText" class="lt-note lt-home__why">{{ whyText }}</p>
-        <p v-if="stale" class="lt-home__stale"><HomeIcon name="info" :size="16" /><span>{{ t('draw.stale') }}</span></p>
+        <p v-if="staleText" class="lt-home__stale"><HomeIcon name="info" :size="16" /><span>{{ staleText }}</span></p>
       </div>
       <slot v-if="mode === 'comments'" name="commentsEnd" :split="split" />
 
@@ -379,7 +383,7 @@ useSessionEvent('ended', async () => {
         <template v-if="mode === 'comments'" #actions><slot name="commentsResults" :split="split" /></template>
       </ResultsPanel>
 
-      <PhoneBar :validation="validation" :stale="stale" @start="onStart" @continue="onContinue" @why="onWhy" />
+      <PhoneBar :validation="validation" :stale="staleText" @start="onStart" @continue="onContinue" @why="onWhy" />
     </div>
 
     <slot v-if="session.ui.hostOpen" name="host" />
