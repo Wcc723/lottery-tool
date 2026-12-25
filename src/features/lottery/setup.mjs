@@ -241,13 +241,32 @@ export const commentsSamplePrizes = (names) => [
 // ── 設定改過了沒（繼續開獎的提醒） ───────────────────────────────────
 
 /**
- * 這一場開始之後設定改過了（「改過的設定不會套用到這一場」）：活動名稱、不重複得獎、模式、獎項名稱與名額、名單人數
+ * 兩份名單是不是同一批人：人數、名字、其他欄位都一樣。只比人數不夠：換掉一位、人數沒變時沒有提醒，
+ * 新來的抽不到，被換掉的還抽得到（2026-12-25）。id 是列號，上面多一列空白就會變，不比
+ * @param {readonly Person[]} a
+ * @param {readonly Person[]} b
+ */
+export function samePeople(a, b) {
+  if (a.length !== b.length) return false
+  return a.every((p, i) => {
+    const q = b[i]
+    if (p === q) return true
+    if (String(p.name) !== String(q.name)) return false
+    const x = p.extra ?? {}
+    const y = q.extra ?? {}
+    const keys = Object.keys(x)
+    return keys.length === Object.keys(y).length && keys.every((k) => String(x[k]) === String(y[k]))
+  })
+}
+
+/**
+ * 這一場開始之後設定改過了（「改過的設定不會套用到這一場」）：活動名稱、不重複得獎、模式、獎項名稱與名額、名單上的人
  * @param {DrawEvent | null | undefined} ev
  * @param {SetupState} setup
  * @param {HomeMode} mode
- * @param {number} peopleCount 現在的名單有幾筆（session.people.length）
+ * @param {readonly Person[]} people 現在的名單（session.people）
  */
-export function setupStale(ev, setup, mode, peopleCount) {
+export function setupStale(ev, setup, mode, people) {
   if (!ev) return false
   if (String(ev.title) !== String(setup.title)) return true
   if (!!ev.options.noRepeat !== !!setup.options.noRepeat) return true
@@ -258,7 +277,7 @@ export function setupStale(ev, setup, mode, peopleCount) {
   for (let i = 0; i < cur.length; i++) {
     if (String(cur[i].name ?? '').trim() !== own[i].name || Math.floor(Number(cur[i].quota)) !== own[i].quota) return true
   }
-  return peopleCount !== ev.people.length
+  return !samePeople(ev.people, people)
 }
 
 /** 事件還沒抽完 @param {DrawEvent | null | undefined} ev */

@@ -69,7 +69,7 @@ const validation = computed<Validation>(() => validate({
 }))
 const live = computed(() => { void session.rev; return eventLive(session.event) })
 const canContinue = computed(() => live.value && !session.ui.hostOpen)
-const stale = computed(() => { void session.rev; return canContinue.value && setupStale(session.event, session.setup, mode.value, session.people.length) })
+const stale = computed(() => { void session.rev; return canContinue.value && setupStale(session.event, session.setup, mode.value, session.people) })
 const whyShown = ref(false)
 const whyText = computed(() => (whyShown.value && !validation.value.ok ? t(validation.value.key) : ''))
 watch(() => validation.value.ok, (ok) => { if (ok) whyShown.value = false })

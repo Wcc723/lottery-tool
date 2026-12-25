@@ -130,21 +130,26 @@ test('範例獎項：留言抽獎頁是得獎者 3、備取 2；isSamplePrizes �
   assert.equal(isSamplePrizes([], sample), false)
 })
 
-test('setupStale：名稱、名額、不重複、名單人數改了才算', () => {
+test('setupStale：名稱、名額、不重複、名單上的人改了才算', () => {
   const { setup, parsed } = fresh()
   const ev = draw.create({ title: setup.title, people: parsed.people, prizes: setup.prizes, options: setup.options, mode: 'list' })
-  assert.equal(setupStale(ev, setup, 'list', parsed.people.length), false)
-  assert.equal(setupStale(null, setup, 'list', 0), false)
-  assert.equal(setupStale(ev, { ...setup, title: '春酒' }, 'list', parsed.people.length), true)
-  assert.equal(setupStale(ev, { ...setup, options: { ...setup.options, noRepeat: false } }, 'list', parsed.people.length), true)
-  assert.equal(setupStale(ev, setup, 'numbers', parsed.people.length), true)
-  assert.equal(setupStale(ev, setup, 'list', parsed.people.length - 1), true)
+  assert.equal(setupStale(ev, setup, 'list', parsed.people), false)
+  assert.equal(setupStale(null, setup, 'list', []), false)
+  assert.equal(setupStale(ev, { ...setup, title: '春酒' }, 'list', parsed.people), true)
+  assert.equal(setupStale(ev, { ...setup, options: { ...setup.options, noRepeat: false } }, 'list', parsed.people), true)
+  assert.equal(setupStale(ev, setup, 'numbers', parsed.people), true)
+  assert.equal(setupStale(ev, setup, 'list', parsed.people.slice(1)), true)
   const renamed = { ...setup, prizes: setup.prizes.map((p, i) => (i === 1 ? { ...p, name: ' 三獎 ' } : p)) }
-  assert.equal(setupStale(ev, renamed, 'list', parsed.people.length), false, '前後空白不算改')
+  assert.equal(setupStale(ev, renamed, 'list', parsed.people), false, '前後空白不算改')
   const quota = { ...setup, prizes: setup.prizes.map((p, i) => (i === 1 ? { ...p, quota: 6 } : p)) }
-  assert.equal(setupStale(ev, quota, 'list', parsed.people.length), true)
+  assert.equal(setupStale(ev, quota, 'list', parsed.people), true)
   draw.insertBonus(ev, { name: '加碼' })
-  assert.equal(setupStale(ev, setup, 'list', parsed.people.length), false, '開獎中插的加碼獎不算')
+  assert.equal(setupStale(ev, setup, 'list', parsed.people), false, '開獎中插的加碼獎不算')
+  // 換掉一位、人數沒變：以前只比人數，不會提醒
+  const [first, ...rest] = parsed.people
+  assert.equal(setupStale(ev, setup, 'list', [{ ...first, name: '新來的人' }, ...rest]), true, '換掉一個人')
+  assert.equal(setupStale(ev, setup, 'list', [{ ...first, extra: { 部門: '別的部門' } }, ...rest]), true, '改了部門')
+  assert.equal(setupStale(ev, setup, 'list', parsed.people.map((p, k) => ({ ...p, id: `r${k + 9}` }))), false, '列號不同不算')
 })
 
 /** @param {Partial<Parameters<typeof phoneBar>[0]>} over */
