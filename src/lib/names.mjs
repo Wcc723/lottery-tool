@@ -168,6 +168,8 @@ const isPersonColumn = (cell) => { const c = headerText(cell); return isPersonHe
 const MORE_HEADER = /^(班別|桌次|桌號|隊名|處別|科別|社團|名次|序號|分機|地址|電子郵件|郵件|餐點|葷素|狀態|簽到|簽名|分隊|小隊|隊別|梯次|攤號|攤位|房號|車號|車次|樓層|區域|地區|縣市|備註欄|是否.{1,4})$/
 /** @param {string} cell */
 const headerLike = (cell) => isHeaderCell(cell) || isPersonColumn(cell) || MORE_HEADER.test(headerText(cell))
+/** 寫著「名稱」「帳號」但不是人：部門名稱、公司名稱、員工帳號 @param {string} cell */
+const isOrgName = (cell) => /^(公司|廠商|部門|單位|班級|組別|分組|科系|學校|課程|活動|獎品|商品|產品|門市|店|隊伍|社團)名稱$|^員工帳號$/.test(headerText(cell))
 /** 名單是廠商、公司時，這幾欄只是窗口：「廠商名稱、聯絡人」抽的是廠商 @param {string} cell */
 const isContact = (cell) => /^(聯絡人|連絡人|聯絡窗口|代表|代表人|負責人|承辦人|窗口)$/.test(headerText(cell))
 /** 表單匯出的「請填寫姓名」。備註欄也會這樣寫，所以只在單欄的第一行、或已經確定是表頭時看 @param {string} cell */
@@ -175,12 +177,13 @@ const isPrompt = (cell) => /^請(填寫|輸入|填入|留下)(您的|你的)?(�
 /** @param {string} cell */
 const isOtherName = (cell) => /(英文名|中文名)$/.test(headerText(cell))
 /**
- * 名字在表頭的哪一欄；看不出來回 -1。由左到右第一個像人名的欄（姓名、暱稱、帳號），再來是「員工」「參加者」、「英文名」
+ * 名字在表頭的哪一欄；看不出來回 -1。由左到右第一個像人名的欄（姓名、暱稱、帳號），再來是「員工」「參加者」、「英文名」，
+ * 最後才是「部門名稱」：「部門名稱、姓名」以前抽到部門（2026-12-25）
  * @param {string[]} header
  */
 export function nameColOf(header) {
   const vendor = header.some((c) => /^(公司|廠商|店家|商家|攤商)名稱$/.test(headerText(c)))
-  for (const is of [(/** @type {string} */ c) => (isNameHeader(c) && !isOtherName(c)) || isPrompt(c), (/** @type {string} */ c) => isPersonColumn(c) && !isContact(c), isOtherName, vendor ? isNameHeader : isPersonColumn, isNameHeader, isPersonColumn]) {
+  for (const is of [(/** @type {string} */ c) => (isNameHeader(c) && !isOrgName(c) && !isOtherName(c)) || isPrompt(c), (/** @type {string} */ c) => isPersonColumn(c) && !isContact(c), isOtherName, vendor ? isNameHeader : isPersonColumn, isNameHeader, isPersonColumn]) {
     const i = header.findIndex(is)
     if (i >= 0) return i
   }
