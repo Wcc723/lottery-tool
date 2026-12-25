@@ -15,10 +15,12 @@ import { TOOL_BRAND } from './components/brand.mjs'
 // 頁首不放這支工具的頁（nav: false）：工具卡最上面的「抽法」分頁列負責切換，頁尾「這支工具」照樣列全部的頁。
 const pages = [
   { id: 'home', path: '', component: './pages/HomePage.vue', type: 'tool', schema: 'WebApplication',
-    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
+    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false,
+    ogImages: { 'zh-tw': { src: '/lottery-tool/og/home-zh-tw.jpg', width: 1200, height: 630 } } },
   // 轉盤 2026-12-10 加開 en（站長「英文版也需要轉盤，整個文字都由 Neon 撰寫」，workspace copy/r1210-wheel/）
   { id: 'wheel', path: 'wheel/', component: './pages/WheelPage.vue', type: 'tool', schema: 'WebPage',
-    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
+    locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false,
+    ogImages: { 'zh-tw': { src: '/lottery-tool/og/wheel-zh-tw.jpg', width: 1200, height: 630 } } },
   // 是非轉盤 2026-12-23（待確認 Q17「兩種轉盤照做」、同意書 0027）：主力是美國的 yes or no wheel。放這裡不放工具箱，轉盤只養一份；
   // 每一頁都要有根語系的版本（J31），所以繁中（轉盤要不要）一起開。
   // ads: false：新頁先不放廣告，有 10 次 Google 點擊再拿掉這個設定（工作台原則 review-new-page）
@@ -30,6 +32,7 @@ const pages = [
     locales: '*', siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false },
   { id: 'comments', path: 'comments/', component: './pages/CommentsPage.vue', type: 'tool', schema: 'WebPage',
     locales: ['zh-tw'], siteNameInTitle: false, brandInTitle: false, nav: false, indexing: 'index', demo: false,
+    ogImages: { 'zh-tw': { src: '/lottery-tool/og/comments-zh-tw.jpg', width: 1200, height: 630 } },
     messagesFrom: { page: 'home', keys: ['prizes', 'draw', 'results', 'host', 'projector', 'session'] } },
 ]
 /** 這個語系有哪些頁（locales 是 '*' 或語系陣列） */

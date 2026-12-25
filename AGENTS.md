@@ -108,4 +108,4 @@
 ## 還沒做完、會一直提醒的
 
 - 正方形站徽還沒做：`shared/shell/site.mjs` 的 `FAVICON_URL` 先用部落格現在的圖示，`FAVICON_IS_SQUARE` 是 false，每次 audit 都印提醒。做好後在 workspace 換網址（新的物件 key）、改成 true，再 shell-sync。
-- 分享圖：先用 `src/components/brand.mjs` 的 `OG_DEFAULT_IMAGE`（img.casper.tw 的現成圖），`plan.mjs` 的 `OG_IMAGE` 跟著它。
+- 分享圖：先用 `src/components/brand.mjs` 的 `OG_DEFAULT_IMAGE`（img.casper.tw 的現成圖），`plan.mjs` 的 `OG_IMAGE` 跟著它。單獨一頁要用自己的圖，在 `src/tool.config.mjs` 那一頁寫 `ogImages: { '<語系>': { src, width, height } }`，圖放 `public/og/`，圖上可以有那個語系的字，`meta.ogImageAlt` 跟著改；換圖用新檔名。沒寫的照舊用共用那張（2026-12-25 起是繁中的首頁、轉盤、留言抽獎，底圖和疊字程式在 workspace `docs/design/2026-12-25-share-images/`）。

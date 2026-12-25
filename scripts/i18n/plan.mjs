@@ -46,6 +46,17 @@ export const FONT_PRELOAD = 'fonts/nunito-latin-v1.woff2' // C.10：Latn 頁 pre
 // C.5：分享圖不帶文字、各語系共用。規格原訂 /<slug>/og/default.png，範本還沒有這張圖，先用 brand.mjs 指向 img.casper.tw 的現成圖；
 // 做好 1200 × 630 的分享圖後改 brand.mjs 的 OG_DEFAULT_IMAGE，這裡跟著走
 export const OG_IMAGE = OG_DEFAULT_IMAGE.src
+/**
+ * 一頁一個語系的分享圖網址。頁設定的 ogImages 依語系寫（{ 'zh-tw': { src, width, height } }）時用那張，圖上可以有那個語系的字；
+ * 沒寫到的頁和語系照舊用共用的 OG_IMAGE。alt 照舊是各頁訊息檔的 meta.ogImageAlt
+ * @param {{ ogImages?: Record<string, { src: string }> }} [page]
+ * @param {string} [code]
+ */
+export function ogImageFor(page, code = '') {
+  const src = page?.ogImages?.[code]?.src
+  if (!src) return OG_IMAGE
+  return src.startsWith('/') ? `${SITE_URL}${src}` : src
+}
 // 根語系與 x-default 只能是有語言標示字串的語系（inChinese、inEnglish）：別的工具與全站首頁退到它們時才標得出語言（主站首頁規格 F.2）
 export const ANCHOR_LOCALES = Object.keys(LOCALE_MARK_KEYS)
 // tool.config.mjs 的 card（主站首頁規格 F.2）：工具卡的圖是 ghost（對到 shared/brand/ghost/s-spot<N>.webp）或
@@ -732,7 +743,7 @@ export function buildPlan(config, {
         toolName: tool.name ?? '',
         siteName: siteName(code),
         homeUrl,
-        ogImage: OG_IMAGE,
+        ogImage: ogImageFor(page, code),
         ...icons,
         ogImageAlt: meta.ogImageAlt ?? '',
         fontPreload: l.script === 'Latn' ? `/${config.slug}/${FONT_PRELOAD}` : null,

@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import config from '../../src/tool.config.mjs'
 import { SHELL_STRINGS } from '../../src/shared/shell/i18n/shell-strings.mjs'
 import {
-  REVIEWERS_FILE, TOOLS_INDEX_FILE, buildPlan, cardFieldProblems, clientEntry, makeReadJson, messagesFile, notFoundTitle, pagePayload, pageTitle, resolveStage,
+  OG_IMAGE, REVIEWERS_FILE, TOOLS_INDEX_FILE, buildPlan, cardFieldProblems, clientEntry, makeReadJson, messagesFile, notFoundTitle, ogImageFor, pagePayload, pageTitle, resolveStage,
   routePathOf, showReviewedNote, summaryProblems, titleHasSiteName, toolsIndexOf, toolsWithSelf, validateConfig,
 } from './plan.mjs'
 import {
@@ -544,4 +545,38 @@ test('麵包屑從這支工具開始（站長 2026-11-15）：每個語系都一
   }
   // 404 沒有麵包屑
   assert.ok(after.notFound.every((e) => e.breadcrumb.length === 0))
+})
+
+test('分享圖（頁設定的 ogImages）：只有寫到的那一頁那個語系換圖，其他頁和同一頁的其他語系照舊用共用那張', () => {
+  const src = `/${SLUG}/og/guide-ja.jpg`
+  assert.equal(ogImageFor(), OG_IMAGE)
+  assert.equal(ogImageFor({ ogImages: { ja: { src } } }, 'zh-tw'), OG_IMAGE)
+  assert.ok(plan({}, { stage: 'preview' }).entries.every((e) => e.ogImage === OG_IMAGE), '沒有一頁指定時，全部是共用那張')
+  const pages = fixtureConfig().pages.map((p) => (p.id === 'guide' ? { ...p, ogImages: { ja: { src, width: 1200, height: 630 } } } : p))
+  const { entries } = plan({ pages }, { stage: 'preview' })
+  assert.deepEqual(entries.filter((e) => e.ogImage !== OG_IMAGE).map((e) => [e.page, e.locale, e.ogImage]), [['guide', 'ja', `https://www.casper.tw${src}`]])
+  assert.ok(entries.some((e) => e.page === 'guide' && e.locale === 'zh-tw'), '同一頁還有別的語系')
+})
+
+/** JPEG 的寬高：找 SOF 段（0xFFC0 到 0xFFCF，C4、C8、CC 不是） */
+function jpegSize(buf) {
+  for (let i = 2; i < buf.length;) {
+    const m = buf[i + 1]
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)]
+    i += 2 + buf.readUInt16BE(i + 2)
+  }
+  throw new Error('不是 JPEG')
+}
+
+test('這支工具單獨換過分享圖的頁：檔案在 public/og/、真的是 1200 × 630、語系是那一頁有的，alt 不再描述共用那張', () => {
+  const read = (rel) => readFileSync(new URL(`../../${rel}`, import.meta.url))
+  const own = config.pages.flatMap((p) => Object.entries(p.ogImages ?? {}).map(([code, img]) => ({ p, code, img })))
+  assert.deepEqual(own.map(({ p, code }) => `${p.id}/${code}`), ['home/zh-tw', 'wheel/zh-tw', 'comments/zh-tw'])
+  const alt = (id, code) => JSON.parse(read(messagesFile(id, code))).meta.ogImageAlt
+  for (const { p, code, img } of own) {
+    assert.ok((p.locales === '*' ? config.locales : p.locales).includes(code), `${p.id} 沒有 ${code}`)
+    assert.equal(img.src, `/lottery-tool/og/${p.id}-${code}.jpg`)
+    assert.deepEqual([...jpegSize(read(img.src.replace('/lottery-tool/', 'public/'))), img.width, img.height], [1200, 630, 1200, 630])
+    assert.notEqual(alt(p.id, code), alt('teams', code), `${p.id}/${code} 換了圖，meta.ogImageAlt 還在描述共用那張`)
+  }
 })
