@@ -82,7 +82,7 @@ defineExpose({ open, close })
             aria-describedby="lt-host-bonus-err"
           >
           <button type="button" class="lt-host__iconbtn" :aria-label="t('host.bonus.more')" @click="bump(1)"><HostIcon name="plus" /></button>
-          <span class="lt-host-dialog__unit">{{ t('host.bonus.unit') }}</span>
+          <span class="lt-host-dialog__unit">{{ t('prizes.quotaUnit', { n: Number(quota) || 0 }) }}</span>
         </div>
       </div>
       <p class="lt-host-dialog__hint">{{ after == null ? t('host.bonus.whereEnd') : t('host.bonus.where', { prize: after }) }}</p>

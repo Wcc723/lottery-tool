@@ -1576,16 +1576,24 @@
         "c": "a111a49733b4"
       },
       "host.reveal.idleHint.person": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": null,
-        "c": "4421a3be4e36"
+        "c": "8b88240358c6",
+        "ai": [
+          "claude",
+          "gemini"
+        ]
       },
       "host.reveal.idleHint.number": {
-        "by": "casper",
-        "at": "2026-12-03",
+        "by": "ai-cross",
+        "at": "2026-12-25",
         "s": null,
-        "c": "38df53f11d5e"
+        "c": "8b88240358c6",
+        "ai": [
+          "claude",
+          "gemini"
+        ]
       },
       "host.reveal.rolling": {
         "by": "casper",
@@ -3396,8 +3404,8 @@
       "ready": "準備抽",
       "again": "繼續抽",
       "idleHint": {
-        "person": "按「抽下一位」或空白鍵開始",
-        "number": "按「抽下一個號碼」或空白鍵開始"
+        "person": "按「{button}」或空白鍵開始",
+        "number": "按「{button}」或空白鍵開始"
       },
       "rolling": "抽獎中",
       "rollingMany": {

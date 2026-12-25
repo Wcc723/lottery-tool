@@ -1572,16 +1572,24 @@
         "c": "89947912410f"
       },
       "host.reveal.idleHint.person": {
-        "by": "casper",
-        "at": "2026-12-03",
-        "s": "4421a3be4e36",
-        "c": "4603c25bf56f"
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "8b88240358c6",
+        "c": "277a9895b0e1",
+        "ai": [
+          "claude",
+          "gemini"
+        ]
       },
       "host.reveal.idleHint.number": {
-        "by": "casper",
-        "at": "2026-12-03",
-        "s": "38df53f11d5e",
-        "c": "85eb355a7f49"
+        "by": "ai-cross",
+        "at": "2026-12-25",
+        "s": "8b88240358c6",
+        "c": "277a9895b0e1",
+        "ai": [
+          "claude",
+          "gemini"
+        ]
       },
       "host.reveal.rolling": {
         "by": "casper",
@@ -3621,8 +3629,8 @@
       "ready": "Ready",
       "again": "Next draw",
       "idleHint": {
-        "person": "Select “Draw next” or press Space.",
-        "number": "Select “Draw next number” or press Space."
+        "person": "Press “{button}” or Space to start.",
+        "number": "Press “{button}” or Space to start."
       },
       "rolling": "Drawing",
       "rollingMany": {

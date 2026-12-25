@@ -454,7 +454,7 @@ useHotkeys({
             <template v-else>
               <span class="lt-host__idle-k">{{ g.won ? t('host.reveal.again') : t('host.reveal.ready') }}</span>
               <span class="lt-host__idle-name" :style="tx.fit(prizeName, 0.02)">{{ prizeName }}</span>
-              <span class="lt-host__idle-sub">{{ t(`host.reveal.idleHint.${unit}`) }}</span>
+              <span class="lt-host__idle-sub">{{ t(`host.reveal.idleHint.${unit}`, { button: primaryLabel }) }}</span>
             </template>
           </div>
 
