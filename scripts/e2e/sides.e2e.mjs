@@ -26,6 +26,11 @@ export default [
     await tab(p, 1); await p.fill('.lt-list__text', tsv(body.map((r) => [r[1], r[3]]))); await count(p, 2); assert.deepEqual(await note(p), [T.guess])
     await p.click(`text=${T.add}`); await count(p, 4); assert.deepEqual(sorted(await drawAll(p, 4)), sorted(WHO))
   } },
+  { name: '第二個「姓名」是主管：不自動收，抽到底都是員工；自己按了才加進來', path: HOME, on: ALL, reducedMotion: true, async run(p, assert) {
+    await tab(p, 1); await p.fill('.lt-list__text', tsv([['員工編號', '姓名', '主管編號', '姓名'], ['1', '王小明', '91', '陳大文'], ['2', '李小華', '92', '林志豪']])); await count(p, 2); assert.deepEqual(await note(p), [T.guess])
+    await p.click(`text=${T.add}`); await count(p, 4); assert.deepEqual(await note(p), [ON])
+    await p.click(`text=${T.first}`); await count(p, 2); assert.deepEqual(sorted(await drawAll(p, 2)), sorted(LEFT))
+  } },
   { name: '姓名和推薦人姓名：只抽姓名，也不提醒', path: HOME, on: ['phone', 'desktop'], async run(p, assert) {
     await tab(p, 1); await p.fill('.lt-list__text', tsv([['姓名', '推薦人姓名'], ['王小明', '陳大文'], ['李小華', '林志豪']])); await count(p, 2); assert.deepEqual(await note(p), [])
   } },

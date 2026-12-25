@@ -575,6 +575,22 @@ function nameSides(header, rows) {
   return at.length > 1 && !at.some((i) => whenBelow(rows, i)) ? at : []
 }
 
+/** 旁邊寫著這種欄名，第二個「姓名」是別人：「主管編號、姓名」「眷屬、姓名」 */
+const RELATED_RE = /主管|組長|店長|導師|窗口|眷屬|家屬|親友|配偶|伴侶|子女|家長|監護|關係|稱謂|推薦|介紹|攜伴|同行|陪同|聯絡|連絡|代理|代領|保證|輔導|\b(?:manager|supervisor|spouse|partner|parent|guardian|referr\w*|emergency|contact|relation\w*|companion|plus one|guest of)\b/i
+/** 只有一欄也看得懂的欄名，不會說旁邊是誰 */
+const PLAIN_RE = /^(編號|序號|座號|號碼|項次|no\.?|#|簽名|簽到|報到|備註|notes?|signature)$/i
+/**
+ * 兩個「姓名」真的是左右兩排：旁邊的欄名也跟著重複（編號、姓名、編號、姓名），或旁邊只有編號、簽名、部門這種看不出是別人的。
+ * 「員工編號、姓名、主管編號、姓名」「姓名、部門、眷屬、姓名」的第二個是別人，以前自動收進來抽（2026-12-25），改成只提醒
+ * @param {string[]} header @param {number[]} at 姓名在哪幾欄
+ */
+function sureSides(header, at) {
+  const more = header.filter((_, i) => !at.includes(i)).map(sameLabel).filter(Boolean)
+  if (more.some((c) => RELATED_RE.test(c))) return false
+  const again = more.some((c, i) => more.indexOf(c) !== i)
+  return again || more.every((c) => PLAIN_RE.test(c) || SHARED_RE.test(c))
+}
+
 /**
  * 沒有欄名的兩排分不出來，不自動收；兩欄以上看起來都是人名、而且幾乎不重複（部門會重複）時，回那幾欄，讓畫面提醒
  * @param {string[][]} rows
@@ -749,10 +765,11 @@ export function parse(input, opts = {}) {
     const guess = header || headerOpt === true || (opts.joinNames && nameParts(header, rows, mode, nonEmpty)) ? [] : guessSides(rows, 0).length ? guessSides(rows, 0) : guessSides(rows, 1)
     if (at.length && header) {
       const one = stackSides(header.map(sameLabel), header, rows, at)
+      const sure = sureSides(header, at)
       // 右邊只是把同一個人再寫一次：沒有多出來的人，照原來的讀
       if (one.rows.length > rows.length) {
         // 沒有人的那一排（表格印了、沒人簽）不算
-        sides = { n: at.filter((i) => rows.some((r) => (r[i] ?? '') !== '')).length, on: opts.sides !== 'first', guess: false }
+        sides = { n: at.filter((i) => rows.some((r) => (r[i] ?? '') !== '')).length, on: sure ? opts.sides !== 'first' : opts.sides === 'all', guess: !sure }
         if (sides.on) {
           header = one.labels
           rows = one.rows

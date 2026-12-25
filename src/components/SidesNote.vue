@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * 左右兩排的名冊（編號、姓名、編號、姓名）：說明每一欄姓名算進來了沒，按一下改回來。抽獎名單、分組、座位表共用。
- * 有一模一樣的姓名欄名時預設都收；沒有欄名的分不出來，只提醒、不自動收（lib/names.mjs 的 sides）
+ * 有一模一樣的姓名欄名、旁邊的欄名也重複時預設都收；沒有欄名的、第二個姓名看起來是主管或眷屬的，只提醒、不自動收（lib/names.mjs 的 sides）
  */
 import { computed } from 'vue'
 import { useI18n } from '../i18n'
