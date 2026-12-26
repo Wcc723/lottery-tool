@@ -260,6 +260,18 @@ test('貼上清單：像表頭的字也是項目（手機、一年級、業務�
   assert.deepEqual(names('權重,庫存\n2,5'), ['2'], '整列都是表頭字也當表頭')
 })
 
+test('貼上清單：名字裡的 Windows 造字原樣留著，不會變成逗號（U+E000 是造字的第一個位置，罕見姓名常用）', () => {
+  const names = (t) => W.parseBulk(t).map((x) => x.name)
+  for (const c of ['\uE000', '\uE001', '\uF8FF']) {
+    assert.deepEqual(names(`王${c}明\n陳美玲\n林志豪`), [`王${c}明`, '陳美玲', '林志豪'], '一行一個')
+    assert.deepEqual(names(`王${c}明、陳美玲、林志豪`), [`王${c}明`, '陳美玲', '林志豪'], '頓號隔開')
+    assert.deepEqual(names(`王${c}明,業務部\n陳美玲,行銷部\n林志豪,業務部`), [`王${c}明`, '陳美玲', '林志豪'], 'CSV')
+    assert.deepEqual(names(`"王${c}明"\t1\n"陳美玲"\t1`), [`王${c}明`, '陳美玲'], '引號裡、Excel 的欄位')
+    assert.deepEqual(names(`王${c}明 1,000 元\n${c},$2,000`), [`王${c}明 1,000 元`, c, '$2,000'], '同一份清單也有金額')
+    assert.deepEqual(W.readBulk(`牛${c}麵,水餃\n拉麵,咖哩飯`).all?.map((x) => x.name), [`牛${c}麵`, '水餃', '拉麵', '咖哩飯'], '每一格都當項目')
+  }
+})
+
 test('編輯項目的欄位檢查：名稱不能空，權重空白算 1，庫存空白是不限', () => {
   assert.deepEqual(W.checkItemDraft({ name: ' 帆布袋 ', weight: '', stock: '' }), { ok: true, value: { name: '帆布袋', weight: 1, stock: null } })
   assert.deepEqual(W.checkItemDraft({ name: '杯子', weight: 3, stock: '0' }), { ok: true, value: { name: '杯子', weight: 3, stock: 0 } })

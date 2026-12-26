@@ -470,8 +470,9 @@ const OTHER_HEADER_RE = /^(權重|比重|機率|庫存|份數|數量|座號|編�
  * 金額的千分位逗號不是分隔：「現金 1,000 元」「$1,000」以前會切成「現金 1」和「000 元」（2026-12-25）。先換成別的字，切完再換回來。
  * 前面有 $ 這種貨幣符號，或後面有「元」「塊」才算；「101,102,103」照樣是三個。CSV 引號裡的不換：引號本來就會保住逗號
  * 不用往回看的寫法（?<!、?<=）：iOS 16.3 以前的 Safari 讀不進去，整站沒反應。前一個字連著抓進來，原樣放回去
+ * 換成的字不能用造字區（U+E000 起）：Windows 造字就從那裡排，罕見姓名會變成逗號。U+FDD0 是 Unicode 保留不編字的，文字裡不會有
  */
-const AMOUNT_COMMA = '\uE000'
+const AMOUNT_COMMA = '\uFDD0'
 const AMOUNT_RE = /(?:[$＄€£¥￥]\s?|\b(?:NTD?|TWD|USD)\s?)\d{1,3}(?:,\d{3})+(?!\d)|(^|\D)\d{1,3}(?:,\d{3})+(?=\s?(?:元|塊|圓|円|dollars\b|USD\b|NTD\b|TWD\b))/gi
 /** @param {unknown} text */
 const keepAmounts = (text) => String(text ?? '').split(/(^|[,\n\t])("(?:[^"]|"")*")/).map((s, i) => (i % 3 ? s : s.replace(AMOUNT_RE, (m, before = '') => before + m.slice(before.length).replaceAll(',', AMOUNT_COMMA)))).join('')
