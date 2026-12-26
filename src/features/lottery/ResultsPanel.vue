@@ -47,6 +47,7 @@ const metaText = computed(() => {
 
 const time = (at: string) => formatTime(at, i18n.locale)
 const extraOf = (r: DrawRecord) => (ev.value ? draw.extraText(ev.value, r) : '')
+const nameOf = (r: DrawRecord) => (ev.value ? draw.nameText(ev.value, r) : '')
 const keyOf = (g: PrizeGroup) => g.prize.id
 function tile(g: PrizeGroup) {
   const done = !!progress.value?.done
@@ -132,8 +133,8 @@ defineExpose({ focusHeading, root: () => heading.value })
         <ol v-if="x.asList" class="lt-res__rows">
           <li v-for="r in x.records" :key="r.id" :class="['lt-res__row', r.status === 'absent' && 'is-absent']">
             <span class="lt-res__time">{{ time(r.at) }}</span>
-            <s v-if="r.status === 'absent'" class="lt-res__name">{{ r.name }}</s>
-            <span v-else class="lt-res__name">{{ r.name }}</span>
+            <s v-if="r.status === 'absent'" class="lt-res__name">{{ nameOf(r) }}</s>
+            <span v-else class="lt-res__name">{{ nameOf(r) }}</span>
             <span v-if="extraOf(r)" class="lt-res__extra">{{ extraOf(r) }}</span>
             <span v-if="r.status === 'absent'" class="lt-badge lt-badge--red">{{ t('results.absent') }}</span>
             <span v-if="r.replaces" class="lt-badge lt-badge--blue">{{ t('results.redraw') }}</span>
@@ -146,8 +147,8 @@ defineExpose({ focusHeading, root: () => heading.value })
             :class="['lt-res__chip', r.status === 'absent' && 'is-absent']"
             :title="t('results.chipTitle', { n: r.slot, time: time(r.at) })"
           >
-            <s v-if="r.status === 'absent'">{{ r.name }}</s>
-            <template v-else>{{ r.name }}</template>
+            <s v-if="r.status === 'absent'">{{ nameOf(r) }}</s>
+            <template v-else>{{ nameOf(r) }}</template>
             <span v-if="extraOf(r)" class="lt-res__chip-sub">{{ extraOf(r) }}</span>
             <span v-if="r.status === 'absent'" class="lt-badge lt-badge--red">{{ t('results.absent') }}</span>
             <span v-if="r.replaces" class="lt-badge lt-badge--blue">{{ t('results.redraw') }}</span>

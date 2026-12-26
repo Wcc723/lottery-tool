@@ -64,11 +64,11 @@ function startRoll(recs: readonly DrawRecord[], replacementOf: string | null, ta
   const ev = session.event
   if (!ev) return
   const sorted = [...recs].sort((a, b) => a.slot - b.slot)
-  const names = ev.people.map((p) => p.name)
+  const names = ev.people.map((p) => draw.nameText(ev, p))
   const plan = rollPlan(sorted.length, HOST_ROLL)
   roll.value = {
     id: ++rollSeq, recs: sorted, replacementOf, tail, ms: plan.ms, delays: plan.delays,
-    reels: sorted.map((r) => reelStrip(names, r.name, sorted.length > 1 ? 12 : 16)),
+    reels: sorted.map((r) => reelStrip(names, draw.nameText(ev, r), sorted.length > 1 ? 12 : 16)),
   }
   session.setRolling(true)
   rollTimer = setTimeout(() => finishRoll(true), plan.total)
@@ -149,6 +149,7 @@ const fullNote = computed(() => {
     : t('host.card.fullLast', { prize: prizeName.value, n: x.quota ?? x.won })
 })
 const extra = (r: DrawRecord) => (ev.value ? draw.extraText(ev.value, r) : '')
+const nameOf = (r: DrawRecord) => (ev.value ? draw.nameText(ev.value, r) : '')
 
 // 沒設獎項時的「每按一次抽」
 const quick = computed(() => Math.max(1, Math.floor(session.setup.quickCount) || 1))
@@ -277,7 +278,7 @@ useSessionEvent('changed', (p: ChangedPayload) => {
   if (p.action === 'undo' || p.action === 'nextPrize' || p.action === 'selectPrize' || p.action === 'sync') openAbsentId.value = null
   if (projectorOpen.value) return // 投影開著：投影自己播動畫、自己播報
   const drew = (p.action === 'draw' || p.action === 'markAbsent') && p.records.length > 0
-  const replacementOf = p.action === 'markAbsent' && p.absent ? p.absent.name : null
+  const replacementOf = p.action === 'markAbsent' && p.absent ? draw.nameText(p.event, p.absent) : null
   const tail = p.short ? tx.shortLive(p.event, p.action === 'markAbsent') : ''
   if (drew && !prefersReducedMotion()) { startRoll(p.records, replacementOf, tail); return }
   const text = [drew ? tx.liveText(p.event, p.records, replacementOf) : '', tail].filter(Boolean).join(' ')
@@ -438,13 +439,13 @@ useHotkeys({
                 <span v-if="batch.length === 1 && batch[0].replaces" class="lt-host__badge lt-host__badge--blue">{{ t('host.reveal.replaced') }}</span>
               </span>
               <template v-if="batch.length === 1">
-                <span class="lt-host__name" :style="tx.fit(batch[0].name)">{{ batch[0].name }}</span>
+                <span class="lt-host__name" :style="tx.fit(nameOf(batch[0]))">{{ nameOf(batch[0]) }}</span>
                 <span v-if="extra(batch[0])" class="lt-host__extra">{{ extra(batch[0]) }}</span>
               </template>
               <ul v-else class="lt-host__multi" :tabindex="batch.length > 4 ? 0 : undefined" @keydown.space.stop>
                 <li v-for="r in batch" :key="r.id" class="lt-host__multi-cell">
                   <span class="lt-host__multi-slot">{{ r.slot }}</span>
-                  <span class="lt-host__multi-name" :style="tx.fit(r.name)">{{ r.name }}</span>
+                  <span class="lt-host__multi-name" :style="tx.fit(nameOf(r))">{{ nameOf(r) }}</span>
                   <span v-if="extra(r)" class="lt-host__multi-extra">{{ extra(r) }}</span>
                 </li>
               </ul>

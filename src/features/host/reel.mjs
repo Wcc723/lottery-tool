@@ -211,7 +211,7 @@ export function progressInfo(ev) {
 export function revealInfo(ev, recs, replacementOf = null) {
   const sorted = [...(recs || [])].sort((a, b) => a.slot - b.slot)
   const prize = sorted.length ? draw.prizeById(ev, sorted[0].prizeId) : null
-  const people = sorted.map((r) => ({ name: r.name, extra: draw.extraText(ev, r) }))
+  const people = sorted.map((r) => ({ name: draw.nameText(ev, r), extra: draw.extraText(ev, r) }))
   const base = { prize, slot: sorted[0]?.slot ?? 0, count: sorted.length, people, absent: replacementOf ?? null }
   if (!sorted.length) return { ...base, kind: 'none' }
   if (replacementOf) return { ...base, kind: 'replacement' }

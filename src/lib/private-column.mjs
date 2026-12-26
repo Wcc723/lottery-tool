@@ -7,6 +7,8 @@ const PHONE_HEAD = /電話|手機|行動|門號|[聯連][絡繫]|\b(?:phone|mobi
 const ID_HEAD = /身[分份]證|居留證|護照|統一證號|\b(?:national id|passport|ssn|social security)\b/i
 const ADDRESS_HEAD = /地址|住址|住處|\baddress\b/i
 const BIRTH_HEAD = /生日|出生|birth|\bdob\b/i
+/** 地址、生日：藏起來，但不拿末幾碼分人 @param {string} label */
+export const isPlaceOrBirth = (label) => ADDRESS_HEAD.test(label) || BIRTH_HEAD.test(label)
 /** 欄名說是編號、座位、日期：格子裡的數字再像電話、證號、生日也不是 */
 const CODE_HEAD = /編號|代號|代碼|工號|員編|學號|座號|座位|桌|票|券|序號|單號|統編|發票|卡號|車牌|郵遞|金額|抽獎|摸彩|號碼牌|分機|[^\s]\s*\bid\b|\b(?:ext|extension|employee|staff|member|student|badge|seat|table|ticket|order|invoice|zip|postal|sku|code|amount|raffle|number|no)\b/i
 const DATE_HEAD = /日期|時間|到職|入職|報到|戳記|日$|\b(?:date|time|hired?|joined|start|since)\b/i
@@ -49,7 +51,7 @@ const plain = (v) => String(v ?? '').slice(0, 200).normalize('NFKC').replace(/[�
 const bare = (c) => c.replace(/[-\s.()]/g, '')
 
 /** 身分證字號、居留證號最後一碼對得上 @param {string} id */
-function validId(id) {
+export function validId(id) {
   const at = (/** @type {string} */ c) => 'ABCDEFGHJKLMNPQRSTUVXYWZIO'.indexOf(c.toUpperCase()) + 10
   const first = at(id[0]), second = /\d/.test(id[1]) ? Number(id[1]) : at(id[1]) % 10
   let sum = Math.floor(first / 10) + (first % 10) * 9 + second * 8

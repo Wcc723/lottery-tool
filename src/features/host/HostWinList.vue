@@ -30,6 +30,7 @@ const choice = ref<boolean | null>(null)
 
 const putBack = () => choice.value ?? !props.event.options.absentExcluded
 const extra = (r: DrawRecord) => draw.extraText(props.event, r)
+const name = (r: DrawRecord) => draw.nameText(props.event, r)
 const menuId = (r: DrawRecord) => `lt-host-absent-${r.id}`
 
 function focusIn(sel: string) {
@@ -68,7 +69,7 @@ watch(() => [openId.value, draw.current(props.event)?.id], () => { choice.value 
       <li v-if="r.status === 'absent'" class="lt-host__win is-absent">
         <div class="lt-host__win-text">
           <span class="lt-host__win-line">
-            <s class="lt-host__win-name">{{ r.name }}</s>
+            <s class="lt-host__win-name">{{ name(r) }}</s>
             <span v-if="extra(r)" class="lt-host__win-extra">{{ extra(r) }}</span>
             <span class="lt-host__badge lt-host__badge--red">{{ t('host.winners.absent') }}</span>
           </span>
@@ -79,7 +80,7 @@ watch(() => [openId.value, draw.current(props.event)?.id], () => { choice.value 
         <div class="lt-host__win-row">
           <div class="lt-host__win-text">
             <span class="lt-host__win-line">
-              <span class="lt-host__win-name">{{ r.name }}</span>
+              <span class="lt-host__win-name">{{ name(r) }}</span>
               <span v-if="extra(r)" class="lt-host__win-extra">{{ extra(r) }}</span>
               <span v-if="r.replaces" class="lt-host__badge lt-host__badge--blue">{{ t('host.winners.redrawn') }}</span>
             </span>
@@ -90,7 +91,7 @@ watch(() => [openId.value, draw.current(props.event)?.id], () => { choice.value 
             :data-lt-absent="r.id"
             :aria-expanded="openId === r.id"
             :aria-controls="openId === r.id ? menuId(r) : undefined"
-            :aria-label="t('host.winners.absentBtnLabel', { name: r.name })"
+            :aria-label="t('host.winners.absentBtnLabel', { name: name(r) })"
             :aria-disabled="busy || undefined"
             @click="toggle(r)"
           >{{ t('host.winners.absentBtn') }}</button>
@@ -103,7 +104,7 @@ watch(() => [openId.value, draw.current(props.event)?.id], () => { choice.value 
           :aria-labelledby="`${menuId(r)}-t`"
           @keydown.esc.stop.prevent="cancel(r.id)"
         >
-          <span :id="`${menuId(r)}-t`" class="lt-host__absent-title">{{ t('host.winners.menuTitle', { name: r.name }) }}</span>
+          <span :id="`${menuId(r)}-t`" class="lt-host__absent-title">{{ t('host.winners.menuTitle', { name: name(r) }) }}</span>
           <label class="lt-host__choice">
             <input type="radio" :name="`${menuId(r)}-back`" :checked="putBack()" @change="choice = true">
             <span class="lt-host__choice-text"><span class="lt-host__choice-title">{{ t('host.winners.putBack') }}</span><span class="lt-host__choice-desc">{{ t('host.winners.putBackHint') }}</span></span>

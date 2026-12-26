@@ -94,12 +94,12 @@ function startRoll(recs: readonly DrawRecord[], replacementOf: string | null) {
   const e = session.event
   if (!e) return
   const sorted = [...recs].sort((a, b) => a.slot - b.slot)
-  const names = e.people.map((p) => p.name)
+  const names = e.people.map((p) => draw.nameText(e, p))
   const plan = rollPlan(sorted.length, PROJECTOR_ROLL)
   const many = sorted.length > 1
   roll.value = {
     id: ++rollSeq, recs: sorted, replacementOf, ms: plan.ms, delays: plan.delays,
-    reels: sorted.slice(0, BATCH_MAX).map((r) => reelStrip(names, r.name, many ? 14 : 22)),
+    reels: sorted.slice(0, BATCH_MAX).map((r) => reelStrip(names, draw.nameText(e, r), many ? 14 : 22)),
   }
   rollTimer = setTimeout(() => {
     roll.value = null
@@ -164,6 +164,7 @@ const progressWon = computed(() => {
   return !x.done && x.quota != null ? t('projector.progress.prizeWon', { prize: prizeName.value, won: x.won, quota: x.quota }) : ''
 })
 const extra = (r: DrawRecord) => draw.extraText(ev.value, r)
+const nameOf = (r: DrawRecord) => draw.nameText(ev.value, r)
 
 const slots = computed(() => {
   void session.rev
@@ -312,7 +313,7 @@ useSessionEvent('changed', (p: ChangedPayload) => {
   const next = kindAfter(p, p.event)
   if (next && session.ui.projector !== next) session.openProjector(next)
   const drew = (p.action === 'draw' || p.action === 'markAbsent') && p.records.length > 0
-  const replacementOf = p.action === 'markAbsent' && p.absent ? p.absent.name : null
+  const replacementOf = p.action === 'markAbsent' && p.absent ? draw.nameText(p.event, p.absent) : null
   if (drew && !prefersReducedMotion()) startRoll(p.records, replacementOf)
   else if (drew) announce(tx.liveText(p.event, p.records, replacementOf))
   if (p.action === 'undo' && p.undone) showMsg(session.undoText(p.undone))
@@ -411,7 +412,7 @@ onBeforeUnmount(() => {
                 <template v-else>{{ shownRecs[0]?.replaces ? t('projector.reveal.congratsReplaced') : t('projector.reveal.congrats') }}</template>
               </p>
               <RevealReel v-if="roll" :key="roll.id" class="lt-pj__reel" :names="roll.reels[0]" :ms="roll.ms" :delay="roll.delays[0]" :spacing="0.06" />
-              <p v-else-if="shownRecs[0]" class="lt-pj__name" :style="tx.fit(shownRecs[0].name, 0.06)">{{ shownRecs[0].name }}</p>
+              <p v-else-if="shownRecs[0]" class="lt-pj__name" :style="tx.fit(nameOf(shownRecs[0]), 0.06)">{{ nameOf(shownRecs[0]) }}</p>
               <p v-if="roll" class="lt-pj__extra is-wait" aria-hidden="true" />
               <p v-else-if="shownRecs[0] && extra(shownRecs[0])" class="lt-pj__extra">{{ extra(shownRecs[0]) }}</p>
             </template>
@@ -429,7 +430,7 @@ onBeforeUnmount(() => {
                   <div class="lt-pj__cell-in">
                     <RevealReel v-if="roll" class="lt-pj__reel lt-pj__reel--cell" :names="roll.reels[i]" :ms="roll.ms" :delay="roll.delays[i]" :spacing="0.06" />
                     <template v-else>
-                      <span class="lt-pj__cell-name" :style="tx.fit(r.name, 0.06)">{{ r.name }}</span>
+                      <span class="lt-pj__cell-name" :style="tx.fit(nameOf(r), 0.06)">{{ nameOf(r) }}</span>
                       <span v-if="extra(r)" class="lt-pj__cell-extra">{{ extra(r) }}</span>
                     </template>
                   </div>
@@ -466,7 +467,7 @@ onBeforeUnmount(() => {
               :aria-current="slots.latest.has(r.id) ? 'true' : undefined"
             >
               <span class="lt-pj__slot-n">{{ r.slot }}</span>
-              <span class="lt-pj__slot-name">{{ r.name }}</span>
+              <span class="lt-pj__slot-name">{{ nameOf(r) }}</span>
               <span v-if="extra(r)" class="lt-pj__slot-extra">{{ extra(r) }}</span>
             </li>
           </template>
@@ -479,7 +480,7 @@ onBeforeUnmount(() => {
             >
               <span class="lt-pj__slot-n">{{ s.slot }}</span>
               <template v-if="s.record">
-                <span class="lt-pj__slot-name">{{ s.record.name }}</span>
+                <span class="lt-pj__slot-name">{{ nameOf(s.record) }}</span>
                 <span v-if="extra(s.record)" class="lt-pj__slot-extra">{{ extra(s.record) }}</span>
               </template>
               <span v-else class="lt-pj__slot-wait">{{ s.pending ? t('projector.slots.pending') : t('projector.slots.wait') }}</span>

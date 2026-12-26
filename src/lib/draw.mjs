@@ -23,6 +23,8 @@
 import * as rng from './rng.mjs'
 import { PALETTE_ORDER, nextTone } from './palette.mjs'
 import { fmtDateTime } from './format.mjs'
+import { isPlaceOrBirth, isPrivateLabel } from './private-column.mjs'
+import { shownNames, tellApart } from './shown-name.mjs'
 
 /** @typedef {import('./names.mjs').Person} Person */
 /** @typedef {import('./palette.mjs').ToneKey} ToneKey */
@@ -519,6 +521,44 @@ export function extraText(ev, rec) {
   return (rec.extra && rec.extra[ev.showLabel]) || ''
 }
 
+/** 每一份名單、顯示哪一欄算一次就好 @type {WeakMap<readonly Person[], Map<string, Map<string, string>>>} */
+const shownBy = new WeakMap()
+/** 每個人（id）在畫面上怎麼寫 @param {DrawEvent} ev @returns {Map<string, string>} */
+function shownIn(ev) {
+  const label = ev.showLabel || ''
+  let by = shownBy.get(ev.people)
+  if (!by) shownBy.set(ev.people, by = new Map())
+  let map = by.get(label)
+  if (map) return map
+  by.set(label, map = new Map())
+  const names = shownNames(ev.people.map((p) => p.name))
+  /** 看起來一樣的人 @type {Map<string, Person[]>} */
+  const twins = new Map()
+  for (const p of ev.people) {
+    const name = names.get(p.name) ?? p.name, key = `${name}\n${p.extra?.[label] ?? ''}`, same = twins.get(key)
+    map.set(p.id, name)
+    if (same) same.push(p); else twins.set(key, [p])
+  }
+  const groups = [...twins.values()].filter((g) => g.length > 1)
+  if (!groups.length) return map
+  // 名字、顯示的那一欄都一樣，電話又藏起來了：現場分不出是哪一位
+  const hidden = Object.keys(ev.people[0]?.extra ?? {}).filter((l) => l !== label && !isPlaceOrBirth(l) && isPrivateLabel(l, ev.people))
+  if (hidden.length) for (const g of groups) tellApart(g.map((p) => hidden.map((l) => p.extra?.[l] ?? ''))).forEach((tail, i) => { if (tail) map?.set(g[i].id, `${map.get(g[i].id)} ${tail}`) })
+  return map
+}
+/**
+ * 名字在畫面上怎麼寫：跟電話、信箱、身分證字號寫在同一格的，只寫名字；同名、電話在另一欄又沒顯示的，加末三碼（lib/shown-name.mjs）。
+ * 畫面、播報、複製的文字都用這個；存檔、匯出、比對是不是同一個人用原本的 name
+ * @param {DrawEvent} ev
+ * @param {{ name: string, id?: string, personId?: string } | null | undefined} who 名單上的人，或得獎紀錄
+ */
+export function nameText(ev, who) {
+  const name = who?.name ?? ''
+  if (ev.mode === 'numbers' || ev.mode === 'comments') return name
+  // 紀錄的 id 是第幾筆得獎，personId 才是人
+  return shownIn(ev).get(who?.personId ?? who?.id ?? '') ?? shownNames([name]).get(name) ?? name
+}
+
 /** 最後一步 @param {DrawEvent | null | undefined} ev @returns {LogEntry | null} */
 export const lastAction = (ev) => (ev && ev.log.length ? ev.log[ev.log.length - 1] : null)
 
@@ -558,10 +598,10 @@ function describe(ev, entry) {
   if (!entry) return { type: 'unknown' }
   if (entry.type === 'draw') {
     const p = prizeById(ev, entry.prizeId)
-    const names = entry.ids.map((id) => findRecord(ev, id)?.name ?? '')
+    const names = entry.ids.map((id) => nameText(ev, findRecord(ev, id)))
     return { type: 'draw', prize: p, names, unit: ev.unit }
   }
-  if (entry.type === 'absent') return { type: 'absent', name: findRecord(ev, entry.drawId)?.name ?? '' }
+  if (entry.type === 'absent') return { type: 'absent', name: nameText(ev, findRecord(ev, entry.drawId)) }
   if (entry.type === 'bonus') return { type: 'bonus', prize: prizeById(ev, entry.prizeId) }
   if (entry.type === 'next') return { type: 'next', prize: ev.prizes[entry.from] ?? null }
   if (entry.type === 'select') return { type: 'select', prize: prizeById(ev, entry.prizeId), from: ev.prizes[entry.from] ?? null }
@@ -796,7 +836,7 @@ export function resultText(ev, strings) {
   for (const g of winnersByPrize(ev)) {
     const names = g.records.filter((r) => r.status === 'won').map((r) => {
       const x = extraText(ev, r)
-      return x ? s.withExtra({ name: r.name, extra: x }) : r.name
+      return x ? s.withExtra({ name: nameText(ev, r), extra: x }) : nameText(ev, r)
     })
     if (!names.length) continue
     lines.push(s.line({ prize: g.prize.implicit && !g.prize.name ? s.quick : prizeName(g.prize, strings), list: names.join(s.separator) }))
