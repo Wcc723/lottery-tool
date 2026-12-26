@@ -3003,6 +3003,26 @@
           "gemini",
           "claude"
         ]
+      },
+      "list.colNote.hidden": {
+        "by": "ai-cross",
+        "at": "2026-12-27",
+        "s": null,
+        "c": "8c947eaf556d",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.colNote.hiddenItem": {
+        "by": "ai-cross",
+        "at": "2026-12-27",
+        "s": null,
+        "c": "3cbcfc9fa9a0",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],
@@ -3027,7 +3047,9 @@
       "header": "第一行「{name}」當作標題，不算在名單裡",
       "titles": "有 {n} 行當作標題，不算在名單裡：{names}",
       "columns": "偵測到 {n} 欄：抽「{name}」，投影時只顯示名字",
-      "columnsShow": "偵測到 {n} 欄：抽「{name}」，投影時加上「{show}」"
+      "columnsShow": "偵測到 {n} 欄：抽「{name}」，投影時加上「{show}」",
+      "hidden": "{list}看起來是個人資料，投影時預設不顯示。要顯示的話，按「調整欄位」選。",
+      "hiddenItem": "「{name}」"
     },
     "columns": {
       "toggle": "調整欄位",

@@ -7,8 +7,8 @@ import * as draw from '../../lib/draw.mjs'
 import { parse } from '../../lib/names.mjs'
 import { seeded, withSource } from '../../lib/rng.mjs'
 import {
-  LIMITS, SAMPLE_SIZE, aheadOf, defaults, drawCount, eventConfig, fromSaved, isHomeMode, mergeSaved, newPrize, parseList, peopleFor, poolInfo,
-  sampleList, samplePrizes, shortAfterDraw, showLabelFor, toSaved,
+  LIMITS, SAMPLE_SIZE, aheadOf, defaults, drawCount, eventConfig, fromSaved, isHomeMode, mergeSaved, newPrize, otherList, parseList, peopleFor, poolInfo,
+  sampleList, samplePrizes, hiddenLabelsFor, shortAfterDraw, showLabelFor, toSaved,
 } from './session.mjs'
 
 /** @type {import('./session.mjs').SampleText} */
@@ -256,4 +256,68 @@ test('兩個分頁合成一份：只有一邊改過的用改過的那一邊，�
   const old = one(ev(1)); delete old.tabs
   assert.equal(merged(one(ev(2)), old).event?.records.length, 2, '換版前就開著的分頁寫進舊的：不收')
   assert.deepEqual(mergeSaved({ ...one(ev(2)), extra: { a: 1 } }, { ...one(ev(2)), extra: { a: 2 } }, { ...base, extra: { a: 1 } }).extra, { a: 2 })
+})
+
+test('2026-12-30 電話預設不上大螢幕：輪到下一個不是個資的欄；自己選過的照舊；匯出的名單照樣有', () => {
+  const run = (/** @type {string} */ listText, /** @type {string | null} */ showCol = null) => {
+    const setup = defaults(ZH)
+    Object.assign(setup, { listText }); setup.listOptions.showCol = showCol
+    const parsed = parseList(setup, col)
+    return { setup, parsed, got: [showLabelFor('list', setup, parsed), hiddenLabelsFor('list', setup, parsed)] }
+  }
+  const two = '姓名\t電話\n王小明\t0912345678\n林志豪\t0922345678', bare = '王小明\t0912345678\n林志豪\t0922345678', three = '姓名\t電話\t部門\n王小明\t0912345678\t業務部\n林志豪\t0922345678\t研發部'
+  assert.deepEqual([run(two).got, run(bare).got, run(three).got], [[null, ['電話']], [null, ['第 2 欄']], ['部門', ['電話']]])
+  assert.deepEqual([run(two, '電話').got, run(three, '電話').got, run(two, '').got], [['電話', []], ['電話', []], [null, []]])
+  assert.deepEqual(run('姓名\t部門\t電話\n王小明\t業務部\t0912345678').got, ['部門', []], '本來就輪不到電話的，不用多寫一行')
+  const { setup, parsed } = run(two), ev = draw.create(eventConfig('list', setup, parsed, []))
+  assert.deepEqual([ev.showLabel, ev.people[0].extra], [null, { 電話: '0912345678' }])
+  // 以前開始、照預設顯示電話的場次：接著抽就不再顯示。自己選的照舊
+  const back = (/** @type {string | null} */ showCol, /** @type {string} */ showLabel, shown = {}) => fromSaved({ setup: { ...setup, listOptions: { ...setup.listOptions, showCol } }, event: { ...draw.pack(ev), showLabel, ...shown } }, defaults(ZH))?.event?.showLabel
+  assert.deepEqual([back(null, '電話'), back('電話', '電話')], [null, '電話'])
+  assert.equal(back(null, '電話', { shown: 1 }), '電話', '這一版開始的場次，會顯示電話的都是自己選的：之後換了名單、重新整理也照舊')
+  assert.equal(toSaved(setup, ev).event?.shown, 1)
+  // 舊版接著抽再存：記號跟著場次，還在
+  const kept = draw.pack(draw.unpack({ ...draw.pack(ev), showLabel: '電話', shown: 1 }))
+  assert.equal(fromSaved({ setup, event: kept }, defaults(ZH))?.event?.showLabel, '電話')
+  // 舊分頁照預設顯示著電話、又多抽一位；這邊同時在設定選了電話（是給下一場的）：這一場還是不顯示
+  const picked = { ...setup, listOptions: { ...setup.listOptions, showCol: '電話' } }, old = { ...draw.pack(ev), showLabel: '電話' }
+  const more = { ...old, records: [{ id: 'r1' }] }
+  assert.equal(mergeSaved(toSaved(picked, ev), /** @type {any} */ ({ setup, event: more, tabs: 1 }), /** @type {any} */ ({ setup, event: old, tabs: 1 })).event?.showLabel, null)
+  const dept = draw.create({ ...eventConfig('list', setup, run(three).parsed, []), showLabel: '部門' })
+  assert.equal(fromSaved({ setup, event: draw.pack(dept) }, defaults(ZH))?.event?.showLabel, '部門')
+})
+
+test('2026-12-30 兩個分頁：一邊選投影加電話，另一邊整份換成別的名單，新名單照預設不顯示；只改幾個人的照他選的', () => {
+  const at = (/** @type {string} */ listText, /** @type {string | null} */ showCol) => { const setup = defaults(ZH); Object.assign(setup, { listText }); setup.listOptions.showCol = showCol; return toSaved(setup, null) }
+  const A = '姓名\t電話\n王小明\t0912345678\n林志豪\t0922345678', B = '姓名\t電話\n陳美玲\t0933345678\n張雅婷\t0944345678', base = at(A, null)
+  assert.equal(mergeSaved(at(A, '電話'), at(B, null), base).setup.listOptions.showCol, null)
+  assert.equal(mergeSaved(at(B, null), at(A, '電話'), base).setup.listOptions.showCol, null)
+  assert.equal(mergeSaved(at(A, '電話'), at(`${A}\n吳淑芬\t0955345678`, null), base).setup.listOptions.showCol, '電話')
+})
+
+test('2026-12-30 換了一批人：沒有欄名時第一位也要算；只改一行、只加人的不算', () => {
+  const A = '王小明\t0912345678\n林志豪\t0922345678\n陳美玲\t0933345678', head = '姓名\t電話\n'
+  assert.equal(otherList(A, '張雅婷\t0944345678\n吳淑芬\t0955345678\n陳美玲\t0933345678'), true)
+  assert.equal(otherList(head + A, `${head}張雅婷\t0944345678\n吳淑芬\t0955345678`), true)
+  assert.equal(otherList(head + A, head + A.replace('王小明', '王曉明')), false)
+  assert.equal(otherList(`${head}王小明\t0912345678`, `${head}王曉明\t0912345678`), false)
+  assert.equal(otherList(A, `${A}\n張雅婷\t0944345678\n吳淑芬\t0955345678`), false)
+})
+
+test('2026-12-30 兩個分頁：一邊撤銷，另一邊讀回來再存、又改了名單：撤銷的人不能被寫回來', () => {
+  const setup = defaults(ZH); setup.listText = '姓名\t電話\n王小明\t0912345678\n林志豪\t0922345678\n陳美玲\t0933345678'
+  const json = (/** @type {any} */ x) => JSON.parse(JSON.stringify(x))
+  const event = draw.create(eventConfig('list', setup, parseList(setup, col), []))
+  draw.drawNext(event, 1); draw.drawNext(event, 1)
+  const base = json(toSaved(setup, event)), other = fromSaved(base, defaults(ZH))
+  assert.ok(other?.event)
+  // 另一邊只是讀回來再存，內容一模一樣：連順序都要一樣，不然會被當成改過
+  assert.equal(JSON.stringify(toSaved(setup, other.event).event), JSON.stringify(base.event))
+  draw.undo(event)
+  const more = { ...setup, listText: `${setup.listText}\n吳淑芬\t0955345678` }
+  const out = mergeSaved(json(toSaved(more, other.event)), json(toSaved(setup, event)), base)
+  assert.deepEqual([out.event?.records.length, out.setup.listText], [1, more.listText])
+  // 記號放在別的位置的存檔也一樣
+  const moved = (/** @type {any} */ d) => { const { shown, ...rest } = d.event; return { ...d, event: { ...rest, shown } } }
+  assert.equal(mergeSaved(json(toSaved(more, other.event)), moved(json(toSaved(setup, event))), moved(base)).event?.records.length, 1)
 })

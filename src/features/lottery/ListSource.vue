@@ -7,6 +7,7 @@
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from '../../i18n'
 import { parse, sameSides } from '../../lib/names.mjs'
+import { isPrivateLabel } from '../../lib/private-column.mjs'
 import { overSample } from '../../lib/over-sample.mjs'
 import { announce } from '../../composables/use-announce'
 import SidesNote from '../../components/SidesNote.vue'
@@ -15,6 +16,7 @@ import { MASCOT } from '../../components/brand.mjs'
 import { useSession } from './use-session'
 import { useHomeUi } from './home-ui'
 import { canAdjustColumns, columnNote, newList, sameName, sampleOf, skippedRows } from './setup.mjs'
+import { otherList } from './session.mjs'
 import HomeIcon from './HomeIcon.vue'
 
 const { t } = useI18n()
@@ -23,7 +25,7 @@ const ui = useHomeUi()
 const textarea = useTemplateRef<HTMLTextAreaElement>('textarea')
 const nameColSelect = useTemplateRef<HTMLSelectElement>('nameColSelect')
 const colsOpen = ref(false)
-const ids = { text: useId(), empty: useId(), colnote: useId(), skipped: useId(), cols: useId(), nameCol: useId(), showCol: useId(), dup: useId() }
+const ids = { text: useId(), empty: useId(), colnote: useId(), skipped: useId(), cols: useId(), nameCol: useId(), showCol: useId(), dup: useId(), hidden: useId() }
 
 const parsed = computed(() => session.parsed)
 const empty = computed(() => !session.setup.listText.trim())
@@ -50,6 +52,11 @@ const skippedText = computed(() => {
   const names = titles ? titles.names.join(t('list.dup.separator')) + (titles.more ? t('list.dup.more') : '') : ''
   return [titles && t('list.colNote.titles', { n: titles.n, names }), header && t('list.colNote.header', { name: header })].filter(Boolean).join(' ')
 })
+/** 電話、信箱這類欄預設不上大螢幕：寫出來，不然主辦人以為壞了。抽哪一欄還沒說的先不寫 */
+const hiddenText = computed(() => {
+  const list = parsed.value.unsure || !parsed.value.count ? [] : session.hiddenLabels
+  return list.length ? t('list.colNote.hidden', { list: list.map((name) => t('list.colNote.hiddenItem', { name })).join(t('list.dup.separator')) }) : ''
+})
 const dupText = computed(() => {
   const d = sameName(parsed.value.duplicates, session.showLabel)
   if (!d) return ''
@@ -59,7 +66,7 @@ const dupText = computed(() => {
 /** 只描述畫面上看得到的說明（藏起來的字被 aria-describedby 指到一樣會念） */
 const describedBy = computed(() => {
   if (empty.value) return ids.empty
-  return [(unsureText.value || colNoteText.value) && ids.colnote, skippedText.value && ids.skipped, dupText.value && ids.dup].filter(Boolean).join(' ') || undefined
+  return [(unsureText.value || colNoteText.value) && ids.colnote, hiddenText.value && ids.hidden, skippedText.value && ids.skipped, dupText.value && ids.dup].filter(Boolean).join(' ') || undefined
 })
 
 function setList(text: string) {
@@ -82,9 +89,12 @@ function onInput(e: Event) {
 }
 /** 改原來的名單（打字、手機的「貼上」接在後面）：右邊換成另一批人就重問，不沿用上一次的回答。手機以前沒重問，接上去的那份右邊默默不算（2026-12-26） */
 function editList(text: string) {
-  const was = session.parsed
+  const was = session.parsed, before = session.setup.listText
   session.setup.listText = text
   if (was.sides && !sameSides(was, session.parsed)) session.setup.listOptions = { ...session.setup.listOptions, sides: 'auto' }
+  // 欄名留著、下面換成別的一批人：上一批選過「電話要顯示」，不能沿用到這一批。選部門這種的照舊
+  const show = session.setup.listOptions.showCol
+  if (show && otherList(before, text) && isPrivateLabel(show, session.parsed.people)) session.setup.listOptions = { ...session.setup.listOptions, showCol: null }
 }
 /** 還是範例時，貼上、拖進來的整份換掉範例。手機的「貼上」鈕（onPaste）本來就這樣 */
 function replaceSample(text: string) {
@@ -239,6 +249,7 @@ defineExpose({ focus, pickColumn, askSides: () => sidesNote.value?.focus() })
       <HomeIcon name="warning" />
       <span>{{ unsureText }}</span>
     </p>
+    <p v-if="hiddenText" :id="ids.hidden" class="lt-list__colnote" data-lt-hidden>{{ hiddenText }}</p>
     <SidesNote ref="sidesNote" :sides="parsed.sides" :count="parsed.count" @choose="onSides" />
     <p v-if="skippedText" :id="ids.skipped" class="lt-list__colnote">{{ skippedText }}</p>
     <div v-if="colsOpen && canCols" :id="ids.cols" class="lt-list__cols">

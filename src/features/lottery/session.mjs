@@ -14,6 +14,7 @@ import { isEvent, pack, personKey, progress, unpack } from '../../lib/draw.mjs'
 import { csvStringify } from '../../lib/csv.mjs'
 import { isToneKey, nextTone } from '../../lib/palette.mjs'
 import { sampleGroup, sampleNames } from '../../lib/sample.mjs'
+import { isPrivateLabel } from '../../lib/private-column.mjs'
 
 /** @typedef {import('../../lib/names.mjs').Person} Person */
 /** @typedef {import('../../lib/names.mjs').ParseResult} ParseResult */
@@ -34,7 +35,7 @@ import { sampleGroup, sampleNames } from '../../lib/sample.mjs'
  * @typedef {object} ListOptions
  * @property {number | null} nameCol 名字在哪一欄；null 看表頭
  * @property {'auto' | boolean} header 第一列是不是表頭
- * @property {string | null} showCol 名字旁邊顯示哪一欄；null 是第一個其他欄、'' 是不顯示
+ * @property {string | null} showCol 名字旁邊顯示哪一欄；null 是照預設（showLabelFor）、'' 是不顯示
  * @property {'auto' | 'all' | 'first'} [sides] 左右兩排的名冊收不收右邊那排（lib/names.mjs）；沒有就是 auto
  */
 
@@ -203,7 +204,23 @@ export function showLabelFor(mode, setup, parsed) {
   const want = setup.listOptions.showCol
   if (want === '') return null
   if (want && extras.includes(want)) return want
-  return extras.length ? extras[0] : null
+  // 電話、信箱、身分證字號、地址、生日預設不上大螢幕：輪到第一個不是個資的欄，都是就只顯示名字
+  return extras.find((c) => !isPrivateLabel(c, parsed.people)) ?? null
+}
+
+/**
+ * 因為是個資，預設跳過沒有顯示的欄：畫面上寫一行，讓人知道要顯示得自己選。自己選過的不用寫
+ * @param {HomeMode} mode
+ * @param {SetupState} setup
+ * @param {ParseResult} parsed
+ * @returns {string[]}
+ */
+export function hiddenLabelsFor(mode, setup, parsed) {
+  const want = setup.listOptions.showCol
+  const extras = parsed.columns.filter((_, i) => i !== parsed.nameCol)
+  if (mode !== 'list' || want === '' || (want && extras.includes(want))) return []
+  const show = showLabelFor(mode, setup, parsed)
+  return show === null ? extras : extras.slice(0, extras.indexOf(show))
 }
 
 /**
@@ -304,6 +321,31 @@ function mergeFields(mine, theirs, base, groups = []) {
   }
   return out
 }
+/** shown 拿掉，再放回最前面：順序不一樣，same() 會當成改過 @param {Record<string, unknown>} event */
+const without = ({ shown: _, ...rest }) => rest
+/**
+ * 以前的版本開的場次（沒有 shown 記號）：電話是照預設放上大螢幕的，不是主辦人選的，接著抽就不再顯示；自己選的照舊。
+ * 記號跟著場次走：這一版開的、看過一次的，之後改設定、換名單、退回舊版再升上來都不再動它
+ * @param {{ setup?: any, event?: any }} data
+ * @returns {any}
+ */
+function settled({ setup, event }) {
+  if (!isObj(event) || !Array.isArray(event.people)) return event
+  if (event.shown) return { shown: 1, ...without(event) }
+  const label = typeof event.showLabel === 'string' ? event.showLabel : ''
+  const hide = label && label !== setup?.listOptions?.showCol && isPrivateLabel(label, event.people)
+  return { shown: 1, ...event, ...(hide ? { showLabel: null } : {}) }
+}
+/**
+ * 名單換成另一批人：比較短的那一份，過半的行在另一份找不到。第一行一樣的是欄名，不看；只差一行的是在改字
+ * @param {unknown} a @param {unknown} b
+ */
+export function otherList(a, b) {
+  const rows = (/** @type {unknown} */ t) => String(t ?? '').split(/\r\n|\r|\n/).map((l) => l.trim()).filter(Boolean)
+  const [short, long] = [rows(a), rows(b)].sort((x, y) => x.length - y.length), body = short.slice(short[0] === long[0] ? 1 : 0), has = new Set(long)
+  const gone = body.filter((l) => !has.has(l)).length
+  return gone > 1 && gone > body.length / 2
+}
 /**
  * 同一頁開兩個分頁，另一個分頁也存過時合成一份。base 是兩邊上次一樣的時候：只有一邊改過的，用改過的那一邊
  * （撤銷、不在場、加碼獎都算，不能只比得獎人多寡）；設定兩邊都改過用這裡的，這一場兩邊都改過看 aheadOf
@@ -313,10 +355,14 @@ function mergeFields(mine, theirs, base, groups = []) {
  * @returns {SavedSession & { extra?: unknown }}
  */
 export function mergeSaved(mine, theirs, base) {
+  theirs = { ...theirs, event: settled(theirs) }
+  base = { ...base, event: settled(base) }
   // 名單和「抽哪一欄」、關鍵字和它是不是範例填的：是一組，不能一邊拿一個。「投影時加上哪一欄」只是顯示，自己一格
   const flat = (/** @type {SetupState} */ s) => { const { showCol, ...listOptions } = s.listOptions ?? {}; return { ...s, listOptions, showCol } }
   const { showCol, ...setup } = mergeFields(flat(mine.setup), flat(theirs.setup), flat(base.setup), [['listText', 'listOptions']])
-  setup.listOptions = { ...setup.listOptions, showCol }
+  // 選投影加哪一欄的那個分頁，名單已經被另一邊整份換掉：那是替上一份名單選的，新名單照預設（不然新的人電話會上大螢幕）
+  const chose = same(mine.setup?.listOptions?.showCol, base.setup?.listOptions?.showCol) ? theirs : mine
+  setup.listOptions = { ...setup.listOptions, showCol: showCol && otherList(chose.setup?.listText, setup.listText) ? null : showCol }
   // 換版前就開著的舊分頁（沒有 tabs）不會先看別人存了什麼，寫進來的一定是它自己的舊內容：得獎人比較少就不收
   const old = !theirs.tabs && aheadOf(mine.event, theirs.event)
   const mineOnly = !same(mine.event, base.event) && (same(theirs.event, base.event) || !aheadOf(theirs.event, mine.event))
@@ -337,7 +383,8 @@ export function mergeSaved(mine, theirs, base) {
 export function toSaved(setup, event) {
   return {
     setup: JSON.parse(JSON.stringify(setup)),
-    event: event ? pack(event, { undoLimit: SAVED_UNDO_LIMIT }) : null,
+    // shown 固定放最前面：same() 比的是整串字，讀回來再存順序變了，會被當成這個分頁改過，把另一邊撤銷的人寫回來
+    event: event ? { shown: 1, ...pack(event, { undoLimit: SAVED_UNDO_LIMIT }) } : null,
     tabs: 1,
   }
 }
@@ -411,6 +458,6 @@ export function fromSaved(data, base) {
     if (typeof o.absentExcluded === 'boolean') setup.options.absentExcluded = o.absentExcluded
     if (o.batch === 'one' || o.batch === 'all') setup.options.batch = o.batch
   }
-  const event = isEvent(data.event) ? unpack(data.event) : null
+  const event = isEvent(data.event) ? unpack(settled(data)) : null
   return { setup, event }
 }

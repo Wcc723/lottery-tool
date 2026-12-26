@@ -36,6 +36,7 @@
  *   session.people       這個模式要抽的名單 Person[]
  *   session.pool         { count, entries, unit: 'person'|'number', valid }
  *   session.showLabel    名字旁邊顯示的欄名（部門…）或 null
+ *   session.hiddenLabels 因為是電話這類個資，預設沒有顯示的欄
  *   session.progress     lib/draw.mjs 的 Progress 或 null（沒有事件）
  *   session.perPress     按一次抽幾位（空白鍵、「抽下一位」、投影都用這個數）；都抽完了是 0
  *   session.canUndo、session.undoPreview（UndoInfo | null，按鈕的 title 用 session.undoText(session.undoPreview)）
@@ -103,7 +104,7 @@ import type { ConfirmOptions } from './home-ui'
 import { useSaves, type Saves } from '../../composables/use-saves'
 import {
   SESSION_VERSION, defaults, drawCount as perPressOf, eventConfig, fromSaved, mergeSaved, newPrize as makePrize, parseList, peopleFor, poolInfo,
-  shortAfterDraw, showLabelFor, toSaved,
+  hiddenLabelsFor, shortAfterDraw, showLabelFor, toSaved,
   type HomeMode, type PoolInfo, type SampleText, type SetupPrize, type SetupState,
 } from './session.mjs'
 import { commentsSamplePrizes } from './setup.mjs'
@@ -188,6 +189,7 @@ export interface Session {
   readonly people: Person[]
   readonly pool: PoolInfo
   readonly showLabel: string | null
+  readonly hiddenLabels: string[]
   readonly progress: Progress | null
   readonly perPress: number
   readonly canUndo: boolean
@@ -345,6 +347,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
     const people = computed(() => peopleFor(mode.value, setup, parsed.value, commentsPeople.value))
     const pool = computed(() => poolInfo(mode.value, setup, parsed.value, commentsPeople.value))
     const showLabel = computed(() => showLabelFor(mode.value, setup, parsed.value))
+    const hiddenLabels = computed(() => hiddenLabelsFor(mode.value, setup, parsed.value))
     const progress = computed(() => { void rev.value; return eventRef.value ? draw.progress(eventRef.value) : null })
     const perPress = computed(() => { void rev.value; return perPressOf(eventRef.value, setup) })
     const canUndo = computed(() => { void rev.value; return draw.canUndo(eventRef.value) })
@@ -612,6 +615,7 @@ function createSession(t: T, page: SessionPage, locale: string): Internal {
       people,
       pool,
       showLabel,
+      hiddenLabels,
       progress,
       perPress,
       canUndo,

@@ -3049,6 +3049,26 @@
           "gemini",
           "claude"
         ]
+      },
+      "list.colNote.hidden": {
+        "by": "ai-cross",
+        "at": "2026-12-27",
+        "s": "8c947eaf556d",
+        "c": "75d8b854b8cc",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
+      },
+      "list.colNote.hiddenItem": {
+        "by": "ai-cross",
+        "at": "2026-12-27",
+        "s": "3cbcfc9fa9a0",
+        "c": "21c4a3c3fbe7",
+        "ai": [
+          "gemini",
+          "codex"
+        ]
       }
     },
     "rebases": [],
@@ -3083,7 +3103,9 @@
         }
       },
       "columns": "Found {n} columns. Drawing from “{name}”, with names only in projector mode.",
-      "columnsShow": "Found {n} columns. Drawing from “{name}”, with “{show}” also shown in projector mode."
+      "columnsShow": "Found {n} columns. Drawing from “{name}”, with “{show}” also shown in projector mode.",
+      "hidden": "Possible personal info ({list}) is hidden in projector mode by default. Change this under Choose columns.",
+      "hiddenItem": "“{name}”"
     },
     "columns": {
       "toggle": "Choose columns",

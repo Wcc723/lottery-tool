@@ -96,6 +96,7 @@ import { fmtDateTime } from './format.mjs'
  * @property {Unit} unit
  * @property {string | null} nameLabel 名單表頭裡名字那一欄的字；沒有表頭是 null
  * @property {string | null} showLabel 名字旁邊要顯示哪一欄（部門…）；null 是不顯示
+ * @property {1} [shown] showLabel 已經照「電話預設不顯示」看過（features/lottery/session.mjs 的 settled）
  * @property {string} createdAt
  * @property {Person[]} people 開始時的名單快照（之後改設定不影響這一場）
  * @property {Prize[]} prizes 照開獎順序（切換獎項不會改排列）
