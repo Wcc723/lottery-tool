@@ -164,17 +164,17 @@ export function shownNames(names, header = '') {
   // 好幾個人寫同一支（公司總機）只算一支：編號不會重複
   const bare = [...new Set(plain(BARE))], ids = plain(TW_ID), heads = new Map()
   for (const x of ids) heads.set(x.slice(0, 4), (heads.get(x.slice(0, 4)) ?? 0) + 1)
-  // 欄名寫了是手機、身分證，就不用再看長得像不像（開頭一樣、檢查碼對不上的也藏）。只有一欄時欄名常常沒認出來，會是第一格
-  const title = half(header || (names[0].length <= 12 && !/\d/.test(names[0]) ? names[0] : '')).trim(), own = OWN.test(title)
+  const codes = all.filter((n) => /^[A-Z]{0,4}-?\d[-\s\d]{5,}$/.test(half(n).trim())).length
+  const listed = codes > all.length / 2
+  // 整欄都是號碼、欄名又寫了是手機、身分證，就不用再看長得像不像（開頭一樣、檢查碼對不上的也藏）。只有一欄時欄名常常沒認出來，會是第一格
+  const title = half(header || (names[0].length <= 12 && !/\d/.test(names[0]) ? names[0] : '')).trim(), own = listed && OWN.test(title)
   const ctx = { bare: own || varied(bare.map((x) => x.slice(-10, -4))) && bare.filter((x) => DATED.test(x)).length < bare.length / 2, ids: own || ids.filter(validId).length > ids.length / 2, serial: halves.some((s) => /^01\s/.test(s)), heads }
   /** @type {Map<string, Tail & { rest: string, tails: Tail[], n: number }>} */
   const parts = new Map()
   const cut = some.map((raw) => ({ raw, p: split(raw, ctx) }))
   // 整格只有號碼、又只是猜的：欄名說了算。沒說的，名單過半是名字就照樣藏（那一格是忘了寫名字）；
   // 過半是號碼，要整份都是 0 開頭或 9 開頭九碼（Excel 吃掉 0）才當電話，幾乎每一格都是一個英文加九碼、又多半對得上檢查碼才當證號（發票的字軌剛好對得上的只有幾張）
-  const codes = all.filter((n) => /^[A-Z]{0,4}-?\d[-\s\d]{5,}$/.test(half(n).trim())).length
   const phones = cut.every(({ p }) => p?.guess !== 'bare' || /^(?:0\d{8,9}|9\d{8})$/.test(p.tails[0].key.replace(/^0(?=9\d{8}$)/, '')))
-  const listed = codes > all.length / 2
   const hide = own ? { bare: true, id: true } : CODE.test(title) ? { bare: false, id: false } : { bare: !listed || phones, id: !listed || (ctx.ids && ids.length >= codes * 0.9) }
   for (const { raw, p } of cut) {
     if (p && (!p.guess || hide[/** @type {'bare' | 'id'} */ (p.guess)])) parts.set(raw, { ...p, ...p.tails[0], n: /\p{L}/u.test(p.rest) ? 0 : 3 })

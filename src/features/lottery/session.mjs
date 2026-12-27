@@ -15,6 +15,7 @@ import { csvStringify } from '../../lib/csv.mjs'
 import { isToneKey, nextTone } from '../../lib/palette.mjs'
 import { sampleGroup, sampleNames } from '../../lib/sample.mjs'
 import { isPrivateLabel } from '../../lib/private-column.mjs'
+import { shownNames } from '../../lib/shown-name.mjs'
 
 /** @typedef {import('../../lib/names.mjs').Person} Person */
 /** @typedef {import('../../lib/names.mjs').ParseResult} ParseResult */
@@ -192,10 +193,10 @@ export function poolInfo(mode, setup, parsed, commentsPeople) {
 }
 
 /**
- * 放在名字旁邊幫忙認人的欄：部門、班級、桌號、工號。要整個欄名到這裡結束：「部門主管」是另一個人的名字
+ * 放在名字旁邊幫忙認人的欄：部門、班級、桌號、工號。要整個欄名就是這些字：「部門主管」「同組」是別人的名字，「加班」「薪資組」不是班也不是組
  * 只有「原本要放的是電話、改放別欄」時才看。薪資、眷屬、緊急聯絡人、看不出是什麼的都不放
  */
-const BESIDE = /(?:部門|單位|處室|處別|科室|科別|課別|組別|組|班級|班別|班|年級|學校|系所|科系|隊伍|隊名|公司|分公司|分店|門市|店別|店名|廠區|辦公室|職稱|職位|座位|桌次|[工學座桌編]號|員編)$|\b(?:department|dept|division|team|group|class|branch|store|office|company|school|table|seat|job title|(?:employee|staff|student|member|badge) (?:id|no|number))\.?$/i
+const BESIDE = /^(?:所屬|服務|任職)?(?:部門|單位|處室|處別|科室|科別|課別|組別|組|班級|班別|班|年級|學校|系所|科系|隊伍|隊名|公司|分公司|分店|門市|店別|店名|廠區|辦公室|職稱|職位|座位|桌次)$|^(?:員工|會員|學生|抽獎)?(?:編號|序號|[工學座桌]號)$|^員編$|^(?:department|dept\.?|division|team|group|class|branch|store|office|company|school|table|seat|job title|(?:employee|staff|student|member|badge|table|seat) (?:id|no\.?|number))$/i
 
 /**
  * 名字旁邊顯示哪一欄（主持台、投影、結果）；只有名單模式有，沒有就是 null
@@ -212,7 +213,9 @@ export function showLabelFor(mode, setup, parsed) {
   if (want && extras.includes(want)) return want
   if (!extras.length || !isPrivateLabel(extras[0], parsed.people)) return extras[0] ?? null
   // 電話、信箱、身分證字號、地址、生日預設不上大螢幕。改放別欄只放認得出是部門、編號的，不然薪資、眷屬會跟著上去；沒有就只顯示名字
-  return extras.find((c) => BESIDE.test(c.normalize('NFKC').trim()) && !isPrivateLabel(c, parsed.people)) ?? null
+  // 裡面有一格是電話、信箱也不放：編號欄有人填了手機
+  const clean = (/** @type {string} */ c) => !shownNames(parsed.people.map((p) => p.extra?.[c] ?? ''), c).size
+  return extras.find((c) => BESIDE.test(c.normalize('NFKC').trim()) && !isPrivateLabel(c, parsed.people) && clean(c)) ?? null
 }
 
 /**
