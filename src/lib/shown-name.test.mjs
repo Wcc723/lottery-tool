@@ -136,15 +136,21 @@ test('2026-12-27 整格只有號碼：會員編號、發票照原樣念得出來
   for (const header of ['', '會員編號', '手機']) assert.deepEqual(as(['0912345678', '0922345111'], header), ['•••678', '•••111'], header)
   assert.deepEqual(as(['912345678', '922345111', '933222444']), ['•••678', '•••111', '•••444'])
   assert.deepEqual(as(['A123456789', 'B222232218', 'F131104093'], '身分證字號'), ['•••789', '•••218', '•••093'])
+  // 欄名寫了就算數：開頭一樣的手機、檢查碼對不上的身分證（Codex 2026-12-27）。欄名沒認出來、變成第一格的也看
+  assert.deepEqual(as(['912345678', '912345679'], '手機'), ['•••678', '•••679'])
+  assert.deepEqual(as(['A123456789', 'A123456780'], '身分證'), ['•••789', '•••780'])
+  assert.deepEqual(as(['發票號碼', 'QC11225500', 'LA72016701']), ['發票號碼', 'QC11225500', 'LA72016701'])
+  assert.deepEqual(as(['手機', '912345678', '912345679']), ['手機', '•••678', '•••679'])
   // 名單是名字加電話，只有一格忘了寫名字：不能因為那一格就露出來
   assert.deepEqual(as(['Amy 2065550153', 'Ben 4155550134', '3105550177']), ['Amy', 'Ben', '•••177'])
 })
 
 test('2027-01-04 十萬人、一格幾千字都不會卡', () => {
-  let t = performance.now()
+  const spent = () => { const u = process.cpuUsage(); return (u.user + u.system) / 1000 } // 量自己用掉的，電腦忙也不會誤判
+  let t = spent()
   assert.equal(shownNames(Array.from({ length: 100000 }, (_, i) => `王小明${i} 09${10000000 + i}`)).size, 100000)
-  assert.ok(performance.now() - t < 3000)
-  t = performance.now()
+  assert.ok(spent() - t < 3000)
+  t = spent()
   for (const x of ['1-', '09 ', 'a.', 'a@', '電話 ', '((', '0912-']) shownNames([x.repeat(3000), '王小明'])
-  assert.ok(performance.now() - t < 1500, String(performance.now() - t))
+  assert.ok(spent() - t < 1500, String(spent() - t))
 })
