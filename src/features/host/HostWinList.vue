@@ -2,14 +2,15 @@
 /**
  * 目前這個獎的得獎者（含不在場的），放在「開獎順序」目前那一列的下面（HostOrder）。站長 2026-12-03 拿掉了另外的「得獎者」框框，
  * 這裡只留不在場重抽要用的東西：名字、顯示的欄（部門…）、不在場與重抽的標記。
- * 每位旁邊「不在場，重抽」打開行內選單：放回名單（預設，照設定的 absentExcluded；這一場選過就照上一次）或不放回，再按「重抽一位」。
+ * 每位旁邊「不在場，重抽」打開行內選單：放回名單（預設，照設定的 absentExcluded）或不放回，再按「重抽一位」。
+ * 每次打開都從預設開始，不記上一次選的：不放回選錯，那個人整場抽不到，畫面看不出來；放回選錯，頂多再抽到他，再重抽就好（2026-12-27）。
  * 不在場的紀錄留著（劃掉、標「不在場」），匯出的 CSV 也有。Esc 關掉選單、焦點回到那顆按鈕。
  * recs 由 HostOrder 給：揭曉動畫還沒停的那幾筆已經拿掉，名字不會比動畫早出現。
  */
 import { nextTick, ref, useTemplateRef, watch } from 'vue'
 import * as draw from '../../lib/draw.mjs'
 import type { DrawEvent, DrawRecord } from '../../lib/draw.mjs'
-import { absentNoteKey, lastPutBack } from './reel.mjs'
+import { absentNoteKey } from './reel.mjs'
 import { useHostText } from './use-host-text'
 
 const props = defineProps<{
@@ -24,10 +25,10 @@ const emit = defineEmits<{ absent: [payload: { id: string; putBack: boolean }] }
 
 const { t } = useHostText()
 const listEl = useTemplateRef<HTMLElement>('list')
-/** 現在打開的這份選單選了什麼：true 放回名單、false 不放回；還沒選（null）照這一場上一次選的。關掉就不算數 */
+/** 現在打開的這份選單選了什麼：true 放回名單、false 不放回；還沒選（null）照設定。關掉就不算數 */
 const choice = ref<boolean | null>(null)
 
-const putBack = () => choice.value ?? lastPutBack(props.event)
+const putBack = () => choice.value ?? !props.event.options.absentExcluded
 const extra = (r: DrawRecord) => draw.extraText(props.event, r)
 const menuId = (r: DrawRecord) => `lt-host-absent-${r.id}`
 

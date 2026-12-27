@@ -50,4 +50,24 @@ export default [
     const rest = await drawTimes(p, 2); await says(p, left(0))      // 名額還有一個，但沒有人了：不在場的那位沒有偷偷回來
     assert.deepEqual(sorted([instead, ...rest]), sorted(names.filter((x) => x !== away)), `${away} 不在場又不放回，剩下三個人應該各中一次`)
   } },
+  { name: '不在場選「不放回」又撤銷，同一個人再打開是「放回名單」，直接重抽後面還抽得到', path: HOME, on: ['phone', 'desktop', 'safari'], reducedMotion: true, async run(p, assert) {
+    const names = SIX.slice(0, 4); await typeNames(p, names); await typePrizes(p, [['咖啡券', 1], ['掃地機', 3]]); await start(p)
+    const [away] = await draw(p), other = (x) => { const n = document.querySelector('.lt-host__name'); return n && n.innerText.trim() !== x }
+    await p.click('[data-lt-absent]'); await p.click('.lt-host__absent-menu label:nth-of-type(2)'); await p.click(`text=${home.host.winners.redraw}`); await p.wait(other, { args: [away] })
+    await undo(p); await p.wait((x) => document.querySelector('.lt-host__win-name')?.innerText.trim() === x && !document.querySelector('.lt-host__win.is-absent'), { args: [away] })
+    await p.click('[data-lt-absent]'); await p.wait('.lt-host__absent-menu')
+    assert.deepEqual(await p.eval(() => [...document.querySelectorAll('.lt-host__absent-menu input')].map((e) => e.checked)), [true, false], '撤銷之後要回到放回名單')
+    await p.click(`text=${home.host.winners.redraw}`); await p.wait(other, { args: [away] })
+    await p.click('.lt-host__draw'); await p.wait(() => document.querySelector('.lt-host__prize-name').innerText.trim() === '掃地機')
+    assert.ok((await drawTimes(p, 3)).includes(away), `${away} 放回名單了，後面三位要有他`)
+  } },
+  { name: '不在場選過「不放回」，換到下一個獎再打開還是「放回名單」', path: HOME, on: ['phone', 'desktop'], reducedMotion: true, async run(p, assert) {
+    await typeNames(p, SIX); await typePrizes(p, [['咖啡券', 1], ['掃地機', 3]]); await start(p)
+    const [away] = await draw(p)
+    await p.click('[data-lt-absent]'); await p.click('.lt-host__absent-menu label:nth-of-type(2)'); await p.click(`text=${home.host.winners.redraw}`)
+    await p.wait((x) => { const n = document.querySelector('.lt-host__name'); return n && n.innerText.trim() !== x }, { args: [away] })
+    await p.click('.lt-host__draw'); await p.wait(() => document.querySelector('.lt-host__prize-name').innerText.trim() === '掃地機')
+    await draw(p); await p.click('.lt-host__win:not(.is-absent) [data-lt-absent]'); await p.wait('.lt-host__absent-menu')
+    assert.deepEqual(await p.eval(() => [...document.querySelectorAll('.lt-host__absent-menu input')].map((e) => e.checked)), [true, false], '換獎之後也要從放回名單開始')
+  } },
 ]

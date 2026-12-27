@@ -232,18 +232,3 @@ export function bumpQuota(value, delta) {
   const n = Math.floor(Number(value)) || 1
   return Math.max(1, Math.min(999, n + delta))
 }
-
-/**
- * 按「不在場，重抽」時預設選哪一個：同一場照上一次選的，第一次照設定（預設放回名單）。
- * 以前每次都回到「放回名單」：離職的人選過不放回，下一位又要重選，漏選就會再被抽到（2026-12-25）
- * @param {Pick<DrawEvent, 'log' | 'options'>} ev
- * @returns {boolean} true 放回名單
- */
-export function lastPutBack(ev) {
-  // 看紀錄的順序，不看時間：同一毫秒、電腦時鐘往回調都不會挑錯；撤銷會把那一筆拿掉
-  for (let i = ev.log.length - 1; i >= 0; i--) {
-    const a = ev.log[i]
-    if (a.type === 'absent') return !!a.putBack
-  }
-  return !ev.options.absentExcluded
-}
