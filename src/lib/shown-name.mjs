@@ -39,6 +39,8 @@ const SURE = [
 /** 一整串數字，跟編號長得一樣：開頭每個人不一樣的才是電話，2026000123、2026000124 是編號 */
 const BARE = phone('0[2-8]\\d{7,8}|9\\d{8}|1?[2-9]\\d{2}[2-9]\\d{6}')
 /** 編號裡的年月：2019030127、2612250077 */
+/** 只有台灣的寫法：市話、被 Excel 吃掉 0 的手機 */
+const BARE_TW = phone('0[2-8]\\d{7,8}|9\\d{8}')
 const DATED = /^(?:(?:19|20)\d{2}(?:0[1-9]|1[0-2])|2\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))/
 const TW_ID = /(^|[^\da-z])([a-z][a-d1289]\d{8})(?!\d)/gi
 /** 「電話：」「Tel:」。英文前面不能還是英文：David 的 id 不是 */
@@ -60,7 +62,7 @@ const digits = (/** @type {string} */ s) => s.replace(/\D/g, '')
 
 /** @typedef {{ key: string, tail: string, max: number }} Tail key：是哪一支電話、哪一個信箱；tail：末幾碼從這裡拿；max：最多露幾個字 */
 /** @typedef {{ from: number, to: number, guess: string, tails: Tail[] }} Span guess：只是長得像，沒有寫明的：「bare」電話、「id」證號 */
-/** @typedef {{ bare: boolean, ids: boolean, serial: boolean, heads: Map<string, number> }} Ctx */
+/** @typedef {{ bare: boolean, tw: boolean, ids: boolean, idcard: boolean, serial: boolean, heads: Map<string, number> }} Ctx tw、idcard：欄名寫了電話、身分證 */
 
 /** 號碼前面寫明是什麼：'own' 電話、身分證；'code' 工號、票號；沒寫是空字串 @param {string} s @param {number} at */
 const label = (s, at) => { const b = s.slice(Math.max(0, at - 24), at); return OWN.test(b) ? 'own' : CODE.test(b) ? 'code' : '' }
@@ -107,14 +109,15 @@ function spansOf(s, ctx) {
   for (const m of s.matchAll(MAIL)) if (!/[*●○•]/.test(s[m.index - 1] ?? '')) {
     add(m.index, m[0], '', ...mailTails(m[0]))
   }
-  for (const re of [...SURE, NAMED, ...(ctx.bare ? [BARE] : [])]) {
+  for (const re of [...SURE, NAMED, ...(ctx.bare ? [BARE] : ctx.tw ? [BARE_TW] : [])]) {
     for (const { at, text } of found(re, s, ctx.serial)) {
       if (keep(at, text)) continue
-      add(at, text, re === BARE ? 'bare' : '', phoneTail(text))
+      add(at, text, re === BARE || re === BARE_TW ? 'bare' : '', phoneTail(text))
     }
   }
   // 學號、工號也是一個英文加九碼：寫明是身分證的、整份多半對得上檢查碼的、自己對得上而且開頭跟別人不一樣的才藏
-  for (const { at, text } of found(TW_ID, s)) if (!keep(at, text) && (ctx.ids || label(s, at) === 'own' || (validId(text) && ctx.heads.get(text.slice(0, 4)) === 1))) add(at, text, 'id', idTail(text))
+  const cards = found(TW_ID, s)
+  for (const { at, text } of cards) if (!keep(at, text) && (ctx.ids || (ctx.idcard && cards.length === 1) || label(s, at) === 'own' || (validId(text) && ctx.heads.get(text.slice(0, 4)) === 1))) add(at, text, 'id', idTail(text))
   return out.sort((a, b) => a.from - b.from)
 }
 
@@ -168,14 +171,17 @@ export function shownNames(names, header = '') {
   const listed = codes > all.length / 2
   // 整欄都是號碼、欄名又寫了是手機、身分證，就不用再看長得像不像（開頭一樣、檢查碼對不上的也藏）。只有一欄時欄名常常沒認出來，會是第一格
   const title = half(header || (names[0].length <= 12 && !/\d/.test(names[0]) ? names[0] : '')).trim(), own = listed && OWN.test(title)
-  const ctx = { bare: own || varied(bare.map((x) => x.slice(-10, -4))) && bare.filter((x) => DATED.test(x)).length < bare.length / 2, ids: own || ids.filter(validId).length > ids.length / 2, serial: halves.some((s) => /^01\s/.test(s)), heads }
+  // 名字和號碼寫在同一格：「姓名+手機」只管電話、「姓名+身分證」只管證號，工號留著。欄名也寫了工號，或只是第一格的暱稱像欄名（小手機），就只認台灣的電話
+  const wrote = (/** @type {RegExp} */ re) => OWN.test(title) && re.test(title), coded = /工號|員編|[學編代序座桌卡]號|代碼|(?:emp(?:loyee)?|staff|student|member|badge)\s*(?:id|no|num|#)/i.test(title)
+  const tel = wrote(/電話|手機|市話|門號|携帯|tel|phone|mobile|cell/i), idcard = wrote(/證/)
+  const ctx = { tw: tel, idcard, bare: own || !(tel && coded) && ((tel && !!header) || varied(bare.map((x) => x.slice(-10, -4))) && bare.filter((x) => DATED.test(x)).length < bare.length / 2), ids: own || (idcard && !coded) || ids.filter(validId).length > ids.length / 2, serial: halves.some((s) => /^01\s/.test(s)), heads }
   /** @type {Map<string, Tail & { rest: string, tails: Tail[], n: number }>} */
   const parts = new Map()
   const cut = some.map((raw) => ({ raw, p: split(raw, ctx) }))
   // 整格只有號碼、又只是猜的：欄名說了算。沒說的，名單過半是名字就照樣藏（那一格是忘了寫名字）；
   // 過半是號碼，要整份都是 0 開頭或 9 開頭九碼（Excel 吃掉 0）才當電話，幾乎每一格都是一個英文加九碼、又多半對得上檢查碼才當證號（發票的字軌剛好對得上的只有幾張）
   const phones = cut.every(({ p }) => p?.guess !== 'bare' || /^(?:0\d{8,9}|9\d{8})$/.test(p.tails[0].key.replace(/^0(?=9\d{8}$)/, '')))
-  const hide = own ? { bare: true, id: true } : CODE.test(title) ? { bare: false, id: false } : { bare: !listed || phones, id: !listed || (ctx.ids && ids.length >= codes * 0.9) }
+  const hide = own ? { bare: true, id: true } : CODE.test(title) ? { bare: tel, id: idcard } : { bare: !listed || phones, id: !listed || (ctx.ids && ids.length >= codes * 0.9) }
   for (const { raw, p } of cut) {
     if (p && (!p.guess || hide[/** @type {'bare' | 'id'} */ (p.guess)])) parts.set(raw, { ...p, ...p.tails[0], n: /\p{L}/u.test(p.rest) ? 0 : 3 })
   }
