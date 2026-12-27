@@ -192,6 +192,12 @@ export function poolInfo(mode, setup, parsed, commentsPeople) {
 }
 
 /**
+ * 放在名字旁邊幫忙認人的欄：部門、班級、桌號、工號。要整個欄名到這裡結束：「部門主管」是另一個人的名字
+ * 只有「原本要放的是電話、改放別欄」時才看。薪資、眷屬、緊急聯絡人、看不出是什麼的都不放
+ */
+const BESIDE = /(?:部門|單位|處室|處別|科室|科別|課別|組別|組|班級|班別|班|年級|學校|系所|科系|隊伍|隊名|公司|分公司|分店|門市|店別|店名|廠區|辦公室|職稱|職位|座位|桌次|[工學座桌編]號|員編)$|\b(?:department|dept|division|team|group|class|branch|store|office|company|school|table|seat|job title|(?:employee|staff|student|member|badge) (?:id|no|number))\.?$/i
+
+/**
  * 名字旁邊顯示哪一欄（主持台、投影、結果）；只有名單模式有，沒有就是 null
  * @param {HomeMode} mode
  * @param {SetupState} setup
@@ -204,8 +210,9 @@ export function showLabelFor(mode, setup, parsed) {
   const want = setup.listOptions.showCol
   if (want === '') return null
   if (want && extras.includes(want)) return want
-  // 電話、信箱、身分證字號、地址、生日預設不上大螢幕：輪到第一個不是個資的欄，都是就只顯示名字
-  return extras.find((c) => !isPrivateLabel(c, parsed.people)) ?? null
+  if (!extras.length || !isPrivateLabel(extras[0], parsed.people)) return extras[0] ?? null
+  // 電話、信箱、身分證字號、地址、生日預設不上大螢幕。改放別欄只放認得出是部門、編號的，不然薪資、眷屬會跟著上去；沒有就只顯示名字
+  return extras.find((c) => BESIDE.test(c.normalize('NFKC').trim()) && !isPrivateLabel(c, parsed.people)) ?? null
 }
 
 /**
@@ -220,7 +227,7 @@ export function hiddenLabelsFor(mode, setup, parsed) {
   const extras = parsed.columns.filter((_, i) => i !== parsed.nameCol)
   if (mode !== 'list' || want === '' || (want && extras.includes(want))) return []
   const show = showLabelFor(mode, setup, parsed)
-  return show === null ? extras : extras.slice(0, extras.indexOf(show))
+  return (show === null ? extras : extras.slice(0, extras.indexOf(show))).filter((c) => isPrivateLabel(c, parsed.people))
 }
 
 /**

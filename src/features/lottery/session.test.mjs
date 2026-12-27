@@ -287,6 +287,23 @@ test('2026-12-30 電話預設不上大螢幕：輪到下一個不是個資的欄
   assert.equal(fromSaved({ setup, event: draw.pack(dept) }, defaults(ZH))?.event?.showLabel, '部門')
 })
 
+test('2026-12-27 電話藏起來以後，旁邊不會換成薪資、眷屬、別人的名字；部門、班級、工號照樣放', () => {
+  const show = (/** @type {string} */ head, /** @type {string[]} */ cells, /** @type {string | null} */ showCol = null) => {
+    const setup = defaults(ZH), names = ['王小明', '林志豪'], phones = ['0912345678', '0922345678']
+    setup.listText = `${head}\n${names.map((n, i) => `${n}\t${phones[i]}\t${cells[i]}`).join('\n')}`; setup.listOptions.showCol = showCol
+    const parsed = parseList(setup, col)
+    return [showLabelFor('list', setup, parsed), hiddenLabelsFor('list', setup, parsed)]
+  }
+  for (const [label, ...cells] of [['薪資', '52000', '61000'], ['眷屬', '李小華', '陳美玲'], ['緊急聯絡人', '李小華', '陳美玲'], ['部門主管', '李小華', '陳美玲'], ['備註', '吃素', '會晚到'], ['Salary', '52000', '61000']]) {
+    assert.deepEqual(show(`姓名\t電話\t${label}`, cells), [null, ['電話']], label)
+    assert.deepEqual(show(`姓名\t電話\t${label}`, cells, label), [label, []], `${label}：自己選的照他選的`)
+  }
+  for (const label of ['部門', '服務單位', '班級', '桌號', '員工編號', 'Department', 'Employee ID']) assert.deepEqual(show(`姓名\t電話\t${label}`, ['A01', 'B02']), [label, ['電話']], label)
+  // 第一欄本來就不是個資的，跟以前一樣，不看欄名
+  const setup = defaults(ZH); setup.listText = '姓名\t備註\t電話\n王小明\t吃素\t0912345678\n林志豪\t會晚到\t0922345678'
+  assert.equal(showLabelFor('list', setup, parseList(setup, col)), '備註')
+})
+
 test('2026-12-30 兩個分頁：一邊選投影加電話，另一邊整份換成別的名單，新名單照預設不顯示；只改幾個人的照他選的', () => {
   const at = (/** @type {string} */ listText, /** @type {string | null} */ showCol) => { const setup = defaults(ZH); Object.assign(setup, { listText }); setup.listOptions.showCol = showCol; return toSaved(setup, null) }
   const A = '姓名\t電話\n王小明\t0912345678\n林志豪\t0922345678', B = '姓名\t電話\n陳美玲\t0933345678\n張雅婷\t0944345678', base = at(A, null)
