@@ -126,6 +126,20 @@ test('2026-12-27 電話放在另一欄、不上大螢幕：同名的寫末三碼
   assert.deepEqual(e.records.map((r) => r.name).sort(), two.map((x) => x[0]).sort())
 })
 
+test('2026-12-27 整格只有號碼：會員編號、發票照原樣念得出來，電話照樣藏', () => {
+  const as = (/** @type {string[]} */ names, header = '') => { const m = shownNames(names, header); return names.map((n) => m.get(n) ?? n) }
+  const member = ['3228627330', '2559248437', '7783291133', '4459576240', '6546594053'], bill = ['QC11225500', 'LA72016701', 'KC90913734', 'TW55667788']
+  for (const header of ['', '會員編號', '抽獎序號']) assert.deepEqual(as(member, header), member, header)
+  for (const header of ['', '發票號碼']) assert.deepEqual(as(bill, header), bill, header)
+  // 欄名寫了是電話、證號的照樣藏；沒寫欄名，整份都是電話的也藏
+  assert.deepEqual(as(['2065550153', '4155550134'], 'Phone'), ['•••153', '•••134'])
+  for (const header of ['', '會員編號', '手機']) assert.deepEqual(as(['0912345678', '0922345111'], header), ['•••678', '•••111'], header)
+  assert.deepEqual(as(['912345678', '922345111', '933222444']), ['•••678', '•••111', '•••444'])
+  assert.deepEqual(as(['A123456789', 'B222232218', 'F131104093'], '身分證字號'), ['•••789', '•••218', '•••093'])
+  // 名單是名字加電話，只有一格忘了寫名字：不能因為那一格就露出來
+  assert.deepEqual(as(['Amy 2065550153', 'Ben 4155550134', '3105550177']), ['Amy', 'Ben', '•••177'])
+})
+
 test('2027-01-04 十萬人、一格幾千字都不會卡', () => {
   let t = performance.now()
   assert.equal(shownNames(Array.from({ length: 100000 }, (_, i) => `王小明${i} 09${10000000 + i}`)).size, 100000)

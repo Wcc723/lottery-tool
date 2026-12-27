@@ -531,7 +531,7 @@ function shownIn(ev) {
   let map = by.get(label)
   if (map) return map
   by.set(label, map = new Map())
-  const names = shownNames(ev.people.map((p) => p.name))
+  const names = shownNames(ev.people.map((p) => p.name), ev.nameLabel)
   /** 看起來一樣的人 @type {Map<string, Person[]>} */
   const twins = new Map()
   for (const p of ev.people) {
@@ -556,7 +556,7 @@ export function nameText(ev, who) {
   const name = who?.name ?? ''
   if (ev.mode === 'numbers' || ev.mode === 'comments') return name
   // 紀錄的 id 是第幾筆得獎，personId 才是人
-  return shownIn(ev).get(who?.personId ?? who?.id ?? '') ?? shownNames([name]).get(name) ?? name
+  return shownIn(ev).get(who?.personId ?? who?.id ?? '') ?? shownNames([name], ev.nameLabel).get(name) ?? name
 }
 
 /** 最後一步 @param {DrawEvent | null | undefined} ev @returns {LogEntry | null} */

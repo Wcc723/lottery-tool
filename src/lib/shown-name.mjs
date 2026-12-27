@@ -2,6 +2,7 @@
 // 只改畫面上怎麼寫：名單怎麼讀、抽到誰、存檔、匯出的檔都是原本那一格。
 // 藏掉以後會變成一樣的（兩個王小明靠電話分）、或那一格只有電話，才寫末三碼「王小明 •••678」，不能分不出是誰，也不能空白。
 // 只藏電話、信箱、身分證字號。工號、分機、座位、戶號、日期不藏：主辦人靠它認人
+// 整格只有號碼、沒有名字的（抽會員編號、發票）：號碼就是要念出來的那個，只是「長得像」電話、證號的照原樣寫（2026-12-27）
 
 import { validId } from './private-column.mjs'
 
@@ -58,7 +59,7 @@ const half = (s) => s.replace(/[！-～]/g, (c) => String.fromCharCode(c.charCod
 const digits = (/** @type {string} */ s) => s.replace(/\D/g, '')
 
 /** @typedef {{ key: string, tail: string, max: number }} Tail key：是哪一支電話、哪一個信箱；tail：末幾碼從這裡拿；max：最多露幾個字 */
-/** @typedef {{ from: number, to: number, tails: Tail[] }} Span */
+/** @typedef {{ from: number, to: number, guess: string, tails: Tail[] }} Span guess：只是長得像，沒有寫明的：「bare」電話、「id」證號 */
 /** @typedef {{ bare: boolean, ids: boolean, serial: boolean, heads: Map<string, number> }} Ctx */
 
 /** 號碼前面寫明是什麼：'own' 電話、身分證；'code' 工號、票號；沒寫是空字串 @param {string} s @param {number} at */
@@ -96,28 +97,28 @@ const idTail = (text) => ({ key: text.toLowerCase(), tail: digits(text), max: 7 
 function spansOf(s, ctx) {
   /** @type {Span[]} */
   const out = []
-  /** @param {number} at @param {string} text @param {...Tail} tails */
-  const add = (at, text, ...tails) => {
-    if (!out.some((x) => at < x.to && x.from < at + text.length)) out.push({ from: at, to: at + text.length, tails })
+  /** @param {number} at @param {string} text @param {string} guess @param {...Tail} tails */
+  const add = (at, text, guess, ...tails) => {
+    if (!out.some((x) => at < x.to && x.from < at + text.length)) out.push({ from: at, to: at + text.length, guess: label(s, at) === 'own' ? '' : guess, tails })
   }
   const keep = (/** @type {number} */ at, /** @type {string} */ text) => {
     return (digits(text).length < 10 && MASK.test(s.slice(at + text.length, at + text.length + 8))) || label(s, at) === 'code'
   }
   for (const m of s.matchAll(MAIL)) if (!/[*●○•]/.test(s[m.index - 1] ?? '')) {
-    add(m.index, m[0], ...mailTails(m[0]))
+    add(m.index, m[0], '', ...mailTails(m[0]))
   }
   for (const re of [...SURE, NAMED, ...(ctx.bare ? [BARE] : [])]) {
     for (const { at, text } of found(re, s, ctx.serial)) {
       if (keep(at, text)) continue
-      add(at, text, phoneTail(text))
+      add(at, text, re === BARE ? 'bare' : '', phoneTail(text))
     }
   }
   // 學號、工號也是一個英文加九碼：寫明是身分證的、整份多半對得上檢查碼的、自己對得上而且開頭跟別人不一樣的才藏
-  for (const { at, text } of found(TW_ID, s)) if (!keep(at, text) && (ctx.ids || label(s, at) === 'own' || (validId(text) && ctx.heads.get(text.slice(0, 4)) === 1))) add(at, text, idTail(text))
+  for (const { at, text } of found(TW_ID, s)) if (!keep(at, text) && (ctx.ids || label(s, at) === 'own' || (validId(text) && ctx.heads.get(text.slice(0, 4)) === 1))) add(at, text, 'id', idTail(text))
   return out.sort((a, b) => a.from - b.from)
 }
 
-/** @param {string} raw @param {Ctx} ctx @returns {{ rest: string, tails: Tail[] } | null} */
+/** @param {string} raw @param {Ctx} ctx @returns {{ rest: string, guess: string, tails: Tail[] } | null} guess：整格沒有名字、號碼也只是猜的 */
 function split(raw, ctx) {
   const spans = spansOf(half(raw), ctx)
   if (!spans.length) return null
@@ -133,7 +134,8 @@ function split(raw, ctx) {
     const left = s[i - 1], right = s[i + all.length]
     return !left || !right || /[(（<＜[【「]/.test(left) || /[)）>＞\]】」]/.test(right) ? '' : gap || ' '
   })
-  return { rest: s.trim(), tails: spans.flatMap((x) => x.tails) }
+  const rest = s.trim()
+  return { rest, guess: /\p{L}/u.test(rest) || spans.some((x) => !x.guess) ? '' : spans[0].guess, tails: spans.flatMap((x) => x.tails) }
 }
 
 /** 同名的這幾個人，每個人挑最少人寫的那一種 @template {Tail & { tails: Tail[] }} T @param {T[]} g */
@@ -150,9 +152,10 @@ const same = (/** @type {string} */ s) => s.replace(/\s+/g, '').toLowerCase()
 /**
  * 名單上每一格在大螢幕上怎麼寫。只回有藏東西的，其他照原本的字
  * @param {readonly string[]} names 整份名單：要跟別人比，才知道是編號還是電話、會不會變成一樣的
+ * @param {string | null} [header] 這一欄的欄名：「手機」就藏，「會員編號」就照原樣
  * @returns {Map<string, string>}
  */
-export function shownNames(names) {
+export function shownNames(names, header = '') {
   const all = [...new Set(names)], some = all.filter((n) => MAYBE.test(half(n))), out = new Map()
   if (!some.length) return out
   const halves = some.map(half)
@@ -164,9 +167,15 @@ export function shownNames(names) {
   const ctx = { bare: varied(bare.map((x) => x.slice(-10, -4))) && bare.filter((x) => DATED.test(x)).length < bare.length / 2, ids: ids.filter(validId).length > ids.length / 2, serial: halves.some((s) => /^01\s/.test(s)), heads }
   /** @type {Map<string, Tail & { rest: string, tails: Tail[], n: number }>} */
   const parts = new Map()
-  for (const raw of some) {
-    const p = split(raw, ctx)
-    if (p) parts.set(raw, { ...p, ...p.tails[0], n: /\p{L}/u.test(p.rest) ? 0 : 3 })
+  const cut = some.map((raw) => ({ raw, p: split(raw, ctx) })), title = half(header ?? '')
+  // 整格只有號碼、又只是猜的：欄名說了算。沒說的，名單過半是名字就照樣藏（那一格是忘了寫名字）；
+  // 過半是號碼，要整份都是 0 開頭或 9 開頭九碼（Excel 吃掉 0）才當電話，幾乎每一格都是一個英文加九碼、又多半對得上檢查碼才當證號（發票的字軌剛好對得上的只有幾張）
+  const codes = all.filter((n) => /^[A-Z]{0,4}-?\d[-\s\d]{5,}$/.test(half(n).trim())).length
+  const phones = cut.every(({ p }) => p?.guess !== 'bare' || /^(?:0\d{8,9}|9\d{8})$/.test(p.tails[0].key.replace(/^0(?=9\d{8}$)/, '')))
+  const listed = codes > all.length / 2
+  const hide = OWN.test(title) ? { bare: true, id: true } : CODE.test(title) ? { bare: false, id: false } : { bare: !listed || phones, id: !listed || (ctx.ids && ids.length >= codes * 0.9) }
+  for (const { raw, p } of cut) {
+    if (p && (!p.guess || hide[/** @type {'bare' | 'id'} */ (p.guess)])) parts.set(raw, { ...p, ...p.tails[0], n: /\p{L}/u.test(p.rest) ? 0 : 3 })
   }
   if (!parts.size) return out
   // 同名的人一格寫了好幾種（公司電話、手機、信箱）：每個人挑最少人寫的那一種，公司電話一樣就看手機
