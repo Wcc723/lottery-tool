@@ -62,7 +62,7 @@ const digits = (/** @type {string} */ s) => s.replace(/\D/g, '')
 
 /** @typedef {{ key: string, tail: string, max: number }} Tail key：是哪一支電話、哪一個信箱；tail：末幾碼從這裡拿；max：最多露幾個字 */
 /** @typedef {{ from: number, to: number, guess: string, tails: Tail[] }} Span guess：只是長得像，沒有寫明的：「bare」電話、「id」證號 */
-/** @typedef {{ bare: boolean, tw: boolean, ids: boolean, idcard: boolean, serial: boolean, heads: Map<string, number> }} Ctx tw、idcard：欄名寫了電話、身分證 */
+/** @typedef {{ bare: boolean, tw: boolean, us: boolean, ids: boolean, idcard: boolean, serial: boolean, heads: Map<string, number> }} Ctx tw、us、idcard：欄名寫了電話、身分證 */
 
 /** 號碼前面寫明是什麼：'own' 電話、身分證；'code' 工號、票號；沒寫是空字串 @param {string} s @param {number} at */
 const label = (s, at) => { const b = s.slice(Math.max(0, at - 24), at); return OWN.test(b) ? 'own' : CODE.test(b) ? 'code' : '' }
@@ -115,6 +115,8 @@ function spansOf(s, ctx) {
       add(at, text, re === BARE || re === BARE_TW ? 'bare' : '', phoneTail(text))
     }
   }
+  // 欄名寫了有電話，這一格卻沒有台灣的電話：像美國電話的就是它
+  if (ctx.us && !ctx.bare && !out.some((x) => /^\d+$/.test(x.tails[0].key))) for (const { at, text } of found(BARE, s, ctx.serial)) if (!keep(at, text)) add(at, text, 'bare', phoneTail(text))
   // 學號、工號也是一個英文加九碼：寫明是身分證的、整份多半對得上檢查碼的、自己對得上而且開頭跟別人不一樣的才藏
   const cards = found(TW_ID, s)
   for (const { at, text } of cards) if (!keep(at, text) && (ctx.ids || (ctx.idcard && cards.length === 1) || label(s, at) === 'own' || (validId(text) && ctx.heads.get(text.slice(0, 4)) === 1))) add(at, text, 'id', idTail(text))
@@ -173,8 +175,8 @@ export function shownNames(names, header = '') {
   const title = half(header || (names[0].length <= 12 && !/\d/.test(names[0]) ? names[0] : '')).trim(), own = listed && OWN.test(title)
   // 名字和號碼寫在同一格：「姓名+手機」只管電話、「姓名+身分證」只管證號，工號留著。欄名也寫了工號，或只是第一格的暱稱像欄名（小手機），就只認台灣的電話
   const wrote = (/** @type {RegExp} */ re) => OWN.test(title) && re.test(title), coded = /工號|員編|[學編代序座桌卡]號|代碼|(?:emp(?:loyee)?|staff|student|member|badge)\s*(?:id|no|num|#)/i.test(title)
-  const tel = wrote(/電話|手機|市話|門號|携帯|tel|phone|mobile|cell/i), idcard = wrote(/證/)
-  const ctx = { tw: tel, idcard, bare: own || !(tel && coded) && ((tel && !!header) || varied(bare.map((x) => x.slice(-10, -4))) && bare.filter((x) => DATED.test(x)).length < bare.length / 2), ids: own || (idcard && !coded) || ids.filter(validId).length > ids.length / 2, serial: halves.some((s) => /^01\s/.test(s)), heads }
+  const tel = wrote(/電話|手機|市話|門號|携帯|tel|phone|mobile|cell/i), idcard = wrote(/證/), sure = !!header || /姓名|名字|name/i.test(title)
+  const ctx = { tw: tel, us: tel && sure, idcard, bare: own || !(tel && coded) && ((tel && sure) || varied(bare.map((x) => x.slice(-10, -4))) && bare.filter((x) => DATED.test(x)).length < bare.length / 2), ids: own || (idcard && !coded) || ids.filter(validId).length > ids.length / 2, serial: halves.some((s) => /^01\s/.test(s)), heads }
   /** @type {Map<string, Tail & { rest: string, tails: Tail[], n: number }>} */
   const parts = new Map()
   const cut = some.map((raw) => ({ raw, p: split(raw, ctx) }))
