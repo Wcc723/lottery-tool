@@ -44,6 +44,7 @@
  * @property {boolean} [joinNames] 美式名冊：Last Name、First Name 兩欄，或每行都是「Smith, John」，合成一個名字「John Smith」
  * @property {'auto' | 'all' | 'first'} [sides] 左右兩排的名冊：auto 右邊先不收、要問；all 主辦人說要收；first 主辦人說只收第一欄
  * @property {string} [nameLabel] joinNames 合併後那一欄的名稱（例如訊息檔的「Name」）；不給沿用 First Name 那一欄的表頭
+ * @property {boolean} [rules] false 是轉盤：放的是獎項和餐點，不分「這一行是不是人」，電話那一行也照放
  */
 
 export const MAX_RANGE = 100000
@@ -709,6 +710,81 @@ function nameParts(header, rows, mode, nonEmpty) {
   return { first: 1, last: 0 }
 }
 
+/** 全形、橫線、看不見的字（通訊錄複製的電話前後會有）先弄成一樣 @param {string} line */
+const flatLine = (line) => line.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[‐-―−─━]/g, '-').trim()
+/** 電話前面的字、後面的分機（「分機#12」「x12」） */
+const TEL_LABEL = /^(?:[☎☏✆📞📱]\ufe0f?\s*)?(?:(?:聯絡|連絡|行動|公司|住家|家用|家裡|個人)?(?:電話|手機|市話)(?:號碼?)?|(?:聯絡|連絡)方式|行動|(?:tel|phone|mobile|cell)(?:phone| phone| no\.?| number)?(?![a-z]))?\s*[:.]?\s*/iu
+const TEL_EXT = /\s*\(?(?:#|轉分機|轉|分機|ext(?:ension)?\.?)[\s:#.]*\d{1,6}\s?號?\)?$/i
+const TEL_EXT_X = /\s*x\s?\d{1,6}$/i
+/** 只留數字以後：台灣手機（Excel 吃掉開頭的 0 也算）、市話、886 開頭、日本和韓國手機、中國手機 */
+const TEL_DIGITS = /^(?:0?9\d{8}|02\d{8}|0[3-8]\d{7,8}|886(?:0?9\d{8}|0?2\d{8}|0?[3-8]\d{7,8})|0(?:[5-9]|1)0\d{8}|1[3-9]\d{9})$/
+const TEL_US = /^(?:1[-\s.])?(?:\([2-9]\d{2}\)\s?|[2-9]\d{2}[-\s.])\d{3}[-\s.]\d{4}$/
+/** 自己遮過的「0912***678」「0912-×××-678」當成有寫 @param {string} text */
+const isTelText = (text) => {
+  const s = text.replace(/[*●○•◯〇×✕✖╳□■_?#xo]/gi, '0')
+  if (!/^\(?\+?\d[-\d\s.()]*$/.test(s)) return false
+  const d = s.replace(/\D/g, ''), groups = s.split(/\D+/).filter((x) => x !== '')
+  if (groups.length > 5 || !groups.some((x) => x.length > 2)) return false // 「02 03 04 05 06」是幾個號碼
+  return s.includes('+') ? d.length > 8 && d.length < 16 : TEL_DIGITS.test(d) || TEL_US.test(s)
+}
+/** 整行只有電話，用斜線寫兩支也算。十碼連寫的美國電話、八碼跟編號分不出來，不算 @param {string} line 弄成一樣以後的 */
+const isTelLine = (line) => line.length < 60 && /\d{2}/.test(line) && line.split('/').every((part) => {
+  const s = part.trim().replace(TEL_LABEL, '')
+  return isTelText(s) || isTelText(s.replace(TEL_EXT, '')) || isTelText(s.replace(TEL_EXT_X, ''))
+})
+/** 不是誰的名字：「同上」「LINE 聯絡」「現場」「台北」「高中」 */
+const NOT_NAME_RE = /^(?:同[上前左]|一樣|空白|以[上下]|[總合小共]計|[總合]共|謝謝|感[謝恩]|備[註用]|注意|說明|確定|可以|收到|請問|另外|方便[嗎]?$|現場|線上|網路|其他|其它|會員|[高國]中$|國小|大學|幼稚園|(?:none|null|total|thanks?|line|end)(?![\p{L}])|(?:[台臺][北中南東]|基隆|新北|桃園|新竹|苗栗|彰化|南投|雲林|嘉義|高雄|屏東|宜蘭|花蓮|澎湖|金門|馬祖|連江)[市縣場站]?$|(?:林口|林園|石[門碇岡])區$)|聯絡|連絡|聯繫|主辦|承辦|窗口|客服|專線|代領|現金|直播|粉[絲專]/iu
+/** 結尾是這些的是狀態、餐點、獎品、單位，不是名字：「請假」「王小明候補」「行銷部門」「電風扇」「一萬元」。「王志元」先認成人名，不看這裡 */
+const NOT_NAME_END = new RegExp(`(?:${['候補|[備正]取|取消|缺[席考]|請假中?|遲到|[到入]場|到席|[已未沒][到來繳付領報取]|不[來到]|不參加|晚到|早退|代[抽收打簽填班]|[親自]取|親領|領取|取貨|宅配|郵寄|匯款|轉帳|繳費|付[款清]|作廢|失格|重[複抽]|放棄|棄權|退[賽出]|排除|拒絕|補[登報充上]|追加|新[增進]|加一|加碼抽?',
+  '[全奶蛋辛]素|茶水|便當|雞腿飯|[午晚早]餐|接送|停車|車位|多一位|帶小孩|攜家帶眷|[家眷]屬|夫妻檔?|另一半|工讀生|員工',
+  '部門|單位|人力資源|資訊科技|企劃|[委協工友]會|福委|[上下]午|中午|(?:[上下]午|[早中晚午])場|第.{1,3}梯次?',
+  '紅包|[券卷票元]|大樂透|幸運兒|電視|電風扇|電鍋|吹風機|氣炸鍋|電源|耳機|平板|電腦|筆電|機器人|保溫[杯瓶]|[旅行李]箱|年終|元旦|新年|跨年|[誕秋]節|生日(?:快樂)?|星期.|[週周].|^..區',
+  '代碼|號碼?|訂單|座位|簽名表|抽籤|問卷(?:調查)?|資料|事項|通訊錄|電話簿'].join('|')})$`)
+/** 複姓、「小禮」「阿部」、遮過的「林○明」：裡面有「禮」「部」這種字也是名字 */
+const NICK_NAME_RE = new RegExp(`^(?:歐陽|司馬|司徒|上官|諸葛|皇甫|夏侯|東方|令狐|慕容|張簡|范姜)[㐀-鿿]{1,2}$|^[小阿](?![計孩姐費組隊])[㐀-鿿]$|${PERSON_RE.source.replace('[㐀-鿿]{2}$', '(?:[○〇◯OX*]{1,2}[㐀-鿿]?|[㐀-鿿][○〇◯OX*])$')}`)
+/** 「Team Blue」「Blue Team」是隊名，「Sales Team」是部門 */
+const TEAM_RE = /^team (?!leaders?$|lead$|members?$|names?$)(?=\p{L})|^(?:red|blue|green|yellow|orange|purple|pink|black|white|gold|silver) team$/iu
+const HAN_SPACED = /\p{Script=Han}[ -]+\p{Script=Han}/u
+/** 「田中 太郎」「佐々木 健」「三ヶ島 翔」「王 小 明」 */
+const SPACED_NAME = /^[\p{Script=Han}ヶヵケノの]{1,3}[ -]+\p{Script=Han}{1,3}$|^\p{Script=Han}(?: \p{Script=Han}){2}$/u
+/** 名字後面又寫了別的：「王小明 無」「王小明 -」「王小明 素」「王小明 XL」「王小明(VIP)」「王小明 停車位一個」。「田中 太郎」「Amanda 林佩珊」「王志明(Kevin)」是一個名字 @param {string} line */
+const hasMore = (line) => {
+  const parts = line.replace(/\)$/, '').split(/ *\(|[ -]+/)
+  return parts.length > 1 && (parts.some((p) => p === '' || (!PERSON_RE.test(p) && (STATUS_RE.test(p) || GROUP_RE.test(p) || NOT_NAME_RE.test(p) || NOT_NAME_END.test(p))))
+    || (/\p{Script=Han}/u.test(line) && /^(?:[A-Z]{1,2}|X*[SML]|V*IP|[A-Z]EO)$/.test(parts[parts.length - 1]))
+    || /^(?:wait(?:ing|list(?:ed)?)?|standby|backup|reserved?|guest|staff|member|manager|leader|intern|late|cancel(?:l?ed)?)$/i.test(parts[parts.length - 1])
+    || (HAN_SPACED.test(line) && (parts.some((p) => PERSON_RE.test(p)) || !SPACED_NAME.test(line))))
+}
+/** 整行只有一個名字：人名、綽號、英文名、隊名、店名（「不想上班隊」）。看不準的說不是 @param {string} line 弄成一樣以後的 */
+const isNameLine = (line) => {
+  if (NOT_NAME_RE.test(line)) return false
+  if (PERSON_RE.test(line) || CALLED_RE.test(line) || SHORT_NAME_RE.test(line) || NICK_NAME_RE.test(line)) return true
+  if (!/^\p{L}[\p{L}\p{M} .'’·‧・-]{1,29}(?:\([a-z][a-z .'’-]*\))?$/iu.test(line) || NOT_NAME_END.test(line) || TITLE_RE.test(line) || headerLike(line) || hasMore(line)) return false
+  const en = line.replace(TEAM_RE, '')
+  return !QUESTION_RE.test(en.replace(/想(?=.*隊$)|\b(?:will|do)\b/gi, '')) && !EN_GROUP_RE.test(en) && (/[隊店社]$/.test(line) || !(STATUS_RE.test(line.replace(/素(?!食)/g, '')) || GROUP_RE.test(line)))
+}
+/**
+ * 一行名字、下一行他的電話：電話跟著上一行那個人，不另外算一支籤（以前一個人兩支，沒寫電話的只有一支，2026-12-31）。
+ * 整份每一行不是名字就是電話、每支電話的正上方都是名字才算；有一行看不懂、電話在最前面、兩支電話連著、中間空一行，都回 null，照舊
+ * @param {string[]} lines
+ * @returns {Set<number> | null} 電話是第幾行（0 起算，空白行不算）
+ */
+function telsUnder(lines) {
+  const flat = lines.map(flatLine)
+  if (!flat.some(isTelLine)) return null
+  /** @type {Set<number>} */
+  const out = new Set()
+  let above = '', k = 0
+  for (const [i, line] of flat.entries()) {
+    const kind = lines[i].trim() === '' ? '' : isTelLine(line) ? 'tel' : isNameLine(line) ? 'name' : 'no'
+    if (kind === 'no' || (kind === 'tel' && above !== 'name')) return null
+    if (kind === 'tel') out.add(k)
+    if (kind) k++
+    above = kind
+  }
+  return out
+}
+
 /**
  * 貼上的文字 → 名單
  * @param {unknown} input
@@ -882,9 +958,11 @@ export function parse(input, opts = {}) {
     if (hi < 0 && !sides && !joined) ({ col: nameCol, unsure } = byContent(rows, nameCol, colCount))
   }
 
+  const tels = mode === 'lines' && !header && !titles.length && opts.rules !== false ? telsUnder(lines) : null
   /** @type {Person[]} */
   const people = []
   rows.forEach((r, idx) => {
+    if (tels?.has(idx)) return
     const name = (r[nameCol] || '').trim()
     if (!name) { skipped++; return }
     /** @type {Record<string, string>} */

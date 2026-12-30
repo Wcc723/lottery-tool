@@ -494,7 +494,7 @@ const isNumCell = (c) => /^[+-]?\d+(?:\.\d+)?$/.test(c)
  *   隨手打的「牛肉麵,水餃」好幾行跟「姓名,部門」的 CSV 長得一樣，分不出來：先只取一欄，畫面上讓人改（items.oneColumn）
  */
 export function readBulk(text) {
-  const r = parseNames(keepAmounts(text), { header: false })
+  const r = parseNames(keepAmounts(text), { header: false, rules: false })
   if (!r.count) return { rows: [], all: null, who: null }
   /** @type {string[][]} */
   let rows = r.rows.map((row) => row.map((c) => String(c == null ? '' : c).trim()))
